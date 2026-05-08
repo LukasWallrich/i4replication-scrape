@@ -24,6 +24,9 @@ i4replication report:
 | `add_outcomes.R`           | Joins the public Brodeur "results" Google Sheet on title to attach a categorical outcome where available. |
 | `classify_remaining.R`     | Downloads the report PDF (osfstorage → external URLs in OSF descriptions → GitHub) and classifies the remaining rows with Claude Haiku 4.5. *(Superseded by the next step but still useful for PDF discovery.)* |
 | `classify_with_quotes.R`   | Re-classifies all rows with Claude Sonnet 4.6 under a strict-quote prompt. Adds `outcome_quote` and `robustness_quote` columns; every populated category is backed by a verbatim contiguous quote that is verified against the source PDF text. |
+| `retry_quotes.R`           | Retry pass for rows the strict-quote pass left as NA: re-checks the cached answers with a more lenient verbatim verifier (alphanumeric-only fixed match + 4-gram overlap), then re-prompts Sonnet 4.6 for up to three candidate quotes per category and accepts whichever verifies. |
+| `extract_refs_from_pdfs.R` | Replaces the OSF-derived `ref_r` (which always reads "Brodeur, A.") with an APA-formatted citation built from authors / year / title that Sonnet 4.6 extracts from the report PDF's title page (or the I4R EconStor "Suggested Citation:" line). |
+| `recode_categories.R`      | Recodes the coarse `outcome` / `robustness` columns into a more granular schema (`outcome_computation`, `outcome_robustness`) using each row's verbatim quote as evidence. Also surfaces uncertain rows for human review. |
 
 ## Outputs
 
@@ -43,15 +46,15 @@ i4replication report:
 | `doi_o`             | ✓       | DOI of the original paper.                                                                                 |
 | `url_o`             | —       | Empty placeholder.                                                                                         |
 | `study_o`           | —       | Empty placeholder.                                                                                         |
-| `ref_r`             | ✓       | APA citation of the replication report (from OSF's `/citation/apa/` endpoint).                             |
+| `ref_r`             | ✓       | APA citation of the replication report. Authors / year / title extracted from the PDF title page (Sonnet 4.6); falls back to OSF's `/citation/apa/` endpoint when no PDF is available. |
 | `doi_r`             | —       | Empty placeholder.                                                                                         |
-| `outcome`           | mostly  | `computationally reproducible` / `computational issues` / NA.                                             |
-| `outcome_quote`     | mostly  | Verbatim contiguous span from the report PDF supporting the `outcome` value.                              |
-| `robustness`        | mostly  | `robust` / `mixed` / `not robust` / NA.                                                                    |
-| `robustness_quote`  | mostly  | Verbatim contiguous span from the report PDF supporting the `robustness` value.                           |
+| `outcome_computation`       | ✓ | `precise` / `minor deviations` / `major deviations` / `uninformative/technical failure` / `not checked`. About re-running the original code on the original data. |
+| `outcome_computation_quote` | mostly | Verbatim contiguous span from the report PDF supporting the `outcome_computation` value. |
+| `outcome_robustness`        | ✓ | `robust` / `minor challenges` / `major challenges` / `not checked`. About whether main results survive the alternative specifications/samples/decisions the report tested. |
+| `outcome_robustness_quote`  | mostly | Verbatim contiguous span from the report PDF supporting the `outcome_robustness` value. |
 | `url_r`             | ✓       | URL of the replication report (mostly OSF; some GitHub; AER rows replaced with paper-specific PDF guids).  |
 
-NA values mean: either the report doesn't address that question (e.g. systematic reviews without a code-rerun phase), the link is broken upstream on i4replication.org, or Sonnet 4.6 couldn't find a verbatim contiguous span supporting any non-`unclear` answer.
+`not checked` = the report doesn't address that dimension (e.g. a robustness-only commentary has no computational rerun; a systematic review has no robustness section). Quote columns can be NA when only the categorical value is supported by other parts of the report.
 
 ## Running the pipeline
 
@@ -80,12 +83,33 @@ Rscript add_outcomes.R
 # 6. Classify with Sonnet 4.6 (requires ANTHROPIC_API_KEY)
 export ANTHROPIC_API_KEY=...
 Rscript classify_with_quotes.R   # falls back to classify_remaining.R helpers internally
+
+# 7. Retry quote/category extraction for any row left NA in step 6
+Rscript retry_quotes.R
+
+# 8. Replace `ref_r` with PDF-extracted authors/title/year
+Rscript extract_refs_from_pdfs.R
 ```
 
 `cache/` is checked in (including the ~180 MB of downloaded report PDFs) so re-running the pipeline is fully offline up to the LLM calls; the LLM responses themselves are also cached in `cache/llm_quoted.rds`, so the only network call needed for a full reproduction is fetching the original-paper Crossref metadata.
 
 ## Last run
 
-191 reports across 16 pages of the i4replication listing (2026-05-07).
-Of those, 155 have a verified `outcome` (132 reproducible / 23 issues),
-146 have a verified `robustness` (69 robust / 45 mixed / 32 not robust).
+191 reports across 16 pages of the i4replication listing (2026-05-08).
+
+Computational reproducibility (`outcome_computation`):
+- precise: 122
+- minor deviations: 44
+- major deviations: 7
+- uninformative/technical failure: 4
+- not checked: 16 (4 placeholder/broken URLs; the rest are commentaries with no code-rerun)
+
+Robustness (`outcome_robustness`):
+- robust: 77
+- minor challenges: 41
+- major challenges: 56
+- not checked: 19
+
+163 rows have a non-Brodeur `ref_r` extracted from the report PDF; the
+remaining 28 keep the OSF citation (mostly Replication-Games reports
+hosted under Brodeur's account with no authors named in the PDF itself).
