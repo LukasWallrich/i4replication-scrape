@@ -1,0 +1,194 @@
+[
+  {
+    "row": 1,
+    "title": "Who Chooses Commitment? Evidence and Welfare Implications",
+    "computational_quote": "In general, the main file compiles without errors and successfully reproduces all the results in the paper.",
+    "robustness_quote": "Although we use another software and the attendee-aggregated observations, we do not find an impact on the sign, magnitude and statistical significance."
+  },
+  {
+    "row": 7,
+    "title": "War, Socialism, and the Rise of Fascism: an Empirical Exploration",
+    "computational_quote": "The results in Table 1 show both the ADDR's original table and our panel FE estimation. The estimated coefficient γ3 is smaller than the original estimate for γ but significant at the 1% level and qualitatively similar.",
+    "robustness_quote": "Our findings suggest all the ADDR results hold. The integration of additional war exposure controls, i.e. standardised distance to the frontline and the nearest railroad, in the 2SLS estimation does not severely impact the original results: Estimates of the influence of socialist support in 1919 on fascist activities and support fluctuate by 5% at most."
+  },
+  {
+    "row": 13,
+    "title": "Does Innovation Mitigate Agricultural Damage from Climate Change?",
+    "computational_quote": "Raw data appears to be fully available. However, there does not appear to be sufficient cleaning code to convert the raw data into cleaned datasets. Specifically, no instructions are provided in the repository's ReadMe file for reproducing dataset county level data.dta. This file – the analysis data for the replications of interest – is made available in the replication repository. However, the repository's analysis code contains minor errors... the repository lacks code for several results in the appendix. Two results of importance to this analysis for which code is missing include Table A18 and Table A20.",
+    "robustness_quote": "Replacing MS23's proxy with these direct measures of innovation exposure decreases MS23's moderating effect estimates by at least 99.8% in standardized units; none of these new estimates are statistically significantly different from zero... The standardized coefficient estimates of my moderating effect estimates are at least 99.8% less, and at least 93% smaller, than those moderating effect estimates in Table R–I, Panel D."
+  },
+  {
+    "row": 19,
+    "title": "Seeing Racial Avoidance on New York City Streets",
+    "computational_quote": "I managed to get all scripts to run and the results I obtained were identical to those originally reported by the authors, indicating a fully reproducible workflow and transparently and truthfully reported results.",
+    "robustness_quote": "When re-analyzing the main model with alternative specifications, the results hold across most, but not all specifications. Alternative seeds for bootstrapping do not affect the results in any way. The results also hold in one specification estimating non-boostrapped standard errors, but only when control variables are included. When excluding extreme outlier pedestrians who are walking at the far edge of the board walk, the estimated coefficients still have the same sign as before, but they are much smaller and not statistically significant."
+  },
+  {
+    "row": 25,
+    "title": "Identity effects in social media",
+    "computational_quote": "In conclusion, our replication successfully verified the general reproducibility of the original results through the utilization of the provided script. However, noteworthy discrepancies were identified in the estimates, primarily stemming from variations in the number of observations used for estimate computation, attributable to the automated removal of missing values.",
+    "robustness_quote": "Moreover, when using our alternative analytic approach, the results remained generally robust, but there were exceptions. Specifically, the model assessing the impact of identity cues on individuals in voting associated with commenters' production yielded different results: We generally found stronger evidence in form of higher statistical significance for the claims of the authors."
+  },
+  {
+    "row": 31,
+    "title": "A Systematic Review of Worldwide Causal and Correlational Evidence on Digital Media and Democracy",
+    "computational_quote": "In summary, despite these minor challenges, we were able to reproduce the study's results accurately and confirm that the original findings hold true. The adjustments we made were straightforward and did not affect the study's main conclusions, demonstrating the robustness of the original analysis.",
+    "robustness_quote": "We successfully replicated their results and applied the same statistical techniques to regenerate all figures. Our updated dataset included publications up to March 23, 2024, and we re-ran the MOOSE checklist to ensure methodological rigor. Despite encountering minor issues, such as small discrepancies in data reporting, these were easily resolved and did not affect the overall findings."
+  },
+  {
+    "row": 37,
+    "title": "The Origin of the State: Land Productivity or Appropriability?",
+    "computational_quote": "The data and code provided by MMP closely reproduce the main results presented in their Table 1 (see our Table 1). Any discrepancies we have found are presented in red text; these discrepancies are small and do not change the qualitative interpretation of the results.",
+    "robustness_quote": "Concurrently testing the cereal cultivation and land productivity claims leads to slightly less statistical significance, on average, than the published article (Table 2). Removing the inherited 1-5 scale of the dependent variable (hierarchy) finds that cereal production is not as effective at moving across all levels of hierarchy compared to the more general claim (Table 3 and 4). The statistical significance of Claim 1 is sensitive to the removal of the top 3% of observations outliers (Table 7). Correction of sample restrictions (which keeps only areas where cereals are the dominant crops) results in less statistically significant evidence for Claim 1 (Table 10)."
+  },
+  {
+    "row": 43,
+    "title": "Preference discovery in university admissions: The case for dynamic multioffer mechanisms",
+    "computational_quote": "The code executes without issues. We successfully ran all files provided in the replication package and compared all generated figures and tables (including those corresponding to the empirical analysis in the appendix) against the figures reported in the original paper. We find no mismatches.",
+    "robustness_quote": "Additionally, the robustness checks conducted, including the use of a different quality measure for programs, different standard errors, and a conditional probit model, support the reliability of the original results."
+  },
+  {
+    "row": 49,
+    "title": "The PhD Pipeline Initiative Works: Evidence from a Randomized Intervention to Help Underrepresented Students Prepare for PhDs in Political Science",
+    "computational_quote": "While we are able to reproduce the same results as the author, we are unable to output the same tables from R's stargazer package (Hlavac 2022). The author's code threw an error when attempting to generate Table 1 in Brutger (2024). We attempted several fixes, such as removing nay NA's from the original, inspecting the structure of the models, as well as ensuring consistency across the models. We were able to generate tables for each model separately, but not together as provided in the replication code. To address this issue, we used instead the modelsummary package from Arel-Bundock (2022) to reproduce Table 1 from the original paper",
+    "robustness_quote": "The results of the logistic regressions without covariates in Table 5 and the models with covariates in Table 6 are consistent with the author's original findings, with a few caveats. The model testing for Preparedness to write a Personal Statement (Model 3) does not generate an effect due to perfect collinearity. In addition, we observe a decrease in the statistical significance of the models testing the outcomes of Preparedness to Apply (Model 2), Preparedness to write a Statement of Purpose (Model 4), and Preparedness to obtain Letters of Recommendation (Model 5)."
+  },
+  {
+    "row": 55,
+    "title": "Multiracial identity and political preferences",
+    "computational_quote": "We were unable to reproduce the authors' results using either the current version of R, or the version that the authors indicate they used. The lack of reproducibility arose due to a change in the defaults used by base R when generating random numbers starting in version 3.6.0.",
+    "robustness_quote": null
+  },
+  {
+    "row": 61,
+    "title": "Antinormative Messaging Group Cues and the Nuclear Ban Treaty",
+    "computational_quote": "When we re-run them, we do not find any major coding errors. One minor point that we find is that there is some inconsistency in how NA values are coded for the gender variable (NAs and the number 95).",
+    "robustness_quote": "When we include the newly operationalized party identity and rerun the analysis, the main results change slightly. However, the change is not big enough to undermine the authors' claims. None of the coefficients show a change in the sign, nor a a big change in magnitude."
+  },
+  {
+    "row": 67,
+    "title": "The Heterogeneous Tax Pass-Through Under Different Vertical Relationships",
+    "computational_quote": "The code and data provided by the authors are functional and lead to the same results as presented in the paper. We then proceed to reproduce the results in R, as the original code is provided in Stata. We focus on the main results provided in table 2 and 3, as well as figure 2. We mange to easily reproduce the results of table 2 and 3",
+    "robustness_quote": "The estimated coefficients are robust to all of these measures. Lastly, we reproduce the matching-robustness check given in the paper, and also change the matching procedure itself. Again we manage to reproduce the results of the paper."
+  },
+  {
+    "row": 73,
+    "title": "Strategic complexity and the value of thinking",
+    "computational_quote": "We found a minor coding error in their do-file, along with missing information on several variables, and the omission of the original (raw) data set on which the authors, later, fill in missing observations with imputed values.",
+    "robustness_quote": "we do not identify any significant differences between the average choices. Once again, this observation conflicts with the main conclusions in the paper."
+  },
+  {
+    "row": 79,
+    "title": "Non-Linearities State-Dependent Prices and the Transmission Mechanism of Monetary Policy",
+    "computational_quote": "As the first part of this exercise, we explored and ran the program routines provided by AH2022 and generated the two main findings of the paper as shown by Figure 1 and Figure 4 in the original text. We show these replicated results in figures 1 and 2. We are able to replicate the counterpart figures in AH2022 using the provided programming and data routines.",
+    "robustness_quote": "Our sensitivity checks reveal that the results are robust to controlling for various uncertainty measures. However, some of their main findings are not robust to changing the data sample or using different monetary policy shocks."
+  },
+  {
+    "row": 85,
+    "title": "Finance and Green Growth",
+    "computational_quote": "We uncover multiple coding errors that change the magnitude and the precision of the coefficients of interest. These coding errors include misreporting of standard errors, and misspecifying generalized method of moments (GMM) estimators.",
+    "robustness_quote": "The results without the coding errors are qualitatively robust to these robustness exercises. However, under the proper standard error adjustment, the precision goes from significant at the 1% level to 10% or insignificant."
+  },
+  {
+    "row": 91,
+    "title": "Se Habla Español: Spanish-Language Appeals and Candidate Evaluations in the United States",
+    "computational_quote": "We successfully computationally reproduced all the main results (i.e., Tables 1 and 2 and Figures 1, 2, 3, and 4 of the paper) from the raw data and code provided. A small coding error was found, and is discussed below.",
+    "robustness_quote": "We are happy to report that all reported results remained consistent with the original study. The direction and significance level of the results remained the same, given the alpha value at 0.1 and the same effect size."
+  },
+  {
+    "row": 97,
+    "title": "Do Policymakers Listen to Experts? Evidence from a National Survey of Local and State Policymakers",
+    "computational_quote": "Multiple tables from the Appendix do not match their counterparts in the replication material. Although the replicated tables resemble those in the Appendix in terms of labels and structure, there are discrepancies in the actual figures. This includes tables A7, A14, A21, A22, A23, and A24, all of which demonstrated departures from the published Appendix.",
+    "robustness_quote": null
+  },
+  {
+    "row": 103,
+    "title": "Re-Assessing Elite-Public Gaps in Political Behavior",
+    "computational_quote": "The study was already successfully reproduced by Institute for Replication collaborators.",
+    "robustness_quote": "Overall, we conclude that Kertzer's Claim 1 survives an evaluation of whether each study should be included and survives the pooling of similar treatments."
+  },
+  {
+    "row": 109,
+    "title": "Ideological Asymmetries and the Determinants of Politically Motivated Reasoning",
+    "computational_quote": "The paper reproduced cleanly. We did not discover any errors in the code.",
+    "robustness_quote": "The results of this paper stand up well to the scrutiny that we applied. We worried that perhaps conservatives and liberal had different levels of numeracy, which would confound the main results, but this was not the case. We conducted a subgroup analysis to see if the treatment only affects \"ideologically constrained\" individuals, and we found that the results are similar for the constrained individuals and the original analysis."
+  },
+  {
+    "row": 115,
+    "title": "Ascriptive characteristics and perceptions of impropriety in the rule of law: Race, gender, and public assessments of whether judges can be impartial",
+    "computational_quote": "We could successfully replicate the main findings reported in Study 1... We were able to successfully replicate the original findings (see Table 4)... the results of Study 2 are highly replicable based on the presented approach here, with one exception.",
+    "robustness_quote": "In summary, our computational replication of Ono & Zilis' (2022) work confirms the robustness of their main findings in both Study 1 and most of Study 2."
+  },
+  {
+    "row": 121,
+    "title": "Motivated Beliefs and Anticipation of Uncertainty Resolution",
+    "computational_quote": "We did not identify any coding errors in either file, and the two files produce all tables (except for Table 1 described below) and figures from the main paper and the appendix.",
+    "robustness_quote": "With minor differences in specific estimates, we find all of the key conclusions in the paper holding, as expected from the balance of covariates across the treatment groups, which we also verified... we no longer find some of the key estimates from the original paper statistically significant."
+  },
+  {
+    "row": 127,
+    "title": "When a Doctor Falls from the Sky: The Impact of Easing Doctor Supply Constraints on Mortality",
+    "computational_quote": "There does not appear to be much for me to respond to. It is gratifying to see that the results have held up well to additional scrutiny.",
+    "robustness_quote": "It is gratifying to see that the results have held up well to additional scrutiny."
+  },
+  {
+    "row": 133,
+    "title": "Targeting High Ability Entrepreneurs Using Community Information: Mechanism Design in the Field",
+    "computational_quote": "However, we detected a coding error for Table 4, one of the main tables in the paper. The code in one of the do files (the file \"predictvaluewithobservables.do\") used to generate that table contains an error at line 109 when ordering the variables. Due to this coding error, the controls used in the regressions are based on the wrong variables.",
+    "robustness_quote": "The paper's results are robust to these robustness checks. Finally, we test heterogeneity of results by gender, which was not reported in the original study... In general, we see significant differences between the top quartile and the second quartile; which confirm the authors' conclusions from comparing the top tercile and the second tercile."
+  },
+  {
+    "row": 139,
+    "title": "Persuasion through Slanted Language: Evidence from the Media Coverage of Immigration",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the original results exactly.",
+    "robustness_quote": "Overall, we find that the impact of the AP ban on using the term \"illegal immigrant\" on support for border security was robust in 44% of the robustness checks we ran. On average, we find that t/z-scores were 53% of the original study. While it is clear that the results are sensitive in some specifications..."
+  },
+  {
+    "row": 145,
+    "title": "Intrinsic Information Preferences and Skewness",
+    "computational_quote": "The code is well-documented, runs without issues, and reproduces all results in the paper. All figures, tables, and values referred to in the text reproduce.",
+    "robustness_quote": "Alternative tests, such as Bayes factor t-tests, replicate the same outcomes as originally reported."
+  },
+  {
+    "row": 151,
+    "title": "Enabling or Limiting Cognitive Flexibility? Evidence of Demand for Moral Commitment",
+    "computational_quote": "We successfully reproduce all results presented in Saccardo and Serra-Garcia (2023) up to minor typos and rounding differences. Nonetheless, we find that the variable Selfishness (stdalpha in datacleaning.do) is coded incorrectly",
+    "robustness_quote": "None of them affects the sign and statistical significance of the key coefficients (See Incentive First Costly and Assess Quality First Costly) supporting the main conclusion in Saccardo and Serra-Garcia (2023). Nevertheless, the effect of Selfishness on subject preferences to see incentive first has its magnitude doubled (Table 1) or even tripled (Table 3)."
+  },
+  {
+    "row": 157,
+    "title": "Can Technology Solve the Principal-Agent Problem? Evidence from China’s War on Air Pollution",
+    "computational_quote": "We run the codes and reproduce the results in Tables 1 and 2. The structure of the table is the same as in the original study. We find that the point estimates are identical, with the sign, magnitude and statistical significance all being reproduced. No coding errors were encountered.",
+    "robustness_quote": "Furthermore, the results are qualitatively robust to more flexible choices of fixed effects (up to the city level) in the case of pollution but estimates change sign in the case of avoidance behavior, both for mask and air filter searches (robustness replicability)."
+  },
+  {
+    "row": 163,
+    "title": "Declining Worker Turnover: The Role of Short-Duration Employment Spells",
+    "computational_quote": "Using the original paper's replication package, we successfully reproduce every table and figure of the original study. The code is well documented and can be executed almost out-of-the-box by anyone with access to a Stata license and MATLAB license as the authors also provide the relevant QWI data for the 30 states being studied. Since proprietary software may act as a barrier to reproducibility, we rewrite the authors' codes in R and Python, two popular free open source alternatives to Stata and MATLAB. We do not find any significant errors in the original codes and the output of our codes is identical to theirs.",
+    "robustness_quote": "We find that changing the initial year of the analysis to 1997 or 2006 does not change the conclusions of the decomposition exercise in the \"reduced form\" model. In all robustness exercises, the decrease in δ1 is mostly accounted by the change in α and π g while the decrease in δ2 is mostly accounted by the change in π g. The conclusions of the decomposition exercise in the \"structural\" model are also unchanged when using 1997 as the starting year: changes in α and σϵ generate most of the decrease in δ1 while changes in σϵ generate most of the decrease in δ2. This is also the case when using 2006 as the starting year."
+  },
+  {
+    "row": 169,
+    "title": "The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund",
+    "computational_quote": "As a first step, we checked whether the Stata code could run as-is and whether its outputs correspond to the results reported in the paper. We found three typos in the code, which were easy to fix and did not compromise the reproducibility of the paper. Two input datasets required to recreate the main datasets were missing from the replication package. The data was provided by the authors upon request. With these changes, we were able to reproduce the results of the paper.",
+    "robustness_quote": "Overall, we consider the replication to be successful. The main result of no negative employment response holds throughout all replication attempts. Although the results for other outcomes are less robust, we did not find a consistently different set of results that would lead us to reject the claims of the paper."
+  },
+  {
+    "row": 175,
+    "title": "How Do Beliefs about the Gender Wage Gap Affect the Demand for Public Policy?",
+    "computational_quote": "Following an adjustment of the working directory in the master do file the code runs and delivers the reported point estimates. Additional Stata packages that were required for the analysis (e.g. ivreg2, eststo, esttab, zscore) were also available in the replication package.",
+    "robustness_quote": "As shown in Tables 2, 3, 4, 5, 6, and 7 the estimates obtained in the computational replication are comparable in magnitude and direction to those obtained by Settele (2022). The standard errors are also within close range of one another."
+  },
+  {
+    "row": 181,
+    "title": "The Impact of Presidential Appointment of Judges: Montesquieu or the Federalists?",
+    "computational_quote": "We successfully execute all Stata code in the author's replication archive without any errors, then translate and execute that code in R, again finding no serious errors. Consequently, we reproduce the article's main findings from regressions in Tables 2–4.",
+    "robustness_quote": null
+  },
+  {
+    "row": 187,
+    "title": "Does Patient Demand Contribute to the Overuse of Prescription Drugs?",
+    "computational_quote": "In our \"as is\" analysis, we find that Lopez et al.'s (2022) results can be precisely replicated by following the instructions and Stata do-files in the supplemental materials they provide (Lopez et al. 2021) and by setting up the main analyses using our own code. Given the limited space of this report, we choose to focus on Table 3 from the paper and Table B8 from the online appendix (here Tables 1 and 2, respectively). Our estimates, standard errors, mean values, and observation counts match those reported by the authors in each case.",
+    "robustness_quote": "In the second part of our analysis, we find that expanding the data set to include 272 observations initially dropped in the main analysis leads to the same conclusions in Lopez et al. (2022). See Tables 6 and 7. In general, this complementary analysis yields similar results to those in the original paper with negligible variations in the size of the estimates (See Table 6)."
+  }
+]

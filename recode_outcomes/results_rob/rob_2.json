@@ -1,0 +1,194 @@
+[
+  {
+    "row": 33,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "hedge 'support broadly' concedes only partial confirmation, no explicit robust verdict"
+  },
+  {
+    "row": 34,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state claims are robust to model, heterogeneity, and publication-bias choices"
+  },
+  {
+    "row": 35,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "correction effect turns significant where original was non-significant, no robust verdict"
+  },
+  {
+    "row": 36,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "IV re-estimation yields non-significant coefficient, no author verdict of robustness"
+  },
+  {
+    "row": 37,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "multiple specification changes reduce significance or evidence for the claims"
+  },
+  {
+    "row": 38,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "changing time window and corpora leaves results the same, no failure reported"
+  },
+  {
+    "row": 39,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "hedge 'mostly consistent' with results partially influenced by sample and controls"
+  },
+  {
+    "row": 40,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote empty, falls back to prior label of not checked"
+  },
+  {
+    "row": 41,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state results are robust to changes and to different DiD estimators"
+  },
+  {
+    "row": 42,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "cleaning variable significantly changes effect size and significance, no robust verdict"
+  },
+  {
+    "row": 43,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "robustness checks support the reliability of the original results, no failure noted"
+  },
+  {
+    "row": 44,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "interaction term becomes insignificant in sub-periods; effect vanishes for some countries"
+  },
+  {
+    "row": 45,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "controlling for differences reconfirms the original results, no failure mentioned"
+  },
+  {
+    "row": 46,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "corrected data yields non-significant estimates and a sign switch in narrow bandwidth"
+  },
+  {
+    "row": 47,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "varying cut-points does not change substantive findings, demonstrating robustness"
+  },
+  {
+    "row": 48,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results consistent across all tests, no failure reported"
+  },
+  {
+    "row": 49,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "one model fails from collinearity and other models show decreased significance"
+  },
+  {
+    "row": 50,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "hedge 'largely unchanged' under imputation concedes some change, no robust verdict"
+  },
+  {
+    "row": 51,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "checks explicitly challenge main findings; nonlinear effect and estimates turn nonsignificant"
+  },
+  {
+    "row": 52,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state main conclusions were supported and are robust across complex models"
+  },
+  {
+    "row": 53,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "party alignment results hold only for one specification, not with municipality fixed effects"
+  },
+  {
+    "row": 54,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "electoral integrity effect disappears and becomes non-significant in restricted sample"
+  },
+  {
+    "row": 55,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote empty, falls back to prior label of not checked"
+  },
+  {
+    "row": 56,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "without survey weights main findings are no longer statistically significant"
+  },
+  {
+    "row": 57,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote describes wide heterogeneity by gender, ambiguous whether main result held"
+  },
+  {
+    "row": 58,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "replication contradicts original's rejected mediation hypothesis, finding opposing effects"
+  },
+  {
+    "row": 59,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote empty, falls back to prior label of not checked"
+  },
+  {
+    "row": 60,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state findings appear robust across reproducibility, reconstruction and multiverse checks"
+  },
+  {
+    "row": 61,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "authors state the slight change is not big enough to undermine their claims"
+  },
+  {
+    "row": 62,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state key conclusions and significance are unchanged despite magnitude difference"
+  },
+  {
+    "row": 63,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "coefficients become statistically insignificant and magnitude drops sharply toward zero"
+  },
+  {
+    "row": 64,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote empty, falls back to prior label of not checked"
+  }
+]

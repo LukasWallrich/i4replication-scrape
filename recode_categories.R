@@ -1,11 +1,12 @@
-#' Recode each row's computational outcome / robustness assessment into a more
-#' granular categorical schema, reading the verbatim quote already on file.
+#' Build the granular prior label set from the coarse one, reading the verbatim
+#' quote already on file.
 #'
-#' Replaces the old columns:
-#'    outcome           -> outcome_computation        (5 levels)
-#'    outcome_quote     -> outcome_computation_quote
-#'    robustness        -> outcome_robustness         (4 levels)
-#'    robustness_quote  -> outcome_robustness_quote
+#'   recode_outcomes/prior_labels_coarse.csv  ->  recode_outcomes/prior_labels_granular.csv
+#'      outcome / outcome_quote        -> outcome_computation (5 levels) + quote
+#'      robustness / robustness_quote  -> outcome_robustness  (4 levels) + quote
+#'
+#' Both label sets feed the current recode as context (see locate_quotes.R);
+#' neither is the published schema.
 #'
 #' Categories:
 #'
@@ -50,7 +51,7 @@ script_dir <- function() {
   getwd()
 }
 root <- script_dir()
-pairs_path <- file.path(root, "i4replication_pairs.csv")
+pairs_path <- file.path(root, "recode_outcomes", "prior_labels_coarse.csv")
 diag_path  <- file.path(root, "i4replication_pairs_diagnostics.csv")
 cache_path <- file.path(root, "cache", "recode.rds")
 recode_cache <- if (file.exists(cache_path)) readRDS(cache_path) else list()
@@ -205,7 +206,7 @@ new_pairs <- tibble(
   url_r   = pairs$url_r
 )
 
-write_excel_csv(new_pairs, pairs_path)
+write_excel_csv(new_pairs, file.path(root, "recode_outcomes", "prior_labels_granular.csv"))
 
 cat("\n--- Distribution: outcome_computation ---\n")
 print(new_pairs |> count(outcome_computation, .drop = FALSE))
@@ -244,4 +245,4 @@ if (length(uncertain_idx) > 0L) {
   }
 }
 
-cat("\nWrote", pairs_path, "\n")
+cat("\nWrote", file.path(root, "recode_outcomes", "prior_labels_granular.csv"), "\n")

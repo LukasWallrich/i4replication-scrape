@@ -1,0 +1,28 @@
+[
+  {
+    "row": 84,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "The original study was successfully reproduced by the Institute for Replication’s collaborators team and we were also able to successfully reproduce GP’s Table 5, which is the target of our re-analysis and is reproduced for reference in Table A1.",
+    "computational_page": 5,
+    "computational_confidence": "high",
+    "computational_reason": "Report states original study and target table were both successfully reproduced, with code checked and no mistakes found.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_quote": "Clustering the standard errors by individual rather than individual-term increases slightly the standard errors and, out of the ten coefficients that were statistically significant in GP, three lose the 5% significance level, but the broad conclusions are unchanged.",
+    "robustness_page": 6,
+    "robustness_confidence": "high",
+    "robustness_reason": "Three of ten significant coefficients lose significance under alternative clustering, a concrete result that failed to survive."
+  },
+  {
+    "row": 148,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "We first replicate all the regression tables in AMV using the data and code provided by the authors on the AER website. We find that we are able to reproduce all of the results exactly.",
+    "computational_page": 2,
+    "computational_confidence": "high",
+    "computational_reason": "Report explicitly claims all results were reproduced exactly using author-provided data and code.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_quote": "Overall, we find that the robustness checks were significant at 5% in 74% of the robustness tests we ran, with an average relative t/z score 73% of the original.",
+    "robustness_page": 1,
+    "robustness_confidence": "high",
+    "robustness_reason": "Only 74% of robustness checks held at 5%, a share below 100% with no overall robust verdict, so it counts as robustness challenges."
+  }
+]

@@ -1,0 +1,188 @@
+[
+  {
+    "row": 6,
+    "title": "Raising Health Awareness in Rural Communities: A Randomized Experiment in Bangladesh and India",
+    "computational_quote": "Our analysis shows that the findings remain consistent and statistically robust, considering the overlapping of the sample in the 2nd endline.",
+    "robustness_quote": "Our results, presented in Tables 8 and 9, show that treatment effects remain statistically significant and directionally consistent across different definitions of compliance. Specifically: Treatment effects on compliance remain positive and significant in both Bangladesh and India, regardless of whether we use a stricter or more relaxed definition."
+  },
+  {
+    "row": 12,
+    "title": "Improving Workplace Climate in Large Corporations: A Clustered Randomized Intervention",
+    "computational_quote": "For the analysis code that was available, it delivered the reported results in Table 8 for the full sample, which is the analyses subjected to robustness tests in this study",
+    "robustness_quote": "Overall, our results do not suggest robust support for an effect of the program on any of the four primary outcome variables (separation, prosocial behavior, workplace quality and support networks). The relative effect size of the robustness tests averaged across the primary hypotheses is 0.62, consistent with some inflation in the original effect sizes."
+  },
+  {
+    "row": 18,
+    "title": "The Association between Vaccination Status Identification and Societal Polarization",
+    "computational_quote": "We successfully reproduce Supplementary Tables 3–9 using the original code in R. Regression results for the main claims are provided in Table 1 below.",
+    "robustness_quote": "In general, the effect of vaccination status identification (VSI) is significant in three out of five regressions (except for the regression explaining everyday discrimination and the likelihood of having signed a petition against a vaccination mandate). However, the interaction effect of VSI and vaccination status is only statistically significant in the regressions explaining public discourse and the likelihood of having participated in a demonstration against a vaccination mandate."
+  },
+  {
+    "row": 24,
+    "title": "Income and inequality in the Aztec Empire on the eve of the Spanish conquest",
+    "computational_quote": "A coding error was found in the main IV analysis (Model 2), which used the reg and predict commands in Stata. In this analysis, the restriction of the natural logarithm of population density having to be greater than or equal to zero was only imposed in the first stage and not in the second stage. Moreover, estimating the IV model in two steps, instead of using a single command such as ivregress, resulted in different standard errors.",
+    "robustness_quote": "The OP conclusion that \"[t]he income distribution of the Aztec Empire differs significantly from those of modern-day Mexico\" (p. 1266), however, does not appear to be a robust result. Comparing the income distribution in the Aztec Empire with the one in current Mexico, however, approximately half of the estimations resulted in lower Gini coefficients and half in higher Gini coefficients."
+  },
+  {
+    "row": 30,
+    "title": "An umbrella review of randomized control trials on the effects of physical exercise on cognition",
+    "computational_quote": "Where available, the provided code reproduced the numerical values stated in the article, with only small numerical deviations noted and with all comparisons of significance upheld (Table 1).",
+    "robustness_quote": "We found that the main results reported by Ciria et al. (2023) were both reproducible and robust, given the data used by the authors. We found that the selection models used to investigate publication bias were sensitive to the choice of intervals assessed. Additional analyses identified the optimal intervals, and accounting for this bias gave small and non-significant estimates for the effect of exercise on cognition, aligning with the original author's conclusions from robust Bayesian meta-analytical techniques."
+  },
+  {
+    "row": 36,
+    "title": "Within-Firm Productivity Dispersion: Estimates and Implications",
+    "computational_quote": "Using this revised do file, we successfully reproduced all the published tables and figures in the main text of Orr (2022), with only minimal discrepancies in production function estimates that do not alter the qualitative implications",
+    "robustness_quote": "Despite using a threshold of 0.3 for constructing IVs, we were unable to obtain reasonable estimates for the demand function. Table 5 replicates Table 3 from Orr (2022). The IV estimates indicate that the demand function is upward-sloping, with a coefficient of 0.074. Furthermore, the coefficient for rsit^(j|g(j)) is not statistically significant."
+  },
+  {
+    "row": 42,
+    "title": "Sorting or Steering: The Effects of Housing Discrimination on Neighborhood Choice",
+    "computational_quote": "We reproduced the original estimation results in Section 2 of this comment. These results match the main regression specifications presented in Table 5, 7 and 10 of the original paper, respectively. We should note that the original study was analyzed in R. For additional robustness, and due to our backgrounds, we performed this replication using Stata.",
+    "robustness_quote": "Cleaning this variable before creating the fixed effects significantly changes both the estimated effect size and statistical significance of many of the results... In total, we affirm the authors' overarching claim of substantial and nuanced housing discrimination against racial minorities generally, and African Americans in particular; however, the effect sizes and significance are generally (although not always) smaller than the original authors findings."
+  },
+  {
+    "row": 48,
+    "title": "The Morning After: Cabinet Instability and the Purging of Ministers after Failed Coup Attempts in Autocracies",
+    "computational_quote": "The replicators successfully managed to replicate the main analyses in the article",
+    "robustness_quote": "the results were consistent across all these tests"
+  },
+  {
+    "row": 54,
+    "title": "Not All Elections Are Created Equal: Election Quality and Civil Conflict",
+    "computational_quote": "In Donno et al.'s (2022) code and data, we did not find any computational errors. We reproduce their main table (Table 2) and figures (Figure 1 and 2) following their code and report the results in Appendix I, which demonstrates no differences from the original paper.",
+    "robustness_quote": "As Table 2 in Appendix II shows, after restricting the sample to only electoral authoritarian regimes, we find that the electoral integrity effect disappears. The coefficient of \"Electoral integrity, in presidential elections\" is still positive; however, it is not significant (p-value = 0.205)."
+  },
+  {
+    "row": 60,
+    "title": "Black Workers in White Places: Daytime Racial Diversity and White Public Opinion",
+    "computational_quote": "We did not observe any coding errors in the original R code. We were able to reproduce the results presented in the original authors' Table 1 / Table A3 (\"Racial Flux, Voting Behavior, and Racial Attitudes (Whites)\") and Figure 2 (\"Racial flux, voting behavior, and racial attitudes (Whites) - predicted probabilities\") using their main code.",
+    "robustness_quote": "Based on all approaches that we examined - including reproducibility, reconstruction of variables, multiverse analyses, and reestimation using a different dataset - HW's findings appear to be robust."
+  },
+  {
+    "row": 66,
+    "title": "The Wheels of Change: Technology Adoption Millwrights and the Persistence in Britain’S Industrialisation",
+    "computational_quote": "We begin by checking the computational reproducibility of the paper. We were able to reproduce the outcomes presented in the paper using data and code shared by the authors.",
+    "robustness_quote": "However, we identified that the definition of variables mills per capita (the main variable of interest on the right sight of the equation) impacts the result. If the variable is defined using the population in 1086 in the denomination, instead of the population in the first half of the 18th century, the effects of mills per capita on wrights per capita are not longer statistically significant."
+  },
+  {
+    "row": 72,
+    "title": "Social class and (un)ethical behaviour: Causal and correlational evidence",
+    "computational_quote": "A larger issue appeared with colums 2 and 4 of the replication of Table 5 and Table 8 in the paper (here Table 3 and Table 5 respectively). This is due to the way the authors do not differentiate between continuous and categorical variables in their regressions. Specifically, they treat categorical variables as continuous variables (see Section 4 for details). However, this changes the coefficients of all coefficients in these estimation models. Some of the coefficients even change (in some cases decrease) their level of significance.",
+    "robustness_quote": "We re-code this value to be larger than €2,500 or larger than €1,500, as these are the values associated with income categories 4 and 6. The results stay the same after the modification of this group."
+  },
+  {
+    "row": 78,
+    "title": "Patience, Risk-Taking, and Human Capital Investment Across Countries",
+    "computational_quote": "Overall, we identified no issues of reproducibility. We were able to reproduce Tables 1-4 from the provided raw data. These tables were - except for some minor formatting differences- identical to the ones shown in the published paper.",
+    "robustness_quote": "Figure 4 shows that the risk-taking coefficients have the same sign in all 13 specifications. The coefficients range from -0.135 SD to -0.299 SD (see Table A2). However, the magnitude of the coefficients and statistical significance depends on the inclusion of the OECD dummy. With this dummy the point estimates range from -0.287 SD to -0.299 SD and all estimates are statistically significant at the 5% level. Without this dummy, point estimates range from -0.135 SD to -0.299 SD and none are significant even at the 10% level."
+  },
+  {
+    "row": 84,
+    "title": "Gender Differences in Cooperative Environments? Evidence from The U.S. Congress",
+    "computational_quote": "The main results from the paper are robust to these changes.",
+    "robustness_quote": "The results in this extended period are broadly consistent with GP, with some slight nuances: in the analysis covering the whole period, there is stronger evidence that women of both parties attract more cosponsors (whereas in GP this conclusion was circumscribed to Republican women)"
+  },
+  {
+    "row": 90,
+    "title": "The Curious Case of Theresa May and the Public That Did Not Rally: Gendered Reactions to Terrorist Attacks Can Cause Slumps Not Bumps",
+    "computational_quote": "A close exploration of the panel database, however, reveals two coding errors. First, the dependent variable in column (2) of HMZ's Table 2 is coded as one (preferring May as best PM) for observations in which participants did not select May: 35,060 of the 97,155 observations come from survey Waves 7 and 8 in which the survey question referred to then-Prime Minister David Cameron.",
+    "robustness_quote": "We find that result disappears once any of the following adjustments is implemented: (i) excluding election quarter covariates (p = 0.104); (ii) correcting objective coding errors in the election quarter covariates (p = 0.058); (iii) excluding the May-Manchester observation (p = 0.098); or (iv) clustering standard errors at the country level (p = 0.558)."
+  },
+  {
+    "row": 96,
+    "title": "Does Competence Make Citizens Tolerate Undemocratic Behavior?",
+    "computational_quote": "Both tables in Frederiksen (2022b, Appendix A), namely Tables A1 and A2, replicate exactly in terms of point estimates, statistical significance, and number of observations, both in the original Stata code and in our R replication.",
+    "robustness_quote": "Broadly speaking, the results are robust to these different data subsets. In the Mexico sample, the statistical significance of the point estimates are sensitive to the sample truncation, though is to be expected, since we are dropping large percentages of the data when we re-estimate the effects."
+  },
+  {
+    "row": 102,
+    "title": "Talking Shops: The Effects of Caucus Discussion on Policy Coalitions,",
+    "computational_quote": "The work is computationally reproducible using the code and data provided by the original investigator. We should note that the work was published in the American Journal of Political Science (AJPS), which also conducts this reproducibility check.",
+    "robustness_quote": "In summary, we found that the main findings of Zelizer's Talking Shops are robust to multiple alternative specifications. Generally, we found that the author was conservative in their estimation strategy. Some of our alternative specifications, including reproducing Table 3 with unweighted means or substituting intention to treat for actual treatment administration produced even stronger effects than those originally reported in the paper."
+  },
+  {
+    "row": 108,
+    "title": "Indecent Disclosures: Anticorruption Reforms and Political Selection",
+    "computational_quote": "The author's analysis code is rather straightforward and I was able to reproduce entirely Tables 1 and 2 from the published paper version. To this aim, I employed a different statistical library than the one used by the author. Whereas the author's original code employs the R package lfe (Gaure 2013), I employed the library fixest (Berge et al. 2021). I spotted no major issues with the original code nor model specifications. Results are the same as those reported in the author's main text.",
+    "robustness_quote": "Results from Szakonyi (2021) appear rather robust to these simple tests against violations of the identifying assumptions from a difference-in-differences design."
+  },
+  {
+    "row": 114,
+    "title": "Decentralization can Increase Cooperation Among Public Officials",
+    "computational_quote": "I did not find any coding errors in the replication code.",
+    "robustness_quote": "When individual-level controls are omitted from the model, the effect of decentralization on individual contributions decreases from 0.8 lempiras to 0.5 lempiras, and the interaction effect between decentralization and communication ceases to be statistically significant at the 0.05 level. The use of a linear regression for the network analysis has little bearing on the magnitude of the effect of decentralization on network ties compared to the Poisson model, but it does lead the effect of decentralization to no longer be statistically significant for one version of this model."
+  },
+  {
+    "row": 120,
+    "title": "Rebel on the Canal: Disrupted Trade Access and Social Conflict in China, 1650–1911",
+    "computational_quote": "All tables in the main text and in the appendix reproduce 1:1 up to the fourth digit after the comma, except for column (6) in Table A.2 where we find differences at the third and fourth digit after the comma.",
+    "robustness_quote": "Results in Table 4 and 5 suggest that the main findings of Cao and Chen (2022a) are driven by the Eastern counties, which have very close proximity to the sea-route to trade with Beijing. For Western counties, which would have a lot more difficulty to access the bigger markets around Beijing in the absence of a trade route through the canal, the results are insignificant in all five specifications."
+  },
+  {
+    "row": 126,
+    "title": "Worth Your Weight: Experimental Evidence on the Benefits of Obesity in Low-Income Countries",
+    "computational_quote": "Using the provided Stata codes and datasets, we successfully reproduced all tables and figures, which matched the published results.",
+    "robustness_quote": "Overall, our findings supports the main conclusions of the original paper. However, robustness checks using an ordered probit or logit model instead of OLS produced results very similar to those in the original study. Additionally, findings using different levels of clustered standard errors were consistent with the author's results. Dropping the top and bottom 5% of the perceived BMI values also did not alter the main findings of the paper. Overall, we conclude that these sensitivity analyses do not challenge the overall conclusions of the study."
+  },
+  {
+    "row": 132,
+    "title": "Technological Change and the Consequences of Job Loss",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the original results exactly.",
+    "robustness_quote": "Overall, the impact of changes in computer requirements was robust at a 5% confidence level in 33% of the robustness checks we ran. On average, we find t/z-scores were 28% as large as the original study."
+  },
+  {
+    "row": 138,
+    "title": "Political Turnover, Bureaucratic Turnover, and the Quality of Public Services",
+    "computational_quote": "The main takeaway from this section is that AMT's main results are reproducible. There are minor computational differences on a host of results, but these do not change the paper's conclusions or interpretations.",
+    "robustness_quote": "I find that the main estimates are stable to the choices made by the authors in the original article with one exception: the effects on individual test scores do not appear robust to the exclusion of school-level baseline scores. The point estimates lose statistical significance and shrink sustantially, in particular for 4th grade test scores, as shown in Figure 4."
+  },
+  {
+    "row": 144,
+    "title": "The Effect of Language on Economic Behavior: Evidence from Savings Rates, Health Behaviors, and Retirement Assets",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the coefficients from the original result exactly.",
+    "robustness_quote": "Overall, we find the results are robust in 42% of the checks we ran, and the t/z scores were on average 48% as large as the original study. We also find speakers of strong FTR languages are no more likely to dip into prior savings, and that speakers of the strongest version of FTR – inflectional FTR speakers – are a bit more likely to save than others. We conclude that the results are not particularly robust."
+  },
+  {
+    "row": 150,
+    "title": "Evaluating Deliberative Competence: A Simple Method with an Application to Financial Choice",
+    "computational_quote": "As the first step of the process, we seek to replicate the paper's results by following the same procedures as described in the replication package. To this end, the provided codes were functional and produced consistent results as with the original paper.",
+    "robustness_quote": "Overall, our replication study confirms the robustness of the original findings, demonstrating that they are not significantly affected by variations in clustering methods or the inclusion of omitted observations."
+  },
+  {
+    "row": 156,
+    "title": "Coercive Contract Enforcement: Law and the Labor Market in Nineteenth Century Industrial Britain",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the coefficients from the original result exactly.",
+    "robustness_quote": "Overall, we find that the positive impact of textile price shocks on master and servant prosecutions in counties with more workers in textile manufacturing is robust at the 5% significance level in 50% of the 12 regressions we ran."
+  },
+  {
+    "row": 162,
+    "title": "Measuring Monetary Policy in the Euro Area Using SVARs with Residual Restrictions",
+    "computational_quote": "I used the MATLAB-based replication package provided by the authors here. The code was complete and ran without errors, replicating all of the main exhibits in the original paper. Since their method involves random draws for both the posterior distribution of A as well as candidate structural matrices B, I found trivial differences in the results: for example, my impulse response function for EONIA's response to a monetary policy shock peaked one month earlier than IRF shown in Figure 2 in the published paper. Such differences are not surprising, and at no point contradict their published results.",
+    "robustness_quote": null
+  },
+  {
+    "row": 168,
+    "title": "The Long-Term Effects of Measles Vaccination on Earnings and Employment",
+    "computational_quote": "My results are in Table 1. Panel A reproduces Table 2 using the extended sample. The results are similar to the original, except that the effects on poverty and hours worked are now positive instead of negative.",
+    "robustness_quote": "However, for five of six outcomes, the coefficients continue to change after the vaccine was introduced in 1963. For example, in Panel (c), the coefficients for log income follow a rough positive trend from 1948 to 1980. This is inconsistent with a treatment effect of the vaccine, since there is no change in vaccine exposure between successive cohorts after 1963."
+  },
+  {
+    "row": 174,
+    "title": "Information and Spillovers from Targeting Policy in Peru’s Anchoveta Fishery",
+    "computational_quote": "We successfully computationally reproduced all the main results (i.e., Tables 2, 3 and 4) from the raw data. See Table A1 for details.",
+    "robustness_quote": "After setting the seed, all tables confirmed that there were no significant changes compared to the pre-seeding results. Overall, the reproduction validates the original paper's findings, demonstrating robustness across various analyses with only minor discrepancies."
+  },
+  {
+    "row": 180,
+    "title": "The Side Effects of Immunity: Malaria and African Slavery in the United States",
+    "computational_quote": "The main results were generally able to be fully reproduced with only a few minor exceptions. Multiple team members reproduced different results using either Stata or R; the original paper used Stata only. We were missing one raw dataset, but this did not affect our reproduction or replication exercises. We did not find any issues in the treatment of variables or the code.",
+    "robustness_quote": "Generally, our new specifications that control for crop suitability and state fixed effects, but not for distances and geography yield statistically significant and positive estimates of malaria stability's impact on slave concentration in line with the author's reported estimates. However, controlling for distances and geography and state fixed effects but not for crop suitability leads to smaller coefficient estimates that are not statistically different from zero when applied to 1790 data."
+  },
+  {
+    "row": 186,
+    "title": "Historical Lynchings and the Contemporary Voting Behavior of Blacks",
+    "computational_quote": "We successfully reproduce the baseline estimate of the paper (reported in column (1) of Table (2), Williams (2022)) and report it in column (1) of Table 1. The baseline estimate of the relationship between Black lynching rates and registration rates among Blacks is negative and statistically significant",
+    "robustness_quote": "Excluding outliers from the analysis, while correcting for measurement errors in the main outcome of interest, Black voter registration rates, yields a point estimate on Black lynching rate that is close to zero and not statistically significant. This comment also documents that using alternative specifications rule out the effect of Black lynching. These are evidence that the historical Black lynching effect on Black voter registration rates turns out to be spurious."
+  }
+]

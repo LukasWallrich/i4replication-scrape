@@ -1,0 +1,281 @@
+[
+  {
+    "row": 97,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "multiple appendix tables show discrepancies from published figures",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "no robustness quote or prior label present"
+  },
+  {
+    "row": 98,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "coding error dropped cases; results corrected and remain substantively similar, not identical",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote describes heterogeneous extension results, not a clear robustness challenge to main finding"
+  },
+  {
+    "row": 99,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "quote states results do replicate, no deviation mentioned",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "extensions largely support the original results and ideas"
+  },
+  {
+    "row": 100,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "two SI tables could not be reproduced because LaTeX did not compile",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "robust to different specifications and data sources, virtually all reproduced"
+  },
+  {
+    "row": 101,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "replicators successfully reproduced all analysis",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "two propensity score matching extensions give somewhat different results"
+  },
+  {
+    "row": 102,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quote states work is computationally reproducible",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "main findings robust to multiple alternative specifications, some even stronger"
+  },
+  {
+    "row": 103,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "study already successfully reproduced, no deviation mentioned",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "claim survives inclusion evaluation and pooling of treatments"
+  },
+  {
+    "row": 104,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "successfully replicate main results from Tables 1-3, no deviation stated in quote",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "LTCC effect becomes insignificant and corrected LTUS check no longer supports finding"
+  },
+  {
+    "row": 105,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "successfully computationally reproduced all main results from Table 1",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "highly robust; two variables lose significance in bootstrap but attributed to sampling noise"
+  },
+  {
+    "row": 106,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "low",
+    "computational_reason": "no quote; falling back to sheet_outcome of computational issues",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "no quote and no prior label addresses robustness"
+  },
+  {
+    "row": 107,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "scatterplot does not precisely match figures 2 and 3 despite similar fit",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "minor discrepancies aside, robust and does not challenge substantive interpretation"
+  },
+  {
+    "row": 108,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "results are the same as those reported despite using a different library",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results appear rather robust to simple identification tests"
+  },
+  {
+    "row": 109,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "paper reproduced cleanly, no errors discovered",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results stand up well to scrutiny across subgroup analyses"
+  },
+  {
+    "row": 110,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "no coding errors, fully consistent results in coefficients across R and Stata",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results differ substantially, sign switches from positive to negative"
+  },
+  {
+    "row": 111,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "all quantitative results could be reproduced running the entire codebase, no deviation noted",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "significant relationships vanish or reverse sign with municipality fixed effects"
+  },
+  {
+    "row": 112,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "low",
+    "computational_reason": "no quote; falling back to sheet_outcome of computationally reproducible",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "no quote and no prior label addresses robustness"
+  },
+  {
+    "row": 113,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "code runs without issue and results match those in the paper",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "robust to alternative models with minor differences for one operationalization"
+  },
+  {
+    "row": 114,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "low",
+    "computational_reason": "no coding errors found, but quote does not explicitly confirm numbers matched",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "effect size decreases and interaction ceases to be significant when controls omitted"
+  },
+  {
+    "row": 115,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "study 2 highly replicable with one exception noted",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "confirms robustness of main findings in both studies, most of study 2"
+  },
+  {
+    "row": 116,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "successfully reproduced all main tables and figures, no coding errors detected",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "exactly duplicated results and key findings largely unchanged across many robustness checks"
+  },
+  {
+    "row": 117,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "columns match exactly and p-values indicate code matches simulation outputs",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "no robustness quote or prior label present"
+  },
+  {
+    "row": 118,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "successful in replicating results, matching the paper's published results",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "elasticity and SE remain stable, robust to sample restriction"
+  },
+  {
+    "row": 119,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quote states code and data produce the same results as reported in the paper",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "robust to alternative specification and hypothesis tests, though treatment effect is minor input"
+  },
+  {
+    "row": 120,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "tables reproduce 1:1 except one column with differences at third and fourth digit",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "results insignificant in all five specifications for Western counties subsample"
+  },
+  {
+    "row": 121,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "no coding errors but Table 1 could not be reproduced like the rest",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "some key estimates no longer statistically significant"
+  },
+  {
+    "row": 122,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "two coding errors found in original code affecting Tables 5 and 6",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "estimates robust to coherency criteria and variable inclusion, ranking unchanged"
+  },
+  {
+    "row": 123,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "two unmeaningful discrepancies noted despite otherwise successful reproduction",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "checks strongly confirm original findings; only food security loses significance with controls"
+  },
+  {
+    "row": 124,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "point estimates identical, no coding errors identified",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results remained robust to all specifications with only marginal effect size changes"
+  },
+  {
+    "row": 125,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "results were consistent and all main results computationally reproduced",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "results differ only slightly under alternative specification excluding a variable"
+  },
+  {
+    "row": 126,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "successfully reproduced all tables and figures, matched published results",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "alternative models and specifications consistent, do not challenge overall conclusions"
+  },
+  {
+    "row": 127,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "low",
+    "computational_reason": "quote is vague scrutiny language, not explicit about numeric matches",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "results have held up well to additional scrutiny"
+  }
+]

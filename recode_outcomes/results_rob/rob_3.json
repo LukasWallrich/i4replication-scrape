@@ -1,0 +1,194 @@
+[
+  {
+    "row": 65,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results fail to provide strong evidence, authors say findings need to be taken with a grain of salt"
+  },
+  {
+    "row": 66,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "alternative variable definition makes main effect no longer statistically significant"
+  },
+  {
+    "row": 67,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "coefficients robust to all measures, matching-robustness check reproduced successfully"
+  },
+  {
+    "row": 68,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state results robust to changes; additional controls leave results holding qualitatively"
+  },
+  {
+    "row": 69,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "some estimates have smaller effect sizes and lower significance despite overall support claim"
+  },
+  {
+    "row": 70,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote empty; prior labels also show not checked/null, no robustness evidence"
+  },
+  {
+    "row": 71,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results remained significant and robust under multiple adjustments and alternative specifications"
+  },
+  {
+    "row": 72,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "results stay the same after recoding income category threshold, no failure noted"
+  },
+  {
+    "row": 73,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "no significant differences found, directly conflicting with paper's main conclusions"
+  },
+  {
+    "row": 74,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote empty; prior labels show not checked/null for robustness"
+  },
+  {
+    "row": 75,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote empty; no robustness evidence available in prior labels either"
+  },
+  {
+    "row": 76,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "sign and significance replicate only 58% and 67% of the time, below full replication"
+  },
+  {
+    "row": 77,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state main results are robust to weights, additional controls, and pairing checks"
+  },
+  {
+    "row": 78,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "estimates significant only with OECD dummy, none significant without it"
+  },
+  {
+    "row": 79,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "some main findings not robust to changing sample or monetary policy shock measures"
+  },
+  {
+    "row": 80,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "other uncertainty indicators show different behavior, not matching original cycle pattern"
+  },
+  {
+    "row": 81,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "IV estimates lose significance in one of two robustness checks despite OLS holding"
+  },
+  {
+    "row": 82,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "F-test smaller and some coefficients less significant under reweighted specification"
+  },
+  {
+    "row": 83,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "second statement fails to replicate in three of four cases, differences statistically significant"
+  },
+  {
+    "row": 84,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "broadly consistent with slight nuances; conclusion scope differs from original by party"
+  },
+  {
+    "row": 85,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "under proper standard error adjustment, significance drops from 1% to 10% or insignificant"
+  },
+  {
+    "row": 86,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "significance remains stable under alternative specifications and methodological choices"
+  },
+  {
+    "row": 87,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "excluding one observation makes key interaction coefficients vanish and lose significance"
+  },
+  {
+    "row": 88,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state findings are overall robust, conclusions supported across specifications checked"
+  },
+  {
+    "row": 89,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "generally support findings but consistently find somewhat smaller point estimates, a hedge"
+  },
+  {
+    "row": 90,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "main result disappears under several alternative adjustments, including error correction"
+  },
+  {
+    "row": 91,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "all reported results remained consistent, same direction and significance level"
+  },
+  {
+    "row": 92,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "updated method finds results are no longer statistically significant"
+  },
+  {
+    "row": 93,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "additional controls and their removal do not substantively change conclusions or estimates"
+  },
+  {
+    "row": 94,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "effect on indigenous movements not robust, becomes insignificant under alternative polynomial forms"
+  },
+  {
+    "row": 95,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state results are not robust to change, statistical significance is lost"
+  },
+  {
+    "row": 96,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "significance sensitive to sample truncation in Mexico sample despite broad robustness claim"
+  }
+]

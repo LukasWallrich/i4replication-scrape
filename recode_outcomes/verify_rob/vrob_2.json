@@ -1,0 +1,194 @@
+[
+  {
+    "row": 1,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative software/aggregation found no impact on sign, magnitude or significance; no failure reported."
+  },
+  {
+    "row": 7,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors state 'all the ADDR results hold'; added controls only shift estimates by up to 5%, no failure."
+  },
+  {
+    "row": 13,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Using direct innovation-exposure measures shrinks the moderating effect by 99.8%+ and turns it non-significant; no robust verdict given."
+  },
+  {
+    "row": 19,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "'Hold across most, but not all specifications'; excluding outliers yields much smaller, non-significant coefficients."
+  },
+  {
+    "row": 25,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "'Remained generally robust, but there were exceptions'; one model yields different results (hedge)."
+  },
+  {
+    "row": 31,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Extended re-run with updated data through 2024 replicated results; minor discrepancies stated not to affect overall findings."
+  },
+  {
+    "row": 37,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Multiple checks reduce significance, weaken effects across hierarchy levels, and are sensitive to outlier removal and sample restrictions; no robust verdict."
+  },
+  {
+    "row": 43,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Robustness checks (quality measure, SEs, probit) 'support the reliability of the original results'."
+  },
+  {
+    "row": 49,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Consistent 'with a few caveats': one model has no effect (collinearity), several models show decreased significance."
+  },
+  {
+    "row": 55,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 61,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Main results change slightly but 'not big enough to undermine the authors' claims'; no sign or large magnitude change."
+  },
+  {
+    "row": 67,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Coefficients 'robust to all of these measures'; matching-robustness check also reproduced."
+  },
+  {
+    "row": 73,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "No significant differences found between average choices, directly conflicting with the paper's main conclusions."
+  },
+  {
+    "row": 79,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Some findings robust to uncertainty measures, but 'some of their main findings are not robust to changing the data sample or using different monetary policy shocks'."
+  },
+  {
+    "row": 85,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Qualitatively robust, but proper SE adjustment drops significance from 1% to 10% or insignificant."
+  },
+  {
+    "row": 91,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "'All reported results remained consistent'; direction and significance unchanged."
+  },
+  {
+    "row": 97,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 103,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Claim 1 'survives' both the inclusion evaluation and the pooling of similar treatments, no failure noted."
+  },
+  {
+    "row": 109,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results 'stand up well to the scrutiny applied'; subgroup analysis found similar results, no confound identified."
+  },
+  {
+    "row": 115,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Confirms robustness of Study 1 and only 'most' of Study 2 (hedge), consistent with the one exception noted for Study 2."
+  },
+  {
+    "row": 121,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Key conclusions largely hold but 'we no longer find some of the key estimates from the original paper statistically significant'."
+  },
+  {
+    "row": 127,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "'Results have held up well to additional scrutiny'; no failure mentioned, though quote is generic/thin."
+  },
+  {
+    "row": 133,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "'Results are robust to these robustness checks'; heterogeneity analysis confirms authors' conclusions."
+  },
+  {
+    "row": 139,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Robust in only 44% of checks and t/z-scores at 53% of original; explicit share below 100% and stated sensitivity."
+  },
+  {
+    "row": 145,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative Bayesian tests 'replicate the same outcomes as originally reported'."
+  },
+  {
+    "row": 151,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Sign and significance of key coefficients unaffected across checks, supporting the main conclusion, though one estimate's magnitude doubled/tripled."
+  },
+  {
+    "row": 157,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Qualitatively robust to fixed-effects choices for pollution, but 'estimates change sign in the case of avoidance behavior'."
+  },
+  {
+    "row": 163,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Changing the initial analysis year 'does not change the conclusions'; decomposition results unchanged across alternative starting years."
+  },
+  {
+    "row": 169,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Main employment result holds throughout, but results for other outcomes are explicitly described as 'less robust' (hedge)."
+  },
+  {
+    "row": 175,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Estimates and standard errors 'comparable' and 'within close range' of the original across all reported tables, no failure noted."
+  },
+  {
+    "row": 181,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 187,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Expanding the sample to include previously dropped observations 'leads to the same conclusions' with 'negligible variations'."
+  }
+]

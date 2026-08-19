@@ -1,0 +1,290 @@
+[
+  {
+    "row": 2,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "Quote states 'successful computational reproducibility' with no concrete differences noted.",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "Robustness quote is null."
+  },
+  {
+    "row": 8,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Exact reproduction except bootstrapped SEs for kurtosis in two columns differ.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Kurtosis decreases noticeably (up to 28.57%) with unobserved heterogeneity, described as important."
+  },
+  {
+    "row": 14,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "GMP results 'fully reproducible' apart from a very minor code issue.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results robust to party subsets, controls, and models; considered robust overall."
+  },
+  {
+    "row": 20,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Quote hedges as 'sufficient computational reproducibility', not identical numbers or full match.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Omitting winsorizing altered interpretations; alternative index gave insignificant results."
+  },
+  {
+    "row": 26,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Experiment 1 reproduced; experiment 2 code incomplete/mismatched; experiment 5 not reproduced.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Tests remained significant in same direction across experiments, with some caveats noted."
+  },
+  {
+    "row": 32,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Report explicitly calls search strategy replication 'unsuccessful computational replication', with paper set differing.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Tests corroborated original findings; called a 'successful robustness replication'."
+  },
+  {
+    "row": 38,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Successfully reproduced all findings' with no coding mistakes found.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative death-year cutoffs, sample periods, and corpora all give similar results."
+  },
+  {
+    "row": 44,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Successfully replicate all tables and figures', no coding errors encountered.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Main findings driven by last years of period; interaction terms insignificant in other sub-periods; effect vanishes in a subgroup."
+  },
+  {
+    "row": 50,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Exact replication was successful', consistent across randomization seeds.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Coefficients on variables of interest 'remain largely unchanged' under imputation."
+  },
+  {
+    "row": 56,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Fully computationally reproducible... exactly reproduced all numerical results'.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Without survey weights the main findings are no longer statistically significant."
+  },
+  {
+    "row": 62,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Same sign/magnitude but explicit 'minor differences' attributed to alternative dataset construction.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Key results hold with unchanged significance and conclusions across sample/geography extensions."
+  },
+  {
+    "row": 68,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Estimates 'a bit different' due to differing control vector and imputation choices.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results robust to model specification changes; all hold qualitatively with added variables."
+  },
+  {
+    "row": 74,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Successfully replicate all Tables and Figures', no coding error found.",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "Robustness quote is null."
+  },
+  {
+    "row": 80,
+    "outcome_computational": "technical failure",
+    "computational_confidence": "medium",
+    "computational_reason": "Impossible to reproduce Figure 3, Table 4, and appendix items due to uncorrectable errors.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Main FOMC cycle reasonably robust, but other uncertainty indicators show different behavior, no comparable cycle."
+  },
+  {
+    "row": 86,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Successfully reproduce all five main findings with identical point estimates and standard errors'.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Significance remains stable under alternative specifications and methodological choices."
+  },
+  {
+    "row": 92,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "'Successfully reproducing its results', though called preliminary.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Using updated method, results are no longer statistically significant."
+  },
+  {
+    "row": 98,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Coding error found that dropped cases; results substantively the same after correction, so not identical originally.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "low",
+    "robustness_reason": "Extension shows effect concentrated in left-wing parties but positive for most parties; no explicit failure stated."
+  },
+  {
+    "row": 104,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Successfully replicate RGMC's main results from Tables 1-3'.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "World Bank region dummies render LTCC effects insignificant; corrected sample no longer supports a finding."
+  },
+  {
+    "row": 110,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "No coding errors; main findings reproduced; pure replication 'fully consistent' in coefficients.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results differ substantially in sign/magnitude/significance under alternative threat-period definitions; sign switches."
+  },
+  {
+    "row": 116,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Successfully reproduced all the main tables and figures', no coding errors detected.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Exactly duplicated results; across many robustness checks, key results 'largely unchanged'."
+  },
+  {
+    "row": 122,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Two coding errors found in original code affecting Table 5 and Table 6 results.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Treatment coefficients robust to coherency criteria and covariate inclusion; ranking unchanged."
+  },
+  {
+    "row": 128,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "No major coding errors identified and 'the paper is reproducible', no concrete differences stated.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Main results robust to rainfall period and exclusions, but mechanism results sensitive to clientelism definition."
+  },
+  {
+    "row": 134,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Able to reproduce the coefficients from the original result exactly'.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "In the multi-way clustered case, none of three results are statistically significant."
+  },
+  {
+    "row": 140,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Able to reproduce the coefficients from the original result exactly'.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Most findings robust or mostly robust, but GDP impact for Republican-led states 'markedly less robust'."
+  },
+  {
+    "row": 146,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "Regression coefficients reproduced exactly; typo found affects a footnote interpretation, not the numeric reproduction.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "First result 'not always robust' to control alterations; only 3 of 21 checks significant at p<.05."
+  },
+  {
+    "row": 152,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "'Perfectly replicate his results', despite initial trouble locating some p-values.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Robust at 95% CI in 70%/60% of checks, rising to 84%/77% at 90% CI."
+  },
+  {
+    "row": 158,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "After removing inconsistencies, evidence becomes 'substantially weaker' with several non-significant coefficients.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Only 4 of 20 specifications show a valid significant treatment effect with non-significant placebo."
+  },
+  {
+    "row": 164,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "'Successfully reproduce the paper's main figures' using original code, no concrete differences noted.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Findings qualitatively robust to stock-market-to-GDP measure but robustness does not extend to preferred credit-to-GDP measure."
+  },
+  {
+    "row": 170,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'Computationally reproducible using their provided replication package' across three Stata versions.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "'Overall, the main conclusions hold.'"
+  },
+  {
+    "row": 176,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "Code 'runs smoothly'; team reproduced results across machines/OS with no coding errors.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Headline results robust to tests, but no significant effect on any macroprudential variable once sample extended to 2019."
+  },
+  {
+    "row": 182,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "'All results of the paper could be reproduced'; no problems reproducing figures/tables.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results fully reproducible and robust to specification/SE checks; only variation (age window) still supports main claims."
+  },
+  {
+    "row": 188,
+    "outcome_computational": "not checked",
+    "computational_confidence": "low",
+    "computational_reason": "Computational quote is null.",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "Robustness quote is null."
+  }
+]

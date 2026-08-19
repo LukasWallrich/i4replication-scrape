@@ -1,0 +1,23 @@
+﻿row,field,value,note
+20,outcome_computational,computational issues,reanalysis used a replacement for a package withdrawn from CRAN; no claim that the numbers matched
+55,outcome_computational,technical failure,changed RNG defaults in base R meant the authors' results could not be regenerated from the materials
+164,outcome_computational,computationally reproducible,quote claims the main figures were reproduced from the original code and names no deviation
+98,outcome_robustness,robustness challenges,leave-one-out check shows the effect is driven by particular party subgroups; no author verdict of robustness
+108,outcome_robustness,robust,report states the results appear robust to its tests and describes no failure
+125,outcome_robustness,robustness challenges,results differ under the alternative specification and the report states no robust verdict
+6,outcome_computational,computationally reproducible,"coded from the corrected report PDF: Report states successful reproduction of all analyses without noting numerical discrepancies, matching the reproducible convention."
+6,outcome_robustness,robustness challenges,"coded from the corrected report PDF: Re-estimating with a related sample/dataset shows the main treatment effects fail to hold, a clear robustness failure."
+23,outcome_computational,computationally reproducible,coded from the corrected report PDF: Unblind reproduction using authors' code and data yielded identical numerical results for both central claims.
+23,outcome_robustness,robustness challenges,"coded from the corrected report PDF: The secondary claim (positivity) explicitly fails robustness checks under semantic sentiment analysis, despite negativity holding up."
+45,outcome_computational,computational issues,"coded from the corrected report PDF: Most indices matched exactly, but tempo and key indices could not be reproduced due to missing raw data."
+45,outcome_robustness,robust,coded from the corrected report PDF: Report's authors explicitly state the matching analysis confirmed robustness of the original findings.
+48,outcome_computational,computationally reproducible,"coded from the corrected report PDF: Report states reproduced results were exactly the same as reported, with a seamless reproduction."
+48,outcome_robustness,robust,coded from the corrected report PDF: Report's conclusion explicitly states results remained robust across all stress tests performed.
+50,outcome_computational,computationally reproducible,coded from the corrected report PDF: Report states all main results were successfully reproduced from raw data with no reported discrepancies.
+50,outcome_robustness,robust,"coded from the corrected report PDF: Explicit overall robust verdict in conclusion, decisive per codebook even though individual estimates moved."
+76,outcome_computational,computationally reproducible,"coded from the corrected report PDF: Abstract states all estimates were computationally reproducible in both Stata and R, confirmed by identical point estimates on p.8."
+76,outcome_robustness,robustness challenges,coded from the corrected report PDF: Report concedes some robustness/proxy checks yield different magnitudes and are sensitive to specification choices.
+84,outcome_computational,computationally reproducible,"coded from the corrected report PDF: Report states original study and target table were both successfully reproduced, with code checked and no mistakes found."
+84,outcome_robustness,robustness challenges,"coded from the corrected report PDF: Three of ten significant coefficients lose significance under alternative clustering, a concrete result that failed to survive."
+148,outcome_computational,computationally reproducible,coded from the corrected report PDF: Report explicitly claims all results were reproduced exactly using author-provided data and code.
+148,outcome_robustness,robustness challenges,"coded from the corrected report PDF: Only 74% of robustness checks held at 5%, a share below 100% with no overall robust verdict, so it counts as robustness challenges."

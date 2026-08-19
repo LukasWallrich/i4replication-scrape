@@ -1,0 +1,194 @@
+[
+  {
+    "row": 5,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "robustness_quote is null"
+  },
+  {
+    "row": 11,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results disappear and effect not replicated on subset excluding rally counties"
+  },
+  {
+    "row": 17,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "quote describes consistent trends across original and replicated studies, no failure noted"
+  },
+  {
+    "row": 23,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "replication supports main hypothesis with numerically identical findings, no failures noted"
+  },
+  {
+    "row": 29,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "robustness check result strengthens interpretation, no main result shown failing"
+  },
+  {
+    "row": 35,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "correction effect flips from non-significant in original to significant under REML/EB reanalysis"
+  },
+  {
+    "row": 41,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "explicit verdict: findings do not cast doubt, results robust to changes and alternative DiD estimators"
+  },
+  {
+    "row": 47,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "varying cut-points did not change substantive findings, demonstrating robustness"
+  },
+  {
+    "row": 53,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "party alignment results hold only for one specification, not for others including fixed effects"
+  },
+  {
+    "row": 59,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "robustness_quote is null"
+  },
+  {
+    "row": 65,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "results fail to provide strong evidence for main hypothesis, authors caution results are uncertain"
+  },
+  {
+    "row": 71,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "multiple explicit statements that results remained robust under alternative specifications"
+  },
+  {
+    "row": 77,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "main results explicitly stated robust to weights, controls, and author-university pairs checks"
+  },
+  {
+    "row": 83,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "second statement fails to replicate in 3 of 4 cases; first only 91% success, no overall robust verdict"
+  },
+  {
+    "row": 89,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "hedge: generally support original but consistently smaller estimates under triple-diff approach"
+  },
+  {
+    "row": 95,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "explicit statement results are not robust; estimates shrink and statistical significance is lost"
+  },
+  {
+    "row": 101,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "confirmatory extensions but propensity score matching extensions give somewhat different results"
+  },
+  {
+    "row": 107,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "hedge: results 'largely reproducible' and 'robust in several ways', not an unqualified robust verdict"
+  },
+  {
+    "row": 113,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "explicit statement original results are robust to alternative models, no main result failing"
+  },
+  {
+    "row": 119,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "explicit verdict results are robust to alternative specifications and hypothesis tests"
+  },
+  {
+    "row": 125,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "results differ slightly from original under alternative specification, no explicit robust verdict"
+  },
+  {
+    "row": 131,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "most findings shrink in magnitude and statistical significance under revised specifications"
+  },
+  {
+    "row": 137,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "explicit verdict: original results highly robust, despite one estimate losing significance"
+  },
+  {
+    "row": 143,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "robustness_quote is null"
+  },
+  {
+    "row": 149,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "hedge: other two results described as 'a bit less robust' than the first"
+  },
+  {
+    "row": 155,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "effect robust in only 17% of 12 robustness checks, well below full survival"
+  },
+  {
+    "row": 161,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "at longer horizon the crucial decrease in GZ spread disappears"
+  },
+  {
+    "row": 167,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "additional robustness analyses further strengthen and support original conclusions"
+  },
+  {
+    "row": 173,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results explicitly stated robust to meaningful specification changes and alternative choices"
+  },
+  {
+    "row": 179,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "robustness_quote is null"
+  },
+  {
+    "row": 185,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "with consistent reverse-coding the main result sign-flips at the ten-month endline"
+  },
+  {
+    "row": 191,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "explicit verdict: estimates robust and unaffected, main findings demonstrate robustness and reliability"
+  }
+]

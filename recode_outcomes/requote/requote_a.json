@@ -1,0 +1,28 @@
+[
+  {
+    "row": 6,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "All our analyses were successfully reproduced by multiple coauthors.",
+    "computational_page": 2,
+    "computational_confidence": "medium",
+    "computational_reason": "Report states successful reproduction of all analyses without noting numerical discrepancies, matching the reproducible convention.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_quote": "In sum, although both studies have treatments emphasizing the same COVID-19 guidelines and use outcome measures that are closely related, the eﬀects of the INFO24 treatment are not discernible in the COUNSELING24 November endline while the eﬀects of the COUNSELING24 treatment are not discernible in the INFO24 August endline.",
+    "robustness_page": 14,
+    "robustness_confidence": "high",
+    "robustness_reason": "Re-estimating with a related sample/dataset shows the main treatment effects fail to hold, a clear robustness failure."
+  },
+  {
+    "row": 23,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "We successfully computationally reproduced the two central claims with identical numerical results using their codes as well as their analysis data and raw data with minimal effort.",
+    "computational_page": 6,
+    "computational_confidence": "high",
+    "computational_reason": "Unblind reproduction using authors' code and data yielded identical numerical results for both central claims.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_quote": "Taken together, we find the effect of positivity is neither robust within semantic nor across lexical and semantic sentiment analysis paradigms.",
+    "robustness_page": 13,
+    "robustness_confidence": "high",
+    "robustness_reason": "The secondary claim (positivity) explicitly fails robustness checks under semantic sentiment analysis, despite negativity holding up."
+  }
+]

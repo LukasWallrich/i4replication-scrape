@@ -1,0 +1,194 @@
+[
+  {
+    "row": 4,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Exact reproduction plus alternative samples/definitions give 'very similar results'; no failure reported."
+  },
+  {
+    "row": 10,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Discount effect becomes statistically insignificant when retailer fixed effect is dropped."
+  },
+  {
+    "row": 16,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors explicitly conclude main statistical findings 'are robust to re-computation'."
+  },
+  {
+    "row": 22,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors state results are 'robust' across frequentist approach, controls, ordered logit, and group definitions."
+  },
+  {
+    "row": 28,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Explicit verdict main results 'reproducible and robust'; interval sensitivity resolved and aligns with original conclusions."
+  },
+  {
+    "row": 34,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Explicit verdict claims are 'qualitatively and quantitatively robust' across model and publication-bias choices."
+  },
+  {
+    "row": 40,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 46,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Corrected RD estimate loses significance and even switches sign in narrow bandwidth sample."
+  },
+  {
+    "row": 52,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states main conclusions 'were support and are robust' under increasingly complex models."
+  },
+  {
+    "row": 58,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "Quote describes a substantive mediation finding contradicting the original, not a specification robustness check."
+  },
+  {
+    "row": 64,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 70,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 76,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Main result sign/significance replicates only 58% and 67% of the time across checks; no robust verdict stated."
+  },
+  {
+    "row": 82,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "F-test smaller and some coefficients less significant under reweighting, despite similar magnitude/direction overall."
+  },
+  {
+    "row": 88,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states 'findings are overall robust' and conclusions supported across fixed-effects and clustering variants."
+  },
+  {
+    "row": 94,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effect on indigenous movements not robust: significance drops and becomes insignificant under alternative polynomial specifications."
+  },
+  {
+    "row": 100,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Described as only 'reasonably robust' to data substitution, a hedge conceding partial failure."
+  },
+  {
+    "row": 106,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 112,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 118,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states main results are 'robust to the sample restriction'; elasticity and SE remain stable."
+  },
+  {
+    "row": 124,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results 'remained robust to all these specifications', with only marginal effect-size changes."
+  },
+  {
+    "row": 130,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report finds results 'robust' to alternative kernel/bandwidth, with no qualitative differences."
+  },
+  {
+    "row": 136,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Main effect robust in only 24% of checks, with t/z-scores averaging 57% of original."
+  },
+  {
+    "row": 142,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "All three robustness replications found results 'not sensitive' to concerns; explicit 'robust analysis' verdict."
+  },
+  {
+    "row": 148,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Only 74% of robustness regressions significant at 5%, and controlling for other early-success factors weakens results."
+  },
+  {
+    "row": 154,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effect robust in only 29% of checks, with z-values averaging 35% of the original."
+  },
+  {
+    "row": 160,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Adding emissions as a control flips the effect to a consistent negative impact; no overall robust verdict stated."
+  },
+  {
+    "row": 166,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Original heterogeneity result deemed biased by misspecification; correction shifts the driver of the effect."
+  },
+  {
+    "row": 172,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Results 'remain consistent' under different haven definitions and a smaller sample; no failure reported."
+  },
+  {
+    "row": 178,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Replication exercise explicitly 'supports the main conclusions of the original paper'."
+  },
+  {
+    "row": 184,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Main result 'is robust to all robustness checks': randomization inference, alternative fixed effects, multiple testing."
+  },
+  {
+    "row": 190,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Some significant findings 'turn non-significant' when sample restrictions are removed; no overall robust verdict."
+  }
+]

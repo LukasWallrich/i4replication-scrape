@@ -1,0 +1,28 @@
+[
+  {
+    "row": 45,
+    "outcome_computational": "computational issues",
+    "computational_quote": "Our replication was successful as it produced exactly the same similarity indices that the author provides in the cleaned final datafile. However, we could not reproduce the indices based on tempo and key signature as the raw data needed cannot be found in the files BM75 and BM76.",
+    "computational_page": 6,
+    "computational_confidence": "high",
+    "computational_reason": "Most indices matched exactly, but tempo and key indices could not be reproduced due to missing raw data.",
+    "outcome_robustness": "robust",
+    "robustness_quote": "Finally, we implemented a one-to-one matching model that confirmed again the robustness of the original findings.",
+    "robustness_page": 18,
+    "robustness_confidence": "high",
+    "robustness_reason": "Report's authors explicitly state the matching analysis confirmed robustness of the original findings."
+  },
+  {
+    "row": 48,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "The materials produced the exact same results as reported in the paper and appendix. We could not detect any coding errors or other issues and the reproduction was seamless.",
+    "computational_page": 6,
+    "computational_confidence": "high",
+    "computational_reason": "Report states reproduced results were exactly the same as reported, with a seamless reproduction.",
+    "outcome_robustness": "robust",
+    "robustness_quote": "The results remained robust to our stress tests and corroborate the conclusions drawn by Bokobza et al. (2022).",
+    "robustness_page": 12,
+    "robustness_confidence": "high",
+    "robustness_reason": "Report's conclusion explicitly states results remained robust across all stress tests performed."
+  }
+]

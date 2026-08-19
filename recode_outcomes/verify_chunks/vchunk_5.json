@@ -1,0 +1,194 @@
+[
+  {
+    "row": 4,
+    "title": "Immigration and Redistribution",
+    "computational_quote": "We ran the original code and reproduce the data underlying Figure 2 and Tables 4, 5 and 6. We find that the point estimates are identical.",
+    "robustness_quote": "To sum up, we are able to reproduce the exact results from Figure 2 and by excluding/including different observations in the estimation or using alternative definitions of the actual share of immigrants in each country, we get very similar results."
+  },
+  {
+    "row": 10,
+    "title": "Price Discrimination by Negotiation: a Field Experiment in Retail Electricity",
+    "computational_quote": "We were successful at computationally reproducing the main results (i.e., Figures 2 and 3, and Tables 1, 2 and 3) from the provided data.",
+    "robustness_quote": "The estimates remain statistically significant and of similar magnitude and same sign as the original results for estimates of baseline results in the original article's Table 1, and results for the potential discrimination regarding subsidy in Table 3. The results related to the price discrimination regarding information revelation and negotiated price offers in Table 2 remain consistent to the original results in most of our reproductions, except that: (i) When not controlling for the retailer fixed-effect, the estimated additional discount for switchers at both call-in and negotiation phases becomes statistically insignificant at 10% level..."
+  },
+  {
+    "row": 16,
+    "title": "Understanding and Combatting Misinformation Across 16 Countries on Six Continents",
+    "computational_quote": "While the Stata code executed successfully in many parts, we found it difficult to match and compare its outputs directly with the results reported in Arechar et al.'s (2023) original paper... However, we encountered significant limitations in other parts of the Stata replication. For several figures, such as Figures 2, 4a–c, 5a, 5c–d, S1–S3, S11a–c, and S13B, the original Stata script either only output the statistical values depicted in the figure but no graph, or output a figure that was substantially different to the one published",
+    "robustness_quote": "Tables 3–5 report key meta-analytic results from the paper. The differences between our replication and the original study were minor, with only very small deviations, mostly in z values or confidence intervals, and no changes to the statistical significance or direction of effects. Hence, we conclude that the main statistical findings reported by the authors are robust to re-computation using the same dataset."
+  },
+  {
+    "row": 22,
+    "title": "Partisans’ receptivity to persuasive messaging is undiminished by countervailing party leader cues",
+    "computational_quote": "I then turned to replicating the main part of Figure 1 in the manuscript using a frequentist multilevel model. The results are presented in Figure 2. The results are almost identical to those in the original Figure 1, differing by a maximum of 0.01 units.",
+    "robustness_quote": "We found that the original results are reproducible and are not sensitive to adopting a frequentist approach. In addition, the results are robust to using different combinations of control variables, running an ordered logit specification, and to changing the definition of the partisan groups."
+  },
+  {
+    "row": 28,
+    "title": "An experimental manipulation of the value of effort",
+    "computational_quote": "Where available, the provided code reproduced the numerical values stated in the article, with only small numerical deviations noted and with all comparisons of significance upheld (Table 1).",
+    "robustness_quote": "We found that the main results reported by Ciria et al. (2023) were both reproducible and robust, given the data used by the authors. We found that the selection models used to investigate publication bias were sensitive to the choice of intervals assessed. Additional analyses identified the optimal intervals, and accounting for this bias gave small and non-significant estimates for the effect of exercise on cognition, aligning with the original author's conclusions from robust Bayesian meta-analytical techniques."
+  },
+  {
+    "row": 34,
+    "title": "A Systematic Review and Meta-Analysis of 90 Cohort Studies of Social Isolation Loneliness and Mortality",
+    "computational_quote": "In this way, we were able to recreate the main claim, i.e., the reported pooled effect estimates (risk or hazard ratios), 95% confidence intervals, and p-values for all-cause mortality, which are 1.32; 95% CI from 1.26 to 1.39; p < 0.0001 for social isolation and 1.14; 95% CI from 1.08 to 1.20; p < 0.0001 for loneliness.",
+    "robustness_quote": "Taken together, our robustness reproduction of Wang et al. (2023) shows that its main claims can be computationally reproduced by extracting the data from the article PDF and re-implementing the described procedures in R, as well by doing the same using data later obtained from the original authors. Further, it shows that these claims are qualitatively and quantitatively robust against plausible alternative choices regarding estimation of the random effects models and study heterogeneity. The claims are also robust against different methods of adjusting for publication bias, though a majority of these methods suggest the effects may be somewhat smaller than estimated in the original article."
+  },
+  {
+    "row": 40,
+    "title": "The economic effects of long-term climate change: evidence from the Little Ice Age",
+    "computational_quote": null,
+    "robustness_quote": null
+  },
+  {
+    "row": 46,
+    "title": "Cooperative property rights and development: Evidence from land reform in El Salvador",
+    "computational_quote": "three-quarters of the observations are duplicates and income inequality is calculated over too few workers to be meaningful. When corrected, the data sources and research design provide no credible evidence regarding the causal effects of ownership structure on income levels and inequality.",
+    "robustness_quote": "Starting with the RD analysis of income levels, we find that the estimates are no longer statistically significant in the corrected data (excluding the duplicates). As shown in columns 3 and 4 of table 3, the point estimate drops by three quarters using the broad bandwidth (p-value of 0.684) and switches sign in the narrow bandwidth sample (p-value of 0.566)."
+  },
+  {
+    "row": 52,
+    "title": "Political Misinformation and Factual Corrections on the Facebook News Deed: Experimental Evidence",
+    "computational_quote": "We computationally reproduced their main results, which are shown in Table 1, with no errors.",
+    "robustness_quote": "Overall, the robustness replication utilzing increasingly complex models showed that the main conclusion of the of Porter and Wood (2022) were support and are robust."
+  },
+  {
+    "row": 58,
+    "title": "Changing Hearts and Minds? Why Media Messages Designed to Foster Empathy Often Fail",
+    "computational_quote": "However, we show that the moderating effect is negligible and has little practical significance. Moreover, the individual effect estimates in our analyses slightly differed from the original paper due to different procedure of data cleaning and minor coding errors in the original paper. The most relevant difference was the opposite effect of gender than reported in the original paper.",
+    "robustness_quote": "We also show that empathic concern might mediate the effect of humanizing treatment on attitudes toward immigrants (H3). The original study rejected the mediation hypothesis due to not finding a total effect of humanizing treatment on attitudes. In contrast, we found that humanization treatment has a positive indirect effect on attitudes through empathic concern. At the same time, it also has a direct negative effect on attitudes."
+  },
+  {
+    "row": 64,
+    "title": "Who Sells During a Crash? Evidence from Tax Return Data on Daily Sales of Stock",
+    "computational_quote": "Overall, the coefficients of the variables are essentially similar to those in the original paper.",
+    "robustness_quote": null
+  },
+  {
+    "row": 70,
+    "title": "Spillover Effects of Intellectual Property Protection in the Interwar Aircraft Industry",
+    "computational_quote": null,
+    "robustness_quote": null
+  },
+  {
+    "row": 76,
+    "title": "Pre-Colonial Warfare and Long-Run Development in India",
+    "computational_quote": "Our study first successfully replicates 100% of the main findings of the authors directly using code in Stata and data provided by the original study. We also confirm that 100% of findings can be replicated in an alternative software, R",
+    "robustness_quote": "Here, the authors replicate the sign and significance of our main result 58 percent of the time (Forshaw et al. 2023: 6)... the authors replicate the sign and significance of the results in the channel analysis 67 percent of the time (Forshaw et al. 2023: 14, 30)."
+  },
+  {
+    "row": 82,
+    "title": "Jumping the Gun: How Dictators Got Ahead of Their Subjects",
+    "computational_quote": "HW provided a detailed replication package, including all data and code necessary to replicate their main findings. Both the code and data were annotated and this greatly aided replication.",
+    "robustness_quote": "The magnitude and direction of the point estimates are very similar in the reweighted and original specification. That said, the F-test is somewhat smaller, and some of the coefficients are less significant... coefficients and standard errors vary little across time periods... no individual country has sufficient leverage to drive the global results."
+  },
+  {
+    "row": 88,
+    "title": "UN Peacekeeping and Democratization in Conflict-Affected Countries",
+    "computational_quote": "The reproduction in Stata was seamless... We reproduce the fixed effects estimators using the felm function from the lfe package. Tables 2, 12, 22, 32, 42, and 52 show the results. We obtain the exact same results with regards to coefficients, standard errors, and statistical significance levels as reported in (Blair et al. 2023)",
+    "robustness_quote": "Coefficients became slightly smaller in size, which is to be expected, but kept statistical significance levels throughout all models and tables... All conclusions drawn in the paper were supported after adding year fixed effects... The findings are overall robust... Overall the conclusions in the paper are supported, however... we were able to reproduce coefficients, standard errors, and statistical significance levels (without clustering standard errors) and found overall support for the conclusions drawn by Blair et al. (2023)."
+  },
+  {
+    "row": 94,
+    "title": "Extraction, Assimilation, and Accommodation: The Historical Foundations of Indigenous–State Relations in Latin America",
+    "computational_quote": "We successfully computationally reproduced all the main results (Figures 4 and 5) from the raw data.",
+    "robustness_quote": "We find that the effect of labor conscription on the omnibus measure of accommodation is robust to alternative functional forms, but that the effect on the probability of indigenous movements is not. While the paper reports significant findings at the p = .01 level for the effect on indigenous movements, the significance level drops to p = .05 for the second order polynomial using the CER bandwidth. The results are insignificant using a third order polynomial for both CER and MSE bandwidths."
+  },
+  {
+    "row": 100,
+    "title": "The people think what I think: False consensus and unelected elite misperception of public opinion",
+    "computational_quote": "We note that there were some complications in reproducing tables from the Supplementary Information (SI) appendix. First, we were unable to reproduce SI Tables 2 and 5. Specifically, while the LaTeX is produced when we run the code, it does not compile.",
+    "robustness_quote": "The results of the paper appear robust to different model specifications and reasonably robust to the substitution of their data with alternative data sources. Their replication code successfully reproduces virtually all of the figures and tables from the paper."
+  },
+  {
+    "row": 106,
+    "title": "Policy Deliberation and Voter Persuasion: Experimental Evidence from an Election in the Philippines",
+    "computational_quote": null,
+    "robustness_quote": null
+  },
+  {
+    "row": 112,
+    "title": "Exposure and Preferences: Evidence from Indian Slums",
+    "computational_quote": null,
+    "robustness_quote": null
+  },
+  {
+    "row": 118,
+    "title": "The Relative Efficiency of Skilled Labor across Countries",
+    "computational_quote": "We were successful in replicating the results in the paper using the replication package provided by the author and through the American Economic Association. The only data not provided in the package were those from IPUMS International. After installing grc1leg2 package, we were able to run the replication package to completion with results matching the paper's.",
+    "robustness_quote": "The main estimate of interest, the skill efficiency elasticity, rises slightly from 1.408 in the original paper to 1.431 and 1.423 with the relaxed labor market attachment conditions. While the associated standard error essentially remains the same at 0.40. The estimated elasticities of the components also remain stable. Overall, the main results are robust to the sample restriction based on the labor market attachment."
+  },
+  {
+    "row": 124,
+    "title": "Influence Motives in Social Signaling: Evidence from COVID-19 Vaccinations in Germany",
+    "computational_quote": "All results presented in the paper were computationally reproducible from the raw data (Tables 1, 2, 3 and 4 of the original paper). The point estimates are identical. We did not identify any coding errors.",
+    "robustness_quote": "We subjected the results to several robustness checks, including using a logistic model, limiting the comparison to the informed before and informed after conditions, changing the criteria for recording participants as registered verified and considering alternative banding for participants' trust in vaccines. The results remained robust to all these specifications, with marginal changes in effect size."
+  },
+  {
+    "row": 130,
+    "title": "The Common-Probability Auction Puzzle",
+    "computational_quote": "The code runs beautifully. We ran the Runme.do file in the replication package without issue and compared the figures produced against the figures reported in the paper, and they are well-corroborated. Overall, we want to acknowledge the high quality of the authors' replication package.",
+    "robustness_quote": "We find that the results in the paper are robust to these additional robustness checks. The authors used Stata's default Epanechnikov kernel and a default bandwidth. We used a triangular kernel and bandwidth 0.5 to evaluate if the conclusions are qualitatively different. The analog of the authors' figure 2 is given in Figure 13; the analog of the authors' figure 8 is in Figure 14. Evidently, despite slight quantitative differences, there are no qualitative differences."
+  },
+  {
+    "row": 136,
+    "title": "Religious Festivals and Economic Development: Evidence from the Timing of Mexican Saint Day Festivals",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the original results exactly.",
+    "robustness_quote": "Overall, we find that the negative impact of festival timing on income per capita in Mexican municipalities is robust at a 5% confidence level in 24% of the robustness checks we ran. On average, we find that t/z-scores were 57% of the original study."
+  },
+  {
+    "row": 142,
+    "title": "Market Access and Quality Upgrading: Evidence from Four Field Experiments",
+    "computational_quote": "We successfully reproduce the results presented in the manuscript identifying no significant variation in the reported magnitudes nor statistical significance in either the published manuscript as well as the online appendix for this article.",
+    "robustness_quote": "All three robustness replications found the results of the original manuscript are not sensitive to a variety of potential concerns. In conclusion, Bold et al. (2022b) is a soundly designed and implemented series of RCTs that provide insight into the economic development of smallholder farmers through market access but not through quality upgrading through a robust analysis."
+  },
+  {
+    "row": 148,
+    "title": "How Merchant Towns Shaped Parliaments: From the Norman Conquest of England to the Great Reform Act",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the coefficients from the original result exactly.",
+    "robustness_quote": "Overall, the results are computationally reproducible and the robustness checks we ran were significant at 5% in 74% of the regressions we ran, with an average relative t/z score 73% of the original... Controlling for other aspects of early success, such as early grants for murage and pavage, weakens the results."
+  },
+  {
+    "row": 154,
+    "title": "Convex Supply Curves",
+    "computational_quote": "We first computationally reproduce all the regression tables in BPN using the data and code provided by the authors. We find that we can reproduce all tables exactly.",
+    "robustness_quote": "Overall, we find that the log change in industrial production and the interaction term together are both robust with a sign in the same direction and second-stage p-value below .05 in 29% of the robustness checks we run, with z-values 35% of the original on average across the two coefficients."
+  },
+  {
+    "row": 160,
+    "title": "The Macroeconomics Impact of Europe’s Carbon Taxes",
+    "computational_quote": "We run the Stata routines provided by the authors in their replication package to reproduce the main results of the paper. The replication package is complete – it includes all relevant raw data, routines used to import and clean the data, as well as routines that carry out the empirical analyses presented in the paper and generate the corresponding figures. The qualitative takeaways from these reproductions match those of the paper, but there are quantitative discrepancies.",
+    "robustness_quote": "In general we do not find large issues with the authors' main results from these tests. The only exception is with the addition of emissions to the set of control variables, which appears to show a consistent, negative impact of carbon taxes on GDP when this is accounted for."
+  },
+  {
+    "row": 166,
+    "title": "Yellow Vests, Pessimistic Beliefs, and Carbon Tax Aversion",
+    "computational_quote": "Column 1 of Table 2 is our attempt to exactly replicate (using our own code) the main result in Column 1 of Table 4 of Douenne and Fabre (2022). Like Douenne and Fabre (2022), we restrict the sample to observations within 50e of γ̂ = 0, use the provided sample weights, include the set of covariates as described in the paper, and use Γ̂ (simule gagnant in the code) as the treatment variable. We find that the magnitude of our estimated coefficient closely aligns with the results obtained by Douenne and Fabre (2022).",
+    "robustness_quote": "In summary, the heterogeneity results in Table 4 of Douenne and Fabre (2022) may be biased due to model misspecification. When we correct for this bias, we find that the feedback treatment is even more persuasive among households who already accept the reform, but we cannot reject that it has no differential effect on households that show opposition to the reform by supporting the Yellow Vests. These results support the general conclusion of Douenne and Fabre (2022) that the effect of this feedback depends on the respondent's attitudes toward the reform, but we show the primary driver is acceptance of the reform and not the respondent's support for the Yellow Vests movement."
+  },
+  {
+    "row": 172,
+    "title": "Multinationals’ Sales and Profit Shifting in Tax Havens",
+    "computational_quote": null,
+    "robustness_quote": "We recognize that the results remain consistent even when considering different interpretations of the haven concept and a smaller sample of observations."
+  },
+  {
+    "row": 178,
+    "title": "Checking and Sharing Alt-Facts",
+    "computational_quote": "First, we can note that in both Table 1 and Table 2, there are no differences between the \"In AEJ,\" and the O replication variant; the results HZG reported reproduce exactly.",
+    "robustness_quote": "Overall, having considered the replication process and results, we conclude that this replication exercise supports the main conclusions of the original paper."
+  },
+  {
+    "row": 184,
+    "title": "Informed Enforcement: Lessons from Pollution Monitoring in China",
+    "computational_quote": "We successfully reproduced AD's main results (Panel A, Table 1) using their codes however we noted very small discrepancies between the sample size that is reported and the sample size used to generate the estimates.",
+    "robustness_quote": "We find that the main result on all enforcement is robust to all robustness checks: (1) randomization inference (2) alternative fixed effects and (3) multiple hypothesis testing."
+  },
+  {
+    "row": 190,
+    "title": "Can Information Reduce Ethnic Discrimination? Evidence from Airbnb",
+    "computational_quote": "We can reproduce the main findings in R except for a few marginal discrepancies at the second or third decimal place.",
+    "robustness_quote": "Once the restrictions on the sample are not imposed and the same sample is used as in the main analysis, the robustness analysis provides a more complex picture and warrants more discussion. Specifically, the robustness analysis in the original article presents statistically significant findings that can be interpreted in favor of robustness, but some of these results turn non-significant when the restrictions are not imposed."
+  }
+]

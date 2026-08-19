@@ -1,0 +1,188 @@
+[
+  {
+    "row": 6,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effects remain significant and directionally consistent across compliance definitions and both countries."
+  },
+  {
+    "row": 12,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors state results do not suggest robust support for effect on any of four primary outcomes."
+  },
+  {
+    "row": 18,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Main effect significant in only three of five regressions; interaction effect significant in just two."
+  },
+  {
+    "row": 24,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors state the original conclusion does not appear to be a robust result."
+  },
+  {
+    "row": 30,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors state main results were both reproducible and robust; sensitivity concerned a separate publication-bias analysis."
+  },
+  {
+    "row": 36,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Unable to obtain reasonable demand-function estimates; a key coefficient not statistically significant, no robust verdict given."
+  },
+  {
+    "row": 42,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Variable cleaning significantly changes effect sizes and significance of many results; effects generally smaller than original."
+  },
+  {
+    "row": 48,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results were consistent across all robustness tests, no failures noted."
+  },
+  {
+    "row": 54,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Electoral integrity effect disappears (becomes non-significant) when restricting to electoral authoritarian regimes."
+  },
+  {
+    "row": 60,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors conclude findings appear robust across reproducibility, reconstruction, multiverse and alternative-dataset checks."
+  },
+  {
+    "row": 66,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative definition of key variable makes the main effect no longer statistically significant."
+  },
+  {
+    "row": 72,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Results stay the same after re-coding the income threshold variable; no failure reported."
+  },
+  {
+    "row": 78,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Without the OECD dummy, none of the risk-taking coefficients are significant even at 10%."
+  },
+  {
+    "row": 84,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Results only \"broadly consistent\" with nuances; conclusion about Republican-women effect changes across the extended period."
+  },
+  {
+    "row": 90,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "The main result disappears under multiple alternative adjustments (excluding covariates, correcting errors, clustering)."
+  },
+  {
+    "row": 96,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Hedged \"broadly speaking\" robust verdict, with significance in Mexico subsample sensitive to sample truncation."
+  },
+  {
+    "row": 102,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors state main findings are robust to multiple alternative specifications, some even stronger than original."
+  },
+  {
+    "row": 108,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Authors state results appear rather robust to tests against identifying-assumption violations; no failure described."
+  },
+  {
+    "row": 114,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Omitting controls removes significance of interaction effect; one model version loses significance for network ties."
+  },
+  {
+    "row": 120,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Main finding driven only by Eastern counties; results insignificant in all five specifications for Western counties."
+  },
+  {
+    "row": 126,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Multiple sensitivity analyses (model choice, clustering, trimming) produce consistent results not challenging main conclusions."
+  },
+  {
+    "row": 132,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effect robust at 5% level in only 33% of robustness checks; t/z-scores 28% of original."
+  },
+  {
+    "row": 138,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effect on individual test scores not robust to excluding baseline scores; estimates lose significance and shrink."
+  },
+  {
+    "row": 144,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Only 42% of checks robust; authors explicitly conclude results are not particularly robust."
+  },
+  {
+    "row": 150,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Authors state replication confirms robustness, unaffected by clustering variations or omitted observations."
+  },
+  {
+    "row": 156,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effect robust at 5% significance in only 50% of the 12 regressions run."
+  },
+  {
+    "row": 162,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 168,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "For five of six outcomes coefficients keep changing after 1963, inconsistent with a genuine treatment effect."
+  },
+  {
+    "row": 174,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "No significant changes after seeding; reproduction validates findings, demonstrating robustness across analyses."
+  },
+  {
+    "row": 180,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative specification (distances/geography controls without crop suitability) yields estimates not statistically different from zero for 1790 data."
+  },
+  {
+    "row": 186,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Correcting measurement error and excluding outliers makes the main estimate near zero and non-significant; authors call it spurious."
+  }
+]

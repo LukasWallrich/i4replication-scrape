@@ -1,0 +1,194 @@
+[
+  {
+    "row": 2,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote is null"
+  },
+  {
+    "row": 8,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "kurtosis estimates decrease noticeably across categories, described as important, no robust verdict given"
+  },
+  {
+    "row": 14,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state they consider the original results robust across multiple specification changes"
+  },
+  {
+    "row": 20,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "omitting winsorizing altered interpretations; alternative index led to insignificant results"
+  },
+  {
+    "row": 26,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "experiment 3 finding hedged; effect only emerges under full sample, unclear whether original effect holds"
+  },
+  {
+    "row": 32,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state independent synthesis is a successful robustness replication of original findings"
+  },
+  {
+    "row": 38,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results consistent across changed death-year inclusion, start year, and corpora, no failures reported"
+  },
+  {
+    "row": 44,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "interaction estimate becomes insignificant across sub-periods and effect vanishes for partly-unfree countries"
+  },
+  {
+    "row": 50,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "coefficients only 'largely unchanged' under imputation, a hedge conceding some change"
+  },
+  {
+    "row": 56,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "main findings no longer statistically significant when survey weights are dropped"
+  },
+  {
+    "row": 62,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "significance level unchanged and key conclusions unchanged across sample and unit extensions, despite lower magnitude"
+  },
+  {
+    "row": 68,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state results are robust to specification changes and all results hold qualitatively"
+  },
+  {
+    "row": 74,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote is null"
+  },
+  {
+    "row": 80,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "hedged 'reasonably robust' for one indicator, other uncertainty indicators show different behavior"
+  },
+  {
+    "row": 86,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "significance of results stated to remain stable under alternative specifications"
+  },
+  {
+    "row": 92,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results are no longer statistically significant with the updated method"
+  },
+  {
+    "row": 98,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "leave-one-out check shows effect driven by specific subgroups, positive sign not shared by all parties"
+  },
+  {
+    "row": 104,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "region dummies render effect insignificant and corrected sample no longer supports original finding"
+  },
+  {
+    "row": 110,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "coefficients switch sign, one significant negative, under alternative threat-period definitions"
+  },
+  {
+    "row": 116,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "key results only 'generally largely unchanged' across checks, a hedged claim"
+  },
+  {
+    "row": 122,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "treatment estimates robust across coherency criteria; no specification changes the ranking"
+  },
+  {
+    "row": 128,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "main results robust to rainfall period and exclusions, but mechanism results sensitive to clientelism definition"
+  },
+  {
+    "row": 134,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "none of the three results statistically significant under multi-way clustering"
+  },
+  {
+    "row": 140,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "GDP impact finding explicitly described as markedly less robust than other results"
+  },
+  {
+    "row": 146,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "result not always robust to control changes; only 3 of 21 checks significant at .05"
+  },
+  {
+    "row": 152,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "positive impact robust in only 70%/60% (or 84%/77%) of checks, below full share, no overall verdict"
+  },
+  {
+    "row": 158,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "evidence substantially weaker, several specifications produce non-significant treatment coefficient"
+  },
+  {
+    "row": 164,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "findings robust for stock-market measure but robustness does not extend to preferred credit-to-GDP measure"
+  },
+  {
+    "row": 170,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state main conclusions hold overall through the robustness exercises"
+  },
+  {
+    "row": 176,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "main results robust to tests, but no significant effect found once sample extended to 2019"
+  },
+  {
+    "row": 182,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results robust to specification and standard-error checks; author concludes main claims all justified"
+  },
+  {
+    "row": 188,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote is null"
+  }
+]

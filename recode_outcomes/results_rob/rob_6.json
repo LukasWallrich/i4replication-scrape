@@ -1,0 +1,194 @@
+[
+  {
+    "row": 160,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "adding emissions as control shows consistent negative GDP effect, an exception to no-issues claim"
+  },
+  {
+    "row": 161,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "crucial GZ spread decrease disappears at longer horizon"
+  },
+  {
+    "row": 162,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote empty; prior labels also say not checked"
+  },
+  {
+    "row": 163,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "changing initial year leaves decomposition conclusions unchanged in all exercises"
+  },
+  {
+    "row": 164,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "robustness does not extend to preferred credit-to-GDP measure"
+  },
+  {
+    "row": 165,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results robust to extended data and different sampler, no failures noted"
+  },
+  {
+    "row": 166,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "heterogeneity results biased by misspecification; correction changes which group drives the effect"
+  },
+  {
+    "row": 167,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state additional robustness analyses further strengthen and support conclusions"
+  },
+  {
+    "row": 168,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "coefficients keep changing after vaccine introduction, inconsistent with claimed treatment effect"
+  },
+  {
+    "row": 169,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "main result holds but results for other outcomes are conceded to be less robust"
+  },
+  {
+    "row": 170,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state main conclusions hold overall through the exercises"
+  },
+  {
+    "row": 171,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote empty; prior labels also say not checked"
+  },
+  {
+    "row": 172,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results remain consistent under different haven interpretations and smaller sample"
+  },
+  {
+    "row": 173,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results robust to clustered SEs, omitting precipitation, and omitting weights"
+  },
+  {
+    "row": 174,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "no significant changes after seeding; report states robustness with only minor discrepancies"
+  },
+  {
+    "row": 175,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "estimates comparable in magnitude and direction, SEs within close range, no failures noted"
+  },
+  {
+    "row": 176,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "headline robust claim undercut by no significant effect once sample extended to 2019"
+  },
+  {
+    "row": 177,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "state-year trends cut effect magnitude and significance by over half"
+  },
+  {
+    "row": 178,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state replication exercise supports the main conclusions"
+  },
+  {
+    "row": 179,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote empty; prior label is minor challenges"
+  },
+  {
+    "row": 180,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "controlling for distances and geography yields coefficients not statistically different from zero"
+  },
+  {
+    "row": 181,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote empty; prior labels also say not checked"
+  },
+  {
+    "row": 182,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "robust to specification and SE checks; the one differing case shows a larger, not weaker, effect"
+  },
+  {
+    "row": 183,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "mental health estimates are more sensitive than the robust mobility outcomes"
+  },
+  {
+    "row": 184,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state main result is robust to all robustness checks performed"
+  },
+  {
+    "row": 185,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results sign-flip at ten-month endline under consistent reverse-coding"
+  },
+  {
+    "row": 186,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "correcting for outliers and measurement error makes the effect near zero and insignificant"
+  },
+  {
+    "row": 187,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "expanding data leads to same conclusions with negligible variation in estimates"
+  },
+  {
+    "row": 188,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "quote empty; prior labels also say not checked"
+  },
+  {
+    "row": 189,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "no-discrimination result is driven by a subset of loans, suggesting the main result is not general"
+  },
+  {
+    "row": 190,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "some significant findings turn non-significant once sample restrictions are removed"
+  },
+  {
+    "row": 191,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "both original authors and replicators explicitly state findings are robust and reliable"
+  }
+]

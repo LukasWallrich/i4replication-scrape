@@ -1,0 +1,194 @@
+[
+  {
+    "row": 1,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "alternative software/aggregation finds no impact on sign, magnitude, significance"
+  },
+  {
+    "row": 2,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote null; prior label is not checked, no robustness evidence given"
+  },
+  {
+    "row": 3,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "no qualitative differences found; core results unchanged and stated robust"
+  },
+  {
+    "row": 4,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "alternative definitions give only 'very similar' results, not identical or explicitly robust"
+  },
+  {
+    "row": 5,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "quote null; prior label is not checked, no robustness evidence given"
+  },
+  {
+    "row": 6,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "effects remain significant and directionally consistent across compliance definitions"
+  },
+  {
+    "row": 7,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state all results hold; estimates fluctuate only 5% with added controls"
+  },
+  {
+    "row": 8,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "kurtosis decreases up to 28.57%, described as noticeable and important change"
+  },
+  {
+    "row": 9,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "IV coefficient on Black migration loses significance under robust standard errors"
+  },
+  {
+    "row": 10,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "estimate becomes statistically insignificant when retailer fixed-effect is dropped"
+  },
+  {
+    "row": 11,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results disappear once certain counties excluded; fail to find effect in data subset"
+  },
+  {
+    "row": 12,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "no robust support for effect on any primary outcome; effect sizes inflated"
+  },
+  {
+    "row": 13,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "moderating effect estimates shrink by at least 99.8%, no longer significant"
+  },
+  {
+    "row": 14,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results robust across party subsets, control exclusions; authors call results robust"
+  },
+  {
+    "row": 15,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state original results are robust and key estimates remain significant"
+  },
+  {
+    "row": 16,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "minor deviations only, no change to significance or direction; authors state robust"
+  },
+  {
+    "row": 17,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "quote describes consistent trends between original and replicated results, no failure noted"
+  },
+  {
+    "row": 18,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "VSI effect significant in only three of five regressions, interaction effect partly null"
+  },
+  {
+    "row": 19,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "holds in most but not all specifications; outlier exclusion makes effect insignificant"
+  },
+  {
+    "row": 20,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "robustness only partially supported; alternative index gave statistically insignificant results"
+  },
+  {
+    "row": 21,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "authors state work corroborates analysis and supports the main causal claim"
+  },
+  {
+    "row": 22,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results robust to control combinations, ordered logit, and partisan group definitions"
+  },
+  {
+    "row": 23,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "replication supports main hypothesis; blind and unblind reproductions gave same conclusions"
+  },
+  {
+    "row": 24,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state conclusion does not appear robust; half of estimations reverse direction"
+  },
+  {
+    "row": 25,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results 'generally robust, but there were exceptions'; one model yielded different results"
+  },
+  {
+    "row": 26,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "full sample produces unexpected significant effect, unclear if larger sample changes finding"
+  },
+  {
+    "row": 27,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "publication bias correction made three of eight meta-analyses fail to replicate"
+  },
+  {
+    "row": 28,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "authors state main results robust; adjusted estimates still align with original's own conclusions"
+  },
+  {
+    "row": 29,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "robustness check found no incremental benefit, strengthening original interpretation, no failure"
+  },
+  {
+    "row": 30,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "authors state main results robust; adjusted estimates still align with original's own conclusions"
+  },
+  {
+    "row": 31,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "low",
+    "robustness_reason": "minor discrepancies in data reporting described as not affecting overall findings"
+  },
+  {
+    "row": 32,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "tests verified and successfully corroborated results; called a successful robustness replication"
+  }
+]

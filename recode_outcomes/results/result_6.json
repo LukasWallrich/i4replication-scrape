@@ -1,0 +1,290 @@
+[
+  {
+    "row": 160,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "qualitative takeaways match but report states quantitative discrepancies",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "no large issues except one control-variable exception noted"
+  },
+  {
+    "row": 161,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "replicated figures but no claim results were identical",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "key GZ spread decrease disappears at longer horizon"
+  },
+  {
+    "row": 162,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "trivial differences from stochastic draws, e.g. IRF peak timing differs",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "no robustness quote provided"
+  },
+  {
+    "row": 163,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "output identical to original in rewritten code",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "conclusions unchanged across alternative start years"
+  },
+  {
+    "row": 164,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "figures reproduced but no explicit claim of identical match",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "robustness does not extend to preferred credit-to-GDP measure"
+  },
+  {
+    "row": 165,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "reproduced results but report notes caveats to the reproduction",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "robust to extending data past pandemic and to different sampler"
+  },
+  {
+    "row": 166,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "coefficient only 'closely aligns', not claimed identical",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "original heterogeneity result revised: driver is acceptance, not Yellow Vests support"
+  },
+  {
+    "row": 167,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "results successfully reproduced with different software, no deviation noted",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "additional robustness analyses strengthen conclusions"
+  },
+  {
+    "row": 168,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "poverty and hours-worked effects flip sign versus original",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "coefficients trend inconsistently with a vaccine treatment effect"
+  },
+  {
+    "row": 169,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "three code typos and missing datasets needed fixing before reproduction",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "main employment result holds throughout despite other outcomes less robust"
+  },
+  {
+    "row": 170,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quote states study is computationally reproducible across Stata versions",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "main conclusions hold across exercises"
+  },
+  {
+    "row": 171,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "results reproducible without any issues arising",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "no robustness quote; prior labels say not checked"
+  },
+  {
+    "row": 172,
+    "outcome_computational": "not checked",
+    "computational_confidence": "low",
+    "computational_reason": "no quote; prior label indicates not checked",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "results consistent under different haven definitions and smaller sample"
+  },
+  {
+    "row": 173,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "coding error found (leap-year handling), a concrete deviation",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "robust to spec changes, clustering, and omitting variables"
+  },
+  {
+    "row": 174,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all main results computationally reproduced from raw data",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "no significant changes across analyses, only minor discrepancies"
+  },
+  {
+    "row": 175,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "code delivers reported point estimates after minor directory fix",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "estimates comparable in magnitude/direction with SEs in close range"
+  },
+  {
+    "row": 176,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quickly reproduced results across machines, no coding errors found",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "no significant effect on macroprudential variable once sample extended to 2019"
+  },
+  {
+    "row": 177,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Conley standard errors close but not identical to original",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "state-year trends reduce effect magnitude and significance by over half"
+  },
+  {
+    "row": 178,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "results reproduce exactly with no differences",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "replication supports the main conclusions"
+  },
+  {
+    "row": 179,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "magnitudes and directions differ by small amounts in some cases",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "no robustness quote; prior label indicates minor challenges"
+  },
+  {
+    "row": 180,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "fully reproduced with only a few minor exceptions noted",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "controlling for distances/geography yields estimates not significantly different from zero"
+  },
+  {
+    "row": 181,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "code executes without errors in Stata and R, reproducing main findings",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "no robustness quote; prior label indicates not checked"
+  },
+  {
+    "row": 182,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "all results reproduced with no problem noted",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "robust to specification and SE checks, one exception with larger effect noted"
+  },
+  {
+    "row": 183,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "main tables successfully reproduced, no deviation mentioned",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "mental health estimates, the paper's focus, appear more sensitive"
+  },
+  {
+    "row": 184,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "small discrepancies in sample size reported vs used to generate estimates",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "main result robust to randomization inference, alt FEs, multiple testing"
+  },
+  {
+    "row": 185,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "reverse-scoring code missing at ten-month endline, a coding error allowing comparison once identified",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "consistent reverse-coding causes results to sign-flip at ten-month endline"
+  },
+  {
+    "row": 186,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "baseline estimate reproduced, no deviation mentioned",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "excluding outliers and correcting measurement error yields near-zero, insignificant effect"
+  },
+  {
+    "row": 187,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "estimates, SEs, means, and observation counts match those reported",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "expanded sample yields same conclusions with negligible variation"
+  },
+  {
+    "row": 188,
+    "outcome_computational": "not checked",
+    "computational_confidence": "low",
+    "computational_reason": "no quote; prior labels indicate not checked",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "low",
+    "robustness_reason": "no quote; prior labels indicate not checked"
+  },
+  {
+    "row": 189,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all main results successfully reproduced",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "null discrimination result masks offsetting subgroup patterns by decline status"
+  },
+  {
+    "row": 190,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "marginal discrepancies at second/third decimal, not described as rounding",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "some significant findings turn non-significant without sample restrictions"
+  },
+  {
+    "row": 191,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "authors succeeded in replicating all results, no coding errors",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "estimates robust and unaffected by alternative specifications"
+  }
+]

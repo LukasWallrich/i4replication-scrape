@@ -1,0 +1,194 @@
+[
+  {
+    "row": 2,
+    "title": "Liquidity Constraints in the U.S. Housing Market",
+    "computational_quote": "Successful computational reproducibility.",
+    "robustness_quote": null
+  },
+  {
+    "row": 8,
+    "title": "The Macroeconomics of Sticky Prices with Generalized Hazard Functions",
+    "computational_quote": "In general, we were able to reproduce Alvarez et al.'s major empirical results, except with minor discrepancies in the statistics involving simulations. Table 1 reports our reproduced summary statistics and main empirical estimates, corresponding to Table 1 in Alvarez et al. (2022). Our program reproduced the exact results as Alvarez et al.'s except the bootstrapped standard errors for the kurtosis for pooled observations and the kurtosis with unobserved heterogeneity, shown in parentheses in column 6 and 7, respectively.",
+    "robustness_quote": "Focusing on the (preferred) kurtosis with unobserved heterogeneity, the extent of the decrease varies across categories. On the lower end, it decreased by 5.89% (from 1.7 to 1.6) in categories 111 and 122. On the upper end, the kurtosis decreased by 28.57% (from 2.1 to 1.5) in category 1212. These changes are noticeable and important as they directly translate into smaller CIR in an 1-to-1 scale."
+  },
+  {
+    "row": 14,
+    "title": "Brahmin Left versus Merchant Right",
+    "computational_quote": "With the exception of a very minor issue in the codes, we are able to run the full replication package provided by the authors, and we find the GMP results to be fully reproducible.",
+    "robustness_quote": "the main results are robust to only including the \"core\" left- and right-wing parties. Similar patterns are found when analyzing top 20% versus bottom 80%... which suggests that the main results are robust to this replication... A similar pattern is observed for all the models, implying that the primary results are robust to the exclusion of any individual control... Overall, however, the results are very similar and we consider the original results to be robust to this specification."
+  },
+  {
+    "row": 20,
+    "title": "Reducing political polarization in the United States with a mobile chat platform",
+    "computational_quote": "The provided R syntax ran smoothly without errors, and all scripts appeared to be correct. We found only one inconvenience: the package ivpack (Jiang & Small, 2015) was removed from the CRAN repository at the time of our re-analysis. However, the formerly available version 1.2 could be obtained from the archive, which ran correctly. In terms of statistical and practical significance, the results of both datasets showed sufficient computational reproducibility, as the interpretation of all main findings remained the same.",
+    "robustness_quote": "While the data and corresponding R syntax were reproducible, robustness was only partially supported as modifications, such as omitting winsorizing, significantly altered result interpretations. Additionally, the statistical assumptions for the final index score creation were not met, and re-analysis using an alternative index led to statistically insignificant results. Bayesian estimation indicated that only two results were more likely than the null hypothesis according to Bayes factors."
+  },
+  {
+    "row": 26,
+    "title": "Bayesianism and wishful thinking are compatible",
+    "computational_quote": "We successfully reproduced the main results of the experiment from the raw data using the analysis code provided... However, for experiment 2, the provided analysis code was incomplete and did not match the reported coefficients in the article... For Experiment 4, data and code were not available on OSF... We tried, but ultimately did not reproduce the results of experiment 5.",
+    "robustness_quote": "For experiment 1 and 2 all tests remained significant and in the direction of the results reported in the manuscript... For experiment 3, again, all main hypothesis tests of interest remain significant and in the direction of the results reported in the manuscript (see Table 3c). However, there are some notes to this... When including the full sample of respondents, free choice had a significant effect on wishful belief updating (p = 0.027)... It is thus unclear, if with a larger sample size, the authors would have found an effect of free choice."
+  },
+  {
+    "row": 32,
+    "title": "A systematic review of psychosocial functioning changes after gender-affirming hormone therapy among transgender people",
+    "computational_quote": "We ultimately included 25 papers from our replication search, of which 19 were papers included in the original paper by Doyle and colleagues and 6 were papers we included but the original review had not. Based on our preregistered criteria, we report an unsuccessful computational replication of the search strategy.",
+    "robustness_quote": "Tests (2-4) verified and successfully corroborated the results reported by Doyle and colleagues... Overall, we consider our independent synthesis to be a successful robustness replication of Doyle et al.'s findings."
+  },
+  {
+    "row": 38,
+    "title": "The Mainstreaming of Marx: Measuring the Effect of the Russian Revolution on Karl Marx’s Influence",
+    "computational_quote": "Using the replication materials shared by Magness and Makovi (2023), we successfully reproduced all findings in the published article. We did not find any coding mistakes and the instructions for the reproduction were fairly clear.",
+    "robustness_quote": "Figure 1 and Table 1 present results. Overall, the figure shows that, if anything, results are slightly larger when we include the year of death in the analysis as the counterfactual has fewer citations... Figure 2 shows that changing the starting year leads to the same results as in the original 1878-1932 sample period... Figure 3 also shows that changing the corpora has little effects on the main estimates."
+  },
+  {
+    "row": 44,
+    "title": "How Much Should We Trust the Dictator’s GDP Growth Estimates?",
+    "computational_quote": "We were able to successfully replicate all the tables and figures using the original replication package. We encountered no coding errors while replicating the baseline results.",
+    "robustness_quote": "the main findings appear to be largely driven by data from the last seven years in the studied period... the point estimate for the interaction terms becomes statistically insignificant in all other sub-periods. Therefore, as mentioned above, these findings suggest that the main results seem to be largely driven by data from some specific years, especially the last four ones... when utilizing a more varied dataset for the autocracy measurement, the effect vanished for countries that are partially unfree."
+  },
+  {
+    "row": 50,
+    "title": "The Effects of Racial Diversity in Citizen Decision-Making Bodies",
+    "computational_quote": "We are pleased to see that the exact replication of our results was successful and that the results remain consistent when different seeds are used in the analyses involving randomization inference.",
+    "robustness_quote": "First, when the other demographic variables are imputed (rather than listwise deleting those with missing responses, as we did originally), the coefficients on the variables of substantive interest remain largely unchanged."
+  },
+  {
+    "row": 56,
+    "title": "Does Public Opinion Affect the Preferences of Foreign Policy Leaders? Experimental Evidence from the UK Parliament",
+    "computational_quote": "Overall, we found this paper to be fully computationally reproducible. We have exactly reproduced all numerical results reported in Chu & Recchia's Online Appendix Tables 1 & 2.",
+    "robustness_quote": "the replication analysis without using the survey weights demonstrated that the main findings were no longer statistically significant. Also, the series of robustness checks on sub-samples of the data did not alter the main findings of the original study when weights were used. When weights were not used in the sub-sample models, we did not obtain statistically significant results."
+  },
+  {
+    "row": 62,
+    "title": "Why Don’t Firms Hire Young Workers During Recessions?",
+    "computational_quote": "We replicate the original results very closely. Our estimated coefficients for the main regressions have the same sign and magnitude (Table 1, 2, and B.2). We also find very similar results for the other tables under scrutiny despite minor differences that can be reasonably attributed to our alternative dataset construction procedure.",
+    "robustness_quote": "In addition, the key results hold in our robustness analysis. Extending the sample to 1994-2019 or using MSAs instead of states leaves the significance level of coefficients for the key Tables 1 and 2 unchanged. However, the magnitude of the experience difference is lower. In our extensions, workers with less than ten years of experience face an additional 0.2 percentage-point decline in their hiring rates for each percentage-point increase in local (state or MSA) unemployment (versus 0.3 p.p. in the baseline analysis). The key conclusions of the original study are unchanged."
+  },
+  {
+    "row": 68,
+    "title": "Teaching Norms: Direct Evidence of Parental Transmission",
+    "computational_quote": "We are generally capable of replicating the results of the authors when we use the vector of control variables used by the authors and do not include a missing imputation. However, we prefer the pre-specified vector of control variables and impute a few missing values in the control variables. This is why all our estimates are a bit different than the ones by the authors. Most importantly, our small changes to the regression do not change the interpretation, the rough effect size, or the significance level in any meaningful way.",
+    "robustness_quote": "All the results of the authors are robust to our changes in the model specification. Furthermore, we test the robustness of the results by including the following additional categorical variables to the pre-specified model: day time, if there were witnesses present, day fixed effects and the poverty rate in the district of the school as categorical variables. All results hold qualitatively for this change in model specification."
+  },
+  {
+    "row": 74,
+    "title": "Run-off Elections in the Laboratory",
+    "computational_quote": "We could successfully replicate all Tables and Figures in the main text. Furthermore, we have found no coding error in the Stata code provided.",
+    "robustness_quote": null
+  },
+  {
+    "row": 80,
+    "title": "Market-based monetary policy uncertainty",
+    "computational_quote": "However, already with Matlab R2022a it proved impossible to reproduce Figure 3, Table 4, and figures and tables of the appendices C-D due to errors that could not be easily corrected.",
+    "robustness_quote": "the estimated FOMC uncertainty cycle, the most interesting result of the paper, was reasonably robust to changes in the sample and to the exclusion of outliers. However, the other uncertainty indicators that we have considered, the Economic Policy Uncertainty Index or the Monetary Policy Uncertainty Index, both based on scrapping relevant keywords from the leading newspapers, exhibit different behavior around the FOMC meetings with a temporary increase of uncertainty and without any apparent cycle lasting longer than a few days."
+  },
+  {
+    "row": 86,
+    "title": "Corrupted By Algorithms? How AI-generated And Human-written Advice Shape (Dis)Honesty",
+    "computational_quote": "Using their data and code provided in their replication package, we successfully reproduce all five main findings from their analysis with identical point estimates and standard errors.",
+    "robustness_quote": "Additional robustness checks show that the significance of the results remains stable under alternative specifications and methodological choices."
+  },
+  {
+    "row": 92,
+    "title": "Flight to Safety: COVID-Induced Changes in the Intensity of Status Quo Preference and Voting Behavior",
+    "computational_quote": "We re-run the code for all tests in this paper, successfully reproducing its results in a preliminary replication.",
+    "robustness_quote": "Using the updated method, we find that though the effect of Covid continues to have a negative effect, the results are no longer statistically significant."
+  },
+  {
+    "row": 98,
+    "title": "Can’t We All Just Get Along? How Women MPs Can Ameliorate Affective Polarization in Western Publics",
+    "computational_quote": "We are pleased that our initial results replicate well. We appreciate your robust approach to testing the stability of our findings using a country and year 'leave-one-out' cross-validation strategy. We also thank you for catching the coding error which dropped a handful of cases from the original analysis; we are glad that the results remain substantively the same when this error is corrected.",
+    "robustness_quote": "We also are interested in the results from the extension you undertook, finding that our results are primarily driven by left-wing parties' supporters, in particular parties from the green, radical left and social Democratic parties. On the other hand, the point estimates are positive for all parties excepting the conservative and radical right parties, which can be expected to have the most conservative views on gender roles."
+  },
+  {
+    "row": 104,
+    "title": "Public Infrastructure and Economic Development: Evidence from Postal Systems",
+    "computational_quote": "Despite this, thanks to the well-documented reproduction package, we successfully replicate RGMC's main results from Tables 1-3.",
+    "robustness_quote": "Our results demonstrate that the inclusion of dummy variables for World Bank regions, as proposed by Kelly (2020), renders the LTCC effects statistically insignificant and reduces the effect size. Furthermore, we correct a discrepancy between paper and code in the sample for a robustness check in the LTUS analysis. When using the correct sample for the robustness check, it does no longer support the original finding. While these robustness checks reveal some sensitivity of the results, it is important to emphasize that the overall conclusion of the paper remains intact."
+  },
+  {
+    "row": 110,
+    "title": "How the Party Commands the Gun: The Foreign-Domestic Threat Dilemma in China",
+    "computational_quote": "We find no coding errors and all the main findings are successfully reproduced. We then extend the replication effort to the Stata environment. We first export the main databases (\"bio\" and \"panel year\") from R to Stata. Mattingly (2024) employs the R command \"lm\" for his Table 1, while we implement Stata's \"regress\" command. Similarly, for Tables 2 and 3, Mattingly (2024) uses the \"plm\" command, and we draw on Stata's \"reghdfe\" package. The pure replication generates fully consistent results in terms of coefficients",
+    "robustness_quote": "results differ substantially in sign, magnitude, and statistical precision once we employ alternative, data-driven approaches to defining periods of domestic threat. In columns (2), (3), and (4) of Table 1, domestic threat periods are defined as years marked by government crises, demonstrations, or riots. We observe a switch in sign from positive to negative coefficients of -0.132, -0.080, -0.001, respectively. Noticeably, the coefficient in column (3) is statistically significant at the 5% level (p = 0.022)."
+  },
+  {
+    "row": 116,
+    "title": "Wage Cyclicality and Labor Market Sorting",
+    "computational_quote": "We also successfully reproduced all the main tables and figures in Figueiredo (2022) using their codes together with data from the NLSY79 and O*NET. We detected no coding errors in their replication materials.",
+    "robustness_quote": "Figueiredo (2022) examines wage cyclicality across the skill mismatch distribution finding large differences. Some key results include finding that wages are acyclical in good matches but procyclical in poor matches. Using the public replication material provided by the authors, we were able to exactly duplicate the results of the study. Further, across many robustness checks, such as adding or subtracting variables in the regressions or using different standard errors left or analyzing different time periods of the data, all the key results generally are largely unchanged."
+  },
+  {
+    "row": 122,
+    "title": "Measuring the Welfare Effects of Shame and Pride",
+    "computational_quote": "While reproducing the paper's results, I found two errors in the original code. The first error was in the coding of the order dummies that are included in regressions reported in Table 5 of the paper... The second coding error that I found concerns the results presented in Table 6 of the original paper... The code that calculated the unitless curvature measure, −R00 /R0 (āpop ) × SD, contained a small mistake.",
+    "robustness_quote": "Overall, the treatment coefficient estimates are robust the different coherency criteria and the inclusion of the order and demographic variables. None of the considered specifications would change the ranking of the public recognition coefficient between the three experimental samples."
+  },
+  {
+    "row": 128,
+    "title": "Vulnerability and Clientelism",
+    "computational_quote": "The first step in our replication involved reviewing all codes and data in the replication package. There were no major coding errors identified and the paper is reproducible.",
+    "robustness_quote": "the results in the original paper are robust to variations in the rainfall period used as a baseline to assess changes in household vulnerability, and to exclusions that eliminate individuals in the sample who may have been substituted with others at different survey points. However, some of the original results that explain the underlying mechanisms are sensitive to how \"clientelist relationships\" are defined."
+  },
+  {
+    "row": 134,
+    "title": "Self-Enforcing Trade Agreements: Evidence from Time-Varying Trade Policy",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the coefficients from the original result exactly.",
+    "robustness_quote": "In the multi-way clustered case, none of the three results are statistically significant at conventional thresholds."
+  },
+  {
+    "row": 140,
+    "title": "Partisanship and Fiscal Policy in Economic Unions: Evidence from US States",
+    "computational_quote": "We first completed computational reproduction for all the regression tables in this paper, and, using the author-provided data and code, were able to reproduce the coefficients from the original result exactly.",
+    "robustness_quote": "Overall, the finding that the marginal propensity to spend IG transfers is different for Republican states appears to be robust. Particularly, the result that when IG transfers from the federal government decrease, states with Republican governors tend to cut their spending by more is very robust. When IG transfers increase, the lower MPS elasticity for Republican states is also mostly robust, with a few small caveats. On the other hand, the finding that states led by Republican governors experienced a differential impact on GDP is markedly less robust."
+  },
+  {
+    "row": 146,
+    "title": "Interaction, Stereotypes, and Performance: Evidence from South Africa",
+    "computational_quote": "First, while we were able to reproduce all the regression coefficients in the tables exactly, we uncovered a crucial typo (we confirmed with the authors that this was a typesetting error) in a footnote which would imply that the roommate selection was far from random – a crucial element of the paper's identification strategy.",
+    "robustness_quote": "We find that the first result, that white students randomly assigned to live with students of a different race had higher scores on the race IAT – was not always robust to alterations in control variables. We ran 21 robustness checks, and while all had a coefficient in the same direction, only three of the checks had p-values below .05."
+  },
+  {
+    "row": 152,
+    "title": "Discretionary Tax Changes and the Macroeconomy: New Narrative Evidence from the United Kingdom",
+    "computational_quote": "We first computationally reproduce all impulse response figures and regression results in Cloyne (2013) using the data and code provided by the authors on the AER website. We are able to perfectly replicate his results, though when reporting p-values have some trouble initially finding exactly those reported in the text as they are not included in the replication package.",
+    "robustness_quote": "Overall, we find that the positive impact of a percentage reduction in tax rates is robust at the 95% confidence level in 70% of the 30 robustness checks we ran for peak effect, and 60% for impact effect. These rise to 84% and 77% respectively when using 90% confidence intervals, and in these cases, most of the remaining rejections come from specifications with limited lag structures that likely fail to account for the appropriate lag structure in the exogenous shock series."
+  },
+  {
+    "row": 158,
+    "title": "Building Nations through Shared Experiences: Evidence from African Football",
+    "computational_quote": "Once these inconsistencies are removed, the evidence on the effect of a close qualification to the African Cup of Nations on conflict becomes substantially weaker. Several specifications produce a non-significant coefficient for the treatment.",
+    "robustness_quote": "Only four out of the 20 specifications (i ) the coefficient of the treatment is negative and significant, and (ii ) the coefficient of the placebo treatment is non-significant. 11 additional specifications produce a negative and significant coefficient of the treatment, but for seven of them the placebo treatment is significant, thus calling into question the validity of the identifying assumption"
+  },
+  {
+    "row": 164,
+    "title": "Bubbles, Crashes, and Economic Growth: Theory and Evidence",
+    "computational_quote": "We successfully reproduce the paper's main figures using the original code provided in the replication package. Given the hard-coded nature of all empirical data used in the paper, most of our efforts are devoted to reproducing the employed empirical data itself and, in turn, conducting a direct replication with our own measures.",
+    "robustness_quote": "The most important result of our replication is that the paper's main findings (i.e. Figures 8 and 10) are qualitatively robust to our own measure of stock-market-to-GDP (even under the model's original parameterization). The robustness of said findings does not, however, extend to our preferred measure of the credit-to-GDP ratio."
+  },
+  {
+    "row": 170,
+    "title": "Student Performance, Peer Effects, and Friend Networks: Evidence from a Randomized Peer Intervention",
+    "computational_quote": "This study is computationally reproducible using their provided replication package. We ran their code using Stata 14, 17, and 18.",
+    "robustness_quote": "Through these exercises, overall, the main conclusions hold."
+  },
+  {
+    "row": 176,
+    "title": "Electoral Cycles in Macroprudential Regulation",
+    "computational_quote": "The author provides clean and concise replication code, which runs smoothly to replicate the primary dataset and produce all relevant figures and tables. Our research team was able to quickly reproduce the paper's results (tables and figures) across different machines and operating systems. We found no coding errors.",
+    "robustness_quote": "Our headline finding is that the paper's main results are robust to those tests. Table 1 provides a summary of the results of our robustness exercises and allows to compare the author's original estimates with ours... Importantly, however, we find no significant effect on any macroprudential variable once we extend the sample with the period until 2019."
+  },
+  {
+    "row": 182,
+    "title": "Recessions, Mortality, and Migration Bias: Evidence from the Lancashire Cotton Famine",
+    "computational_quote": "I checked that all results of the paper could be reproduced using the authors' code and data, available at https://www.openicpsr.org/openicpsr/project/128521/version/V1/view. The code was overall very clear and easy to understand, and I had no problem reproducing Figures 1 to 4 and Tables 1 to 5.",
+    "robustness_quote": "The results of ABH are fully reproducible using their own data and code. Their results are also robust to a specification robustness and several standard-error robustness. I find different results only when decreasing the age window for linking census data and death records, but I find a larger effect of the cotton downturn on mortality, likely because there is less measurement error. Therefore, I conclude that the main claims of ABH are all justified."
+  },
+  {
+    "row": 188,
+    "title": "Do Thank-You Calls Increase Charitable Giving? Expert Forecasts and Field Experimental Evidence",
+    "computational_quote": null,
+    "robustness_quote": null
+  }
+]

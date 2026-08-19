@@ -117,23 +117,47 @@ download_pdf <- function(url, dest) {
   ok
 }
 
-# Score files in an OSF node folder; pick the most plausible report PDF.
+# Rank the PDFs in an OSF node folder by how plausibly each is the replication
+# report, best first. Documents written by the original authors (a response, a
+# reply, a rejoinder) are dropped: they are never the report, and they can be
+# larger than the report they answer. Size only separates otherwise equal
+# candidates. The caller checks the first page of its pick and can fall through
+# to the next candidate, so this returns the whole ranking.
+#
+# "Comment" is deliberately absent from the response vocabulary: "A comment on
+# X" is the standard title of an I4R report.
+RESPONSE_PAT <- "response|reply|rejoinder|author.?statement"
+REPORT_PAT   <- "report|reproduc|replicat|robustness|i4r|comment"
+
+rank_report_pdfs <- function(files, paper_title = NULL) {
+  all_pdfs <- files |>
+    filter(kind == "file", grepl("\\.pdf$", name, ignore.case = TRUE)) |>
+    mutate(lname = str_to_lower(name))
+  pdfs <- all_pdfs |> filter(!str_detect(lname, RESPONSE_PAT))
+  # A project whose only PDF carries response wording still gets ranked: the
+  # name can mislead ("Reanalysis ... after author response"), and
+  # first_page_is_response() settles it.
+  if (nrow(pdfs) == 0) pdfs <- all_pdfs
+  if (nrow(pdfs) == 0) return(character(0))
+  pdfs |>
+    mutate(is_report = str_detect(lname, REPORT_PAT)) |>
+    arrange(desc(is_report), desc(coalesce(size, 0L))) |>
+    pull(file_guid)
+}
+
+# A downloaded PDF is the wrong document when its first page reads as a
+# response by the original authors.
+first_page_is_response <- function(pdf_path) {
+  txt <- tryCatch(pdftools::pdf_text(pdf_path)[1], error = function(e) NA_character_)
+  if (is.na(txt)) return(FALSE)
+  head <- str_to_lower(str_squish(substr(txt, 1, 300)))
+  str_detect(head, "^(a )?(response|reply) (to|on)|response to the comment|author.?s? response|: a reply")
+}
+
 pick_report_pdf <- function(files, paper_title = NULL) {
-  pdfs <- files |>
-    filter(kind == "file", grepl("\\.pdf$", name, ignore.case = TRUE))
-  if (nrow(pdfs) == 0) return(NULL)
-  pdfs <- pdfs |>
-    mutate(
-      lname = str_to_lower(name),
-      is_response = str_detect(lname,
-        "response|reply|author|rejoinder|comment"),
-      is_report   = str_detect(lname,
-        "report|reproduc|replicat|robustness|i4r"),
-      score = (is_report * 5L) - (is_response * 5L) +
-              0.001 * coalesce(size, 0L)
-    ) |>
-    arrange(desc(score))
-  pdfs$file_guid[1]
+  r <- rank_report_pdfs(files, paper_title)
+  if (length(r) == 0) return(NULL)
+  r[1]
 }
 
 # Resolve a RePEc landing page to its underlying econstor.eu PDF URL by
@@ -201,16 +225,18 @@ find_report_pdf <- function(url, paper_title = NULL) {
       return(dest)
   }
 
-  # 2. Resolve to a node and try its osfstorage files.
+  # 2. Resolve to a node and try its osfstorage files, best candidate first.
+  #    A candidate whose first page reads as an author response is skipped, and
+  #    when none survives the search falls through to the description below.
   meta <- fetch_node_meta(guid)
   if (is.null(meta)) return(NA_character_)
   node_id <- meta$resolved_node_id %||% meta$data$id
   files <- list_osfstorage_files(node_id)
-  pick <- pick_report_pdf(files, paper_title)
-  if (!is.null(pick) && nzchar(pick)) {
+  for (pick in rank_report_pdfs(files, paper_title)) {
     dest <- file.path(pdf_dir, paste0(pick, ".pdf"))
-    if (download_pdf(paste0("https://osf.io/download/", pick, "/"), dest))
-      return(dest)
+    if (!download_pdf(paste0("https://osf.io/download/", pick, "/"), dest)) next
+    if (first_page_is_response(dest)) next
+    return(dest)
   }
 
   # 3. Fall back to URLs embedded in the description.

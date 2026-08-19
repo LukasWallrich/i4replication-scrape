@@ -1,0 +1,28 @@
+[
+  {
+    "row": 50,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "We successfully computationally reproduced all the main results (i.e., Tables 1, 2 and 3; Figure 2,3, and 4) from the raw data.",
+    "computational_page": 5,
+    "computational_confidence": "high",
+    "computational_reason": "Report states all main results were successfully reproduced from raw data with no reported discrepancies.",
+    "outcome_robustness": "robust",
+    "robustness_quote": "Overall, our replication confirms that this study is robust.",
+    "robustness_page": 9,
+    "robustness_confidence": "high",
+    "robustness_reason": "Explicit overall robust verdict in conclusion, decisive per codebook even though individual estimates moved."
+  },
+  {
+    "row": 76,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "Overall, we confirm that all of the study’s estimates are computationally reproducible by using both the provided replication package in Stata and code written by the present authors in R.",
+    "computational_page": 4,
+    "computational_confidence": "high",
+    "computational_reason": "Abstract states all estimates were computationally reproducible in both Stata and R, confirmed by identical point estimates on p.8.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_quote": "some alternative measures of distance to conflict imply different magnitudes for estimates, and proxy estimates are sensitive to both the time period and type of conflict considered",
+    "robustness_page": 4,
+    "robustness_confidence": "high",
+    "robustness_reason": "Report concedes some robustness/proxy checks yield different magnitudes and are sensitive to specification choices."
+  }
+]
