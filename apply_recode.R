@@ -50,6 +50,18 @@ cat("adjudicated overrides applied:", nrow(adj), "\n")
 prep <- read_csv(file.path(rec, "prep.csv"), show_col_types = FALSE)
 base <- read_csv(file.path(rec, "prior_labels_coarse.csv"), show_col_types = FALSE)
 stopifnot(nrow(prep) == 191, nrow(base) == 191)
+
+# Rows where the i4replication listing gave a link to the wrong report.
+link_path <- file.path(rec, "report_link_overrides.csv")
+if (file.exists(link_path)) {
+  lnk <- read_csv(link_path, show_col_types = FALSE)
+  for (i in seq_len(nrow(lnk))) {
+    j <- lnk$row[i]
+    base$url_r[j] <- lnk$url_r_new[i]
+    base$ref_r[j] <- lnk$ref_r_new[i]
+  }
+  cat("report link overrides applied:", nrow(lnk), "\n")
+}
 d <- left_join(prep, coded, by = "row")
 
 # ---- quote source strings ------------------------------------------------

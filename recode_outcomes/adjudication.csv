@@ -21,3 +21,5 @@
 84,outcome_robustness,robustness challenges,"coded from the corrected report PDF: Three of ten significant coefficients lose significance under alternative clustering, a concrete result that failed to survive."
 148,outcome_computational,computationally reproducible,coded from the corrected report PDF: Report explicitly claims all results were reproduced exactly using author-provided data and code.
 148,outcome_robustness,robustness challenges,"coded from the corrected report PDF: Only 74% of robustness checks held at 5%, a share below 100% with no overall robust verdict, so it counts as robustness challenges."
+28,outcome_computational,computationally reproducible,"coded from I4R DP 201: Report attributes discrepancies explicitly to rounding, the codebook's stated exception that keeps a rounding-only mismatch reproducible."
+28,outcome_robustness,robust,coded from I4R DP 201: Report states plainly that results are robust to the prior/iteration/chain changes tested.

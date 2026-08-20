@@ -39,9 +39,20 @@ chk(all(out$outcome_robustness    %in% ROB_VALS),  "outcome_robustness values in
 chk(!any(is.na(out$outcome_computational)), "no missing outcome_computational")
 chk(!any(is.na(out$outcome_robustness)),    "no missing outcome_robustness")
 
-for (v in c("ref_o","doi_o","url_o","study_o","ref_r","doi_r","url_r")) {
+# url_r and ref_r may differ on the rows listed in report_link_overrides.csv.
+link_path <- file.path(rec, "report_link_overrides.csv")
+lnk_rows <- if (file.exists(link_path))
+  read_csv(link_path, show_col_types = FALSE)$row else integer(0)
+for (v in c("ref_o","doi_o","url_o","study_o","doi_r")) {
   chk(identical(out[[v]], base[[v]]), sprintf("column %s carried over unchanged", v))
 }
+for (v in c("ref_r","url_r")) {
+  keep <- setdiff(seq_len(nrow(out)), lnk_rows)
+  chk(identical(out[[v]][keep], base[[v]][keep]),
+      sprintf("column %s unchanged except on link-override rows", v))
+}
+chk(all(out$url_r[lnk_rows] != base$url_r[lnk_rows]),
+    "link-override rows carry the corrected report URL")
 chk(identical(out$outcome_computational_quote, prep$comp_quote), "computational quotes unchanged")
 chk(identical(out$outcome_robustness_quote,    prep$rob_quote),  "robustness quotes unchanged")
 chk(all(is.na(out$out_quote_robust_source) == is.na(out$outcome_robustness_quote)),

@@ -113,9 +113,10 @@ rob_quote  <- coalesce(granular$gq_rob,  coarse$robustness_quote)
 ovr_path <- file.path(rec, "quote_overrides.csv")
 if (file.exists(ovr_path)) {
   ovr <- read_csv(ovr_path, show_col_types = FALSE)
+  # Keyed on row, not url_r: two rows share https://osf.io/twmh9/.
   for (i in seq_len(nrow(ovr))) {
-    j <- which(coarse$url_r == ovr$url_r[i])
-    stopifnot(length(j) >= 1)
+    j <- ovr$row[i]
+    stopifnot(j >= 1, j <= nrow(coarse))
     comp_quote[j] <- ovr$comp_quote[i]
     rob_quote[j]  <- ovr$rob_quote[i]
   }

@@ -1,0 +1,15 @@
+[
+  {
+    "row": 28,
+    "outcome_computational": "computationally reproducible",
+    "computational_quote": "We successfully reproduced Lin et al.’s results for hypotheses H1-H8, although\nthere were minor discrepancies between the confidence intervals reported by the authors\nand those reproduced in our analysis (in several instances, rounding to the second\ndecimal place did not match values for the third decimal place reported in our analysis).",
+    "computational_page": 6,
+    "computational_confidence": "high",
+    "computational_reason": "Report attributes discrepancies explicitly to rounding, the codebook's stated exception that keeps a rounding-only mismatch reproducible.",
+    "outcome_robustness": "robust",
+    "robustness_quote": "We further test the robustness of the results to different priors in\nBayesian Regression Models using Stan, increasing the number of iterations and\nindependent chains to estimate posterior parameters. Results are robust to these\nchanges to model specification.",
+    "robustness_page": 8,
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states plainly that results are robust to the prior/iteration/chain changes tested."
+  }
+]

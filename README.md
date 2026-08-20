@@ -150,8 +150,8 @@ input holds the quotes only, no prior labels.
 outcomes coded 2026-08-19).
 
 Computational reproducibility (`outcome_computational`):
-- computationally reproducible: 113
-- computational issues: 69
+- computationally reproducible: 114
+- computational issues: 68
 - technical failure: 4
 - not checked: 5
 
@@ -171,8 +171,14 @@ disagreeing rows were adjudicated by hand; 7 values changed
 rows with no quote, where the first pass could use the prior labels and the
 blind pass could not.
 
-Report selection: eight rows carried quotes read from the wrong document, seven
-of them an author response. `recode_outcomes/quote_overrides.csv` holds the
+Report links: the listing gave one row a link to a report about a different
+paper (`https://osf.io/twmh9/` appears against two papers, and its report only
+addresses Ciria et al. 2023). `recode_outcomes/report_link_overrides.csv`
+carries the corrected `url_r` and `ref_r` for that row.
+
+Report selection: nine rows carried quotes read from the wrong document, seven
+of them an author response and one a report about another paper.
+`recode_outcomes/quote_overrides.csv` holds the
 quotes re-extracted from the correct report and `adjudication.csv` the levels
 coded from them. The five projects that hold only the authors' response link to
 the report on EconStor, fetched as `cache/pdfs/econstor_<row>.pdf`.
