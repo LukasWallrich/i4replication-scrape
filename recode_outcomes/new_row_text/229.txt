@@ -1,0 +1,480 @@
+[[page 1]]
+                          Replication Report:
+ A comment on “Should Cash Transfers Be
+Conditional? Conditionality, Preventive Care,
+           and Health Outcomes”
+                    Sven A. Hartmann∗                     Yue Huang†
+                                  February 20, 2026
+
+
+                                          Abstract
+          This replication study revisits Attanasio et al. (2015), which examines
+      the effects of conditional cash transfers on preventive health care utiliza-
+      tion and child health outcomes in Colombia. Using the original data and
+      replication files, we successfully reproduce all the main tables and figures re-
+      ported in the paper. We further assess robustness by estimating alternative
+      count-data models for preventive care visits, constructing a health index us-
+      ing a summary-index approach, and modifying the estimation sample. Across
+      these extensions, the main qualitative findings of the original study remain
+      intact, supporting the robustness and credibility of the original conclusions.
+
+
+
+
+  ∗
+    Institute for Labour Law and Industrial Relations in the European Union, Trier University.
+E-mail: hartmann@iaaeu.de.
+  †
+    Institute for Labour Law and Industrial Relations in the European Union, Trier University.
+E-mail: huang@iaaeu.de.
+
+
+                                              1
+
+[[page 2]]
+1   Introduction
+
+This report presents a replication and extension of the empirical analysis in At-
+tanasio et al. (2015). In their paper, the authors study whether conditional cash
+transfer (CCT) programs that tie maternal transfers to children’s preventive health
+care visits causally affect preventive care utilization and subsequent child health
+outcomes. Exploiting variation in eligibility created by the program’s conditional-
+ity rules, which only apply to children born before the mother’s registration, they
+find that preventive visits are substantially lower for children not subject to the
+conditionality requirement, and that increased attendance at preventive care leads
+to measurable improvements in child health.
+    The objectives of this replication report are twofold. First, we exactly reproduce
+the results reported in the original paper, using the authors’ publicly available
+datasets, do-files, and replication materials. This step verifies the computational
+reproducibility of the key tables and figures that underpin the paper’s main claims.
+Second, beyond this exact reproduction, we conduct additional robustness analyses
+to assess the sensitivity of the reported effects to alternative specifications, sample
+definitions, and estimation strategies. The results of these robustness tests provide
+deeper insight into the credibility of the causal claims regarding preventive care
+utilization and child health outcomes in conditional cash transfer programs.
+
+2   Computational Reproducibility
+
+Using the data sets and Stata do-files contained in the replication package of At-
+tanasio et al. (2015), we are able to successfully reproduce all tables and figures
+reported in the original paper.1 See Table 1 for details. We only found one minor
+typing error in Table 4. In column (2), the authors indicate that they control in the
+respective estimation for municipalities fixed effects, survey time dummies, the in-
+teraction between municipalities fixed effects and survey dummies, months of birth
+dummies, and age in years dummies, but not for other individual and household
+characteristics. However, the estimation in the replication package underlying the
+results does contain several controls on individual and household characteristics.
+    During the replication process, we encountered a small number of implementation-
+related issues that are worth documenting. First, when opening several of the orig-
+inal Stata do-files, Stata issued warnings related to UTF-8 encoding. Using Stata’s
+automatic translation option altered the encoding of the files and, in some cases,
+modified file path strings, which required manual correction. Second, in multiple
+instances a do-file referenced a variable name that differed slightly from the corre-
+sponding variable name in the dataset, leading to an error message in Stata. For
+example, the do-file 02 correction.do refers to the variables fecha vis and edad, but
+in the dataset they are called fech vis and edad f1. The do-file 03 correct dates.do
+refers to fecha medida while the dataset includes only the variable fecha medidas.
+Similarly, the do-file 04 correct ages refers to mont instead of month. Depending
+on the Stata version, this error was automatically ignored by the program, and the
+do-files could be executed. Otherwise, the problem had to be fixed manually once
+identified.
+    1
+    The replication package is available in the openICPSR repository: https://doi.org/10.
+3886/E113584V1.
+
+
+                                           2
+
+[[page 3]]
+   In addition, the replication requires several user-installed Stata packages that
+were not included in the replication package and had to be installed by the user
+(parmest and outreg2 ).
+
+
+3     Robustness
+
+We implement a series of robustness checks focusing on the main results of the
+original study. These tests examine (i) the choice of the regression model and
+estimation strategy, (ii) the sample selection, and (iii) the definition of outcome
+variables.
+
+3.1       Regression model
+In Table 4 of the original paper, the authors estimate the effect of conditionality on
+the number of preventive care visits using OLS regression. In Table 2, we instead
+apply Poisson regressions to account for the count-data nature of the outcome vari-
+able.2 In contrast to the original study, we do not observe a statistically significant
+effect of the After FRD indicator on the number of preventive care visits in the most
+saturated specification reported in column (6). However, the estimated coefficients
+remain negative and similar in magnitude to the OLS estimates.
+    In Table 8 of Attanasio et al. (2015), the authors estimate instrumental-variable
+specifications using the Stata command ivreg. When re-estimating these models us-
+ing ivreg2, we obtain identical coefficient estimates. Weak-instrument diagnostics in-
+dicate that the instrument is sufficiently strong, with a Kleibergen–Paap F-statistic
+ranging between 13.731 and 14.457. Given that the model is exactly identified and
+inference relies on cluster-robust covariance estimation at the community level, the
+ivreg2 command issues warnings regarding the rank of the covariance matrix of
+the moment conditions. These warnings do not affect point estimates but caution
+against overinterpretation of covariance-based diagnostics.
+
+3.2       Definition of outcome variables
+In Tables 6–8 of the original study, the authors examine the effect of preventive
+care visits and the lack of conditionality in CCTs on child health outcomes. To
+address concerns related to multiple hypothesis testing, they construct a summary
+health index aggregating five health measures. In addition, the authors also report
+results for each of the five components separately. The health index in Attanasio
+et al. (2015) is constructed following the approach of Anderson (2008), using an
+inverse-variance weighting scheme, resulting in an index with a mean of zero and a
+standard deviation of less than one (sd = 0.54).
+    Following the procedure proposed by Kling et al. (2007), we construct an alter-
+native health index defined as the equally weighted average of standardized z-scores
+of its components, with the sign of each measure oriented so that higher values
+correspond to better health outcomes. Z-scores are calculated by subtracting the
+      2
+     Given the overdispersion of the outcome variable, a negative binomial model would typically
+be preferred. However, due to the inclusion of a large number of fixed effects, the negative binomial
+model fails to converge.
+
+
+
+                                                 3
+
+[[page 4]]
+control-group mean and dividing by the control-group standard deviation. Using
+the same five health measures as in the original study, Column (2) of Table 3 shows
+that this alternative index yields estimates that are very similar to those reported
+in the original paper.
+    In Column (3), we construct a second alternative index following the same pro-
+cedure but restricting attention to three of the five health measures: indicators for
+whether the child is (i) stunted, (ii) underweight, or (iii) at risk of wasting. We ex-
+clude the remaining two indicators capturing whether the child suffered from acute
+diarrhoea or an acute respiratory infection in the last 15 days because these variables
+are more likely to capture short-term health conditions rather than general health
+status. Moreover, the high prevalence of these conditions suggests that preventive
+care visits may, in some cases, be driven by contemporaneous illness. According
+to Table A1 of the original study, 21% of children experienced acute diarrhoea and
+41% experienced an acute respiratory infection in the preceding 15 days. When us-
+ing this reduced health index, the TSLS estimates in Column (3) of Table 3 become
+marginally insignificant, although the magnitude of the coefficients remains similar
+to the original estimates.
+    Finally, Column (4) of Table 3 shows that using the simple average of the five
+health indicators yields qualitatively similar results.
+
+
+3.3   Definition of the main independent variable
+Table 4 of the original paper defines the FRD for all eligible households in a treat-
+ment municipality as the median of the registration dates of all the households of
+that municipality. The authors further conduct robustness checks using the 10th
+and 20th percentiles (see Table A2 in the appendix). We extend this analysis by
+additionally considering the 30th and 40th percentiles. The corresponding estima-
+tion results, reported in Panels C and D of Table 4, continue to show negative and
+statistically significant coefficients on After FRD.
+
+
+3.4   Sample selection
+In this subsection, we examine whether the results reported in Table 4 of the original
+study remain robust to modifications of the estimation sample. First, the original
+paper focuses on children younger than 36 months. However, preventive care visits
+are particularly important for younger children, especially during the first year of
+life, when vaccinations and other key health interventions are recommended. We
+therefore restrict the estimation sample to children younger than 24 months and 12
+months, respectively, and report the corresponding results in columns (4)–(6) and
+(7)—(9) of Table 5. The coefficient on After FRD remains statistically significant
+when the sample is restricted to children younger than 24 months. By contrast,
+when the sample is further restricted to children younger than 12 months, the coef-
+ficient becomes positive and statistically insignificant. These findings suggest that
+parental behavior for very young children is less responsive to the conditionality
+embedded in the cash transfer program. A plausible interpretation is that preven-
+tive care visits for infants are sufficiently salient and perceived as important that
+conditionality does not play a decisive role in shaping utilization at very young ages.
+
+                                          4
+
+[[page 5]]
+    Second, the original paper includes all children residing in the household, even
+though these children may belong to different adults. In practice, it is unclear
+whether children are taken to preventive care visits by relatives rather than by
+their own parents. To address this concern, we conduct a robustness check that
+restricts the sample to children of the household head and define siblings strictly
+as children who share the same parents. The corresponding estimation results are
+reported in columns (4)—(6) of Table 6. We find that the estimation sample changes
+only marginally under this restriction, and the resulting coefficient estimates remain
+very similar to those obtained in the original paper.
+
+4   Conclusion
+
+This replication study set out to assess the computational reproducibility and ro-
+bustness of the main findings in Attanasio et al. (2015), a highly influential evalua-
+tion of conditional cash transfers and health outcomes. Using the authors’ original
+data and Stata do-files, we are able to reproduce all core results reported in the
+paper, confirming a high degree of computational transparency and reproducibility.
+    Beyond exact replication, we conducted several robustness checks to examine
+the sensitivity of the results to alternative empirical choices. First, we re-estimated
+specifications with count outcomes using Poisson quasi-maximum likelihood esti-
+mation to account for the discrete nature of preventive care visits. The resulting
+average marginal effects are similar in sign and magnitude to the original OLS esti-
+mates, supporting the authors’ baseline modeling approach. Second, we constructed
+an alternative health index using a summary-index methodology that aggregates
+standardized outcomes. While this alternative index yields slightly less precise es-
+timates in some specifications, the overall conclusions regarding the positive effects
+of conditionality on child health outcomes remain unchanged. Third, we consider
+alternative definitions of the main independent variable, After FRD. The resulting
+estimates are both quantitatively and qualitatively similar to those reported in the
+original paper. Finally, we modified the estimation sample by restricting attention
+to children younger than 24 months and 12 months, as well as to children of the
+household head. The results remain broadly consistent with those of the original
+study, with the exception that we find no statistically significant effect for children
+younger than 12 months.
+    Taken together, our results indicate that the conclusions of Attanasio et al.
+(2015) are robust to reasonable alternative modeling choices and index construc-
+tions. The study provides credible evidence that conditioning cash transfers on pre-
+ventive health behaviors can meaningfully influence household health investments.
+From a broader perspective, this replication underscores the value of transparent
+data and code sharing and highlights how replication exercises can both validate
+influential findings and deepen our understanding of their robustness.
+
+
+
+
+                                          5
+
+[[page 6]]
+References
+
+Anderson, M. L. (2008). Multiple inference and gender differences in the effects
+ of early intervention: A reevaluation of the abecedarian, perry preschool, and
+ early training projects. Journal of the American Statistical Association 103 (484),
+ 1481–1495.
+
+Attanasio, O. P., V. Oppedisano, and M. Vera-Hernández (2015). Should cash
+  transfers be conditional? Conditionality, preventive care, and health outcomes.
+  American Economic Journal: Applied Economics 7 (2), 35–52.
+
+Kling, J. R., J. B. Liebman, and L. F. Katz (2007). Experimental analysis of
+  neighborhood effects. Econometrica 75 (1), 83–119.
+
+
+
+
+                                         6
+
+[[page 7]]
+             Table 1: Replication Package Contents and Reproducibility
+
+            Replication Package Item                     Fully      Partial       No
+            Raw data provided                             ✓
+            Cleaning code provided                        ✓
+            Analysis data provided                        ✓
+            Analysis code provided                        ✓
+            Reproducible from raw data                    ✓
+            Reproducible from analysis data               ✓
+Notes: This table summarizes the replication package contents contained in Attanasio et al. (2015).
+
+
+
+
+                                                7
+
+[[page 8]]
+                             Table 2: Alternative model specification
+
+                                                                 Original                           Poisson model
+
+                                                         (1)        (2)         (3)         (4)          (5)          (6)
+ After FRD                                           -0.634∗∗∗   -0.574∗∗∗   -0.778∗∗∗   -0.396∗∗     -0.363∗∗       -0.219
+                                                      (0.152)     (0.151)     (0.228)     (0.165)      (0.162)      (0.210)
+                                                       [0.000]     [0.000]     [0.001]    [0.016]      [0.025]      [0.296]
+ Number of siblings born Before FRD                                            -0.024                                 0.079
+                                                                              (0.071)                               (0.049)
+                                                                               [0.740]                              [0.108]
+ Number of siblings born Before FRD × After FRD                                 0.118                                -0.055
+                                                                              (0.080)                               (0.084)
+                                                                               [0.144]                              [0.514]
+
+ Observations                                          3591        3591       3591         3591         3591         3591
+ R2                                                    0.285       0.308      0.308
+ Log pseudolikelihood                                                                    -5099.884    -5002.341 -5000.004
+Notes: Columns (1)–(3) show results from OLS regressions, while columns (4)–(6) report average marginal effects from
+Poisson regressions. Standard errors clustered at community level are shown in parentheses and p-values in square brack-
+ets. Columns (1) and (4) include controls for municipalities fixed effects, survey time dummies, the interaction between
+municipalities fixed effects and survey dummies, months of birth dummies, and age in years dummies. Columns (2), (3),
+(5), and (6) further contain individual and households characteristics (months and years of birth dummies; age in year
+dummies; gender; logarithm of birth order; family size; maternal and paternal education dummies; number of siblings in
+the 0–6, 7–13, and 14–17 age groups; rural area). Column (3) and (6) also consider controls for the number siblings born
+before FRD, and its interaction with the dummy for being born after FRD. Significance levels: * p < 0.1, ** p < 0.05, ***
+p < 0.01. Data source: Attanasio et al. (2015).
+
+
+
+
+                                                       8
+
+[[page 9]]
+                    Table 3: Alternative specification of health index
+
+                                             Health index         Reduced health index          Average
+                            Original     (Kling et al. (2007))    (Kling et al. (2007))      health measure
+                              (1)                 (2)                      (3)                     (4)
+
+  Panel A: OLS Regression of Health Outcomes on Preventive Care Visits (Table 6)
+
+  Preventive care visits      -0.007             -0.004                    0.008                  -0.002
+                             (0.006)            (0.007)                   (0.009)                (0.003)
+                             [0.287]            [0.591]                   [0.377]                [0.393]
+
+  Observations               3221                3221                      3221                   3221
+  R2                         0.176               0.173                     0.164                  0.175
+
+  Panel B: OLS Reduced Form Regression of Lack of Conditionality on Health Outcomes (Table 7)
+
+  After FRD                 -0.131∗∗           -0.146∗∗                   -0.152∗               -0.058∗∗
+                             (0.051)            (0.056)                   (0.084)                (0.022)
+                             [0.014]            [0.011]                   [0.077]                [0.010]
+
+  Observations               3221                3221                      3221                   3221
+  R2                         0.177               0.176                     0.165                  0.177
+
+  Panel C: TSLS Regression of Health Outcomes on Preventive Care Visits (Table 8)
+
+  Preventive care visits    0.223∗∗            0.249∗∗                     0.259                 0.100∗∗
+                            (0.103)            (0.112)                    (0.160)                (0.045)
+                            [0.035]            [0.030]                    [0.111]                [0.029]
+
+  Observations                3221               3221                      3221                   3221
+Notes: Panel A and B show results from OLS regressions, while Panel C reports results based on TSLS
+regressions. Standard errors clustered at community level are shown in parentheses and p-values in square
+brackets. All models include controls for individual and households characteristics (months and years of
+birth dummies; age in year dummies; gender; logarithm of birth order; family size; maternal and paternal
+education dummies; number of siblings in the 0–6, 7–13, and 14–17 age groups; rural area), municipalities fixed
+effects, survey time dummies, and the interaction between municipalities fixed effects and survey dummies.
+Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01. Data source: Attanasio et al. (2015).
+
+
+
+
+                                                         9
+
+[[page 10]]
+                                              Table 4: Further percentiles
+
+                                                                                                          No. of care visits
+                                                                                                 (1)               (2)               (3)
+   Panel A: FRD 10th percentile (original)
+   After FRD                                                                                  -0.495∗∗          -0.475∗∗          -0.514∗∗
+                                                                                              (0.191)           (0.186)           (0.253)
+                                                                                               [0.012]           [0.013]           [0.047]
+   Number of siblings born Before FRD 10th pctl                                                                                     0.035
+                                                                                                                                  (0.076)
+                                                                                                                                   [0.643]
+   Number of siblings born Before FRD × After FRD 10th pctl                                                                         0.027
+                                                                                                                                  (0.091)
+                                                                                                                                   [0.769]
+   Observations                                                                                 3591              3591              3591
+   R2                                                                                           0.284             0.307             0.308
+   Panel B: FRD 20th percentile (original)
+   After FRD                                                                                 -0.608∗∗∗          -0.549∗∗∗         -0.698∗∗∗
+                                                                                              (0.187)            (0.186)           (0.229)
+                                                                                              [0.002]            [0.005]           [0.003]
+   Number of siblings born Before FRD 20th pctl                                                                                     0.004
+                                                                                                                                   (0.074)
+                                                                                                                                   [0.957]
+   Number of siblings born Before FRD × After FRD 20th pctl                                                                         0.082
+                                                                                                                                   (0.094)
+                                                                                                                                   [0.385]
+   Observations                                                                                 3591              3591              3591
+   R2                                                                                           0.285             0.308             0.308
+   Panel C: FRD 30th percentile
+   After FRD                                                                                 -0.618∗∗∗          -0.549∗∗∗         -0.720∗∗∗
+                                                                                              (0.155)            (0.155)           (0.229)
+                                                                                              [0.000]            [0.001]           [0.003]
+   Number of siblings born Before FRD 30th pctl                                                                                     -0.005
+                                                                                                                                   (0.073)
+                                                                                                                                   [0.943]
+   Number of siblings born Before FRD × After FRD 30th pctl                                                                         0.097
+                                                                                                                                   (0.089)
+                                                                                                                                   [0.280]
+   Observations                                                                                 3591              3591              3591
+   R2                                                                                           0.285             0.308             0.308
+   Panel D: FRD 40th percentile
+   After FRD                                                                                 -0.495∗∗∗          -0.441∗∗∗         -0.695∗∗∗
+                                                                                              (0.157)            (0.160)           (0.225)
+                                                                                              [0.003]            [0.008]           [0.003]
+   Number of siblings born Before FRD 40th pctl                                                                                     -0.019
+                                                                                                                                   (0.071)
+                                                                                                                                   [0.793]
+   Number of siblings born Before FRD × After FRD 40th pctl                                                                        0.149∗
+                                                                                                                                   (0.083)
+                                                                                                                                   [0.080]
+   Observations                                                                                 3591              3591              3591
+   R2                                                                                           0.283             0.306             0.307
+Notes: This table shows the OLS effect of lack of conditionality (born after Family Registration Date dummy) on the number of health care visits.
+Panel A shows estimates using the 10th percentile of the FRD, Panel B using the 20th percentile, Panel C using the 30th percentile, and Panel D
+using the 40th percentile. In column (1) we control for municipalities fixed effects, survey time dummies, the interaction between municipalities
+fixed effects and survey dummies, months of birth dummies, and age in years dummies. In columns 2 and 3 we add individual and households
+characteristics (gender, logarithm of birth order, family size, maternal and paternal education dummies, number of sibling in the 0-6, 7-13, and
+14-17 age groups, rural area). In column 3 we include a control for the number siblings born before FRD, and its interaction with the dummy for
+being born after FRD. Standard errors clustered at community level are shown in parentheses and p-values in square brackets. Significance levels:
+* p < 0.1, ** p < 0.05, *** p < 0.01. Data source: Attanasio et al. (2015).
+
+
+                                                                     10
+
+[[page 11]]
+                                                                 Table 5: Different age constraints
+
+                                                                             Original                                  24 months                              12 months
+                                                                 (1)           (2)           (3)           (4)            (5)           (6)           (7)        (8)        (9)
+                                                                       ∗∗∗           ∗∗∗           ∗∗∗           ∗∗∗            ∗∗∗           ∗∗∗
+       After FRD                                               -0.634        -0.574        -0.778        -0.513        -0.465         -0.799         0.067      0.204      0.406
+                                                                (0.152)       (0.151)       (0.228)       (0.128)       (0.126)        (0.247)      (0.249)    (0.273)    (0.334)
+                                                                [0.000]       [0.000]       [0.001]       [0.000]       [0.001]        [0.002]      [0.789]    [0.459]    [0.230]
+       Number of siblings born Before FRD                                                    -0.024                                     -0.082                             0.131
+                                                                                            (0.071)                                    (0.081)                            (0.211)
+                                                                                            [0.740]                                    [0.314]                            [0.537]
+       Number of siblings born Before FRD × After FRD                                         0.118                                    0.176∗                              -0.075
+                                                                                            (0.080)                                    (0.099)                            (0.210)
+                                                                                            [0.144]                                    [0.082]                            [0.721]
+       Community fixed effects × survey fixed effects            Yes           Yes             Yes         Yes            Yes            Yes         Yes         Yes        Yes
+       Cohort and age effects                                    Yes           Yes             Yes         Yes            Yes            Yes         Yes         Yes        Yes
+       Individual controls                                       No            Yes             Yes         No             Yes            Yes         No          Yes        Yes
+       Observations                                             3591          3591          3591          2085           2085          2085          936         936       936
+       R2                                                       0.285         0.308         0.308         0.307          0.330         0.331        0.355       0.372     0.373
+       Mean dependent variable                                  1.252         1.252         1.252         0.969          0.969         0.969        0.513       0.513     0.513
+11
+     Notes: This table shows the OLS effect of lack of conditionality (born after Family Registration Date dummy) on the number of preventive care visits. In columns (1),
+     (4) and (7), we control for municipalities fixed effects, survey time dummies, the interaction between municipalities fixed effects and survey dummies, months of birth
+     dummies, and age in years dummies. In columns (2)–(3), (5)–(6), and (8)–(9), we add individual and households characteristics (gender; logarithm of birth order; family
+     size; maternal and paternal education dummies; number of siblings in the 0–6, 7–13, and 14–17 age groups; rural area). In columns (3), (6), and (9), we include a control
+     for the number siblings born before FRD, and its interaction with the dummy for being born after FRD. In columns (4)–(6) we only consider children younger than 24
+     month and in columns (7)–(9) children younger than 12 months. Standard errors clustered at community level are shown in parentheses and p-values in square brackets.
+     Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01. Data source: Attanasio et al. (2015).
+
+[[page 12]]
+                                               Table 6: Children of the household head
+
+                                                                               Original                                  Own children
+                                                                   (1)           (2)           (3)           (4)             (5)           (6)
+                                                                         ∗∗∗           ∗∗∗           ∗∗∗           ∗∗∗             ∗∗∗
+       After FRD                                                -0.634         -0.574        -0.778        -0.661          -0.602        -0.846∗∗∗
+                                                                 (0.152)        (0.151)       (0.228)       (0.155)         (0.154)       (0.228)
+                                                                 [0.000]        [0.000]       [0.001]       [0.000]         [0.000]       [0.000]
+       Number of siblings born Before FRD                                                      -0.024                                      -0.049
+                                                                                              (0.071)                                     (0.069)
+                                                                                              [0.740]                                     [0.475]
+       Number of siblings born Before FRD × After FRD                                          0.118                                        0.132
+                                                                                              (0.080)                                     (0.080)
+                                                                                              [0.144]                                     [0.106]
+       Community fixed effects × survey fixed effects             Yes            Yes            Yes          Yes             Yes             Yes
+       Cohort and age effects                                     Yes            Yes            Yes          Yes             Yes             Yes
+       Individual controls                                        No             Yes            Yes          No              Yes             Yes
+12     Observations                                              3591           3591          3591          3576            3576          3576
+       R2                                                        0.285          0.308         0.308         0.287           0.309         0.310
+       Mean dependent variable                                   1.252          1.252         1.252         1.253           1.253         1.253
+     Notes: This table shows the OLS effect of lack of conditionality (born after Family Registration Date dummy) on the number of
+     preventive care visits. In columns (1) and (4), we control for municipalities fixed effects, survey time dummies, the interaction between
+     municipalities fixed effects and survey dummies, months of birth dummies, and age in years dummies. In columns (2)–(3) and (5)–(6), we
+     add individual and households characteristics (gender; logarithm of birth order; family size; maternal and paternal education dummies;
+     number of siblings in the 0–6, 7–13, and 14–17 age groups; rural area). In columns (3) and (6), we include a control for the number
+     siblings born before FRD, and its interaction with the dummy for being born after FRD. In columns (4)–(6) we only consider children
+     of the household head and their siblings. Standard errors clustered at community level are shown in parentheses and p-values in square
+     brackets. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01. Data source: Attanasio et al. (2015).
+

@@ -1,0 +1,634 @@
+[[page 1]]
+  A comment on “Visual Preference for Socially Relevant Spatial
+             Relations in Humans and Monkeys”
+
+
+   Linda Arrighi* (University of Durham, linda.arrighi@durham.ac.uk), Juan M. Chau
+  (University of Nottingham, juan.chaudelgado@nottingham.ac.uk), Joost C. Dessing
+   (Queen’s University Belfast, j.dessing@qub.ac.uk), Joel Solomons (University of
+     Plymouth, joel.solomons@plymouth.ac.uk), Josefina Weinerova (University of
+                   Nottingham, josefina.weinerova@nottingham.ac.uk)
+
+* corresponding author
+None of the authors report any conflict of interest.
+
+
+
+
+                                         Abstract
+
+Goupil et al. (2024) investigated whether human adults, human children, and macaque
+monkeys prefer to look at facing bodies (vs. non-facing ones), suggesting that stimuli
+facing each other are higher in social relevance. We set out to computationally reproduce
+their findings. They found that human adults (p = .016), human children (5-year-olds, p =
+.005) and monkeys (p = .003) all preferred to look at facing dyads (vs. non-facing ones)
+and that human adults rated facing dyads (vs. non-facing ones) higher in social semantic
+dimensions (e.g., emotion, p < .001). First, we succeeded in computationally reproducing
+the main claims of the paper. However, we did uncover some minor coding errors and
+some missing code. We were still able to obtain the same results as presented in the
+paper by amending the shared code. We then turned to robustness reproduction. Where
+the original study compared the time spent on facing or non-facing dyads separately to
+zero, we also directly compared how much time adults and monkeys spent looking at
+facing vs. non-facing dyads. We found both adults (p = .018) and monkeys (p = .002)
+looked significantly longer at facing dyads, which aligned with the effects reported by
+Goupil et al. (2024). Finally, we confirmed that the results of the ratings (Study 1b) and
+memory task (Study 1a) remained consistent when analysing non-normally distributed
+data through non-parametric tests. Overall, we found that the main claims of the paper
+were computationally reproducible and robust.
+
+[[page 2]]
+1. Introduction
+
+This report is part of the UKRN community project’s Replication Games on December 5th,
+2024, and focused on a paper by Goupil et al. (2024), who investigated visual preference
+for images of pairs of bodies facing each other (facing dyads) over bodies not facing each
+other (not-facing dyads; p. 682). A body, face or gaze facing towards oneself represents
+a social communicative signal. Recent research has shown that visual processing is more
+efficient for two static bodies close and facing each other than for non-facing ones (e.g.,
+Papeo & Abassi, 2019). This may be because facing bodies imply social interaction and
+therefore represent a socially relevant stimulus. Goupil et al. (2024) posited that in a task
+in which subjects are free to explore the visual environment, facing dyads should be
+spontaneously preferred to non-facing ones. This was evaluated using a preferential-
+looking time paradigm in three groups: human adults (Study 1), macaque monkeys (Study
+2) and human children (Study 3). In the present report, we investigated whether Goupil's
+et al. (2024) findings were computationally reproducible and further tested their
+robustness. We obtained the raw data and analysis code from the OSF repository (Goupil,
+2023) listed in Goupil's et al. (2024) data availability statement. We are grateful to the
+authors for adding all raw data and materials, and most of the code needed to
+computationally reproduce their analysis, to the OSF project.
+
+Our robustness evaluations focused on (1) comparing differential looking times and/or
+time spent on facing and non-facing stimuli directly rather than comparing each
+independently to zero (Study 1a), (2) performing normality checks and non-parametric
+tests where appropriate (Study 1b), (3) comparing the facing and non-facing mean times
+per subject (Study 2), (4) running a linear mixed effects model on the duration of looking
+with direction as predictor and subject and trial id as random intercepts (Study 2), and (5)
+re-running the binomial test using the complete dataset (Study 2). In their original
+analysis, Goupil et al. (2024) compared the differential looking times (calculated by
+subtracting time spent on facing minus on non-facing stimuli) or the time spent on facing
+and non-facing stimuli to zero. In our re-analysis, after reproducing their results, we
+conducted additional analyses to check the robustness of their findings by comparing time
+spent on facing and non-facing dyads directly, rather than comparing them independently
+
+[[page 3]]
+to zero. We have uploaded the codes we used and made them freely available on GitHub
+(Solomons et al., 2024).
+
+Study 1a of the original paper focused on whether humans spontaneously preferred
+facing over non-facing bodies presented on a plain background. The analysis of study 1a
+focused on time course of preferential looking, where participants were showed pictures
+of facing and non-facing dyads, either in upright or inverted orientation (p. 683). The
+authors report that differential looking times between facing and non-facing dyads for
+upright versus inverted displays diverged between 467 and 950ms (p = .026). The main
+finding reported was that, over this period, differential looking times were significantly
+positive when images were upright, M = 0.10 ± 0.18, t(23) = 2.60, p = .016, Cohen’s d =
+0.53. There was no significant effect when images were inverted, M = 0.02 ± 0.18, t(23) =
+0.62, p = .543, d = -0.13. Additionally, participants also underwent a memory task to check
+whether they attended to the stimuli during the task. Participants were presented with 16
+of the original dyads and 16 novel ones. This showed that participants equally attended
+the facing and non-facing dyads, as demonstrated by similar accuracy (Mfacing = 0.81 ±
+0.18 SD; Mnonfacing = 0.77 ± 0.17), t(23) = 1.09, p = .289, Cohen’s d = 0.22, and reaction times
+(Mfacing = 2,555 ± 817; Mnonfacing = 2570 ± 833), t (23) = −0.24, p = .815, Cohen’s d = 0.05, in
+the memory task, and further confirmed by the d prime analysis (Mfacing = 1.53 ± 0.90;
+Mnonfacing = 1.30 ± 0.85), t (23) = 1.08, p = .290, Cohen’s d = 0.22. Overall, the findings as
+reported in study 1a indicate that, even though participants paid equal attention to facing
+and non-facing dyads, they spent longer looking at facing dyads when images were
+upright, through separately comparing time spent on facing and non-facing dyads
+separately to zero, and no difference in looking times for the two types of dyad when
+images were inverted. We set out to reproduce these results. In the original study, these
+results are taken to indicate that there is a difference between the two conditions (non-
+inverted vs inverted images). However, to ascertain that an analysis of whether there is
+a significant difference between the two conditions would have to be included (besides
+an analysis of significant difference of each condition from zero). For this reason, we
+focused our robustness checks on directly comparing the aggregated difference in looking
+times between the upright and inverted displays. We also checked whether the data were
+normally distributed and ran non-parametric tests where appropriate.
+
+[[page 4]]
+Study 1b looked at whether facing bodies were judged as being more socially relevant
+than non-facing bodies, thus testing whether the preferential looking arises from the
+higher social relevance of the facing dyads. The data was collected online. Participants
+saw facing dyads, non-facing dyads, and individual bodies that composed the dyads.
+They rated each image on a 10-Likert scale with respect to three social and one arbitrary
+perceptual dimension. The authors reported that facing dyads were rated significantly
+higher than non-facing dyads for all social semantic dimensions: meaningfulness, t(137) =
+6.72, p < .001, d = 0.57; emotional content, t(137) = 5.13, p < .001, d = 0.44; and
+intentionality, t(137) = 5.55, p < .001, d = 0.47; but not for implied motion, t(137) = 1.10, p =
+.272, d = 0.09. We set out to reproduce these findings. Additionally, we focused our
+robustness checks on checking whether the ratings were normally distributed and running
+non-parametric tests where appropriate.
+
+Study 2 used the same paradigm as study 1a, but with no inverted image condition, with
+juvenile rhesus macaques. The stimuli were modified to be images of rhesus macaques
+rather than human bodies. The authors reported that the analysis revealed significantly
+positive difference scores, M = 0.20 ± 0.22, t(14) = 3.56, p = .003, d = 0.92. This is
+interpreted as evidence for longer looking times for facing than for non-facing dyads in
+rhesus monkeys, similarly to human adults. 13 out of 15 macaques exhibited longer
+looking times for facing than for non-facing dyads (exact binomial test, p = .007, p. 688).
+We set out to reproduce these findings. Additionally, we focused our robustness checks
+on comparing the facing and non-facing mean times per subject, running a linear mixed
+effects model on the duration of looking with direction as predictor and subject and trial id
+as random intercepts, and re-running the binomial test using the complete dataset (trials
+where the test-subject was facing against total trials in the experiment) rather than
+summary data as in the original study (i.e., test subjects where facing was greater than
+non-facing against test subjects).
+
+Study 3a and 3b used the same paradigm as study 1a with younger and older human
+infants (3a) and younger and older human children (3b). Again, only upright stimuli were
+shown in this experiment. The authors reported that 1-year-olds, t(39) = -2.11, p =.042, d
+= -.33, showed a preference for non-facing dyads, while 2-year-olds, t(39) = 1.39, p =.171,
+
+[[page 5]]
+d =.22, and 3-year-olds, t(19) = -1.71, p =.103, d = -.38, showed no bias for either type of
+dyads. Finally, 5-year-olds, t(19) = 3.13, p =.005, d = .70, similarly to adults, showed a
+preference for facing dyads. In the original study, these results are taken to indicate that
+this preference emerged at 5 years of age. We set out to reproduce these findings but did
+not run robustness checks on the findings of this study due to limited time.
+
+In terms of reproducibility, we would like to acknowledge that, using their code scripts, we
+were able to reproduce most of the results, with exact p-values, obtained by the original
+study. We were not able to reproduce a t-test, referred to in the paper as d prime analysis,
+due to missing code. This was related to the memory task (Study 1a). Code was also
+missing for the one-sample t-test and exact binomial test reported in Study 2, but we were
+able to code the analysis ourselves and reproduce the original results. We uncovered two
+minor coding errors in the code for the analysis of the adults (Study 1a) and
+infants/children (Studies 3a and 3b) eye-tracking data which did not significantly affect
+the results: (1) the degrees of freedom were set at 19 even though the code for
+determining the threshold and running permutation t-tests was used to analyse data from
+three samples with differing sample sizes (n = 24 for Study 1a, n = 40 per group with two
+equally sized groups for Study 3a, n = 20 per group with 2 equally sized groups for Study
+3b) and (2) the alpha value was set at .10 for the permutation tests, although we assumed
+initially that this should have been .01 as this was the alpha value for the threshold
+analysis, however we later considered it plausible that the alpha value was set at .10 and
+divided by 2 to result in an alpha value of .05 for a one-tailed test, which would be
+acceptable.
+
+We then turned to sensitivity analysis (or robustness reproduction). We tested the
+robustness of the results to (1) comparing differential looking times and/or time spent on
+facing and non-facing stimuli directly rather than comparing each independently to zero
+(Study 1a), (2) performing normality checks and non-parametric tests where appropriate
+(Study 1b), (3) comparing the facing and non-facing mean times per subject (Study 2),
+(4) running a linear mixed effects model on the duration of looking with direction as
+predictor and subject and trial id as random intercepts (Study 2), and (5) re-running the
+
+[[page 6]]
+binomial test using the complete dataset (Study 2). Overall, the study’s findings were
+found to be robust, and the direction and significance of the results was maintained.
+
+2. Computational Reproducibility
+
+The replication package was indicated as complete within the Open Practices section of
+the paper (p. 691). The preprocessing and cleaning code was complete and available for
+each study. More specifically, the analysis code was complete and reproducible for all
+studies apart from a missing d prime analysis for Study 1a and inferential statistics for
+Study 2. While the code was complete for the eye tracking analysis, Studies 1a, 3a and
+3b had the same code script and datasets were changed through commenting and
+uncommenting aspects of the code. We found this approach quite complicated and prone
+to errors when trying to run the code (e.g., accidentally turning on different datasets made
+it so different parts of the code were working / not working). For ease, we have decided
+to split the code into separate versions for each study. The separate datasets are
+available on GitHub (Studies 1a, 3a, and 3b; Chau, 2024). We also noticed that some
+values had to be changed between Studies 1 and 3, such as the degrees of freedom for
+the cluster-based permutation t-tests and the threshold determination tests (e.g., 23 for
+Study 1a, 39 for Study 3a, 19 for Study 3b), but this was not included in the code or
+specified in the comments. In addition, the study reported a single p-value for each
+permutation test, but it may have been more appropriate to report a range, as a different
+p-value resulted each time we ran the code relative to the permutation tests. To get
+around this issue, we would suggest increasing the number of permutations considered
+to reach reproducible convergence (e.g., from 500 to 10000), or performing the analysis
+multiple times and reporting a p-value range. Generally, the approach to coding that the
+authors took was not immediately intuitive to us, as data frame names were not
+consistently updated to reflect removals, edits, and formatting. This made it difficult for us
+to track at what point the data frame was changing and how to go back to previous
+versions of data if needed for sensitivity checks.
+
+Further details on each study are summarised below.
+
+[[page 7]]
+2.1 Study 1a: Preferential looking adults
+
+We were able to reproduce the exact results of the memory task, both in terms of
+accuracy, p = .289 (the reported output was p = .289), and reaction times, p = .815 (the
+reported output was p = .815). There was no code to reproduce the d prime analysis, so
+we were not able to reproduce this. The study did not use a correction for multiple
+comparisons. If these results had turned out to be significant, we would recommend using
+a multiple comparison correction for p-values. However, as the results were non-
+significant, this was not necessary here. We also ran Shapiro-Wilks tests to check for
+normal distribution of the data, which was significant (ps < .05) suggesting data was not
+normally distributed.
+
+We were able to reproduce the results of the cluster-based permutation t-tests regarding
+finding the time of interest as well as the two one-sample, two-tailed t-tests that formed
+the main conclusions of this study regarding differential looking times at facing vs. non-
+facing dyads (Table 1). We attempted to reproduce the permutation tests, which were ran
+in the original study to identify the informative time window and to compare the differential
+looking time to zero. We found out that the threshold determination code and the code
+which determined the analysis parameters for the permutation t-tests had the wrong
+degrees of freedom. We hypothesised that the degrees of freedom were updated to
+reflect those of another group (children, df = 19 instead of = 23, as the sample of adults
+was N = 24, line 1374 and 1419). In our code, we made sure to use the correct degrees
+of freedom depending on the sample. Additionally, on line 1418 the alpha value seemed
+to have a typo (alpha = .10, rather than potentially .01). We later hypothesised the value
+was set to .10 and then divided by two to result in an alpha value of .05 for a one-tailed
+test. Regardless, we did not alter the alpha value and went ahead to check whether it was
+possible to reproduce the results of the permutation tests.
+
+When reproducing the permutation tests, the p-values were slightly different each time
+we ran them. This might be because of randomness introduced in the permutation test.
+We would recommend using bootstrapping or running the permutation test more times
+(e.g., 5000) and reporting a range of p-values. We ran these permutation tests more times
+(e.g., 500, 1000, 2000, 5000, 10000) to get a range of p-values and we reported the
+
+[[page 8]]
+results in the table below (Table 1). Table 1 also includes the two final t-tests reported in
+the paper comparing the differential looking times of upright and, separately, inverted
+dyads to zero. While significance was maintained, the p-values were slightly different than
+what was originally reported.
+
+While we were largely able to computationally reproduce the results, we wanted to note
+that for the second t-test (comparing the differential looking times of inverted displays to
+zero) the mean was –0.02 instead of 0.02, and the t value was –0.62 instead of 0.62, so
+the sign was reported incorrectly for both. The original paper reported the correct value
+and sign for the Cohen’s d value for this analysis.
+
+
+
+Table 1
+Statistical Test Results for Study 1a
+
+                                                                       Reported        Reproduced         Reproducible from
+           Type of test                  Variables (levels)
+                                                                        output            output                source code
+
+                                                                                                         Fully    Partial   No
+
+Cluster-based permutation t-test   Time of interest                 350ms to end      350ms to end          x
+                                                                      of trial (p <     of trial (p <
+                                                                         .001)             .001)
+
+                                   Looking times in upright         717-1167ms (p 717-1167ms (p                     x
+                                   stimuli (facing vs non-facing)       = .039)         ∈ [0.0226;
+                                                                                         0.0316])
+                                   Looking times in inverted        Non-significant Non-significant         x
+                                   stimuli (facing vs non-facing)
+
+                                   Differential looking times       467-950ms (p 467-950ms (p ∈                     x
+                                   (upright vs inverted)                = .026)          [0.0356;
+                                                                                         0.0435])
+
+One-sample, two-tailed t-test      Differential looking times -      t(23) = 2.6, p     t(23) = 2.6, p      x
+                                   upright                          =.016, d = .53    =.016, d = .53
+                                   Differential looking times -     t(23) = 0.62, p = t(23) = 0.62, p =     x
+                                   inverted                          .543, d =-.13     .543, d =-.13
+
+[[page 9]]
+2.2 Study 1b: Ratings in adults
+
+The code available on OSF was easy to download and run, although file paths did not
+respect the case of the folder (raw_data/ and RAW_DATA/): this would not be an issue
+for Windows users but an annoyance for users of UNIX-like operating systems. We were
+able to reproduce the exact results of all of the t-tests (see Table 2) included in the original
+paper.
+
+We were unable to verify whether the original paper corrected for multiple comparisons,
+as their reported p-values of < .001 would hold true for both corrected and uncorrected
+tests. Regardless of whether corrected or uncorrected tests were used, however, there
+would be no effect on the results of the study.
+
+Whilst the original paper did not comment on the normality of their data, a Shapiro-Wilk
+test indicated that some of the data was not normally distributed (ps < .05).
+
+
+
+Table 2
+Statistical Test Results for Study 1b
+
+                                            Reported     Reproduced         Reproducible from
+ Stimuli                Dimension
+                                            output (p)    output (p)           source code
+
+
+                                                                       Fully     Partial        No
+
+ Facing vs non-facing   Meaningfulness       <.001         <.001        x
+                        Emotional Content    <.001         <.001        x
+                        Intentionality       <.001         <.001        x
+                        Implied Motion       .272          .272         x
+
+ Facing vs single       Meaningfulness       <.001         <.001        x
+                        Emotional Content    <.001         <.001        x
+                        Intentionality       <.001         <.001        x
+                        Implied Motion       <.001         <.001        x
+
+ Non-facing vs single   Meaningfulness       .053          .053         x
+                        Emotional Content    .153          .153         x
+                        Intentionality       .729          .729         x
+
+[[page 10]]
+                            Implied Motion               <.001          <.001             x
+
+
+
+
+2.3 Study 2: Monkeys
+
+The reported inferential statistics tests were not included in the code. We managed to
+reproduce the reported value as one sample t-test, t(14) = 3.56, p = .003, Cohen’s d = 0.92,
+and exact binomial test (p = .007) made on the aggregated mean difference in looking
+time (Table 3).
+
+It is worth noting that the approach to coding that the authors took was not immediately
+intuitive to us, as data frame names were not consistently updated to reflect removals,
+edits, and formatting. It was also not obvious which of the datasets was used to calculate
+inferential statistics such as the t-test and binomial tests.
+
+
+
+Table 3
+Statistical Test Results for Study 2
+                                                                                     Reproduced      Reproducible from
+Type of test          Variables (levels)                     Reported output
+                                                                                        output         source code
+
+                                                                                                     Fully Partial No
+
+One-sample t-test     Looking times in upright stimuli     t(14) = 3.56, p = .003, t(14) = 3.56, p                x
+                                                                 d = 0.92         = .003, d = 0.92
+Exact binomial test   Subjects where facing was greater          p = 0.007           p = 0.007                    x
+                      than non-facing against all
+
+
+
+
+2.4 Study 3a: infants
+
+We were able to reproduce the results of the cluster-based permutation t-tests regarding
+finding the time of interest. In line with the original study (see their Figure 1b), we were
+able to identify three time windows of interest for the differences between 1- and 2-year-
+olds, 2617-2833ms, p = .460; 2983-3267ms, p = .023; 3450-3733ms, p = .200. Also, the
+number of rejected trials was successfully reproduced for all age groups. Finally, we were
+able to reproduce the results of the paired-samples and one-sample one-tailed t-tests that
+
+[[page 11]]
+formed the main conclusions of this study regarding the comparison of differential looking
+times at different ages, and thus confirming the original study’s main finding that 1-year-
+olds show a preference for non-facing (vs. facing) dyads, which disappears at 2 years of
+age. The same issue with premutation tests results we have discussed in relation to Study
+1a applies to the findings and reproducibility of Study 3a. The comparison between the
+reported and reproduced analyses is shown in more detail in Table 4.
+
+
+
+Table 4
+Statistical Test Results for Study 3a
+
+                                                                                                     Reproducible from source
+  Type of test            Variables (levels)       Reported output         Reproduced output
+                                                                                                               code
+
+                                                                                                       Fully   Partial   No
+
+Cluster-based     Time of interest (7-month 550ms to end of trial 550ms to end of trial (p              x
+permutation t-    infants)                           (p < .001)                 < .001)
+test
+                  Time of interest (10-        533ms to end of trial 533ms to end of trial (p           x
+                  month infants)                     (p < .001)                 < .001)
+
+                  Time of interest (15-        483ms to end of trial 483ms to end of trial (p           x
+                  month infants)                     (p < .001)                 < .001)
+                  Time of interest (18-        500ms to end of trial 500ms to end of trial (p           x
+                  month infants)                     (p < .001)                 < .001)
+
+Permutation-      Differential looking times    2617-2833ms (p =          2617-2833ms (p ∈                       x
+based linear      ~ age                        .046), 2983-3267ms [0.0436; 0.0488]), 2983-
+model fit                                        (p = .023), 3450-      3267ms (p ∈ [0.0203;
+                                                3733ms (p = .020)      0.0244]), 3450-3733ms
+                                                                        (p ∈ [0.0172; 0.0209])
+
+Paired-samples, Differential looking times t(38) = -0.48, p =.318, d t(38) = -0.48, p =.318, d =        x
+one-tailed t -test (7 vs 10 months)                    = -.15                     -.15
+                  Differential looking times t(38) = -1.74, p =.045, d t(38) = -1.74, p =.045, d =      x
+                  (7 vs 15 months)                     = -.55                     -.55
+                  Differential looking times t(38) = -1.86, p =.035, d t(38) = -1.86, p =.035, d =      x
+                  (7 vs 18 months)                     = -.59                     -.59
+                  Differential looking times t(38) = -1.66, p =.052, d t(38) = -1.66, p =.052, d =      x
+                  (10 vs 15 months)                    = -.53                     -.53
+
+[[page 12]]
+                  Differential looking times t(38) = -1.86, p =.035, d t(38) = -1.86, p =.035, d =        x
+                  (10 vs 18 months)                    = -.59                     -.59
+                  Differential looking times t(38) = 0.07, p =.471, d t(38) = 0.07, p =.471, d =          x
+                  (15 vs 18 months)                    = -.02                     -.02
+                  Differential looking times t(78) = -2.52, p =.007, d t(78) = -2.52, p =.007, d =        x
+                  (1 vs 2 years)                       = -.56                     -.56
+
+One-sample,       Differential looking times t(39) = -2.11, p =.042, d t(39) = -2.11, p =.042, d =        x
+one-tailed t-test (1 year)                             = -.33                     -.33
+                  Differential looking times t(39) = 1.39, p =.171, d t(39) = 1.39, p =.171, d            x
+                  (2 years)                             =.22                      =.22
+
+
+
+
+2.5 Study 3b: children
+
+We were able to reproduce the results of the cluster-based permutation t-tests regarding
+finding the time of interest for both age groups. Also, the number of rejected trials was
+successfully reproduced for both age groups. Finally, we were able to reproduce the
+results of the two one-sample two-tailed t-tests that formed the main conclusions of this
+study regarding the comparison of differential looking times at different ages, and thus
+confirming the original study’s main finding that a preference for facing vs. non-facing
+dyads emerged by 5 years of age. The same issue with premutation tests results we have
+discussed in relation to Study 1a applies to the findings and reproducibility of Study 3b.
+The comparison between the reported and reproduced analyses is shown in more detail
+in Table 5.
+
+
+
+Table 5
+Statistical Test Results for Study 3b
+
+                                                                                                   Reproducible from source
+   Type of test        Variables (levels)         Reported output        Reproduced output
+                                                                                                              code
+
+                                                                                                     Fully    Partial   No
+
+Cluster-based     Time of interest (3yos)       500ms to end of trial 550ms to end of trial           x
+permutation t-                                       (p < .001)               (p < .001)
+test
+
+[[page 13]]
+                    Time of interest (5yos)      467ms to end of trial 533ms to end of trial           x
+                                                       (p < .001)              (p < .001)
+                    Differential looking times    4367-4983ms (p =         4367-4983ms (p ∈                x
+                    (3 vs 5yos)                          .026)              [0.0232; 0.029])
+                    Differential looking times      Non-significant         Non-significant            x
+                    (3yos)
+                    Differential looking times    4400-4983ms (p =         4400-4983ms (p ∈                x
+                    (5yos)                               .043)             [0.0397; 0.0451]))
+
+One-sample,         Differential looking times t(19) = -1.71, p =.103, d t(19) = -1.71, p =.103,       x
+two-tailed t-test   (3yos)                               = -.38                 d = -.38
+                    Differential looking times t(19) = 3.13, p =.005, d t(19) = 3.13, p =.005, d       x
+                    (5yos)                               = .70                     = .70
+
+
+
+
+2.6 Discrepancies Between Pre-analysis Plan and Article
+
+We cannot comment on discrepancies between the pre-analysis plan and the original
+paper as the authors did not pre-register their analyses.
+
+2.7 Summary
+
+In summary, while the raw data, cleaning code, and analysis data were fully provided,
+some analysis code was missing, and hence the computational reproducibility both from
+the raw and analysis data was partial (see Table 6). Nevertheless, the original paper is
+best described as computationally reproducible from raw data.
+
+
+
+Table 6
+Summary of Computational Reproducibility
+
+ Summary of computational reproducibility                                    Fully              Partial        No
+
+ Raw data provided                                                             x
+ Cleaning code provided                                                        x
+ Analysis data provided                                                        x
+ Analysis code provided                                                                            x
+ Reproducible from raw data                                                                        x
+
+[[page 14]]
+ Reproducible from analysis data                                         x
+
+
+
+
+3. Robustness Reproduction
+
+We now turn our attention to our robustness reproduction, which we did not pre-register.
+
+3.1 Study 1a
+
+In Study 1a, the authors compared the differential looking times of upright and, separately,
+inverted displays to zero, finding significant differences from zero only for upright displays.
+These results were taken to imply that there was a significant difference between the two
+conditions (non-inverted vs inverted images). However, to ascertain that, an analysis of
+whether there is a significant difference between the two conditions would have to be
+included (besides an analysis of significant difference within each condition). We have
+run a t-test comparing the aggregated difference in looking times between the upright and
+inverted displays and found a significant result, t(23) = 2.56, p = .018, d = 0.65, suggesting
+that participants did indeed spend more time on facing than non-facing displays, but only
+when displays were upright. We have also run an exact binomial test (as the authors did
+in Study 2) separately for upright and inverted displays. The probability of greater looking
+time at facing vs non-facing dyads was significant for upright displays (408/577 trials, p <
+.001), while the opposite was significant for the inverted displays (248/611, p < .001).
+Overall, these analyses indicate that the findings of Study 1a regarding differential looking
+time data are robust.
+
+We also ran sensitivity checks on the memory task data. As mentioned above, we ran a
+Shapiro-Wilks test to check for normal distribution of accuracy, this was significant at least
+for the facing displays (p = .005) suggesting data was not normally distributed. The paired
+t-test was hence re-run as a non-parametric test (Wilcoxon signed-rank test) with still a
+non-significant result, p = .204. Finally, we ran a Shapiro-Wilks test to check for normal
+distribution of reaction times, this was significant (ps < .05) suggesting data was not
+normally distributed. The paired t-test was run as a non-parametric test (Wilcoxon signed-
+rank test) with still a non-significant result, p = .276. Overall, our sensitivity checks show
+that the memory task results are robust.
+
+[[page 15]]
+3.2 Study 1b
+
+For the ratings data, we ran sensitivity checks by checking for normal distribution through
+a Shapiro-Wilk test, which indicated that some of the data was not normally distributed (p
+< .05). However, after rerunning these tests using a Wilcoxon signed-rank test, while p-
+values differed slightly, there was no difference to the pattern of the results, and all
+previously significant results remained significant (and vice versa). This suggests that
+Study 1b findings are robust.
+
+3.3 Study 2
+
+As sensitivity checks for Study 2, we run paired two-sided t-tests comparing the facing
+and non-facing mean times per subject, t(14) = 3.90, p < .001, 95% CI = 0.17 - 0.59, d =
+0.94. These results therefore aligned in direction and significance with the reported
+values. We also run a linear mixed effects model on the duration of looking with direction
+as predictor and subject and trial id as random intercepts. There was significant effect of
+direction, b = -0.16, SE = 0.04, t(14) = -3.82, p < .001). This again aligned with the results
+reported in the paper, suggesting a preference for facing stimuli, while accounting for
+random variation between trials and subjects. Model comparison showed that this model
+performed better than model without trial id as random intercept, though that one too
+showed significant effect of duration. Overall, the findings were robust to our sensitivity
+checks.
+
+It is noteworthy that the authors ran their binomial test using summary data (i.e., test
+subjects where facing was greater than non-facing against test subjects), rather than
+using the complete dataset (trials where the test-subject was facing against total trials in
+the experiment). We managed to reproduce the results of the original binomial test (13/15,
+p = .007) but suggest that using total trials (73/100, p < .001) might be a better approach.
+
+The dataset contained group assignments not mentioned in the study (mother x nursery).
+We checked whether there were differences in the main dependent variable (difference
+in looking time averaged for each subject) between the two groups. A two-sample t-test
+did not find any significant difference (mean mothers = 0.205, mean nursery = 0.199, t(12.8)
+= 0.058, p = .954).
+
+[[page 16]]
+Finally, the results section indicates that five monkeys were excluded from the analysis
+due to lack of attention to the displays, plus one monkey that produced only a single trial
+above the required (> 500ms) looking time. These trials appear to have been correctly
+excluded from subsequent analysis in line with the claims made in the results section. It
+would not make sense to run the analysis with these trials included.
+
+4. Conclusion
+We have set out to reproduce the findings of the study by Goupil et al. (2024). The
+replication package includes the raw data and most of the pre-processing and analysis
+code, although some of the code for inferential statistics is missing. Additionally, we have
+identified minor typos in the code. Overall, the code was quite non-intuitive and hard to
+follow mainly due to a) combining the code of 3 studies (Studies 1a, 3a, and 3b) together
+and   this   requiring   the   identification   of   all   the   lines   that   needed   to   be
+uncommented/commented for the code to work properly for a given study, b) associated
+minor errors such as degrees of freedom being set up for only one of the dataset, and c)
+recurrent use of the same data frame name while the data frame undergoes multiple
+transformations and filterings, which led to difficulties in identifying data frame versions
+containing different information of interest.
+
+That being said, we successfully conceptually reproduced the main findings reported in
+the paper and also run sensitivity and robustness checks that have supported the
+reported conclusions by Goupil et al. (2024).
+
+[[page 17]]
+References
+
+Chau, J. M. (2024). Replication Games 2024 [Dataset]. GitHub.
+
+      https://github.com/JuanMChau/replication-games-2024
+
+Goupil, N. (2023). Visual preference for socially relevant spatial relations in humans and
+
+      monkeys [Dataset]. Open Science Framework.
+
+      https://doi.org/10.17605/OSF.IO/MDJSY
+
+Goupil, N., Rayson, H., Serraille, É., Massera, A., Ferrari, P. F., Hochmann, J.-R., &
+
+      Papeo, L. (2024). Visual Preference for Socially Relevant Spatial Relations in
+
+      Humans and Monkeys. Psychological Science, 35(6), 681–693.
+
+      https://doi.org/10.1177/095679762412429
+
+Papeo, L., & Abassi, E. (2019). Seeing social events: The visual specialization for
+
+      dyadic human–human interactions. Journal of Experimental Psychology: Human
+
+      Perception and Performance, 45(7), 877–888.
+
+      https://doi.org/10.1037/xhp0000646
+
+Solomons, J., Arrighi, L., Weinerova, J., & Chau, J. M. (2024). Replication Games 2024
+
+      [Dataset]. GitHub. https://github.com/joelsolo99/replication-games-2024
+

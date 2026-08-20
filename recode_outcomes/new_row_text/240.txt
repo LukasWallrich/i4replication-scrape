@@ -1,0 +1,264 @@
+[[page 1]]
+               A comment on
+    “Where Motivated Reasoning Withers and
+     Looms Large: Fear and Reaction to the
+           COVID-19 Pandemic”
+                              Jotham Talemwa (University of Mannheim)
+
+
+
+
+  Abstract
+Mehlhaff et al. (2024) examine fear and partisan reaction to the COVID-19 pandemic in the USA
+using original panel data. In their paper, the authors provide evidence of support for various
+pandemic-related policies in the USA, such as lockdowns, wearing masks, business closures,
+mandatory testing, and the role of police in monitoring public spaces. They show that partisan
+identity corresponds to different fears of the pandemic. Also, if an individual knows anybody who
+died due to COVID-19 or is of old age and non-Black, then the person is associated with a higher
+fear of the COVID-19 pandemic. For this study the authors collected original panel data through
+Qualtrics consisting of 4 waves in 2020 at the start of the pandemic. In this comment I have rerun
+the original code provided and confirmed there are no errors in the tables and graphs in the main
+paper correspond to the generated tables and graphs in the R code provided by the authors, which
+confirms that the paper is reproducible.
+
+[[page 2]]
+1. Introduction
+Mehlhaff et al. (2024) study how partisan ideologies influence fear, politicization, policy support,
+and knowledge accuracy during the COVID-19 pandemic in the USA. For their study, the authors
+collected original data across 4 waves, which total 2194 in wave 1, 1842 in wave 2, 2398 in wave
+3, and 2441 in wave 4. However, not all the individuals constitute the final panel data, as only 469
+individuals completed all 4 waves, 126 completed waves 2, 3, and 4, while 557 individuals
+completed waves 3 and 4, and 1016 individuals completed wave 4. The data for the 4 waves is
+collected through Qualtrics for a sample of American adults, and it also included US Census
+benchmarks such as education, income, education level, and race of the individuals. In all four
+waves the authors focus on examining the support of individuals for various COVID-19-related
+policies, such as the use of police in monitoring public spaces, wearing masks, mandatory testing
+of individuals with COVID-19 symptoms, lockdowns, and stay-at-home orders.
+        Individuals in waves 1 and 2 are used for analyzing the effect of anxiety on COVID-19
+information knowledge and search. The authors find that ideological differences between
+Democrats, Republicans, and independents are associated with differences in fear of COVID-19,
+and other characteristics such as race, knowing a COVID-19 victim, and age play a role in the fear
+factor of an individual (pp. 11-12 of the paper). In the next analysis, the authors turn to exploring
+whether these expressions of fear among individuals are based on non-partisan factors through
+analyzing the politicization of the pandemic. The results (Figures 1 and 2, pp. 13-16 of the paper)
+confirm that support for various COVID-19 pandemic-related policies differs based on party
+identity, and fear is positively associated with the various policy support levels across different
+party lines. Throughout tables 2 and 3 (Main Paper), the authors confirm their basic argument of
+fear of the pandemic, especially contracting COVID-19, leading citizens to adopt different
+positions that contradict their party ideologies or positions.
+        In another analysis, the authors turn their focus to the source of information and knowledge
+regarding the pandemic by asking individuals whether they checked a different source of
+information from what they normally check. For this question, a scale is used to capture the
+responses. As a follow-up for information sources and knowledge, the respondents are further
+asked to rate different news sources/agencies and public figures such as President Donald Trump
+and the Center for Disease Control (CDC). The authors find that those that experience more
+fear/anxiety were more likely to check other news sources than they would normally check, and
+party identity plays a key role in rating different agencies (CDC) and public individuals (p. 17 of
+the paper). In their last analysis, the authors explore the role of fear in individuals voting for a
+president. To evaluate this, the authors use Wave 4 responses regarding the 2020 presidential main
+candidates (Donald Trump and Joe Biden). The authors evaluate the intended vote choices and
+fear among the respondents and find that the voter choices were associated with party identities at
+the lowest levels of fear (Figure 3, pp. 19-20 of the paper).
+        For this comment, I first investigate whether the results presented in the paper can be
+reproduced using the supplementary materials provided (code and data). During the reproduction,
+I checked for any mismatches in the values presented in the tables and the resulting output. I also
+compare the provided datasets with the questionnaires used by Qualtrics and check for any
+personal identifiers which could be used to locate the survey participants. Furthermore, I conduct
+robustness checks of the results in the paper, keeping in mind the checks already undertaken as
+highlighted in the supplementary file. I find no value mismatches based on their original code and
+data keeping in mind the original authors’ decisions as discussed in the paper. The code provided
+
+[[page 3]]
+runs perfectly with no errors. This report has been prepared with support from the Institute for
+Replication (Brodeur et al., 2024).
+
+2. Computational Reproducibility
+For all the studies conducted by the authors regarding fear and party identity towards the COVID-
+19 pandemic, the materials used are provided in complete form (see I. Mehlhaff et al. (2023)).
+Both the code used in the cleaning and analysis of the data is provided together with the
+anonymized survey responses for all 4 waves of the study, which are used to formulate pooled and
+panel datasets. The authors also provide a questionnaire used and a codebook for explaining the
+variables in the dataset. The materials are beneficial for establishing the reproducibility of the
+results.
+         In establishing the reproducibility of the results, I first follow up on the codebook and the
+datasets provided by the authors, and they match. This is beneficial in understanding the source of
+the various variables in the datasets and how they are coded or collected during the survey. I also
+ran the provided R code while loading all the provided datasets and confirmed that the code runs
+perfectly with no errors. I turn to determining whether the results reported in the tables match those
+that are calculated by the provided code and find that the results in Tables 2, 3, and 4, plus Figures
+1, 2 and 3, match perfectly with no errors.
+         Though in Table C1 I confirm that the raw data is provided, this is the data provided to the
+authors by Survey Sample International with no unique identifiers, and this is the final data in the
+supplementary materials. The analysis can be reproduced while following this data and code.
+
+       Table C1: Availability of code and data for all the studies
+
+                                        Fully     Partially     No
+
+    Raw data provided                   x
+    Cleaning code provided               x
+
+    Analysis data provided              x
+    Analysis code provided              x
+    Reproducible from raw data          x
+    Reproducible from analysis data      x
+
+[[page 4]]
+3. Robustness Reproduction
+In this section, I evaluate the robustness of the results in the paper by estimating the models with
+fewer restrictions. First, I replicate the models in Table 2 (p. 11 of the paper) using a probit strategy
+without changing any variables or sample allocation. The reason behind the probit is to check how
+the results would behave if a new estimation strategy was used, as the author in most checks in the
+supplementary files relied on logit estimation. Furthermore, the probit enables me to confirm that
+the results are not different based on specific estimation assumptions and model choices. The
+estimated results show that changing to probit doesn’t change the basic conclusion and the findings
+of the authors (Columns 1-4, Waves 1-4, Table C2). I then turn to the arguments behind the various
+controls added in Table C2. The results for all the checks using the original data are reported in
+Table C2 in the appendix section.
+        Since the COVID-19 virus didn’t choose whom to infect based on partisan identity, I first
+drop the partisan variables (Republican, Independent, Democrat, and Party Strength) in the
+estimation mechanism to establish the robustness of the results and how strong the effect is
+regardless of political party. Removing the partisan identity for Wave 1 estimation shows that the
+results remain stable and are not highly influenced or driven by the partisan identity, though a key
+issue that arises is that the racial aspect increases in relevance, which may reveal that party lines
+were suppressing the aspects of ethnicity (Column 5, Table C2). So, to fully evaluate this aspect,
+I estimate a second model with no race variable. Also, race is at times associated with partisan
+identity and education. This is further confirmed by the change in the education level variable's
+sign, and race in the first models shows that it increases explanatory power (Column 6, Table C2).
+        Next, I estimate the model for Wave 1 after dropping the “know victim,” cases, and deaths
+variables. Though these are beneficial for building exposure to COVID-19, I wish to explore
+whether fear is dependent on the dropped variables or if it can be explained by other factors such
+as past disease outbreaks, which are not accounted for, or even the person’s fear of disease
+outbreaks. Furthermore, my argument is that the number of cases and deaths could also increase
+the chance of a person knowing an individual who contracted COVID-19, which may drive the
+fear factor upwards. Also, the higher the cases and deaths, the more fear may be driven not just
+because of personal traits but also due to an individual staying in a COVID-19 hotspot. So, this
+check is intended to establish this aspect. The results of the check show that the main findings are
+stable regardless of the inclusion or exclusion of the variables from the model (Column 7, Table
+C2).
+        In the next analysis, I focus on the Republican-only section using wave 1, while dropping
+the party strength variable and the race. The argument behind this is that most Republicans in the
+USA are white, and their political messages tend to project more strength and patriotism than other
+parties, and so if the focus is already on Republicans only, I drop the party strength and race
+variables to see how the results behave.1 As the first analysis reveals that these factors were less
+influential on the main results, the checks confirm this aspect of the findings that removing them
+does not in any way affect the interpretation of the final conclusions of the paper (Columns 9 &
+10, Table C2).
+
+
+
+
+1
+ For racial composition of American registered voters, see Pew Research Center Reports (Nadeem, 2024; Oliphant,
+2024).
+
+[[page 5]]
+4. Conclusion
+In this report, I have checked for the reproducibility of results by Mehlhaff et al. (2024). I have
+compared the results presented in the tables, both in the main paper and appendix, with the model
+estimates from the original R code and data provided by the authors. Furthermore, in the
+reproduction, I find no coding errors using the provided data and R code. From the various
+robustness checks, I establish consistency between the provided results and the various exclusions
+of the variables and changes in model specification. In conclusion, the comment suggests that all
+the figures and tables provided by the authors, both in the final paper and supplementary
+information, are computationally reproducible using the same code and data.
+
+
+
+References
+Brodeur, A., Dreber, A., Hoces de la Guardia, F., & Miguel, E. (2024). Reproduction and replication at
+
+        scale. Nature Human Behaviour, 8(1), 2–3. https://doi.org/10.1038/s41562-023-01807-2
+
+Mehlhaff, I. D., Ryan, T. J., Hetherington, M. J., & MacKuen, M. B. (2024). Where Motivated Reasoning
+
+        Withers and Looms Large: Fear and Partisan Reactions to the COVID-19 Pandemic. American
+
+        Journal of Political Science, 68(1), 5–23. https://doi.org/10.1111/ajps.12808
+
+Mehlhaff, I., Ryan, T., Hetherington, M., & MacKuen, M. (2023). Replication Data for: Where Motivated
+
+        Reasoning Withers and Looms Large: Fear and Partisan Reactions to the COVID-19 Pandemic
+
+        [Dataset]. Harvard Dataverse. https://doi.org/10.7910/DVN/TKLSNE
+
+Nadeem, R. (2024, April 9). The changing demographic composition of voters and party coalitions. Pew
+
+        Research Center. https://www.pewresearch.org/politics/2024/04/09/the-changing-demographic-
+
+        composition-of-voters-and-party-coalitions/
+
+Oliphant, J. B. (2024, July 12). 10 facts about Republicans in the U.S. Pew Research Center.
+
+        https://www.pewresearch.org/short-reads/2024/07/12/10-facts-about-republicans-in-the-us/
+
+[[page 6]]
+Appendix
+                    Table C2: Determinants of Fear among Republicans and All Respondents
+                                                            Dependent variable:
+
+                                   ordered                         ordered
+                                    probit                          logistic
+                                                                         Wave 1
+                     Wave 1 Wave 2 Wave 3 Wave 4 Wave 1 Wave 1 Wave 1                               Wave 1 Wave 1
+                                                                          GOP
+                      Full   Full   Full   Full   Full   Full   Full                                 GOP    GOP
+                                                                         (ORG)
+Extraversion          0.017                                  0.038   0.028   0.051         0.009     0.008   0.011
+                     (0.026)                                (0.041) (0.041) (0.040)       (0.068)   (0.068) (0.067)
+Agreeableness        0.117**                                0.221** 0.214** 0.218**       0.255**   0.255** 0.236**
+                     (0.030)                                (0.048) (0.048) (0.047)       (0.077)   (0.077) (0.076)
+Conscientiousness -0.095**                                  -0.169** -0.153** -0.160** -0.216** -0.216** -0.212**
+                  (0.030)                                   (0.048) (0.048) (0.047) (0.080) (0.080) (0.079)
+Neuroticism          0.152**                                0.287** 0.281** 0.280**       0.497**   0.498** 0.463**
+                     (0.030)                                (0.049) (0.048) (0.047)       (0.087)   (0.087) (0.086)
+Openness              0.016                                  0.040   0.043   0.045         0.138†    0.139† 0.133†
+                     (0.028)                                (0.044) (0.044) (0.043)       (0.075)   (0.074) (0.074)
+Perceived
+                               0.361**
+vulnerability
+                               (0.031)
+                          **
+Know victim          0.379   0.353** 0.290** 0.284** 0.605** 0.586**                      0.717**   0.716** 0.737**
+                     (0.080) (0.103) (0.082) (0.086) (0.129) (0.128)                      (0.212)   (0.212) (0.211)
+Independent          -0.379** -0.379** -0.479** -0.285**
+                     (0.086) (0.091) (0.084) (0.085)
+Republican           -0.244** -0.414** -0.487** -0.609**
+                     (0.057) (0.066) (0.058) (0.058)
+Party Strength                                                                             -0.127
+                                                                                          (0.529)
+Cases per capita      0.014   0.006 -0.017 0.008      0.051   0.064                        0.227†    0.226† 0.233*
+                     (0.040) (0.074) (0.041) (0.027) (0.066) (0.065)                      (0.118)   (0.118) (0.116)
+Deaths per capita     0.018 0.277** 0.227** 0.019     0.025   0.020                        -0.048    -0.047 -0.057
+                     (0.024) (0.090) (0.086) (0.095) (0.039) (0.038)                      (0.067)   (0.067) (0.065)
+Asian                0.389** 0.351** 0.448** 0.177 0.691**                                 0.344     0.348
+                     (0.111) (0.103) (0.113) (0.115) (0.177)                              (0.352)   (0.352)
+Black                 0.092   0.123   0.003 0.131† 0.308†                                  0.447     0.447
+                     (0.106) (0.083) (0.076) (0.077) (0.174)                              (0.620)   (0.619)
+Latinx/Hispanic       0.208† 0.564** 0.417** 0.485** 0.446*                                0.929*    0.931*
+                     (0.110) (0.138) (0.075) (0.074) (0.176)                              (0.394)   (0.394)
+Female                0.063    -0.006    0.090†   0.157**    0.112    0.099       0.054   0.070     0.069     0.080
+
+[[page 7]]
+               (0.061) (0.061) (0.051) (0.053) (0.098) (0.097) (0.096)           (0.155)   (0.155) (0.153)
+Age: 35-54     0.260** 0.172* 0.269** 0.176** 0.442** 0.376** 0.345**             0.370†    0.369† 0.302
+               (0.075) (0.084) (0.067) (0.067) (0.121) (0.118) (0.117)           (0.207)   (0.207) (0.204)
+Age: 55-74      0.182* 0.186* 0.341** 0.279** 0.361** 0.267* 0.263*               0.280     0.279   0.204
+               (0.083) (0.085) (0.069) (0.069) (0.133) (0.129) (0.128)           (0.224)   (0.224) (0.219)
+Age: 75+        0.048   0.109   0.091   0.118   0.151   0.027   0.083             0.151     0.148   0.041
+               (0.124) (0.131) (0.113) (0.110) (0.204) (0.200) (0.198)           (0.309)   (0.308) (0.304)
+HS or less      0.056   0.027   0.075 -0.016 0.039 -0.004 -0.047                  -0.121    -0.121 -0.117
+               (0.070) (0.071) (0.060) (0.060) (0.114) (0.111) (0.110)           (0.181)   (0.181) (0.177)
+Some college    0.016   0.011   0.004 -0.063 0.042 -0.006 -0.039                  -0.166    -0.166 -0.220
+               (0.077) (0.087) (0.069) (0.068) (0.124) (0.122) (0.120)           (0.220)   (0.220) (0.217)
+
+Observations       1,896   1,487   1,845    1,936    2,093     2,140    2,178      808       808      819
+               †
+                p < .1, ∗p < .05, ∗∗p < .01, standard errors are reported in parentheses. The first 4 columns
+               correspond to the first check (using a probit model). Column 5 corresponds to second check
+               (dropping partisan identity), while Column 6 corresponds to dropping the race variable. Column
+Note:
+               7 corresponds to dropping the COVID-19 variables (knowing a victim, cases and deaths per
+               capita). Column 8 is the original results from the paper in Table 2. Columns 9 & 10 correspond
+               to dropping party strength and race variables respectively.
+

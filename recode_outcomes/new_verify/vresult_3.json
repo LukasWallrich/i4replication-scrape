@@ -1,0 +1,92 @@
+[
+  {
+    "row": 194,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Estimates in Appendix Table B8 columns 3 and 5 differ from original; attributed to Stata version change, not rounding.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report says results are only 'broadly robust' across the alternative checks, a hedge rather than an unqualified verdict."
+  },
+  {
+    "row": 199,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Three minor statistical discrepancies; recomputed Cohen's d values 0.29 and 0.10 versus reported 0.30 and 0.11.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Re-run negative affect analyses mirrored original anger results; report states basic robustness regardless of measure used."
+  },
+  {
+    "row": 204,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Reproduction yielded opposite sign for effect sizes and confidence intervals, explained by factor level handling but not identical numbers.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative methods bolstered findings, and report states reproduction robustness of the original results."
+  },
+  {
+    "row": 209,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Raw data processing pipeline could not be reproduced despite code modifications; analyses only replicated from authors' processed dataset.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states core conclusions are robust to participant exclusion, with minor deviations attributed to reduced power."
+  },
+  {
+    "row": 214,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Exact matches for four datasets but a minor sample-size discrepancy under 1% for GSS, so not full agreement.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Despite partial support in some checks, report's explicit verdict is results are highly robust and insensitive to modeling decisions."
+  },
+  {
+    "row": 219,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "All main tables reproduced except a minor discrepancy in the reported number of observations in Table 8 column 4.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states all results are robust across five listed alternative specifications and measures."
+  },
+  {
+    "row": 224,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "All main results reproduced except Figure 14, where code splits by median growth while paper reports a mean split.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Only qualitative results called robust; quantitative results and significance vary, with balanced sample generating most differences."
+  },
+  {
+    "row": 229,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "All tables and figures reproduced, but one minor typing error found in Table 4, so not full agreement.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effect of After FRD on preventive care visits is not statistically significant in the most saturated specification, unlike original."
+  },
+  {
+    "row": 234,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Only 6 of 22 tests reproduced; two analysis deviations partially account for the failed reproductions.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Significance changes only with unfiltered trials; report concludes overall results are robust to different analysis strategies."
+  },
+  {
+    "row": 239,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Main findings reproduced but with very small discrepancies in point estimates and p-values; some code missing for Study 4.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Re-running with a pairwise t-test to mitigate Type I errors gave results similar to the initial test."
+  }
+]

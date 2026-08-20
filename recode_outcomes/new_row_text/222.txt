@@ -1,0 +1,627 @@
+[[page 1]]
+            Replication Report of Yousif and Brannon (2025):
+
+    Evidence for the Role of Topology in Visuospatial Representation
+
+
+
+                      Ruben Laukenmann1 and Liz Wilson2
+1
+    Institute of Behavioral Science and Technology, University of St. Gallen
+               2
+                   Department of Psychology, Harvard University
+
+[[page 2]]
+                                             Abstract
+
+Yousif and Brannon (2025) examine how differences in an object’s topological features
+
+influences latency and accuracy performance on a variety of visual tasks, including a speeded
+
+comparison task, a visual search, number comparison, and shape-combination task. Across four
+
+unique paradigms, the researchers used a series of t-tests to support their claim that manipulating
+
+an object’s topology influences participants’ ability to identify and perceive objects, identify
+
+objects among a crowd of distractors, and enumerate an object’s constituent parts. From their
+
+raw data, we successfully computationally reproduced all the main results, as well as the paper
+
+figures. The authors rely primarily on simple t-tests, and we find that the experiments’
+
+conclusions were robust to ANOVA and post-hoc pairwise comparison.
+
+[[page 3]]
+                                           Introduction
+
+       Yousif and Brannon (2025) investigate how changes in an object’s topological relations
+
+influenced participants’ ability to identify and perceive objects, identify objects among a crowd
+
+of distractors, and enumerate an object’s constituent parts. More specifically, the authors show
+
+that participants’ accuracy and speed on a variety of visual tasks was significantly different
+
+between experimental conditions when the topology of the object was the same versus different.
+
+Their experiments relied on online Prolific participants who were recruited between July 4, 2023
+
+to December 9, 2023. Participants were educated, Western, and English-speaking adults.
+
+       Prior to data collection, the authors pre-registered research aims, hypotheses, methods,
+
+and analysis plans using AsPredicted. In addition, the authors explicitly mention deviations from
+
+the preregistration, such running exploratory analyses, excluding extreme responses (i.e.,
+
+excluding responses greater than 10 seconds), and not collecting data for a specific version of a
+
+task (i.e., colored pentominoes in experiment 4).
+
+                                     Fully          Partial      No
+ Raw data provided                                  X*
+ Cleaning code provided              X
+ Analysis data provided                             X*
+ Analysis code provided              X
+ Reproducible from raw data          X
+ Reproducible from analysis data     X
+Note: *Provided data was partially processed from experimental recordings, and the analysis
+data could be fully reproduced out of the provided semi-curated data and cleaning code.
+
+
+       From the raw data, we successfully computationally reproduced all the main results, as
+
+well as the paper figures. The computational reproducibility of the paper’s results was also
+
+independently confirmed by the STAR team at Psychological Science. While reproducing the
+
+[[page 4]]
+results, we noticed one minor coding error in Experiment 1 that did not affect the main results in
+
+the paper. The data frame “groupedData” is produced in codeline 48 and 61 of the originally
+
+provided analytic script, however, those data frames, slightly differ and data analysis is based on
+
+the data frame of code line 48 and not 61 (which overwrites the former data frame).
+
+       Below, we describe the findings in the original study, including results from unregistered
+
+analyses. In addition, we report our tests of robustness. Our robustness check consists of
+
+estimating repeated-measurement ANOVAs and the corresponding post-hoc pairwise
+
+comparison, in contrast to the simple t-tests that Yousif and Brannon (2025) used for their
+
+analysis. We accessed all raw data and analysis scripts for data pre-processing and analysis via
+
+the authors’ project OSF page: https://osf.io/3m2ew/.
+
+Experiment 1
+
+       In experiment 1a and 1b, participants completed a simple memory task where they were
+
+briefly presented with an object followed by a variant of the original object (e.g., topologically
+
+altered versus unaltered). Participants were then asked whether the variant was the same or
+
+different from the original object. T-tests reveal that participants are less accurate and slower to
+
+identify an object when the topology is retained versus altered.
+
+Experiment 1a
+
+       To test the robustness of the findings in experiment 1a, we relied on a 3 (change type:
+
+hole, T-junction, both) x 3 (trial type: same topology with 1 physical change; different typology
+
+with 1 physical change; same topology with 2 physical changes) ANOVA with Greenhouse-
+
+Geiser sphericity correction (see Table 1a).
+
+       There was a significant main effect of accuracy rates by trial type F(1.53,75.13) =
+
+163.57, p < .001, η2G = .422 and a significant main effect by distractor topology F(1.78,87.44) =
+
+[[page 5]]
+87.44, p < .001, η2G = .056. These effects were qualified by an interaction between trial type and
+
+distractor topology F(3.19,156.42) = 6.64, p = <.001, η2G = .031. We performed a post-hoc
+
+simple-test analysis with Holm-correction of the trial type main-effect and found results
+
+consistent with the original article.
+
+        For trial type, participants were more likely to falsely indicate that an item was the same
+
+as the original when it retained topology with one physical change compared to when it did not
+
+retain topology, estimate = 0.257, t(49) = 13.34, p < .001, d = 1.88. This holds also when the
+
+item retained topology, but physically changed twice as much, compared to an item that did not
+
+retain topology with one physical change, estimate = 0.031, t(49) = 3.20, p = .002, d = 0.45.
+
+However, participants were less likely to falsely indicate that an item was the same as the
+
+original for items retaining topology with only one compared to two physical changes, estimate =
+
+0.226, t(49) = 14.64, p < .001, d = 2.07. This pattern also remains, even when performing the
+
+pairwise comparison for each change type (i.e., hole, T-junction, both), as can be seen in Table
+
+1a.
+
+        Regarding the latency of correctly classifying items as different, there was a significant
+
+main effect by trial type F(1.90,93.20) = 17.35, p < .001, η2G = .022 and a significant main effect
+
+by distractor topology F(1.64,80.35) = 5.71, p < .001, η2G = .003. However, no interaction effect
+
+emerged F(2.84,139.20) = 1.93, p = .131, η2G = .003. We performed a post-hoc simple-test
+
+pairwise comparison with Holm-correction of the trial type main-effect and found results
+
+consistent with the original article.
+
+        For trial type, participants were more likely to be faster in correctly indicating that an
+
+item was different, when the topology of the item was different compared to when the topology
+
+was the same after one physical change, estimate = 110.64, t(49) = 4.73, p < .001, d = 0.67. This
+
+[[page 6]]
+did not hold, when the topology was the same but physically changed twice as much compared
+
+to when the topology was different after one physical change, estimate = 26.70, t(49) = 1.27, p =
+
+.209, d = 0.18. In a similar vein, participant were faster in correctly indicating items as different
+
+for items retaining topology with two physical changes compared to the other items retaining
+
+topology with one physical change, estimate = 137.35, t(49) = 5.90, p < .001, d = 0.83. When
+
+performing the pairwise t-test comparison for each change type, this pattern remains for items
+
+with a hole or a T-junction, but not for items which contain both, see Table 1a.
+
+       Overall, these results are consistent with the findings of the original article.
+
+Experiment 1b
+
+       To test the robustness of the findings in experiment 1b, we relied on a 3 (change type:
+
+hole, T-junction, both) x 2 (trial type: different typology with 1 physical change; same topology
+
+with 2 physical changes) ANOVA with Greenhouse-Geiser sphericity correction (see Table 1b).
+
+       There was a significant main effect of accuracy rates by trial type F(1,49) = 21.77, p <
+
+.001, η2G = .078 and a significant main effect by distractor topology F(1.62,79.53) = 8.57, p <
+
+.001, η2G = .029. These effects were qualified by a marginal interaction between trial type and
+
+distractor topology F(1.91,93.45) = 3.14, p = .050, η2G = .015. We performed a post-hoc pairwise
+
+t-test comparison with Holm-correction of the trial type main-effect, estimate = 0.057, t(49) =
+
+4.21, p < .001, d = 0.60, which indicates that participants were more often likely to falsely
+
+indicate that an item was the same as the original when it retained topology compared to when it
+
+did not retain topology, a result consistent with the original article.
+
+       Regarding the latency of correctly classifying items as different, there was a significant
+
+main effect by trial type F(1,49) = 7.86, p = .007, η2G = .008 and a significant main effect by
+
+distractor topology F(2,98) = 3.12, p = .049, η2G = .005. These effects were qualified by a
+
+[[page 7]]
+marginal interaction between trial type and distractor topology F(1.56,76.24) = 2.67, p = .088,
+
+η2G = .004. We performed a post-hoc pairwise t-test comparison with Holm-correction of the
+
+trial type main-effect, estimate = 60.05, t(49) = 2.54, p = .014, d = 0.36, which indicates that
+
+participants are slower in correctly identifying items with the same than a different topology, a
+
+result consistent with the original article.
+
+        Performing the pairwise comparison for each change type generally replicated the pattern
+
+observed in the original article (see Table 1b).
+
+Experiment 2
+
+        For experiment 2, participants completed a visual search task where they were briefly
+
+presented with an object and then asked to find it among a display of either topologically
+
+matched or topologically different distractor objects. The authors carried out t-tests, which
+
+revealed that participants were slower on the visual search task when distractor objects were
+
+topologically matched versus different. In addition, participants had more false alarm errors
+
+when distractor objects were topologically matched.
+
+        To test the robustness of these findings, we performed a 2 (trial type: absent, present) x 2
+
+(distractor topology: different, same) ANOVA on mean task accuracy. There was no significant
+
+main effect of trial type F(1,49) = 2.07, p = .157, η2G = .04, but a significant main effect of
+
+distractor topology F(1,49) = 91.22, p < .001, η2G = .65. These effects were qualified by an
+
+interaction between trial type and distractor topology F(1,49) = 74.21, p = <.001 η2G = .60. We
+
+performed post-hoc pairwise comparisons with Holm-correction of the interaction and found
+
+results consistent with the original article. When the target was present, topology did not
+
+influence accuracy, estimate = 0.0119, t(49) = 0.976, p = .976, d = 0.138. However, when the
+
+[[page 8]]
+target was absent, participants were more likely to respond accurately when distractor
+
+topography was different versus matched, estimate = 0.177, t(49) = 11.6, p < .001, d = 1.64.
+
+       In addition, we performed a 2 (trial type: absent, present) x 2 (distractor topology:
+
+different, same) ANOVA on mean task latency. There was a significant main effect of trial type,
+
+F(1,49) = 98.29, p = <.001, η2G = .67 and distractor topology F(1,49) = 55.65, p = <.001, η2G =
+
+.53, but no significant main effect for an interaction F(1,49) = 2.26, p = .139, η2G = .04. We
+
+performed a post-hoc pairwise comparison with Holm-correction on the significant main effects
+
+and found results consistent with the original article. The visual search took longer when the
+
+distractor was topographically matched versus different, estimate = 407, t(49) = 7.31, p < .001, d
+
+= 0.103. Furthermore, this pattern occurred for trials in which the target was present estimate =
+
+368, t(49) = 6.63, p < .001, d = 0.938, and trials in which the target was absent, estimate =
+
+472, t(49) = 6.29, p < .001, d = 0.890. In addition, the main effect of target (absent vs. present)
+
+was significant, estimate = 813, t(49) = 10.0, p < .001, d = 1.41, suggesting a longer visual
+
+search when the target was absent vs. present. Performing the pairwise comparison for trial and
+
+distractor type generally replicated the pattern observed in the original article (see Table 2).
+
+Experiments 3a and 3b
+
+       In experiment 3a and 3b, participants completed a simple number comparison task where
+
+they were briefly presented with two displays of items side by side. Items with either T-junctions
+
+or not. Participants needed to indicate which array had more total line elements (3a) or more total
+
+objects (3b). T-tests reveal that participants in both cases (3a and b) tend to choose the side with
+
+more T-junctions more often.
+
+       To test the robustness of the findings in experiment 3a and b in one model, we relied on a
+
+between-subjects ANOVA testing the mean percentage of how often the side with T-junctions is
+
+[[page 9]]
+selected against 50%-chance. But first, the ANOVA revealed that experimental conditions
+
+differed F(1,98) = 23.32, p < .001, η2G = .192, also shown in the subsequent simple contrast t-
+
+test Δ = 0.069, t(98) = 4.83, p < .001, d = 0.96. Testing the respective experimental group against
+
+50%-chance reveals for both a significant deviation: 3a) estimate = 0.634, t(98) = 13.24, p <
+
+.001, d = 1.87, and 3b) estimate = 0.565, t(97) = 6.41, p < .001, d = 0.91. Again, this replicates
+
+the findings of the original study.
+
+       Notably, Yousif and Brannon (2025) preregistered to exclude participants who chose
+
+>80% of the time one side. This happened for one participant who was not excluded in the
+
+analytic code. However, excluding this participant (in experiment 3a) does not change the results
+
+(see analytic code) and any of the drawn conclusion.
+
+Experiment 4
+
+       For experiment 4, participants completed a task where they were first briefly presented
+
+two objects side-by-side followed by a combined object. They were then asked to indicate if the
+
+combined object was the same as the two separate objects they had seen before. The authors
+
+carried out t-tests, which revealed that participants were slower and less accurate when topology
+
+of the combined object was changed versus maintained. As a robustness check, we carried out a
+
+one-way ANOVA with Greenhouse-Geiser sphericity correction, which revealed a significant
+
+effect of trial type on mean task accuracy F(1.26,61.75) = 11.11, p = <.001, η2G = .18 and mean
+
+task latency F(1.52,74.59) = 38.58, p = <.001, η2G = .44. Post-hoc pairwise comparison with
+
+Holm-correction revealed that participants were slower, estimate = 264, t(49) = 5.25, p < .001, d
+
+= 0.742 and less accurate, estimate = 0.117, t(49) = 9.28, p < .001, d = 1.31, on trials, where the
+
+topology of the object was changed versus maintained. Additionally, participants responded
+
+faster on trials where topology was changed, estimate = 311, t(49) = 5.07, p < .001, d = 0.717,
+
+[[page 10]]
+and maintained, estimate = 575, t(49) = 7.08, p < .001, d = 1.00, compared to trials where the
+
+combined object was not the same as the two separate objects. These findings are overall
+
+consistent with the authors’ original analysis and results.
+
+                                            Conclusion
+
+       From the raw data, we successfully computationally reproduced all the main results, as
+
+well as the plots in the paper. We commend Yousif and Brannon (2025) for publishing
+
+transparent research that enables the scientific community to independently verify research
+
+claims and thoroughly evaluate the robustness of findings.
+
+[[page 11]]
+Table 1a. Inference statistics for Experiment 1a for original study and robustness check
+
+             Test/Comparison                         Original study               Robustness check
+                                                     (simple t-tests)              (ANOVA based
+                                                                                  + simple analysis)
+ Accuracy
+  ANOVA
+   - Trial (same 1 change, diff 1 change,                                       F(1.53,75.13) = 163.57,
+      same 2 change)                                                              p < .001, η2G = .422
+   - Distractor (hole, T-junction, both)                                        F(1.78,87.44) = 87.44,
+                                                                                  p < .001, η2G = .056
+   -   Trial x Distractor                                                       F(3.19,156.42) = 6.64,
+                                                                                  p <.001, η2G = .031
+  Comparison trial conditions
+   - same 1 change vs. diff 1 change             Δ = 0.26, t(49) = 13.34,      Δ = 0.257, t(49) = 13.34,
+                                                   p < .001, d = 1.89             p < .001, d = 1.88
+   -   same 1 change vs. same 2 change                                         Δ = 0.226, t(49) = 14.64,
+                                                                                  p < .001, d = 2.07
+   -   same 2 change vs. diff 1 change           Δ = 0.03, t(49) = 3.20,       Δ = 0.031, t(49) = 3.20,
+                                                   p = .002, d = 0.45             p = .002, d = 0.45
+  Comparison trial conditions by distractor
+    hole
+   - same 1 change vs. diff 1 change                   t(49) = 9.10,            Δ = 0.252, t(49) = 9.10,
+                                                    p < .001, d = 1.29            p < .001, d = 1.29
+   -   same 1 change vs. same 2 change                                          Δ = 0.051, t(49) = 3.53,
+                                                                                  p < .001, d = 0.50
+   -   same 2 change vs. diff 1 change                                          Δ = 0.201, t(49) = 9.38,
+                                                                                  p < .001, d = 1.33
+    T-junction
+   - same 1 change vs. diff 1 change                   t(49) = 8.84,           Δ = 0.224, t(49) = 8.84,
+                                                    p < .001, d = 1.25            p < .001, d = 1.25
+   -   same 1 change vs. same 2 change                                         Δ = 0.027, t(49) = 2.20,
+                                                                                  p = .032, d = 0.31
+   -   same 2 change vs. diff 1 change                                         Δ = 0.250, t(49) = 12.16,
+                                                                                  p < .001, d = 1.72
+    both
+   - same 1 change vs. diff 1 change                  t(49) = 12.65,           Δ = 0.335, t(49) = 12.65,
+                                                    p < .001, d = 1.79            p < .001, d = 1.79
+   -   same 1 change vs. same 2 change                                         Δ = 0.106, t(49) = 4.40,
+                                                                                  p < .001, d = 0.62
+   -   same 2 change vs. diff 1 change                                         Δ = 0.229, t(49) = 7.54,
+                                                                                  p < .001, d = 1.07
+
+ Latency
+  ANOVA
+   - Trial (same 1 change, diff 1 change,                                       F(1.90,93.20) = 17.35,
+       same 2 change)                                                            p < .001, η2G = .022
+   - Distractor (hole, T-junction, both)                                        F(1.64,80.35) = 5.71,
+                                                                                 p = .008, η2G = .003
+   -   Trial x Distractor                                                       F(2.84,139.20) = 1.93,
+                                                                                 p = .131, η2G = .003
+  Comparison trial conditions
+   - same 1 change vs. diff 1 change              Δ = 111, t(49) = 4.73,        Δ = 110.6, t(49) = 4.73,
+                                                    p < .001, d = 0.67            p < .001, d = 0.67
+   -   same 1 change vs. same 2 change                                          Δ = 137.3, t(49) = 5.90,
+
+[[page 12]]
+                                                                                       p = .002, d = 0.83
+   -    same 2 change vs. diff 1 change              Δ = 27, t(49) = 1.27,           Δ = 26.7, t(49) = 1.27,
+                                                       p = .21, d = 0.18                p = .21, d = 0.18
+  Comparison trial conditions by distractor
+    hole
+   - same 1 change vs. diff 1 change                                                Δ = 136,2, t(49) = 4.89,
+                                                                                       p < .001, d = 0.69
+   -    same 1 change vs. same 2 change                                             Δ = 130.2, t(49) = 5.71,
+                                                                                       p < .001, d = 0.81
+   -    same 2 change vs. diff 1 change                                              Δ = 5.9, t(49) = 0.18,
+                                                                                      p = .855, d = 0.026
+    T-junction
+   - same 1 change vs. diff 1 change                                                Δ = 106,6, t(49) = 4.01,
+                                                                                       p < .001, d = 0.57
+   -    same 1 change vs. same 2 change                                             Δ = 173.9, t(49) = 4.76,
+                                                                                       p < .001, d = 0.67
+   -    same 2 change vs. diff 1 change                                             Δ = 67.3, t(49) = 2.62,
+                                                                                       p = .012, d = 0.37
+    both
+   - same 1 change vs. diff 1 change                                                   Δ = 65.3, t(49) = 1.37,
+                                                                                         p = .354, d = 0.19
+   - same 1 change vs. same 2 change                                                   Δ = 76.5, t(49) = 2.21,
+                                                                                         p = .096, d = 0.31
+   - same 2 change vs. diff 1 change                                                   Δ = 11.2, t(49) = 0.29,
+                                                                                         p = .775, d = 0.04
+Note. Original study results follow the report in the manuscript. Trial types: same 1 change – same topology with 1
+physical change; diff 1 change – different typology with 1 physical change; same 2 change – same topology with 2
+physical changes.
+
+[[page 13]]
+Table 1b. Inference statistics for Experiment 1b for original study and robustness check
+
+              Test/Comparison                           Original study                 Robustness check
+                                                        (simple t-tests)                (ANOVA based
+                                                                                       + simple analysis)
+ Accuracy
+  ANOVA
+   - Trial (same 1 change, diff 1 change,                                            F(1.00,49.00) = 21.77,
+      same 2 change)                                                                  p < .001, η2G = .078
+   - Distractor (hole, T-junction, both)                                             F(1.62,79.53) = 8.57,
+                                                                                      p < .001, η2G = .029
+   -    Trial x Distractor                                                           F(1.91, 93.45) = 3.14,
+                                                                                      p =.050, η2G = .015
+  Comparison trial conditions
+   - same 2 change vs. diff 1 change                Δ = 0.06, t(49) = 4.21,         Δ = 0.057, t(49) = 4.21,
+                                                      p < .001, d = 0.60              p < .001, d = 0.596
+  Comparison trial conditions by distractor
+    hole
+   - same 2 change vs. diff 1 change                      t(49) = 4.95,             Δ = 0.099, t(49) = 4.95,
+                                                       p < .001, d = 0.70             p < .001, d = 0.70
+    T-junction
+   - same 2 change vs. diff 1 change                      t(49) = 2.35,             Δ = 0.049, t(49) = 2.35,
+                                                       p = .023, d = 0.33             p = .023, d = 0.33
+    both
+   - same 2 change vs. diff 1 change                     t(49) = 2.01,              Δ = 0.039, t(49) = 2.01,
+                                                       p = .05, d = 0.28              p = .050, d = 0.28
+
+ Latency
+  ANOVA
+   - Trial (simple original, different,                                               F(1.00,49.00) = 7.86,
+       double original)                                                               p = .007, η2G = .008
+   - Distractor (hole, T-junction, both)                                              F(2.00,98.00) = 3.12,
+                                                                                      p = .008, η2G = .005
+   -    Trial x Distractor                                                            F(1.56,76.24) = 2.67,
+                                                                                       p = .088, η2G = .004
+  Comparison trial conditions
+   - same 2 change vs. diff 1 change                 Δ = 60, t(49) = 2.54,           Δ = 60.1, t(49) = 2.54,
+                                                      p = .014, d = 0.36               p = .014, d = 0.36
+  Comparison trial conditions by distractor
+    hole
+   - simple original vs. different                                                  Δ = 142.6, t(49) = 2.52,
+                                                                                       p = .015, d = 0.36
+    T-junction
+   - simple original vs. different                                                   Δ = 57.5, t(49) = 1.71,
+                                                                                       p = .094, d = 0.24
+    both
+   - simple original vs. different                                                     Δ = 13.8, t(49) = 0.49,
+                                                                                         p = .629, d = 0.07
+Note. Original study results follow the report in the manuscript. Trial types: same 1 change – same topology with 1
+physical change; diff 1 change – different typology with 1 physical change; same 2 change – same topology with 2
+physical changes.
+
+[[page 14]]
+Table 2. Inference statistics for Experiment 2 for original study and robustness check
+
+              Test/Comparison                            Original study            Robustness check
+                                                         (simple t-tests)           (ANOVA based
+                                                                                   + simple analysis)
+ Accuracy
+  ANOVA
+   - Trial (target absent vs. present)                                               F(1,49) = 2.07,
+                                                                                   p = .157, η2G = .04
+   -    Distractor (different vs. same                                              F(1,49) = 91.22,
+        topology)                                                                  p < .001, η2G = .65
+   -    Trial x Distractor                                                          F(1,49) = 74.21,
+                                                                                   p < .001, η2G = .60
+
+  Comparison trial conditions
+    Different vs. same topography                         t(49) = 0.98,               t(49) = 0.976,
+   - Target-present trials                              p = .33, d = 0.14          p = .334, d = 0.138
+
+   Different vs. same distractor topography              t(49) = 11.62,                t(49) = 11.6,
+   - Target-absent trials                              p < .001, d = 1.64           p < .001, d = 1.64
+
+ Latency
+  ANOVA
+   - Trial type (target absent vs. present)                                         F(1,49) = 98.29,
+                                                                                   p < .001, η2G = .67
+   -    Distractor (different vs. same                                              F(1,49) = 55.65,
+        topology)                                                                  p < .001, η2G = .53
+   -    Trial x Distractor                                                           F(1,49) = 2.26,
+                                                                                   p = .139, η2G = .04
+
+  Comparison trial conditions
+   - Distractor different vs. same topology                                            t(49) = 7.31,
+                                                                                    p < .001, d = 1.03
+   -    Trial absent vs. present                                                       t(49) = 10.0,
+                                                                                    p < .001, d = 1.41
+
+  Comparison trial conditions by distractor
+   Different vs. same distractor topography               t(49) = 5.08,               t(49) = 6.63,
+   - Target-present trials                             p < .001, d = 0.72          p < .001, d = 0.938
+
+   Different vs. same distractor topography               t(49) = 10.14,              t(49) = 6.29,
+   - Target-absent trials                               p < .001, d = 1.43         p < .001, d = 0.890
+Note. Original study results follow the report in the manuscript.
+
+[[page 15]]
+Table 3. Inference statistics for Experiment 3a and b for original study and robustness check
+
+              Test/Comparison                            Original study             Robustness check
+                                                         (simple t-tests)            (ANOVA based
+                                                                                    + simple analysis)
+ Accuracy
+  ANOVA
+   - Experiment (3a vs. 3b)                                                        F(1.00,98.00) = 23.32,
+                                                                                    p < .001, η2G = .192
+  Comparison experiments against null =.5
+   - Experiment 3a                                Mean = 0.63, t(49) = 12.35,   Mean = 0.634, t(49) = 13.24,
+                                                     p < .001, d = 1.75             p < .001, d = 1.87
+   -    Experiment 3b                             Mean = 0.56, t(49) = 6.96,    Mean = 0.565, t(49) = 6.41,
+                                                     p < .001, d = 0.98             p < .001, d = 0.91
+  Comparison between experiments
+   - experiment 3a vs. experiment 3b                       t(98) = 4.83,          Δ = 0.069, t(98) = 4.83,
+                                                        p < .001, d = 0.98          p < .001, d = 0.97
+Note. Original study results follow the report in the manuscript.
+
+[[page 16]]
+Table 4. Inference statistics for Experiment 4 for original study and robustness check
+
+              Test/Comparison                            Original study            Robustness check
+                                                         (simple t-tests)           (ANOVA based
+                                                                                   + simple analysis)
+ Accuracy
+  ANOVA
+   - Trial (same pentominoes-same                                                F(1.26,61.75) = 11.11,
+      topology, same pentominoes-                                                 p < .001, η2G = .18
+      different topology, different-
+      pentominoes-different topology)
+
+  Comparison trial conditions
+   - Same pentominoes-different topology              Δ = 0.12, t(49) = 9.28,    Δ = 0.117, t(49) = 9.28,
+      vs. same pentominoes-same topology                p < .001, d = 1.31          p < .001, d = 1.31
+
+   -    Same pentominoes-different topology                                     Δ = 0.0546, t(49) = 1.78,
+        vs. different-pentominoes-different                                       p = .0814, d = 0.252
+        topology
+
+   -    Different-pentominoes-different                                         Δ = 0.0620, t(49) = 2.28,
+        topology vs. same pentominoes-same                                        p = .0538, d = 0.323
+        topology
+
+ Latency
+  ANOVA
+   - Trial (same pentominoes-same                                                F(1.52,74.59) = 38.58,
+       topology, same pentominoes-                                                p < .001, η2G = .44
+       different topology, different-
+       pentominoes-different topology)
+
+
+  Comparison trial conditions
+   - Same pentominoes-different topology              Δ = 264, t(49) = 5.25,      Δ = 264, t(49) = 5.25,
+      vs. same pentominoes-same topology                p < .001, d = 0.74         p < .001, d = 0.742
+
+   -    Same pentominoes-different topology                                       Δ = 311, t(49) = 5.07,
+        vs. different-pentominoes-different                                        p < .001, d = 0.717
+        topology
+
+   -    Different-pentominoes-different                                           Δ = 575, t(49) = 7.08,
+        topology vs. same pentominoes-same                                          p < .001, d = 1.00
+        topology
+
+Note. Original study results follow the report in the manuscript.
+

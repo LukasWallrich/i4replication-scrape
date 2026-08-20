@@ -1,0 +1,1761 @@
+[[page 1]]
+A comment on “A field study on the impacts of workplace diversity
+
+              on the recruitment of minority group members”
+
+
+Jenny Chang (Carnegie Mellon University) and Silvia Saccardo (Carnegie Mellon University)
+
+                                              August 18, 2026
+
+
+                                                   Abstract
+
+      This reproduction report evaluates the computational reproducibility and robustness of the findings
+
+   presented by Nichols, Axt, Gosnell, and Ariely (2023) on the impact of racial/ethnic and gender diversity
+
+   cues on job applicant behavior. The original study found little evidence that diversity cues impacted the
+
+   demographic composition or quality of the applicant pool, but overall, fewer applications were submitted
+
+   to organizations with only racial/ethnic or gender diversity compared to those with only white male
+
+   employees or employees diverse in both race/ethnicity and gender. Additionally, female applicants were
+
+   rated as more qualified than male applicants. We successfully computationally reproduced the main
+
+   results, and our robustness checks demonstrate that the original findings are largely consistent across dif-
+
+   ferent models and controls. However, our analysis suggests that the gender difference in applicant quality
+
+   may reflect the different types of job positions that men and women applied for, rather than inherent
+
+   differences in applicant quality. Our heterogeneity analyses provide suggestive evidence that diversity
+
+   cues may have differential impacts across technical and non-technical domains. Altogether, our results
+
+   suggest that while diversity cues largely did not affect the applicant pool’s demographic composition or
+
+   quality, they did influence overall submission rates, supporting the original study’s conclusions.
+
+
+
+
+                                                        1
+
+[[page 2]]
+A comment on “A field study on the impacts of workplace diversity
+
+                on the recruitment of minority group members”
+
+
+ Jenny Chang (Carnegie Mellon University) and Silvia Saccardo (Carnegie Mellon University)
+
+                                             August 18, 2026
+
+
+
+1     Introduction
+
+Creating a diverse workforce is increasingly becoming a priority for organizations. However, the effective-
+
+ness of existing diversity initiatives and efforts is not well understood. Nichols, Axt, Gosnell, and Ariely
+
+(2023) contribute to this area of research via a Registered Report that investigates how subtle diversity
+
+cues–specifically, signals of racial/ethnic and gender diversity in an organization–impact job applicant be-
+
+havior in real-world settings. The authors conducted a field experiment by creating a realistic website for
+
+a hypothetical technology startup with several job openings. Website visitors (N=31,928) were randomly
+
+assigned to one of four conditions that varied the type of racial/ethnic and gender diversity cue featured
+
+on the website, conveyed via online images of an organization’s workforce. Using a 2×2 between-subjects
+
+design, the experiment manipulated two factors: the racial/ethnic (white only vs. both white and non-white)
+
+and gender composition (men only vs. both men and women) of the organization’s workforce.
+
+    The original study presents three main findings. First, the authors found no significant evidence that
+
+racial/ethnic or gender diversity cues affect the demographic composition of the applicant pool. Second, they
+
+observed little impact of diversity cues on applicant quality as measured by evaluations from two raters, with
+
+one exception: non-white female applicants were rated as more qualified when viewing an organization with
+
+racial/ethnic diversity compared to one without, and less qualified when viewing an organization with gender
+
+diversity compared to one without. Third, applications were less likely to be submitted when there were
+
+racial/ethnic or gender diversity cues compared to the conditions with both diversity cues or no diversity
+
+cues. Additionally, an exploratory analysis suggested that female applicants were, on average, judged to be
+
+more qualified than male applicants.
+
+
+                                                      2
+
+[[page 3]]
+   In this reproduction report prepared for the Institute for Replication (Brodeur et al., 2024), we aimed to
+
+test the computational reproducibility and robustness of the findings presented by Nichols et al. (2023). We
+
+first performed a computational reproduction using the original raw data, following the procedures outlined
+
+in the original study but using different software packages (Stata instead of R and SPSS). We successfully
+
+reproduced the main tables and figures reported in the original paper, with some minor discrepancies in
+
+the number of observations for Analysis 1, likely due to differences in rounding between Stata and R when
+
+implementing the exclusion criteria during the data cleaning procedures. However, these small discrepancies
+
+did not meaningfully impact the study’s main conclusions that presenting a more diverse workforce does not
+
+guarantee a more diverse or more qualified applicant pool.
+
+   Next, we conducted a series of robustness checks and heterogeneity analyses to assess whether the original
+
+results are sensitive to different models, control variables, or sample. Overall, we found that the main findings
+
+held under these robustness analyses.
+
+   For Analysis 1 in the original paper, which examined the impact of the experimental manipulations on
+
+the demographic composition of the applicant pool, we implemented multinomial logistic regressions with
+
+heteroskedasticity-robust standard errors instead of binomial logistic regressions and explored potential het-
+
+erogeneity by job domain (technical vs. non-technical roles). Our results were consistent with the original
+
+study’s conclusions: conditional on applying, diversity cues did not significantly impact the demographic
+
+composition of applicants. However, this analysis addresses the question, how do diversity cues affect the
+
+demographic composition of applicants, conditional on submitting an application? Another important ques-
+
+tion that could be answered through this experiment is: how do these cues affect the likelihood of submitting
+
+an application for each demographic group? To explore this question, we conducted an analysis examining
+
+the effects on the full sample of website visitors. We find that while the treatments had differential effects
+
+on the likelihood of submitting an application, consistent with the conclusions of Analysis 3, these effects
+
+are qualitatively similar across demographic groups.
+
+   For Analysis 2, which investigated the impact of the experimental manipulations on applicant qual-
+
+ity, we implemented OLS regressions with heteroskedasticity-robust standard errors instead of ANOVAs,
+
+and included controls for rater. We replicated the finding that non-white female applicants who viewed a
+
+racial/ethnic diversity cue were rated as significantly more qualified than those who did not view such a
+
+diversity cue. Additionally, we replicated the finding that there was a main effect of the gender diversity
+
+cue for non-white female applicants. We also analyzed the results by job domain and individual component
+
+scores. Our results suggest that the impact of diversity cues may differ across technical and non-technical
+
+domains: specifically, we found a significant interaction between job domain and the racial/ethnic diver-
+
+sity cue for white female applicants. We also find suggestive evidence that the impact of diversity cues on
+
+
+                                                       3
+
+[[page 4]]
+applicant quality may differ across different dimensions of applicant quality.
+
+     For Analysis 3, which investigated the impact of the experimental conditions on application-related
+
+behaviors (e.g., application submission), we used linear probability models with heteroskedasticity-robust
+
+standard errors rather than binary logistic regressions. We find that the main conclusions hold, with effects
+
+of similar magnitudes.
+
+     Additionally, we conducted robustness analyses for the paper’s exploratory gender analysis using OLS
+
+regressions with heteroskedasticity-robust standard errors instead of ANOVA. We reproduced the original
+
+finding that women were rated as more qualified than men. However, this gender difference shrank in
+
+magnitude and became statistically insignificant when we controlled for rater effects and job roles. Additional
+
+analyses provide suggestive evidence that these effects are explained by differences in how applications for
+
+technical and non-technical positions were evaluated. On average, applicants for non-technical positions
+
+were rated as more qualified than those for technical roles. Because women were more likely to apply to
+
+non-technical positions and men for technical positions, the differences in evaluations may be more reflective
+
+of how these applicants for different roles were evaluated rather than true gender differences in applicant
+
+quality.
+
+     Overall, our reproduction report supports the main conclusions of Nichols et al. (2023). The experimental
+
+manipulations of diversity cues had little impact on the demographic composition and quality of the applicant
+
+pool, but they increased overall application submissions. Our heterogeneity analyses provide suggestive
+
+evidence that the impact of diversity cues may depend on the job domain, though further investigation with
+
+a more well-powered sample is needed to provide evidence on the robustness and generalizability of these
+
+findings.
+
+
+
+2      Computational Reproducibility
+
+First, we compared the authors’ main original findings with results we reproduced with new code from the raw
+
+data provided. The replication package provided by the authors (available at https://osf.io/vaq2g/) included
+
+the raw data (complete), the cleaning code (complete), and analysis code (complete). We successfully
+
+reproduced all the main results presented in the original study, including Tables 1-5, and Figure 3.
+
+     While we used the same raw data as the authors, we used different software packages. The authors used R
+
+for data cleaning and SPSS for analysis. As stated in our pre-analysis plan1 , we used Stata for data cleaning
+
+and analysis. We applied the same exclusion criteria and data processing steps as outlined in Nichols et al.
+
+(2023). Although we used the same methods for creating cutoff variables, we identified minor discrepancies
+    1 We emailed a pre-analysis plan to the Institute for Replication on the 20th of August 2024; Email address:   institutefor-
+replication@gmail.com.
+
+
+                                                              4
+
+[[page 5]]
+in the final sample sizes between our reproduced data and the original results for Analysis 1. Our dataset
+
+contained 1,597 observations, compared to the 1,585 observations reported in the paper (see Appendix Table
+
+A.1). These discrepancies can be attributed to small variations in precision or rounding behavior between
+
+Stata and R when excluding participants who spent less than 15 seconds on the company webpage. However,
+
+this discrepancy did not meaningfully affect the study’s main conclusions. Appendix Table A.2 shows that
+
+the frequency of each subgroup by condition differs by no more than 0.35 percentage points. Appendix
+
+Table A.3 compares the original and reproduced estimates for the impact of the experimental condition on
+
+the demographics of the applicant pool, showing that all key point estimates align closely in terms of sign,
+
+magnitude, and statistical significance.
+
+                      Figure 1: Average qualification score of each subgroup by condition
+
+
+
+
+     Note: This figure reproduces Figure 3 in Nichols et al. (2023). It shows the likelihood of applicants opening a job
+     ad (a), starting an application (b), and submitting an application (c). The error bars indicate plus or minus one
+     standard error.
+
+
+
+
+   Appendix Tables A.4, A.5, and A.6 present the original and reproduced estimates for Tables 3-5 in the
+
+original paper, respectively. All reproduced estimates were consistent with those reported in the original
+
+study. In addition, we successfully reproduced Figure 3 from the original paper (see Figure 1).
+
+   Overall, our results demonstrate that the main findings of Nichols et al. (2023)–namely, that diversity
+
+cues had little impact on the demographic composition or quality of the applicant pool, but did influence
+
+submission rates–are computationally reproducible using the raw data from the original study, using an
+
+alternative statistical software package.
+
+
+
+
+                                                             5
+
+[[page 6]]
+3       Robustness Checks
+
+3.1     Analysis 1: Assessing the Impact of Diversity Cues on the Demographic
+        Composition of the Job Applicant Pool
+
+In this section, we perform robustness checks to examine the impact of diversity cues on the demographic
+
+composition of the job applicant pool. In the original study, the authors conducted four binary logistic
+
+regressions predicting the likelihood of an applicant belonging to one of four demographic groups: (a) white
+
+men, (b) white women, (c) non-white men, or (d) non-white women. These regressions included binary
+
+indicators for the presence of a gender diversity cue, a racial/ethnic diversity cue, and their interaction.
+
+Nichols et al. (2023) reported no statistically significant effect of any diversity cue or their interaction on
+
+the demographic composition of the applicant pool. Our robustness checks analyze whether these findings
+
+change under alternative models, across different job domains (i.e., technical vs. non-technical), and by using
+
+the full sample of website visitors.
+
+
+3.1.1    Visualization of Results
+
+In Figure 2, we provide bar graphs representing the proportion of job applicants identifying as (a) white
+
+men, (b) white women, (c) non-white men, or (d) non-white women per experimental condition, with error
+
+bars indicating 95% confidence intervals. These graphs depict no significant differences in the demographic
+
+composition across the different conditions, in line with the original findings.
+
+
+3.1.2    Multinomial Logistic Regressions
+
+Our first robustness analysis uses multinomial logistic regressions with heteroskedasticity-robust standard
+
+errors to assess the effect of diversity cues on the demographic composition relative to white men. This
+
+model was chosen to allow for the simultaneous estimation of the likelihood of applicants belonging to a
+
+demographic group in a single analysis. As shown in the first two columns of Table 1, Panel A, the results
+
+of the multinomial logistic regressions are consistent with those reported in the original study: none of
+
+the diversity cues significantly influenced the likelihood of applicants belonging to any of the demographic
+
+subgroups, relative to white men (p-values ranging from 0.361 to 0.991). This suggests that the original
+
+findings are robust to the choice of model. The original estimates are presented in the first two columns of
+
+Panel B.
+
+
+
+
+                                                       6
+
+[[page 7]]
+                        Figure 2: Proportion of each subgroup by condition
+
+
+
+
+Note: This figure shows the proportion of white men, non-white men, white women, and non-white women job
+applicants per experimental condition. The error bars indicate 95% confidence intervals.
+
+
+
+
+                                                   7
+
+[[page 8]]
+Table 1: Robustness and Heterogeneity Analyses for Analysis 1: The Impact of Experimental Manipulation
+on the Demographics of the Applicant Pool
+
+                                            Full Sample                          Technical            Non-Technical
+                                           B (s.e.)     P                      B (s.e.)    P          B (s.e.)   P
+  Panel A. Multinomial Logistic Regressions
+  Non-white men (relative to white men)
+  Racial/ethnic diversity                -0.14 (0.20) 0.477                  -0.35 (0.25) 0.158 0.21 (0.34)         0.538
+  Gender diversity                        0.03 (0.20) 0.866                  -0.23 (0.26) 0.365 0.52 (0.34)         0.123
+  Racial/ethnic × gender diversity        0.25 (0.29) 0.381                  0.42 (0.35) 0.235 -0.003 (0.50)        0.995
+  White women (relative to white men)
+  Racial/ethnic diversity                 0.11 (0.26) 0.673                  -0.24 (0.46) 0.596       0.47 (0.36)   0.191
+  Gender diversity                       0.003 (0.27) 0.991                  -0.86 (0.57) 0.128      0.40 (0.36)    0.274
+  Racial/ethnic × gender diversity       -0.17 (0.38) 0.652                   1.03 (0.72) 0.149      -0.56 (0.53)   0.294
+  Non-white women (relative to white men)
+  Racial/ethnic diversity                -0.13 (0.22) 0.552                   0.18 (0.34)   0.595    -0.02 (0.32)   0.945
+  Gender diversity                        0.10 (0.22) 0.656                   0.13 (0.36)   0.722    0.27 (0.32)    0.402
+  Racial/ethnic × gender diversity        0.28 (0.31) 0.361                   0.03 (0.48)   0.948    0.36 (0.47)    0.447
+  N                                              1597                                 835                    762
+  Panel B. Binomial Logistic Regressions      (Original)
+  Outcome: applicant is a white man
+  Racial/ethnic diversity                 0.11 (0.18) 0.552                   0.25 (0.24) 0.296      -0.17 (0.29)   0.573
+  Gender diversity                       -0.05 (0.19) 0.810                   0.21 (0.25) 0.402      -0.37 (0.30)   0.207
+  Racial/ethnic × gender diversity       -0.21 (0.27) 0.423                  -0.39 (0.34) 0.252      -0.05 (0.44)   0.913
+  Outcome: applicant is a non-white man
+  Racial/ethnic diversity                -0.12 (0.15) 0.411                  -0.37 (0.20) 0.063      0.09 (0.24)    0.697
+  Gender diversity                       -0.02 (0.15) 0.914                  -0.18 (0.21) 0.404       0.27 (0.23)   0.233
+  Racial/ethnic × gender diversity        0.17 (0.21) 0.418                  0.28 (0.29) 0.329       -0.07 (0.33)   0.831
+  Outcome: applicant is a white woman
+  Racial/ethnic diversity                 0.21 (0.22) 0.320                  -0.05 (0.42) 0.906       0.41 (0.26)   0.115
+  Gender diversity                       -0.06 (0.23) 0.780                  -0.73 (0.53) 0.170       0.09 (0.26)   0.739
+  Racial/ethnic × gender diversity       -0.37 (0.32) 0.246                   0.77 (0.67) 0.251      -0.75 (0.38)   0.047
+  Outcome: applicant is a non-white woman
+  Racial/ethnic diversity                -0.06 (0.17) 0.715                  0.44 (0.29) 0.135       -0.27 (0.22)   0.221
+  Gender diversity                        0.09 (0.16) 0.597                  0.34 (0.31) 0.274       -0.09 (0.21)   0.654
+  Racial/ethnic × gender diversity        0.15 (0.23) 0.527                  -0.31 (0.40) 0.441      0.52 (0.30)    0.082
+  N                                              1585                                835                     762
+  Notes: This table presents robustness and heterogeneity analyses for Table 2 in Nichols et al. (2023). We show how the
+  results change under different model specifications, varying controls, and different subsets of the sample. B represents
+  the condition-associated change in the log odds that an applicant is from the specified demographic group. All estimates,
+  except for those in the original results (shown for comparison) include heteroskedasticity-robust standard errors. See
+  the main text for details.
+
+
+
+
+                                                              8
+
+[[page 9]]
+3.1.3   Analyzing by Technical versus Non-Technical Roles
+
+Next, we explore whether the effects of diversity cues on the demographic composition of the applicant pool
+
+vary by job domain. In the original study, website visitors could apply to one of nine job positions: Senior
+
+Product Manager, Marketing Communications Manager, Embedded Systems Architect, Full Stack Engineer,
+
+Web Developer, Account Manager, Business Analyst, Copywriter, and Recruiter. Job descriptions for each
+
+position can be found in the Supplementary Materials of the original paper. The authors analyzed the effects
+
+of diversity cues across all applications, regardless of job position. However, these effects may not be uniform
+
+across sectors or job roles. For instance, STEM fields, such as engineering, may have different norms and
+
+barriers related to diversity and inclusion compared to non-STEM fields, like marketing or communications.
+
+Examining the role of job domain allows for a more nuanced understanding of how diversity cues interact
+
+with organizational norms across sectors.
+
+   Ideally, this analysis would use data on the LinkedIn recruitment job posting each applicant viewed before
+
+visiting the website and being randomized to a treatment condition. However, this data is unavailable.
+
+Instead, the authors’ replication package provides two variables that could potentially serve as a proxy:
+
+Job id1, which indicates the first job position a user clicked on, and Job id2, which represents the last job
+
+position a user clicked on and the one they ultimately applied for.
+
+   One potential concern is that these variables were measured after exposure to the treatment, meaning the
+
+treatment could have influenced job role selection. While the analysis should be interpreted with caution, we
+
+believe this is not a major concern for several reasons. First, as described in the original paper, participants
+
+were recruited through specific job postings on LinkedIn and directed to apply directly on the company’s
+
+website. This recruitment process suggests that applicants likely had a particular job position in mind before
+
+exposure to the treatment.
+
+   Second, the job positions differed substantially in terms of qualifications and responsibilities, making it
+
+unlikely that the treatment would lead to switching between entirely different job domains. For example, in
+
+a naturalistic setting like this, it is unlikely that someone interested in a technical role such as Full Stack
+
+Engineer would switch to a non-technical position such as Business Analyst solely due to a diversity cue.
+
+This concern would be more relevant if the roles were similar in responsibilities and qualifications but varied
+
+in seniority (e.g., entry-level vs. senior-level), which is not the case in the original experiment. Thus, even
+
+if there were some influence of the treatment on switching between jobs within the same domain (e.g., from
+
+Account Manager to Recruiter), it is unlikely that applicants would switch between domains.
+
+   Thus, we believe that the treatment had a meaningful impact on the decision of which job position to
+
+apply for. However, we further mitigate the concerns above in two ways. First, we use Job id1 as a proxy for
+
+
+
+                                                       9
+
+[[page 10]]
+the initial job choice because it is less likely to be influenced by the treatment compared to Job id2.2 Second,
+
+instead of focusing on individual job roles, we categorize them into a binary indicator for job domain.
+
+    First, we find baseline differences in the demographic composition of applicants for technical versus non-
+
+technical job domains in the control (i.e., no diversity) condition. Unpaired t-tests show a higher proportion
+
+of non-white men applying for technical positions compared to non-technical positions (Mtechnical = 0.63,
+
+Mnon-technical = 0.24; t = −8.89, p < 0.001). White women are significantly more likely to apply for
+
+non-technical positions compared to technical positions (Mtechnical = 0.06, Mnon-technical = 0.17; t = 3.71,
+
+p < 0.001), and this pattern is similar for non-white women (Mtechnical = 0.11, Mnon-technical = 0.42;
+
+t = 7.90, p < 0.001). White men are distributed similarly across the two domains (Mtechnical = 0.20,
+
+Mnon-technical = 0.16; t = −0.95, p = 0.344).
+
+    Thus, we conducted heterogeneity analyses by running separate binomial logistic and multinomial logistic
+
+regressions for two job role categories: (a) technical/engineering roles (i.e., Embedded Systems Architect,
+
+Full Stack Engineer, and Web Developer) and (b) non-technical/engineering roles (i.e., Account Manager,
+
+Business Analyst, Copywriter, Marketing Communications Manager, Recruiter, and Senior Product Man-
+
+ager). This approach explores whether diversity cues operate differently across STEM (i.e., technical) versus
+
+non-STEM (i.e., non-technical) domains, as presented in the last four columns of Table 1.
+
+    Our heterogeneity analyses using binomial logistic regressions suggest that diversity cues may have dif-
+
+ferential effects depending on the job domain. Specifically, we observe that the likelihood of a white female
+
+applicant applying to a non-technical position decreases when they are exposed to a racial/ethnic and gender
+
+diversity cue (B = −0.75, p = 0.047), whereas there is no statistically significant effect of these cues on the
+
+proportion of white women applying to technical roles (B = 0.77, p = 0.251). To further explore the role of
+
+job domain, we conducted regressions that interacted the diversity cues with the job domain (Technical =
+
+1 if the applicant applied to a technical role; 0 otherwise), as presented in Appendix Table A.7. We find a
+
+significant interaction between the Racial/ethnic x Gender diversity cue and Technical (B = 1.52, p = 0.048)
+
+in our binomial logistic regression analyses, suggesting that job domain may moderate the impact of diversity
+
+cues on applicant behavior.
+
+    Although these effects are close to the conventional thresholds for significance, they suggest potential
+
+differential impacts of diversity cues depending on the job domain. However, it is important to note that
+
+these findings are not statistically significant at conventional levels when analyzed using multinomial logistic
+
+regressions, suggesting that these effects do not consistently hold across different statistical models. Fur-
+
+thermore, even though we believe that posttreatment bias may not be a major concern, as explained above,
+  2 Instances where Job id1 and Job id2 are not equal indicates that the user initially clicked on one job role but eventually
+
+applied for a different one. Notably, only 41 applicants (out of the entire sample) have differing values for Job id1 and Job id2,
+which suggests that the treatment did not significantly affect job role selection.
+
+
+
+                                                               10
+
+[[page 11]]
+the results should still be interpreted with caution due to the possibility of such bias. Further investigation
+
+is needed to validate the robustness and generalizability of these findings.
+
+
+3.1.4   Addressing Potential Posttreatment Bias
+
+Lastly, we consider an alternative approach to Analysis 1 that may help mitigate concerns about potential
+
+posttreatment bias. In the original paper, the authors analyzed the likelihood of a job applicant belonging
+
+to a demographic group, from the pool of job applicants. This analysis provides valuable insights into
+
+how diversity cues affect the demographic composition of the applicant pool, conditional on an individual’s
+
+decision to apply.
+
+   The authors argue that “given that applicants accessed the company’s website using the exact same
+
+advertisements, we can assume that there were no systematic differences across conditions in terms of the
+
+demographic makeup of who was exposed to each condition.” However, while treatment assignment may
+
+not significant differ across demographic groups, Analysis 1 still conditions on a variable influenced by the
+
+treatment: the likelihood of submitting an application. Indeed, Analysis 3 (see Table A.5) demonstrates that
+
+the treatments have a significant impact on overall application rates, suggesting that the decision to apply
+
+itself is impacted by the diversity cues. This introduces the possibility of posttreatment bias (Montgomery,
+
+Nyhan, and Torres, 2018) for the estimates from Analysis 1. Since the treatment affects the likelihood of
+
+applying, subsetting the sample to those who submitted applications may obscure the true effect of the
+
+diversity cues on applicant behavior across different demographic groups.
+
+   We conducted an additional analysis examining how the treatments impacted applicant behavior across
+
+the four different demographic groups, using the full sample of 31,928 website visitors. While Analysis
+
+1 focuses on the demographic composition of applicants who applied after exposure to the treatments, the
+
+original experiment could have also addressed a different question: how do diversity cues impact the likelihood
+
+that an individual from a given demographic group submits an application, across the full sample of website
+
+visitors? To explore this question, we conducted four OLS regressions, each predicting the likelihood of an
+
+individual both applying to a job and belonging to one of four demographic groups: (a) white men, (b)
+
+white women, (c) non-white men, (d) non-white women. That is, our dependent variables were coded as 1
+
+if the person submitted an application and belongs to the demographic group of interest, and 0 otherwise.
+
+These results are presented in Panel A of Table 2, and illustrated in Figure 3.
+
+   We find that the treatments have a significant and consistent impact on the likelihood of applying for
+
+three of the four demographic groups: white men, non-white men, and non-white women are less likely
+
+to submit an application when they are exposed to a racial/ethnic diversity cue (ps =< 0.001 − 0.019) or
+
+a gender diversity cue (ps = 0.001 − 0.053). However, this effect is mitigated when they see both cues
+
+
+                                                      11
+
+[[page 12]]
+        Figure 3: Likelihood of submitting an application for each subgroup by condition
+
+
+
+
+Note: This figure shows the proportion of white men, non-white men, white women, and non-white women who
+submitted an application per experimental condition, out of the full sample of website visitors (N=31,928). The
+error bars indicate 95% confidence intervals.
+
+
+
+
+                                                      12
+
+[[page 13]]
+Table 2: Robustness and Heterogeneity Analyses for Analysis 1: The Impact of Experimental Manipulation
+on the Applicant Characteristics Using Full Sample
+
+                                                                   Full Sample               Applicants
+                                                                  B (s.e.)     P            B (s.e.)   P
+            Panel A. OLS Models
+            Outcome: applicant is a white man
+            Racial/ethnic diversity             -0.004 (0.002) 0.019                      0.02 (0.03) 0.596
+            Gender diversity                    -0.004 (0.002) 0.017                      -0.01 (0.03) 0.787
+            Racial/ethnic × gender diversity     0.006 (0.002) 0.007                      -0.03 (0.04) 0.452
+            Outcome: applicant is a non-white man
+            Racial/ethnic diversity             -0.010 (0.002) <0.001                     -0.03 (0.04) 0.458
+            Gender diversity                    -0.008 (0.002) 0.001                      -0.00 (0.04) 0.927
+            Racial/ethnic × gender diversity     0.019 (0.003) <0.001                      0.04 (0.05) 0.465
+            Outcome: applicant is a white woman
+            Racial/ethnic diversity             -0.002 (0.001) 0.177                      0.02 (0.02) 0.317
+            Gender diversity                    -0.002 (0.001) 0.053                      -0.00 (0.02) 0.847
+            Racial/ethnic × gender diversity     0.003 (0.002) 0.099                      -0.04 (0.03) 0.225
+            Outcome: applicant is a non-white woman
+            Racial/ethnic diversity             -0.006 (0.002) 0.001                      -0.01 (0.03) 0.681
+            Gender diversity                    -0.004 (0.002) 0.053                      0.02 (0.03) 0.637
+            Racial/ethnic × gender diversity     0.012 (0.003) <0.001                      0.03 (0.05) 0.473
+            N                                            31,928                                   1,597
+            Panel B. Binary Logistic Regressions                                               (Original)
+            Outcome: applicant is a white man
+            Racial/ethnic diversity               -0.40 (0.17)    0.018                    0.11 (0.18) 0.552
+            Gender diversity                      -0.41 (0.17)    0.017                   -0.05 (0.19) 0.810
+            Racial/ethnic × gender diversity       0.65 (0.24)    0.008                   -0.21 (0.27) 0.423
+            Outcome: applicant is a non-white man
+            Racial/ethnic diversity               -0.52 (0.11) <0.001                     -0.12 (0.15) 0.411
+            Gender diversity                      -0.38 (0.11) <0.001                     -0.02 (0.15) 0.914
+            Racial/ethnic × gender diversity       0.92 (0.16)   <0.001                   0.17 (0.21) 0.418
+            Outcome: applicant is a white woman
+            Racial/ethnic diversity               -0.27 (0.20)    0.173                    0.21 (0.22) 0.320
+            Gender diversity                      -0.42 (0.22)    0.053                   -0.06 (0.23) 0.780
+            Racial/ethnic × gender diversity       0.49 (0.30)    0.102                   -0.37 (0.32) 0.246
+            Outcome: applicant is a non-white woman
+            Racial/ethnic diversity               -0.49 (0.15) <0.001                     -0.06 (0.17) 0.715
+            Gender diversity                      -0.27 (0.14)    0.052                    0.09 (0.16) 0.597
+            Racial/ethnic × gender diversity       0.90 (0.20)   <0.001                   0.15 (0.23) 0.527
+            N                                             31,928                                  1,585
+            Notes: This table presents robustness analyses for Table 2 in Nichols et al. (2023). We show how
+            the results change when we do not condition on submitting an application, using OLS regressions
+            (Panel A) and binary logistic regressions (Panel B). All estimates, except for those in the original
+            results (shown for comparison) include heteroskedasticity-robust standard errors. See the main
+            text for details.
+
+
+
+
+                                                             13
+
+[[page 14]]
+(ps =< 0.001 − 0.007). For white women, the effects are in the same direction but do not reach statistical
+
+significance at the 5% level.
+
+   These results are directionally consistent with those in Analysis 3, suggesting that the treatments influence
+
+applicant behavior similarly across all demographic groups. Results are also consistent when we run binary
+
+logistic regressions (see Panel B of Table 2). However, since the outcome variables differ across these analyses,
+
+we cannot directly compare the magnitudes of these effects across the four demographic groups (e.g., whether
+
+non-white women are significantly more affected by the treatment compared to other groups).
+
+
+3.2     Analysis 2: Assessing the Impact of Diversity Cues on Job Applicant Rat-
+        ings
+
+In this section, we perform a robustness reproduction to assess the effect of diversity cues on applicant
+
+quality, as measured by the ratings assigned to the applicants by raters. In the original study, two raters
+
+independently evaluated a total of 922 applicants, with each applicant receiving one evaluation. Each
+
+applicant was rated on three specific criteria: (a) interpersonal skills and leadership, (b) education and
+
+experience, and (c) interest in organization, on a 1 (not acceptable) to 5 (highly acceptable) scale. The
+
+average of these three component scores was used to calculate an overall applicant score. The authors
+
+conducted four 2×2 ANOVAs predicting the overall applicant score of (a) white men, (b) white women, (c)
+
+non-white men, and (d) non-white women using indicators for the gender diversity cue (1 = present, 0 =
+
+absent), the racial/ethnic diversity cue (1 = present, 0 = absent), and their interaction. They found that
+
+non-white female applicants who viewed a racial/ethnic diversity cue were rated as more qualified than their
+
+counterparts who did not view a racial/ethnic diversity cue (F = 10.47, p = 0.001). Furthermore, non-white
+
+female applicants who viewed a gender diversity cue were rated as less qualified than their counterparts who
+
+did not view a gender diversity cue (F = 5.16, p = 0.025).
+
+   Our robustness analyses assess whether these findings change under alternative models, controlling for
+
+rater, different subsets of the sample (i.e., technical vs. non-technical domains), and different outcome
+
+variables (i.e., individual component scores rather than overall applicant score).
+
+
+3.2.1   Visualization of Results
+
+In Figure 4, we provide bar graphs representing the average qualification score of applicants identifying as
+
+(a) white men, (b) white women, (c) non-white men, or (d) non-white women per experimental condition,
+
+with error bars indicating 95% confidence intervals. Consistent with the original study, these graphs suggest
+
+that there are main effects of the racial/ethnic diversity cue and gender diversity cue on applicant quality
+
+
+
+                                                       14
+
+[[page 15]]
+for non-white female applicants.
+
+                     Figure 4: Average qualification score of each subgroup by condition
+
+
+
+
+     Note: This figure shows the average qualification score for white men, non-white men, white women, and non-white
+     women job applicants per experimental condition. The error bars indicate 95% confidence intervals.
+
+
+
+
+3.2.2   Ordinary Least Squares (OLS) Regressions
+
+Our first robustness analysis uses OLS regressions with heteroskedasticity-robust standard errors to assess
+
+the effect of diversity cues on applicant quality. We chose to use OLS regressions rather than ANOVAs for
+
+several reasons. First, this provides a more straightforward interpretation of the magnitude of the effects,
+
+allowing for a clearer understanding of the specific impact and direction of each diversity cue. Additionally,
+
+this enables us to include additional covariates to account for potential confounding factors, which we report
+
+in the next section. Lastly, OLS regressions allow us to use heteroskedasticity-robust standard errors which
+
+allows us to be more robust to violations of the assumptions regarding homoscedasticity.
+
+   We conducted four separate regressions predicting the composite qualification score for (a) white men,
+
+(b) white women, (c) non-white men, and (d) non-white women, using the indicators for the gender diversity
+
+cue (1 = present, 0 = absent), the racial/ethnic diversity cue (1 = present, 0 = absent), and their interaction.
+
+
+
+                                                           15
+
+[[page 16]]
+Table 3: Robustness and Heterogeneity Analyses for Analysis 2: The Impact of Experimental Manipulation
+on Applicant Quality
+
+                                    Full Sample             Full Sample             Tech Roles           Non-Tech Roles
+Panel A: OLS Estimates             B (s.e.)     P           B (s.e.)  P            B (s.e.)    P          B (s.e.)  P
+White men applicants
+Racial/ethnic diversity           0.02 (0.14) 0.862        0.02 (0.14)    0.864 0.11 (0.16)      0.495   0.08 (0.20)    0.677
+Gender diversity                  0.12 (0.15) 0.443         0.12 (0.15)   0.443 0.14 (0.16)      0.405   0.15 (0.24)    0.529
+Racial/ethnic × gender diversity -0.20 (0.20) 0.313        -0.22 (0.20)   0.274 -0.27 (0.21)     0.201   0.01 (0.31)    0.964
+AME Racial Diversity Cue         -0.08 (0.10) 0.441        -0.09 (0.10)   0.398 -0.03 (0.11)     0.782   0.09 (0.15)    0.553
+AME Gender Diversity Cue          0.01 (0.10) 0.888        0.01 (0.10)    0.956 -0.0002 (0.11)   0.998   0.16 (0.15)    0.302
+N                                        281                       281                   183                     98
+Non-white men applicants
+Racial/ethnic diversity          -0.13 (0.13) 0.344        -0.13 (0.13)   0.329   -0.10 (0.14)   0.476   -0.40 (0.21)   0.055
+Gender diversity                 -0.10 (0.13) 0.442        -0.10 (0.13)   0.438   -0.11 (0.13)   0.426   -0.29 (0.23)   0.207
+Racial/ethnic × gender diversity 0.10 (0.19) 0.604          0.10 (0.19)   0.591   0.10 (0.20)    0.625    0.33 (0.31)   0.287
+AME Racial Diversity Cue         -0.08 (0.09) 0.398        -0.08 (0.09)   0.388   -0.05 (0.10)   0.584   -0.24 (0.15)   0.128
+AME Gender Diversity Cue         -0.05 (0.09) 0.557        -0.05 (0.09)   0.560   -0.06 (0.10)   0.562   -0.12 (0.15)   0.415
+N                                        316                       316                    219                     97
+White women applicants
+Racial/ethnic diversity          -0.15 (0.17) 0.362        -0.13 (0.16)   0.433    0.35 (0.27)   0.197   -0.30 (0.17)   0.084
+Gender diversity                 -0.24 (0.19) 0.224        -0.18 (0.19)   0.337   -0.07 (0.28)   0.799   -0.29 (0.19)   0.123
+Racial/ethnic × gender diversity 0.17 (0.25) 0.501          0.14 (0.25)   0.568   -0.19 (0.35)   0.587    0.53 (0.26)   0.043
+AME Racial Diversity Cue         -0.07 (0.13) 0.586        -0.06 (0.12)   0.657   0.26 (0.19)    0.189   -0.03 (0.13)   0.810
+AME Gender Diversity Cue         -0.15 (0.13) 0.234        -0.11 (0.12)   0.384   -0.17 (0.19)   0.378   -0.03 (0.13)   0.833
+N                                        168                       168                     41                     127
+Non-white women applicants
+Racial/ethnic diversity           0.56 (0.17) 0.002        0.54 (0.17)    0.002    0.46 (0.24)   0.067   0.60 (0.20)    0.003
+Gender diversity                 -0.07 (0.16) 0.638        -0.09 (0.16)   0.582   -0.20 (0.24)   0.412    0.01 (0.17)   0.941
+Racial/ethnic × gender diversity -0.38 (0.23) 0.103        -0.33 (0.23)   0.148   -0.20 (0.35)   0.582   -0.50 (0.26)   0.051
+AME Racial Diversity Cue         0.38 (0.12) 0.001          0.37 (0.11)   0.001   0.36 (0.18)    0.051    0.35 (0.12)   0.007
+AME Gender Diversity Cue         -0.26 (0.12) 0.024        -0.25 (0.11)   0.026   -0.30 (0.17)   0.088   -0.24 (0.12)   0.058
+N                                        157                       157                     36                     121
+Controls for Raters?                      No                       Yes                    Yes                     Yes
+Panel B: ANOVA Estimates                  F          P
+White men applicants
+Racial/ethnic diversity                  0.58      0.446
+Gender diversity                         0.02      0.889
+Racial/ethnic × gender diversity         1.00      0.317
+N                                            281
+Non-white men applicants
+Racial/ethnic diversity                  0.72      0.398
+Gender diversity                         0.35      0.557
+Racial/ethnic × gender diversity         0.27      0.604
+N                                            316
+White women applicants
+Racial/ethnic diversity                  0.30      0.586
+Gender diversity                         1.43      0.234
+Racial/ethnic × gender diversity         0.46      0.500
+N                                            168
+Non-white women applicants
+Racial/ethnic diversity                 10.47      0.001
+Gender diversity                        5.16       0.025
+Racial/ethnic × gender diversity        2.65       0.105
+N                                           157
+Notes: This table presents robustness and heterogeneity analyses for Table 3 in Nichols et al. (2023). In Panel A, we show how
+the results change with OLS regressions with heteroskedasticity-robust standard errors with controls for the rater and subsets
+of the sample (technical versus non-technical roles). Additionally, we report the Average Marginal Effects (AMEs) for the OLS
+regressions. In Panel B, we include the original estimates of the ANOVA tests in the paper for comparison. See the main text
+for details.
+                                                            16
+
+[[page 17]]
+These results are presented in the first two columns of Panel A, Table 3. The original ANOVA estimates are
+
+presented in Panel B.
+
+   In the OLS models, we reproduce the finding that non-white female applicants who view the racial/ethnic
+
+diversity cue are rated as more qualified compared to those who do not see a diversity cue. Specifically, non-
+
+white women are rated as 0.56 points higher, on average, compared to the control condition (p = 0.002).
+
+However, the effect of the gender diversity cue for non-white women is not statistically significant (B = −0.07,
+
+p = 0.638), suggesting no measurable impact of the gender diversity cue in the OLS regression model.
+
+   To further investigate the overall effects of gender and racial/ethnic diversity cues, we estimated the
+
+average marginal effects. The marginal effect of the racial/ethnic diversity cue shows a significant increase of
+
+0.375 points (p = 0.001) in overall applicant score, while the gender diversity cue shows a significant decrease
+
+of 0.26 points (p = 0.024). These findings align with the p-values obtained in the ANOVA analysis, as shown
+
+in Table 3.
+
+   Thus, while the OLS regression considering the interaction between racial/ethnic and gender diversity
+
+cues does not show a significant effect of the gender diversity cue for non-white women, the marginal effects
+
+reveal that, when averaged across conditions, the gender diversity cue still has a statistically significant
+
+overall impact on perceived qualifications. Specifically, the gender diversity cue has a small but significant
+
+negative effect, independent of the racial/ethnic diversity cue. Altogether, we demonstrate that the effects
+
+of diversity cues on applicant quality are robust across different models.
+
+
+3.2.3   Controlling for Rater Effects
+
+One potential concern is the variability in evaluations between different raters. An unpaired t-test shows
+
+that overall applicant scores significantly differ between raters–on average, Rater 1 gave 0.18 higher ratings
+
+compared to Rater 2 (SE = 0.05, t = 3.19, p = 0.0015). Given this difference, we control for rater effects in
+
+our analysis with a binary indicator (Rater1 = 1 if Rater 1, = 0 if Rater 2), as presented in the third and
+
+fourth columns of Panel A, Table 3. The results indicate that the effects of the racial/ethnic and gender
+
+diversity cues remain significant and similar in magnitude.
+
+   Additionally, there is a concern that the effects of the experimental manipulations across different demo-
+
+graphic groups on applicant scores differ across raters. Appendix Table A.8 presents the results of separate
+
+OLS regressions for Rater 1 and Rater 2. We find that the effect of the experimental manipulations across
+
+different demographic groups on applicant scores descriptively differs across raters. However, the key find-
+
+ing from the original study–that non-white female applicants exposed to racial/ethnic diversity cues are
+
+rated as more qualified–remains descriptively consistent across raters. Furthermore, we conduct a regression
+
+analysis with interactions between the rater and cue, as presented in Appendix Table A.9. We observe no
+
+
+                                                      17
+
+[[page 18]]
+significant effects of these interactions (ps = 0.081 − 0.999), suggesting that the effects of the experimental
+
+manipulations do not differ significantly by rater.
+
+
+3.2.4   Analyzing by Technical versus Non-Technical Roles
+
+Next, we investigate potential heterogeneity by job domain (technical versus non-technical positions). We
+
+conducted separate OLS regressions with heteroskedasticity-robust standard errors for technical and non-
+
+technical roles, controlling for rater effects. Unlike the robustness analyses for Analysis 1, which considers
+
+the first job position participants clicked on, here we focus on the actual job positions to which individuals
+
+applied, as raters evaluate applicants based on the specific position they applied to. The results are presented
+
+in the last four columns of Panel A, Table 3.
+
+   We find that the effect of racial/ethnic diversity cues for non-white women is descriptively similar across
+
+both technical roles (B = 0.46, p = 0.067) and non-technical roles (B = 0.60, p = 0.003). However, the
+
+effect for technical roles is only marginally significant, likely due to reduced statistical power. Additionally,
+
+for non-white female applicants in non-technical roles, there is a marginally significant negative effect when
+
+both racial/ethnic and gender diversity cues are present (B = −0.50, p = 0.051).
+
+   Furthermore, we observe that non-white male applicants exposed to the racial/ethnic diversity cue are
+
+rated as less qualified for non-technical roles (B = −0.40, p = 0.055) compared to those who do not see a
+
+diversity cue. For white women applying to non-technical roles, exposure to a racial/ethnic diversity cue
+
+is associated with lower scores (B = −0.30, p = 0.084), but this negative effect is mitigated when both
+
+racial/ethnic and gender diversity cues are present (B = 0.53, p = 0.043). However, these results should be
+
+interpreted with caution, as they are marginally significant or close to conventional thresholds for statistical
+
+significance. Furthermore, by splitting the sample by job domain, the smaller sample sizes may introduce
+
+noise into the estimates.
+
+   Given that the effects of diversity cues appear to differ descriptively across technical and non-technical
+
+roles, we conducted additional regressions that interacted the diversity cues with the job domain, as presented
+
+in Appendix Table A.10. The results indicate that there are significant interactions between the racial/ethnic
+
+diversity cue and the job domain for white women (B = 0.77, p = 0.012).
+
+
+3.2.5   Analyzing Individual Component Scores
+
+Lastly, we investigate whether the experimental manipulations have consistent effects across all three di-
+
+mensions of applicant quality: interpersonal skills and leadership, education and experience, and interest in
+
+the organization. While a composite score provides an overall measure of applicant quality, it aggregates
+
+distinct dimensions into a single metric. One potential concern is that there may be differential effects of
+
+
+                                                       18
+
+[[page 19]]
+the experimental manipulations on specific dimensions of applicant quality. By assessing the impacts of the
+
+treatments on each separate dimension, we can better understand whether the effects of the manipulations
+
+are similar across these dimensions.
+
+   We conducted OLS regressions with heteroskedasticity-robust standard errors, separately assessing the
+
+effects of the experimental manipulations on each dimension. This approach aims to provide insights into
+
+how diversity cues affect different dimensions of applicant quality. These results are presented in Table 4.
+
+The first two columns present estimates from OLS regressions with no control variables, and the next two
+
+columns present estimates from OLS regressions with controls for the rater, as in Section 3.2.3.
+
+   We find that racial/ethnic diversity cues have a significant positive effect for non-white female applicants
+
+on ratings of interpersonal skills and leadership (B = 0.69, p = 0.002) and education and experience (B =
+
+0.76, p = 0.006), and this effect remains significant and similar in magnitude when controlling for the rater.
+
+However, racial/ethnic diversity cues have a directionally negative but statistically insignificant effect for
+
+non-white female applicants on ratings of interest in organization (B = −0.29, p = 0.292), suggesting a
+
+differential impact of diversity cues for different dimensions of applicant quality.
+
+   Additionally, we observe that white male applicants are rated as having a greater interest in the orga-
+
+nization when exposed to a racial/ethnic diversity cue (B = 0.33, p = 0.044 with no controls; B = 0.33,
+
+p = 0.030 when controlling for rater). However, there is a marginally significant negative interaction between
+
+these cues (B = −0.40, p = 0.099), and this becomes statistically significant at the 5% level when controlling
+
+for rater (B = −0.47, p = 0.037).
+
+   Altogether, these findings provide suggestive evidence that the effects of diversity cues on applicant quality
+
+are not consistent across different dimensions, highlighting the importance of considering these dimensions
+
+independently in future research.
+
+
+3.3    Analysis 3: Impact of Diversity Cues on Submitted or Started Applications
+
+In this section, we perform a robustness reproduction to assess the effect of diversity cues on overall applicant
+
+behavior. In the original study, the authors investigated the impact of diversity cues on submitted or started
+
+applications using the sample of all 31,928 unique website visitors. The authors conducted three binary
+
+logistic regressions predicting the likelihood of three outcomes: (a) submitting an application, (b) beginning
+
+an application, and (c) opening a job advertisement. The regressions included predictors for the gender
+
+diversity condition (1 = present, 0 = absent), the racial/ethnic diversity condition (1 = present, 0 = absent),
+
+and their interaction. They found that applications were significantly less likely to be submitted when either
+
+a racial/ethnic or gender diversity cue was present compared to conditions where both cues were present or
+
+
+
+                                                       19
+
+[[page 20]]
+Table 4: The Impact of Experimental Manipulation on Applicant Quality: Individual Scores
+
+                                               No Controls      With Controls
+                                              B (s.e.)     P     B (s.e.)     P
+           Panel A. Interpersonal skills and leadership potential
+           White Men Applicants
+           Racial/ethnic diversity          -0.05 (0.20) 0.809 -0.05 (0.19) 0.812
+           Gender diversity                 0.02 (0.21) 0.909 0.03 (0.21) 0.894
+           Racial/ethnic × gender diversity -0.22 (0.29) 0.439 -0.18 (0.28) 0.535
+           Non-White Men Applicants
+           Racial/ethnic diversity          -0.17 (0.19) 0.383 -0.25 (0.19) 0.182
+           Gender diversity                 -0.06 (0.20) 0.780 -0.09 (0.19) 0.626
+           Racial/ethnic × gender diversity 0.07 (0.27) 0.789 0.18 (0.26) 0.501
+           White Women Applicants
+           Racial/ethnic diversity          -0.28 (0.20) 0.164 -0.28 (0.20) 0.171
+           Gender diversity                 -0.24 (0.25) 0.337 -0.23 (0.25) 0.357
+           Racial/ethnic × gender diversity 0.23 (0.32) 0.483 0.22 (0.32) 0.491
+           Non-White Women Applicants
+           Racial/ethnic diversity           0.69 (0.22) 0.002 0.68 (0.22) 0.003
+           Gender diversity                 -0.07 (0.22) 0.748 -0.08 (0.23) 0.741
+           Racial/ethnic × gender diversity -0.37 (0.30) 0.223 -0.36 (0.31) 0.247
+           Panel B. Education and Experience
+           White Men Applicants
+           Racial/ethnic diversity          -0.21 (0.19) 0.266 -0.21 (0.19) 0.261
+           Gender diversity                 0.03 (0.21) 0.895 0.03 (0.21) 0.902
+           Racial/ethnic × gender diversity 0.01 (0.28) 0.968 -0.02 (0.28) 0.957
+           Non-White Men Applicants
+           Racial/ethnic diversity          -0.10 (0.19) 0.601 -0.12 (0.19) 0.524
+           Gender diversity                 -0.24 (0.19) 0.205 -0.25 (0.19) 0.187
+           Racial/ethnic × gender diversity 0.12 (0.26) 0.660 0.14 (0.27) 0.591
+           White Women Applicants
+           Racial/ethnic diversity          -0.14 (0.25) 0.581 -0.11 (0.25) 0.647
+           Gender diversity                 -0.32 (0.28) 0.256 -0.27 (0.28) 0.336
+           Racial/ethnic × gender diversity 0.28 (0.38) 0.462 0.25 (0.38) 0.506
+           Non-White Women Applicants
+           Racial/ethnic diversity           0.76 (0.27) 0.006 0.73 (0.27) 0.008
+           Gender diversity                 -0.10 (0.25) 0.684 -0.11 (0.26) 0.661
+           Racial/ethnic × gender diversity -0.48 (0.36) 0.191 -0.44 (0.37) 0.233
+           Panel C. Interest in Organization
+           White Men Applicants
+           Racial/ethnic diversity           0.33 (0.16) 0.044 0.33 (0.15) 0.030
+           Gender diversity                 0.30 (0.18) 0.104 0.29 (0.17) 0.088
+           Racial/ethnic × gender diversity -0.40 (0.24) 0.099 -0.47 (0.22) 0.037
+           Non-White Men Applicants
+           Racial/ethnic diversity          -0.11 (0.16) 0.487 -0.01 (0.15) 0.923
+           Gender diversity                 -0.02 (0.15) 0.903 0.03 (0.15) 0.858
+           Racial/ethnic × gender diversity 0.10 (0.23) 0.654 -0.02 (0.22) 0.929
+           White Women Applicants
+           Racial/ethnic diversity          -0.04 (0.16) 0.813 0.02 (0.14) 0.908
+           Gender diversity                 -0.15 (0.19) 0.424 -0.04 (0.17) 0.819
+           Racial/ethnic × gender diversity 0.01 (0.26) 0.974 -0.05 (0.24) 0.836
+           Non-White Women Applicants
+           Racial/ethnic diversity           0.25 (0.18) 0.176 0.19 (0.15) 0.208
+           Gender diversity                 -0.05 (0.20) 0.813 -0.07 (0.18) 0.687
+           Racial/ethnic × gender diversity -0.29 (0.27) 0.292 -0.20 (0.25) 0.435
+           Notes: This table presents heterogeneity analyses corresponding to Table 3 in
+           Nichols et al. (2023). We show how the results vary by the individual component
+           scores that were used to create the composite score for Analysis 2 in the origi-
+           nal paper, using OLS regressions with heteroskedasticity-robust standard errors.
+           Controls include a binary indicator for rater. See the main text for details.
+
+
+                                                  20
+
+[[page 21]]
+where no diversity cues were present (all p-values < 0.001). Similar results were observed for the likelihood
+
+of beginning an application and opening a job advertisement.
+
+
+3.3.1   Linear Probability Models
+
+We reproduced the results using linear probability models with heteroskedasticity-robust errors instead of bi-
+
+nary logistic regressions. This approach allows for a more straightforward interpretation of effect magnitudes
+
+by providing linear estimates of the probability of each outcome.
+
+   We conducted three separate regressions predicting the likelihood of each application-related behavior
+
+using the indicators for the gender diversity cue (1 = present, 0 = absent), the racial/ethnic diversity cue
+
+(1 = present, 0 = absent), and the interaction. These results are found in Panel A, Table A.5. The original
+
+estimates from the binary logistic regressions are presented in Panel B.
+
+Table 5: Robustness Analyses for Analysis 3: the Impact of Experimental Manipulation on Application-
+Related Behavior
+
+                                                          B (s.e.)                          P
+                    Panel A: Linear Probability Models
+                    Outcome: Submitting an Application
+                    Racial/ethnic diversity            -0.02 (0.004)                     <0.001
+                    Gender diversity                   -0.02 (0.004)                     <0.001
+                    Racial/ethnic × Gender Diversity    0.04 (0.005)                     <0.001
+                    Outcome: Starting an Application
+                    Racial/ethnic diversity            -0.06 (0.005)                     <0.001
+                    Gender diversity                   -0.05 (0.006)                     <0.001
+                    Racial/ethnic × Gender Diversity    0.10 (0.008)                     <0.001
+                    Outcome: Clicking on the Job Advertisement
+                    Racial/ethnic diversity            -0.08 (0.006)                     <0.001
+                    Gender diversity                   -0.07 (0.006)                     <0.001
+                    Racial/ethnic × Gender Diversity    0.14 (0.009)                     <0.001
+                    N                                           31,928
+                    Panel B: Binomial Logit Models (Original Estimates)
+                    Outcome: Submitting an Application
+                    Racial/ethnic diversity            -0.48 (0.07)                      <0.001
+                    Gender diversity                   -0.39 (0.07)                      <0.001
+                    Racial/ethnic × gender diversity    0.87 (0.10)                      <0.001
+                    Outcome: Starting an Application
+                    Racial/ethnic diversity            -0.48 (0.05)                      <0.001
+                    Gender diversity                   -0.39 (0.05)                      <0.001
+                    Racial/ethnic × gender diversity    0.84 (0.07)                      <0.001
+                    Outcome: Clicking on the Job Advertisement
+                    Racial/ethnic diversity            -0.52 (0.04)                      <0.001
+                    Gender diversity                   -0.45 (0.04)                      <0.001
+                    Racial/ethnic × gender diversity    0.89 (0.06)                      <0.001
+                    N                                          31,928
+                    Notes: This table presents robustness and heterogeneity analyses for Table 4
+                    in Nichols et al. (2023). In Panel A, we show how the results change with
+                    linear probability models with heteroskedasticity-robust standard errors. In
+                    Panel B, we include the original estimates from binomial logit models in the
+                    paper for comparison. See the main text for details.
+
+
+
+
+                                                         21
+
+[[page 22]]
+   We observe that the presence of a racial/ethnic diversity cue decreases the likelihood of submitting
+
+an application by 2 percentage points (p < 0.001). The presence of a gender diversity cue reduces the
+
+likelihood of submitting an application by 2 percentage points (p < 0.001). However, the interaction between
+
+racial/ethnic and gender diversity cues significantly increases the likelihood of submitting an application by
+
+4 percentage points (p < 0.001). Similar results are observed for starting an application and clicking on
+
+the job advertisement (ps < 0.001). These analyses suggest that the original findings are consistent across
+
+different models.
+
+
+3.4    Exploratory Gender Analysis
+
+In an exploratory analysis, the authors examined overall gender differences in applicant quality by collapsing
+
+across all experimental conditions. They conducted a 2 (applicant gender: male or female) by 2 (applicant
+
+race/ethnicity: white or non-white) ANOVA to predict applicant quality. The authors found a main effect
+
+of gender: on average, women were rated as more qualified than men (p < 0.001).
+
+   We applied the same robustness checks used for Analysis 2 to examine these gender differences, using
+
+OLS regressions with heteroskedasticity-robust standard errors predicting an applicant’s (a) overall score, (b)
+
+interpersonal skills and leadership score, (c) education and experience score, and (d) interest in organization
+
+score. The first two columns of Panel A, Table 6 present the results of these regressions. We reproduce the
+
+original findings that women, on average, are rated more highly than men (B = 0.37, p < 0.001).
+
+   However, a potential consideration is that gender differences in applicant quality may be partly influ-
+
+enced by the distribution of male and female applicants across different job positions–that is, there may
+
+be differential selection. For instance, if women tend to apply to roles with higher average evaluations and
+
+men to roles with lower average evaluations, the observed gender effect may reflect differences in the type
+
+of roles men and women apply for, rather than actual differences in applicant quality. We do not take a
+
+position on why such selection occurs–whether due to preferences, qualifications, or structural barriers–but
+
+rather aim to account for its potential influence on average scores. This issue could be particularly relevant if
+
+the criteria for assessing applicant quality (interpersonal skills/leadership, education/experience, and overall
+
+interest in the organization) were better suited to assess certain job positions compared to others, such as
+
+non-technical vs. technical roles. To explore this possibility, we conducted an unpaired t-test comparing
+
+average composite scores for technical versus non-technical job applications. On average, applications for
+
+non-technical positions are rated 0.78 points higher than applications for technical positions (SE = 0.049,
+
+95% CI: [0.68, 0.87], t = 15.94, p < 0.001). Thus, if women apply to non-technical roles at a higher rate,
+
+this sorting pattern could contribute to an observed gender difference in average applicant scores–even in
+
+
+
+                                                       22
+
+[[page 23]]
+the absence of true differences in applicant quality between men and women within each domain.
+
+   To address this potential confound, we included additional controls for both the rater and binary indi-
+
+cators for the job position to which the applicant applied. This approach allows us to assess whether the
+
+observed gender differences persist when accounting for job position. As shown in the second and fourth
+
+columns of Table 6, we find that these gender differences are no longer statistically significant once these
+
+controls are included: there is an insignificant main effect of gender on both the overall applicant score and
+
+the individual component scores once we control for job role and rater (ps = 0.403 − 0.675; Column (2)).
+
+However, we observe a main effect of being non-white on education and experience scores, both without
+
+controls (B = 0.20, p = 0.011; Column (1)) and with controls (B = 0.18, p = 0.012; Column (2)).
+
+   When we include an interaction between non-white and female, we find that white women receive higher
+
+overall applicant scores compared to white men (B = 0.42, p < 0.001; Column (3)), but this effect becomes
+
+statistically insignificant when including controls (B = 0.10, p = 0.194; Column (4)). Similar results are
+
+found for the three component scores. Additionally, non-white men are rated higher on education and
+
+experience (B = 0.27, p = 0.006; Column (3)) compared to white men, even when controlling for job roles
+
+and rater effects (B = 0.28, p = 0.001; Column (4)).
+
+   Given these exploratory findings, we estimated a model with main effects of applicant demographics and
+
+job domain (technical versus non-technical), controlling for rater. We then conducted additional regres-
+
+sions that included two-way and three-way interactions between applicant demographics and job domain,
+
+as presented in Table 7. Our results indicate that applications for technical positions receive lower overall
+
+applicant scores compared to non-technical positions. Model 1 estimates a difference of -0.77 points, and
+
+average marginal effects range from -0.76 to -0.77 points (ps < 0.001). By contrast, we find no significant
+
+main effect for gender or race (ps > 0.54; Column (1)), nor significant average marginal effects when in-
+
+cluding interactions between applicant demographics and job domain (ps > 0.30; Columns (2) and (3)).
+
+Furthermore, there are no significant interactions between job domain and applicant demographics. These
+
+results suggest that the difference in applicant scores between technical and non-technical roles is robust and
+
+does not significantly vary by applicant demographics.
+
+   These robustness checks and heterogeneity analyses offer a more nuanced view of the original findings.
+
+While we find that women are rated as more qualified across all dimensions, these effects become statistically
+
+insignificant when controlling for rater and job roles. This pattern raises the possibility that observed gen-
+
+der differences in applicant scores may reflect differential selection into roles that are evaluated differently.
+
+We acknowledge that multiple mechanisms could underlie this pattern–for example, women may be under-
+
+represented in technical roles due to concerns about discrimination, perceptions of belonging, or systemic
+
+
+
+
+                                                       23
+
+[[page 24]]
+                              Table 6: Demographic Differences in Applicant Quality
+
+                                      (1)               (2)                 (3)                (4)
+Panel A: OLS Estimates         B (s.e.)     P     B (s.e.)     P     B (s.e.)     P     B (s.e.)                           P
+Outcome: Overall applicant score
+Nonwhite                     0.01 (0.05) 0.807 0.03 (0.05) 0.553 0.05 (0.07) 0.465 0.08 (0.06)                           0.206
+Female                       0.37 (0.06) <0.001 0.02 (0.05) 0.675 0.42 (0.08) <0.001 0.10 (0.07)                         0.194
+Nonwhite × Female                                                  -0.10 (0.11) 0.346 -0.14 (0.10)                       0.152
+Outcome: Interpersonal skills and leadership
+Nonwhite                     -0.17 (0.07) 0.027 -0.10 (0.07) 0.131 -0.10 (0.10) 0.325 -0.03 (0.08)                       0.684
+Female                       0.46 (0.07) <0.001 -0.04 (0.08) 0.619 0.56 (0.11) <0.001 0.07 (0.10)                        0.503
+Nonwhite × Female                                                  -0.20 (0.15) 0.188 -0.20 (0.13)                       0.132
+Outcome: Education and experience
+Nonwhite                     0.20 (0.08) 0.011 0.18 (0.07) 0.012 0.27 (0.10) 0.006 0.28 (0.09)                           0.001
+Female                       0.43 (0.08) <0.001 0.05 (0.08) 0.520 0.52 (0.12) <0.001 0.20 (0.11)                         0.073
+Nonwhite × Female                                                  -0.19 (0.16) 0.242 -0.29 (0.15)                       0.059
+Outcome: Interest in organization
+Nonwhite                     0.01 (0.06) 0.901 0.01 (0.06) 0.893 -0.02 (0.08) 0.828 -0.01 (0.08)                         0.868
+Female                       0.21 (0.06) 0.001 0.05 (0.06) 0.403 0.17 (0.09) 0.053 0.02 (0.08)                           0.824
+Nonwhite × Female                                                   0.07 (0.13) 0.557 0.06 (0.12)                        0.585
+N                                     922               922                 922                922
+Controls?                             No                Yes                  No                Yes
+Panel B: ANOVA Estimates         F         P
+Outcome: Overall applicant score
+Nonwhite                       0.001     0.969
+Female                         41.81    <0.001
+Nonwhite × Female              0.86     0.355
+N                                   922
+Notes: This table presents robustness and heterogeneity analyses for Table 5 in Nichols et al. (2023). We show how the results
+change with OLS regressions with heteroskedasticity-robust standard errors predicting applicant quality (N=922), as measured
+by overall applicant score and the three component scores (Panel A). Controls include binary indicators for rater and job roles.
+Panel B presents the original estimates from ANOVA tests for comparison. See the main text for details.
+
+
+
+
+                                                             24
+
+[[page 25]]
+barriers, each of which could be explored in future research.3 While our analyses cannot adjudicate between
+
+these explanations, they underscore the importance of accounting for job domain when interpreting gender
+
+differences in applicant quality.
+
+Table 7: OLS Regression Results for The Impact of Experimental Manipulation on Applicant Quality by
+Job Role
+
+                                            (1)                              (2)                        (3)
+                                    B (s.e.)      P                   B (s.e.)          P        B (s.e.)          P
+    Outcome: Overall Applicant Score
+    Technical                     -0.77 (0.05) <0.001                -0.89 (0.08)     <0.001    -0.87 (0.09)     <0.001
+    Nonwhite                      0.02 (0.05)   0.660                -0.06 (0.07)      0.397     0.01 (0.11)     0.947
+    Female                        0.03 (0.05)   0.540                -0.02 (0.07)      0.798     0.04 (0.10)     0.686
+    Technical × Nonwhite                                              0.16 (0.10)      0.097     0.11 (0.13)     0.418
+    Technical × Female                                                0.14 (0.11)      0.181     0.12 (0.16)      0.431
+    Nonwhite × Female                                                                           -0.12 (0.14)      0.401
+    Technical × Nonwhite × Female                                                                0.04 (0.21)     0.853
+    AME Technical                                                       -0.76         < 0.001      -0.76         < 0.001
+    AME Female                                                          0.06           0.298       0.05           0.314
+    AME Nonwhite                                                         0.02          0.632        0.02          0.633
+    Controls for Rater?                             Yes                         Yes                        Yes
+    N                                               922                         922                        922
+    Notes: This table presents heterogeneity analyses for Table 5 in Nichols et al. (2023). Column (1) shows a
+    baseline OLS regression of applicant score on applicant characteristics and rater fixed effects. Columns (2)
+    and (3) introduce interaction terms to examine heterogeneity by job role and applicant demographics. Robust
+    standard errors are in parentheses.
+
+
+
+
+4     Conclusion
+
+This reproduction report evaluates the reproducibility and robustness of the findings reported by Nichols
+
+et al. (2023). Our analysis successfully reproduced several key results from the original study, confirming
+
+that the findings are largely consistent across different models and job roles. Consistent with the original
+
+study, we find that racial/ethnic and gender diversity cues did not significantly impact the demographic
+
+composition of the applicant pool.
+
+    We observed mixed results when assessing applicant quality. Specifically, while we reproduced the finding
+
+that female applicants were rated as more qualified than male applicants, this effect did not hold when
+
+controlling for rater and job roles.
+
+    Lastly, consistent with the original study, we found that racial/ethnic and gender diversity cues reduced
+
+the likelihood of submitting an application, compared to conditions with no cue or both types of cues. This
+
+finding was robust to different models. Furthermore, we provide suggestive evidence that diversity cues have
+   3 We thank the original authors for suggesting an alternative interpretation: that gender differences in average applicant
+
+quality may be shaped by the underrepresentation of highly qualified women in technical roles, potentially due to concerns
+about discrimination or merit-based evaluation. While our analysis does not speak to the motivations driving selection into
+roles, it highlights that the observed gender differences in ratings largely attenuate after controlling for job domain.
+
+
+                                                             25
+
+[[page 26]]
+a consistent impact on the likelihood of applying across all four demographic groups (though this effect was
+
+not statistically significant at conventional levels for white women).
+
+     Future research might aim to conduct a more well-powered replication study with larger sample sizes to
+
+ensure sufficient statistical power to detect these small but potentially meaningful effects. Greater statistical
+
+power would also give the ability to investigate the impact of additional factors, such as industry domain or
+
+specific job role requirements, which may moderate the effects of diversity cues.
+
+
+
+5      References
+
+Brodeur, A., Dreber, A., Hoces de la Guardia, F. et al. Reproduction and replication at scale. Nat Hum
+
+    Behav 8, 2–3 (2024). https://doi.org/10.1038/s41562-023-01807-2
+
+Montgomery, J.M., Nyhan, B. and Torres, M. (2018), How Conditioning on Posttreatment Variables Can
+
+    Ruin Your Experiment and What to Do about It. American Journal of Political Science, 62: 760-775.
+
+    https://doi.org/10.1111/ajps.12357
+
+Nichols, A. D., Axt, J., Gosnell, E., & Ariely, D. (2023). A field study of the impacts of workplace diversity
+
+    on the recruitment of minority group members. Nature human behaviour, 7(12), 2212–2227.
+
+    https://doi.org/10.1038/s41562-023-01731-5
+
+
+
+
+                                                       26
+
+[[page 27]]
+A     Appendix
+
+A.1     Computational Reproduction
+
+                       Table A.1: Sample Sizes (N) for Each Condition Across Analyses
+
+                                            Analysis 1                   Analysis 2                     Analysis 3
+                                     Original   Reproduced         Original  Reproduced         Original    Reproduced
+No Diversity                           441           445             247          247            7,384          7,384
+Racial/ethnic Diversity                338           340             225          225            8,771          8,771
+Gender Diversity                       332           338             208          208            7,961          7,961
+Racial/ethnic × Gender Diversity       474           474             242          242            7,812          7,812
+Total                                 1,585         1,597            922          922            31,928        31,928
+Notes: This table presents a comparison of the number of observations for each experimental condition across Analyses 1-3
+between the original study by Nichols et al. (2023) and our reproduction using the raw data.
+
+
+
+                        Table A.2: Descriptive and Frequency Statistics for Analyses 1-3
+
+Analysis 1: Frequency of Each Subgroup by Condition
+Condition                            White men         Non-white men                  White women            Non-white women
+                                 Original Reproduced Original Reproduced         Original  Reproduced        Original Reproduced
+No diversity                     18.14%     18.20%   43.76%     43.82%           11.79%      11.69%          26.30%     26.29%
+Racial/ethnic diversity          19.82%     19.71%   40.83%     41.18%           14.20%      14.12%          25.15%     25.00%
+Gender diversity                 17.47%     17.46%   43.37%     43.49%           11.14%      11.24%          28.01%     27.81%
+Racial/ethnic × gender diversity 16.03%     16.03%   44.51%     44.51%            9.70%       9.70%          29.75%     29.75%
+Analysis 2: Average Qualification Score (s.d.) and Sample Size for Each Subgroup and Condition
+Condition                           White men       Non-white men         White women       Non-white women
+No diversity
+    Original                     3.13 (0.93), N=80  3.28 (0.86), N=80    3.70 (0.89), N=44   3.36 (0.81), N=43
+    Reproduced                   3.13 (0.93), N=80  3.28 (0.86), N=80    3.70 (0.89), N=44   3.36 (0.81), N=43
+Racial/ethnic diversity
+    Original                     3.15 (0.76), N=67  3.15 (0.83), N=77    3.55 (0.67), N=43   3.92 (0.76), N=38
+    Reproduced                   3.15 (0.76), N=67  3.15 (0.83), N=77    3.55 (0.67), N=43   3.92 (0.76), N=38
+Gender diversity
+    Original                     3.24 (0.84), N=58  3.18 (0.81), N=74    3.47 (0.85), N=37   3.28 (0.61), N=39
+    Reproduced                   3.24 (0.84), N=58  3.18 (0.81), N=74    3.47 (0.85), N=37   3.28 (0.61), N=39
+Racial/ethnic × gender diversity
+    Original                     3.06 (0.84), N=76  3.15 (0.82), N=85    3.48 (0.84), N=44   3.47 (0.69), N=37
+    Reproduced                   3.06 (0.84), N=76  3.15 (0.82), N=85    3.48 (0.84), N=44   3.47 (0.69), N=37
+Analysis 3: Frequency of Applicant Behaviors for Each Condition
+Condition                         Job Ad Opened      Application Started Application Submitted
+                                 Original Reproduced Original Reproduced Original  Reproduced
+No diversity                     23.67%     23.67%   16.82%     16.82%    6.54%       6.54%
+Racial/ethnic diversity          15.57%     15.57%   11.10%     11.10%    4.16%       4.16%
+Gender diversity                 16.46%     16.46%   12.10%     12.10%    4.51%       4.51%
+Racial/ethnic × gender diversity 22.22%     22.22%   16.40%     16.40%    6.54%       6.54%
+Notes: This table reproduces the descriptive and frequency statistics from Table 1 in Nichols et al. (2023) with new code from
+their raw data.
+
+
+
+
+                                                            27
+
+[[page 28]]
+        Table A.3: Original and Reproduced Estimates for Diversity Impact on Applicant Selection
+
+ Term                                      Original Estimates                           Reproduced Estimates
+                                    B (s.e.)     P     OR (95% CI)                 B (s.e.)   P     OR (95% CI)
+ Outcome: applicant is a white man
+ Racial/ethnic diversity           0.11 (0.18) 0.552 1.12 (0.78, 1.60)            0.10 (0.18)   0.594      1.10 (0.77, 1.58)
+ Gender diversity                 -0.05 (0.19) 0.810 0.96 (0.66, 1.39)           -0.05 (0.19)   0.787      0.95 (0.66, 1.38)
+ Racial/ethnic × gender diversity -0.21 (0.27) 0.423 0.81 (0.48, 1.36)           -0.20 (0.26)   0.449      0.82 (0.49, 1.37)
+ Outcome: applicant is a non-white man
+ Racial/ethnic diversity          -0.12 (0.15) 0.411 0.89 (0.67, 1.18)           -0.11 (0.15)   0.458      0.90 (0.67, 1.19)
+ Gender diversity                 -0.02 (0.15) 0.914 0.98 (0.74, 1.31)           -0.01 (0.15)   0.927      0.99 (0.74, 1.31)
+ Racial/ethnic × gender diversity 0.17 (0.21) 0.418 1.18 (0.79, 1.77)            0.15 (0.20)    0.464      1.16 (0.78, 1.73)
+ Outcome: applicant is a white woman
+ Racial/ethnic diversity           0.21 (0.22) 0.320 1.24 (0.81, 1.89)            0.22 (0.21)   0.312      1.24 (0.82, 1.89)
+ Gender diversity                 -0.06 (0.23) 0.780 0.94 (0.60, 1.47)           -0.04 (0.23)   0.847      0.96 (0.61, 1.49)
+ Racial/ethnic × gender diversity -0.37 (0.32) 0.246 0.69 (0.37, 1.29)           -0.38 (0.32)   0.227      0.68 (0.37, 1.27)
+ Outcome: applicant is a non-white woman
+ Racial/ethnic diversity          -0.06 (0.17) 0.715 0.94 (0.68, 1.30)           -0.07 (0.17)   0.682      0.93 (0.68, 1.29)
+ Gender diversity                  0.09 (0.16) 0.597 1.09 (0.79, 1.50)           0.08 (0.16)    0.635      1.08 (0.79, 1.48)
+ Racial/ethnic × gender diversity 0.15 (0.23) 0.527 1.16 (0.74, 1.81)            0.16 (0.23)    0.477      1.18 (0.75, 1.84)
+ Notes: This table reproduces Table 2 in Nichols et al. (2023) with new code from their raw data. The first three columns
+ show binomial logistic regression estimates from the original paper. B represents the condition-associated change in the log
+ odds that an applicant is from the specified demographic group. The next three columns show regression estimates from the
+ computational reproduction.
+
+
+
+
+Table A.4: Original and Reproduced Estimates for The Impact of Experimental Manipulation on Applicant
+Quality.
+
+ Term                                           Original Estimates                         Reproduced Estimates
+                                          F       P       ηp2 (95% CI)               F       P        ηp2 (95% CI)
+ White men applicants (N=281)
+ Racial/ethnic diversity           0.58 0.446               0.002 (0, 0.026)       0.58     0.446          0.002 (0, 0.026)
+ Gender diversity                  0.02 0.889              <0.001 (0, 0.003)       0.02     0.889         <0.001 (0, 0.011)
+ Racial/ethnic × gender diversity  1.00 0.317               0.004 (0, 0.031)       1.00     0.317         0.004 (0, 0.030)
+ Non-white men applicants (N=316)
+ Racial/ethnic diversity           0.72 0.398               0.002 (0, 0.019)       0.72     0.398          0.002 (0, 0.024)
+ Gender diversity                  0.35 0.557               0.001 (0, 0.015)       0.35     0.557          0.001 (0, 0.020)
+ Racial/ethnic × gender diversity  0.27 0.604               0.001 (0, 0.014)       0.27     0.604          0.001 (0, 0.019)
+ White women applicants (N=168)
+ Racial/ethnic diversity           0.30 0.586               0.002 (0, 0.027)       0.30     0.586          0.002 (0, 0.036)
+ Gender diversity                  1.43 0.234               0.009 (0, 0.046)       1.43     0.234          0.009 (0, 0.057)
+ Racial/ethnic × gender diversity  0.46 0.500               0.003 (0, 0.031)       0.46     0.500          0.003 (0, 0.040)
+ Non-white women applicants (N=157)
+ Racial/ethnic diversity          10.47 0.001             0.064 (0.015, 0.134)     10.46    0.002        0.064 (0.010, 0.150)
+ Gender diversity                  5.16 0.025             0.033 (0.002, 0.090)     5.16     0.025       0.033 (< 0.001, 0.104)
+ Racial/ethnic × gender diversity  2.65 0.105               0.017 (0, 0.065)       2.65     0.105          0.017 (0, 0.077)
+ Notes: This table reproduces Table 3 in Nichols et al. (2023) with new code from their raw data. The first three columns show
+ estimates from the series of two (racial/ethnic diversity) by two (gender diversity) ANOVAs for each demographic group in the
+ original paper. The next three columns show the reproduced estimates from the raw data.
+
+
+
+
+                                                            28
+
+[[page 29]]
+Table A.5: Results for Analysis 3: the impact of experimental manipulation on application-related behavior,
+with original and reproduced estimates.
+
+ Term                                       Original Estimates                                Reproduced Estimates
+                                    B (s.e.)      P      OR (95% CI)                     B (s.e.)    P    OR (95% CI)
+ Outcome: submitting an application
+ Racial/ethnic diversity          -0.48 (0.07) <0.001 0.62 (0.54, 0.71)                -0.48 (0.07)   <0.001     0.62 (0.54, 0.71)
+ Gender diversity                 -0.39 (0.07) <0.001 0.68 (0.59, 0.78)                -0.39 (0.07)   <0.001     0.67 (0.59, 0.78)
+ Racial/ethnic × gender diversity 0.87 (0.10) <0.001 2.39 (1.96, 2.91)                 0.87 (0.10)    <0.001     2.39 (1.96, 2.91)
+ Outcome: starting an application
+ Racial/ethnic diversity          -0.48 (0.05) <0.001 0.62 (0.56, 0.68)                -0.48 (0.05)   <0.001     0.62 (0.56, 0.68)
+ Gender diversity                 -0.39 (0.05) <0.001 0.68 (0.62, 0.75)                -0.38 (0.05)   <0.001     0.68 (0.62, 0.75)
+ Racial/ethnic × gender diversity 0.84 (0.07) <0.001 2.31 (2.03, 2.62)                 0.84 (0.07)    <0.001     2.31 (2.03, 2.62)
+ Outcome: clicking on the job advertisement
+ Racial/ethnic diversity          -0.52 (0.04) <0.001 0.60 (0.55, 0.64)                -0.52 (0.04)   <0.001     0.59 (0.55, 0.64)
+ Gender diversity                 -0.45 (0.04) <0.001 0.64 (0.59, 0.69)                -0.45 (0.04)   <0.001     0.64 (0.59, 0.69)
+ Racial/ethnic × gender diversity 0.89 (0.06) <0.001 2.44 (2.18, 2.73)                 0.89 (0.06)    <0.001     2.44 (2.18, 2.73)
+ Notes: This table reproduces Table 4 in Nichols et al. (2023) with new code from their raw data. The first three columns show
+ estimates from the series of binary logistic regressions predicting various application-related behaviors from the original paper.
+ The next three columns show the reproduced estimates from the raw data.
+
+
+
+
+Table A.6: Results for Exploratory Analysis 4: demographic differences in applicant quality, with original
+and reproduced estimates.
+
+ Term                                               Original Estimates                         Reproduced Estimates
+                                       F              P       ηp2 (95% CI)               F        P       ηp2 (95% CI)
+ Overall applicant quality (N = 922)
+ Participant race/ethnicity          0.001          0.969      <0.001 (0, 0.0002)      0.001    0.969        <0.001 (0, 0.0004)
+ Participant gender                  41.81          <0.001     0.044 (0.024, 0.066)    41.81    <0.001      0.044 (0.024, 0.072)
+ Participant race/ethnicity × gender 0.86           0.355        0.001 (0, 0.007)      0.86     0.355         0.001 (0, 0.009)
+ Notes: This table reproduces Table 5 in Nichols et al. (2023) with new code from their raw data. The first three columns
+ show estimates from the series of two (participant race/ethnicity: white=1) by two (participant gender:male=1) ANOVAs
+ across all coded applications (collapsed across experimental conditions) in the original paper. The next three columns show the
+ reproduced estimates from the raw data.
+
+
+
+
+                                                               29
+
+[[page 30]]
+A.2     Robustness Reproduction for Analysis 1: Additional Analyses
+
+Table A.7: Robustness and Heterogeneity Analyses for Analysis 1: The Impact of Experimental Manipulation
+on the Demographics of the Applicant Pool with Job Domain Interactions
+
+Panel A. Multinomial Logistic Regressions (Coefficients relative to white men)
+Comparison Group:                                         Non-white men       White women                Non-white women
+                                                          B (s.e.)      P     B (s.e.)     P               B (s.e.)      P
+Racial/ethnic diversity                                  0.21 (0.34)  0.538 0.47 (0.36) 0.191            -0.02 (0.32) 0.945
+Gender diversity                                         0.52 (0.34)  0.123 0.40 (0.36) 0.274             0.27 (0.32)  0.402
+Racial/ethnic × Gender diversity                       -0.003 (0.50) 0.995 -0.56 (0.53) 0.294             0.36 (0.47)  0.447
+Technical                                                0.76 (0.28)  0.006 -1.22 (0.38) 0.001           -1.53 (0.32) <0.001
+Racial/ethnic × Technical                               -0.56 (0.42) 0.184 -0.71 (0.58) 0.221             0.20 (0.47)  0.663
+Gender × Technical                                      -0.75 (0.42) 0.076 -1.26 (0.67) 0.061            -0.14 (0.48) 0.775
+Racial/ethnic × Gender × Technical                       0.42 (0.61)  0.489 1.60 (0.89) 0.074            -0.33 (0.67) 0.625
+Constant                                                 0.39 (0.22)  0.073 0.05 (0.23) 0.816             0.94 (0.20) <0.001
+N                                                                1597               1597                          1597
+Panel B. Binomial Logistic Regressions
+Outcome:                              Applicant is a       Applicant is a     Applicant is a                Applicant is a
+                                        white man         non-white man        white woman               non-white woman
+                                     B (s.e.)     P       B (s.e.)      P     B (s.e.)     P               B (s.e.)      P
+Racial/ethnic diversity            -0.17 (0.29) 0.573    0.09 (0.24)  0.697 0.41 (0.26) 0.115            -0.27 (0.22) 0.221
+Gender diversity                   -0.37 (0.30) 0.207    0.27 (0.23)  0.233 0.09 (0.26) 0.719            -0.09 (0.21) 0.653
+Racial/ethnic × Gender diversity   -0.05 (0.44) 0.913 -0.07 (0.33) 0.831 -0.75 (0.38) 0.047              0.52 (0.30)   0.082
+Technical                           0.23 (0.25) 0.343    1.67 (0.21) <0.001 -1.16 (0.33) <0.001          -1.76 (0.25) <0.001
+Racial/ethnic × Technical           0.42 (0.38) 0.273 -0.47 (0.32) 0.137 -0.46 (0.49) 0.349               0.70 (0.36)  0.053
+Gender × Technical                  0.58 (0.39) 0.132 -0.45 (0.31) 0.149 -0.82 (0.59) 0.165              0.43 (0.37)   0.247
+Racial/ethnic × Gender × Technical -0.34 (0.55) 0.541    0.35 (0.44)  0.422 1.52 (0.77) 0.048            -0.83 (0.50) 0.098
+Constant                           -1.63 (0.18) <0.001 -1.14 (0.16) <0.001 -1.56 (0.18) <0.001           -0.32 (0.14) 0.019
+N                                           1597                 1597               1597                          1597
+Notes: This table presents heterogeneity analyses for Table 2 in Nichols et al. (2023). We show how the experimental
+manipulations interact with the job domain of the position that the applicant first clicked on (Technical = 1 if applicant
+first clicked on a technical job position, = 0 if applicant first clicked on a non-technical job position) using multinomial
+logistic regressions (Panel A) and binary logistic regressions (Panel B). B represents the condition-associated change in
+the log odds that an applicant is from the specified demographic group. All estimates include heteroskedasticity-robust
+standard errors. See the main text for details.
+
+
+
+
+                                                             30
+
+[[page 31]]
+A.3   Robustness Reproduction for Analysis 2: Additional Analyses
+
+Table A.8: OLS Regression Results by Rater: Impact of Experimental Manipulation on Applicant Quality
+
+                                                        Rater 1            Rater 2
+                  DV: Composite Score                B (s.e.)     P     B (s.e.)     P
+                  White Men Applicants
+                  Racial/ethnic diversity           0.02 (0.16) 0.883 0.02 (0.23) 0.919
+                  Gender diversity                  0.02 (0.18) 0.907 0.22 (0.25) 0.384
+                  Racial/ethnic × gender diversity 0.08 (0.25) 0.758 -0.48 (0.32) 0.133
+                  N                                        139                142
+                  White Women Applicants
+                  Racial/ethnic diversity           0.10 (0.19) 0.612 -0.30 (0.25) 0.236
+                  Gender diversity                  0.10 (0.25) 0.697 -0.43 (0.27) 0.113
+                  Racial/ethnic × gender diversity -0.02 (0.30) 0.960 0.22 (0.40) 0.592
+                  N                                         89                 79
+                  Non-White Men Applicants
+                  Racial/ethnic diversity          -0.17 (0.18) 0.329 -0.07 (0.20) 0.714
+                  Gender diversity                 -0.06 (0.16) 0.695 -0.14 (0.21) 0.497
+                  Racial/ethnic × gender diversity 0.14 (0.24) 0.555 0.05 (0.28) 0.868
+                  N                                        147                169
+                  Non-White Women Applicants
+                  Racial/ethnic diversity           0.64 (0.26) 0.018 0.45 (0.23) 0.056
+                  Gender diversity                  0.20 (0.18) 0.251 -0.32 (0.24) 0.188
+                  Racial/ethnic × gender diversity -0.71 (0.32) 0.029 -0.02 (0.32) 0.962
+                  N                                         70                 87
+                  Notes: This table presents heterogeneity analyses corresponding to Table 3
+                  in Nichols et al. (2023). We show how the results vary by rater using OLS
+                  regressions with heteroskedasticity-robust standard errors. See the main text
+                  for details.
+
+
+
+
+                                                        31
+
+[[page 32]]
+Table A.9: OLS Regression Results with Rater Interactions: Impact of Experimental Manipulation on
+Applicant Quality
+
+                                       White Men          Non-White Men                 White Women          Non-White Women
+DV: Composite Score                 B (s.e.)    P-value   B (s.e.)    P-value          B (s.e.)    P-value     B (s.e.)    P-value
+Racial/ethnic diversity            0.02 (0.23)   0.919  -0.07 (0.20)   0.714         -0.30 (0.25)   0.234     0.45 (0.23)   0.055
+Gender diversity                   0.22 (0.25)   0.383  -0.14 (0.21)   0.497         -0.43 (0.27)   0.110    -0.32 (0.24)   0.188
+Racial/ethnic × Gender diversity  -0.48 (0.32)   0.132  0.05 (0.28)    0.868          0.22 (0.40)   0.591    -0.02 (0.32)   0.962
+Rater 1                           -0.21 (0.21)   0.320  0.00 (0.18)    0.985         -0.75 (0.24)   0.002    -0.57 (0.23)   0.012
+Racial/ethnic diversity × Rater 1  0.00 (0.28)   0.999  -0.10 (0.26)   0.702          0.39 (0.31)   0.211     0.19 (0.35)   0.590
+Gender diversity × Rater 1        -0.19 (0.30)   0.522   0.08 (0.26)   0.763          0.52 (0.37)   0.154     0.53 (0.30)   0.081
+Racial/ethnic × Gender × Rater 1 0.55 (0.40)     0.171  0.10 (0.37)    0.793         -0.23 (0.50)   0.647    -0.69 (0.45)   0.128
+Constant                           3.24 (0.18) <0.001 3.28 (0.14) <0.001              4.03 (0.18) <0.001      3.62 (0.19)  <0.001
+Observations                                281                   316                          168                     157
+Notes: Notes: This table presents heterogeneity analyses for Table 3 in Nichols et al. (2023). We show how the experimental
+manipulations interact with the rater (Rater 1 = 1 if Rater 1, = 0 if Rater 2) using OLS regressions. All estimates include
+controls for the rater and heteroskedasticity-robust standard errors. See the main text for details.
+
+
+
+
+Table A.10: OLS Regression Results: Impact of Experimental Manipulation on Applicant Quality with Job
+Domain Interactions
+
+                                         White Men            Non-White Men          White Women         Non-White Women
+DV: Composite Score                    B (s.e.)      P         B (s.e.)     P        B (s.e.)     P        B (s.e.)      P
+Racial/ethnic diversity               0.12 (0.20)  0.539     -0.40 (0.22) 0.073    -0.30 (0.17) 0.087    0.60 (0.20)   0.003
+Gender diversity                     0.21 (0.24)   0.379     -0.29 (0.24) 0.226    -0.32 (0.19) 0.104    0.01 (0.17)   0.941
+Racial/ethnic × Gender diversity     -0.06 (0.31) 0.852       0.35 (0.31) 0.266    0.53 (0.26) 0.046     -0.51 (0.26)  0.049
+Technical                            -0.78 (0.19) <0.001     -0.97 (0.19) <0.001   -1.05 (0.25) <0.001   -0.51 (0.22)  0.020
+Racial/ethnic diversity × Technical -0.002 (0.25) 0.993       0.34 (0.27) 0.204     0.77 (0.30) 0.012    -0.14 (0.31)  0.645
+Gender diversity × Technical         -0.05 (0.29) 0.851       0.20 (0.27) 0.460    0.28 (0.37) 0.440     -0.22 (0.29)  0.453
+Racial/ethnic × Gender × Technical -0.26 (0.38) 0.488        -0.30 (0.37) 0.418    -0.88 (0.47) 0.065     0.30 (0.43)  0.480
+Constant                              3.67 (0.17) <0.001      3.97 (0.17) <0.001   4.09 (0.13) <0.001    3.65 (0.16) <0.001
+Controls for Rater?                           Yes                     Yes                   Yes                    Yes
+N                                             281                     316                   168                    157
+Notes: This table presents heterogeneity analyses for Table 3 in Nichols et al. (2023). We show how the experimental
+manipulations interact with the job domain of the position that the applicant applied to (Technical = 1 if applicant applied to
+a technical job position, = 0 if applicant applied to a non-technical job position) using OLS regressions. All estimates include
+controls for the rater and heteroskedasticity-robust standard errors. See the main text for details.
+
+
+
+
+                                                             32
+

@@ -1,0 +1,452 @@
+[
+  {
+    "row": 192,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "quote reports reproduction only largely successful, with minor to moderate errors found that do not challenge the authors' core conclusions",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "report contains only a computational reproduction; no robustness or alternative-specification analysis"
+  },
+  {
+    "row": 193,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "reproduced sample size 1,597 vs reported 1,585; different software; estimates align closely rather than identically",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "findings only largely consistent; gender difference in applicant quality did not hold with rater and job-role controls"
+  },
+  {
+    "row": 194,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Estimates in columns 3 and 5 of Appendix Table B8 differ slightly from the published values, attributed to Stata version changes.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report calls the results only 'broadly robust' across its checks, a hedge conceding partial support."
+  },
+  {
+    "row": 195,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "confidence intervals did not reproduce; one experiment's values came out double the reported ones; two reported values apparently mistyped",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "all Bayes factors held across prior widths and sequential data addition, including the smallest observed BF10"
+  },
+  {
+    "row": 196,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "report reproduced all tables but reproduced standard error 0.55 differs from the 0.57 printed in Table 3",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "dropping Sierra Leone flips the NTD interaction to negative and significant; main effects lose significance"
+  },
+  {
+    "row": 197,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quote states no difference between reproduced output and published results; all do-files ran without corrections",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states key findings stable without baseline controls and placebo assignment yields no effects"
+  },
+  {
+    "row": 198,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "quote reports one inconsistency between coding script and reported analysis alongside otherwise successful replication",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states significant results held after removing age to meet variance assumption"
+  },
+  {
+    "row": 199,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "three minor discrepancies in effect sizes and a standard error; extra code needed to reproduce",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "two-factor re-analysis mirrored original anger results; report states basic robustness"
+  },
+  {
+    "row": 200,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "quote says findings reproducible from analysis data with some exceptions, and issues reproducing from raw data",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states it conducted no robustness checks and did not replicate with new data"
+  },
+  {
+    "row": 201,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "report finds seven minor reporting discrepancies between manuscript, supplement and reproduced output, including a transcription error",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "pooled negative-binomial models leave the core contrast standing but make the two smaller contrasts only marginal"
+  },
+  {
+    "row": 202,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "report claims perfect replicability and names no discrepancy between reported and reproduced numbers",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "authors state plainly that findings are robust to alternative codings of the peer motivation variable"
+  },
+  {
+    "row": 203,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all meta-analysis figures re-ran and matched; only obstacle was downloading large data files, no numerical deviation",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states main quadratic age claim robust to heterogeneity estimators and leave-one-out study exclusion"
+  },
+  {
+    "row": 204,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Reproduction yielded the opposite sign for effect sizes and confidence intervals, attributed to factor level handling.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative methods bolstered the findings; report states reproduction robustness."
+  },
+  {
+    "row": 205,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "preregistered analyses reproduced, but the exploratory fixed-effects analysis could not be reproduced from the supplied code",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "correcting the model specification left direction and statistical significance of all main estimates unchanged"
+  },
+  {
+    "row": 206,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "coefficients match only after exponentiating; many credible intervals still differ beyond rounding error",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "frequentist re-estimation gives very similar results and does not change the authors' interpretation"
+  },
+  {
+    "row": 207,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "quote reports numerical differences across R versions and an undocumented exclusion missing from the analysis code",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states robustness reproductions confirm substantive conclusions stable to reasonable analytic variations"
+  },
+  {
+    "row": 208,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "many findings and figures could not be reproduced because data were incomplete; only a subset reproduced",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states all robustness checks without exception confirm stability of the original estimates"
+  },
+  {
+    "row": 209,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "raw-data pipeline could not be reproduced; only the shared final dataset allowed replication of analyses",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states core conclusions robust to participant exclusion, deviations attributed to reduced power"
+  },
+  {
+    "row": 210,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all main and preregistered results reproduced exactly, no discrepancies in coefficients, standard errors, or significance",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "one of sixteen specifications loses significance; report calls claim only largely robust"
+  },
+  {
+    "row": 211,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all analytical findings reproduced from raw data; coefficients, standard errors and p-values matched to the digits reported",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "findings only 'largely robust'; removing winsorization changed magnitudes and significance of some results"
+  },
+  {
+    "row": 212,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "only most results reproduced, with minor discrepancies of about 0.01 in all coefficients and test statistics",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results only largely consistent across checks, and an alternative model fits equally well, questioning the original"
+  },
+  {
+    "row": 213,
+    "outcome_computational": "technical failure",
+    "computational_confidence": "high",
+    "computational_reason": "authors spent about 20 hours and could not run the package to produce results; no numbers to compare",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "two planned robustness checks were abandoned; the third was not interpretable due to data problems"
+  },
+  {
+    "row": 214,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Four datasets matched exactly, but GSS showed a sample-size discrepancy under 1%, so not full agreement.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report states an overall verdict that results are highly robust and insensitive to alternative modeling decisions."
+  },
+  {
+    "row": 215,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "every reported result regenerated without modification; R values identical to those published",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states the primary finding remains robust to alternative models, exclusion rules and outcome definitions"
+  },
+  {
+    "row": 216,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Experiment 3 reproduction matched except a small discrepancy in the likelihood-only model AIC; Figure 12 code missing",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "model ranking flips under OLG belief rigidity and under MAE, so the winning model depends on the performance metric"
+  },
+  {
+    "row": 217,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "quote says results only largely reproducible, with occasional minor discrepancies against the manuscript",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "adding language subfamily fixed effects renders trust IV estimates non-significant"
+  },
+  {
+    "row": 218,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "tables only mostly reproducible, some code missing, unexplained minimal deviations",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "report contains no robustness analysis; preregistered analyses could not be run"
+  },
+  {
+    "row": 219,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "all main tables reproduced except a discrepancy in the number of observations in Table 8 column 4",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states all results robust across benchmarks, truncation, pair-level modelling, dummies and rank specifications"
+  },
+  {
+    "row": 220,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Bayesian posterior summaries differed slightly from published values; exact numerical replication not achieved",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "robustness analyses find gambler's fallacy present in probabilistic judgments, contrary to original claim of absence"
+  },
+  {
+    "row": 221,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "all checked parts reproduced; only deviations named are rounding differences, which the codebook exempts",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states added robustness checks did not qualitatively change any result"
+  },
+  {
+    "row": 222,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "main results reproduced but a coding error in the original script produced two differing data frames",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states conclusions were robust to ANOVA and post-hoc pairwise comparisons replacing the simple t-tests"
+  },
+  {
+    "row": 223,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "main results replicated in other software but report notes deviations and only close reproduction of some values",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results only largely or mostly robust; some question-level and control specifications lose significance"
+  },
+  {
+    "row": 224,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "All main results reproduced except one discrepancy: code splits by median growth while paper reports mean growth.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Qualitative results hold but significance levels vary in either direction; balanced sample alters several findings."
+  },
+  {
+    "row": 225,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "sample size, mean age and number of excluded participants differ from the reported values",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Study 1 individual predictors behaved unexpectedly; only trust toward White individuals predicted the outcome; report says checks 'generally support'"
+  },
+  {
+    "row": 226,
+    "outcome_computational": "technical failure",
+    "computational_confidence": "medium",
+    "computational_reason": "mortality data deleted and no cleaning code provided; analysis scripts could not be run, only Figures 1a/1b redrawn",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "planned extension to daily WHO-guideline exceedances was not possible because mortality data were unavailable"
+  },
+  {
+    "row": 227,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "three of six analyses could not be reproduced because code was missing; others matched apart from rounding",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "asinh transformation of trustworthiness ratings did not substantially change the authors' conclusions"
+  },
+  {
+    "row": 228,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "report confirms the analysis was fully reproducible from shared data and scripts, with no coding errors",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "framing and valence effects survived added demographic controls; report calls the effects robust"
+  },
+  {
+    "row": 229,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all tables and figures reproduced; only a typing error in a table note, no numeric mismatch",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Poisson estimate loses significance in saturated specification and effect vanishes for children under 12 months"
+  },
+  {
+    "row": 230,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "main results reproduced but report finds reporting errors and effect sizes computed with wrong sample size",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states results support the original conclusions; deviations only strengthened effects the authors predicted"
+  },
+  {
+    "row": 231,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "one descriptive statistic differs (SD 0.14 reported vs 1.14 produced), attributed to a typo; all other values identical",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report's verdict is that effects are highly robust, though adding trial changed significance of one Experiment 1 effect"
+  },
+  {
+    "row": 232,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "one SPSS analysis not reproduced and minor discrepancies in standard errors and reported t-test signs",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "preregistered log-transformed specification loses the significant interaction; report ran no robustness checks of its own"
+  },
+  {
+    "row": 233,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "all analyses reproduced except main analysis and Table S8, where only a close approximation was obtained",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states conclusions robust to choice of cutoff year and predictive metric"
+  },
+  {
+    "row": 234,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Only 6 of 22 reported tests reproduced from the provided data; deviations in ANOVA type and filtering explain the rest.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report states overall the results are robust to different analyses strategies, despite changes under wholly unfiltered data."
+  },
+  {
+    "row": 235,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "reproduced figure not identical to the published one; without a set seed the bootstrapped data cannot be confirmed as the same",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "with accuracy as the outcome, no evidence the monetary incentive effect differs between WEIRD and non-WEIRD countries"
+  },
+  {
+    "row": 236,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "all main results reproduced with same sign, magnitude and significance, but minor decimal differences at the .01 level",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report ran no robustness analyses of its own, relying on the original paper's sensitivity checks"
+  },
+  {
+    "row": 237,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quote states all reported results fully reproducible, statistics accurate and graphs identical",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "main result robust to three pre-registered alternative specifications"
+  },
+  {
+    "row": 238,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "some analysis code missing and minor coding errors; reproducibility described as partial, results obtained only after amending code",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states sensitivity and robustness checks supported the original conclusions"
+  },
+  {
+    "row": 239,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "main findings reproduced but with small discrepancies in point estimates and p-values; some code missing",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "rerunning Study 2 post hoc comparisons as pairwise t-tests gave results similar to the original"
+  },
+  {
+    "row": 240,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "code ran without errors and all tables and figures matched perfectly with no errors",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report establishes consistency across variable exclusions and alternative model specification"
+  },
+  {
+    "row": 241,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "key Study 3 results reproduced exactly from raw data and unedited script; reported values align with no deviations",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states it completed no robustness checks"
+  }
+]

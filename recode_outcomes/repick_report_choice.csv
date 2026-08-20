@@ -4,7 +4,7 @@
 3,"no node file listing","qgbd2",NA,NA,NA,NA,FALSE,TRUE
 4,"node holds no PDF","ajm9g",NA,NA,NA,NA,FALSE,TRUE
 5,"no node file listing","y2jcz",NA,NA,NA,NA,FALSE,TRUE
-6,"ok","c3k6f","9erj6","Reproduction_Report.pdf","A Comment on “Raising Health Awareness in Rural Communities: A Randomized Experiment in Bangladesh and India” by Siddique et al. (2024). Anders Kjelsrud, And...","szwvk",TRUE,FALSE
+6,"ok","c3k6f","9erj6","Reproduction_Report.pdf","A Comment on “Raising Health Awareness in Rural Communities: A Randomized Experiment in Bangladesh and India” by Siddique et al. (2024). Anders Kjelsrud, And...","9erj6",FALSE,FALSE
 7,"ok","a672c","pve7m","Replication of Acemoglu et al. (2022).pdf","Replication of: War, Socialism and the Rise of Fascism Nottingham Replication Games Abstract In this report, we present the results from a replication of Ace...","pve7m",FALSE,FALSE
 8,"not an OSF url",NA,NA,NA,NA,NA,FALSE,TRUE
 9,"ok","jgksb","3exvf","second_replication_220724.pdf","Replication study of Cook et al.(2023): The Evolution of Access to Public Accomodations in the United States Tahreen Zahra∗ Louis-Philippe Beland† July 22, 2...","3exvf",FALSE,FALSE
@@ -13,7 +13,7 @@
 12,"ok","txqjw","uep2y","Reproduction report.pdf","Hallman, Alice; Johannesson, Magnus; Kujansuu, Essi Working Paper Robustness Reproducibility of ""Improving Workplace Climate in Large Corporations: A Cluster...","uep2y",FALSE,FALSE
 13,"no node file listing","f2jbz",NA,NA,NA,NA,FALSE,TRUE
 14,"node holds no PDF","2hpeq",NA,NA,NA,NA,FALSE,TRUE
-15,"ok","auyq5","prf4t","Reproduction_Report_1.pdf","A comment on “Why Do Children Think Words Are Mutually Exclusive?” (Brody et al., 2024) Baguley, Thom (Nottingham Trent University; thomas.baguley@ntu.ac.uk)...","prf4t",FALSE,FALSE
+15,"ok","auyq5","6a8357b8472a924728edd879","Reproduction_Report_2.pdf","A Comment on “Why do Children Think Words Are Mutually Exclusive?” Esther JuYoung Chung (Victoria University of Wellington) Camille Driscoll O'keefe (Victori...","prf4t",TRUE,FALSE
 16,"ok","7kzm4","eq2uj","Reproduction report.pdf","A Comment on Arechar et al.’s (2023) “Understanding and Combatting Misinformation Across 16 Countries on Six Continents” Elen Le Foll1, Anna Yi Leung2,3*, Dé...","eq2uj",FALSE,FALSE
 17,"ok","fk4eh","cz9h7","covid_racism_replica2024_updated_2024-08-12.pdf","A comment on Huang et al. (2023) August 12, 2024 Abstract Huang et al., 2023 investigated the effect of Covid-19-related increases in anti-Asian racism on Ch...","cz9h7",FALSE,FALSE
 18,"ok","ek7dy","v3ptb","Reproduction_Report_2.pdf","Barrafrem, Kinga; Koppel, Lina; Lindkvist, Amanda M. Working Paper A Comment on ""The Association between Vaccination Status Identification and Societal Polar...","v3ptb",FALSE,FALSE
@@ -21,12 +21,12 @@
 20,"ok","7jy4e","u93pc","Reproduction report.pdf","A comment on Combs et al. (2023) “Reducing political polarization in the United States with a mobile chat platform” David Lacko,1* & Tomáš Prošek1 1 Institut...","u93pc",FALSE,FALSE
 21,"ok","w9tyb","asqhc","Papadopoulos et al. - Replication of Zhang 2023 - Revised V3.pdf","A reproduction of “Political endorsement by Nature and trust in scientific expertise during COVID-19” by Zhang (2023) Georgios Papadopoulos (University of Ea...","asqhc",FALSE,FALSE
 22,"ok","encfj","zwta4","Reproduction report.pdf","Brailey, Thomas; Kelly, Edmund Working Paper A Robustness Reproduction of Tappin, Berinsky and Rand (2023): ""Partisans' Receptivity to Persuasive Messaging i...","zwta4",FALSE,FALSE
-23,"ok","cyb24","5384c","report.pdf","A comment on “Negativity drives online news consumption” Michael V. Reiss* Hauke Roggenkamp** December 30, 2024 We examine the reproducibility and robustness...","v83ma",TRUE,FALSE
+23,"ok","cyb24","5384c","report.pdf","A comment on “Negativity drives online news consumption” Michael V. Reiss* Hauke Roggenkamp** December 30, 2024 We examine the reproducibility and robustness...","5384c",FALSE,FALSE
 24,"ok","rt48s","2dhx8","Replication Report NHB - Hammar.pdf","A comment on “Income and inequality in the Aztec Empire on the eve of the Spanish conquest” Olle Hammar (Linnaeus University and Institute for Futures Studie...","2dhx8",FALSE,FALSE
 25,"ok","xfc2m","eurw5","Replication_Report_Chand_Weiss_Gutzeit_revised.pdf","A comment on Identity effects in social media Taylor et al. (2023) Tara Chand1, Martin Weiß2, Julian Gutzeit2 1 Jindal Institute of Behavioural Sciences, O. ...","eurw5",FALSE,FALSE
 26,"no node file listing","zt7wy",NA,NA,NA,NA,FALSE,TRUE
 27,"ok","9y47b","2vtph","Reanalysis of Sanders et al 2024 - Alex Byrnes - after author response.pdf","Reanalysis of Sanders et al. (2024): An umbrella review of the benefits and risks associated with youths’ interactions with electronic screens∗ Alex Byrnes M...","2vtph",FALSE,FALSE
-28,"ok","twmh9","pzy29","Reproduction Report (see page 2 for Update 30.09.2024).pdf","A comment on “An umbrella review of randomized control trials on the effects of physical exercise on cognition” * Lucija Batinovic1, Federico D’Atri2, Yuri G...","pzy29",FALSE,FALSE
+28,"ok","twmh9","pzy29","Reproduction Report (see page 2 for Update 30.09.2024).pdf","A comment on “An umbrella review of randomized control trials on the effects of physical exercise on cognition” * Lucija Batinovic1, Federico D’Atri2, Yuri G...",NA,FALSE,TRUE
 29,"ok","nk6ev","t6k8g","Reproduction_Report_1.pdf","A comment on “An Empirical Investigation of the Impact of ChatGPT on Creativity” Jakub Prochazka (Masaryk University) [1] Jing Zhou (University of Edinburgh)...","t6k8g",FALSE,FALSE
 30,"ok","twmh9","pzy29","Reproduction Report (see page 2 for Update 30.09.2024).pdf","A comment on “An umbrella review of randomized control trials on the effects of physical exercise on cognition” * Lucija Batinovic1, Federico D’Atri2, Yuri G...","pzy29",FALSE,FALSE
 31,"no node file listing","rku53",NA,NA,NA,NA,FALSE,TRUE
@@ -43,12 +43,12 @@
 42,"ok","vwgxd","b785q","HuD_Replication.pdf","The Many Misspellings of Albuquerque: A Comment on ‘Sorting or Steering: The Effects of Housing Discrimination on Neighborhood Choice’∗ Shi Chen Areez Gangji...","b785q",FALSE,FALSE
 43,"no node file listing","zwt7n",NA,NA,NA,NA,FALSE,TRUE
 44,"ok","4sk52","bg78x","Replication report - How Much Should We Trust the Dictators GDP Growth Estimates -revise- TH - 6Dec.pdf","A resit on Martínez (2022) “How much should we trust the dictator’s GDP growth estimates?” Kiet Duong University of York kiet.duong@york.ac.uk Duy Khanh Hoan...","bg78x",FALSE,FALSE
-45,"all candidates failed to download","79e2z",NA,NA,NA,"2k5se",FALSE,FALSE
+45,"all candidates failed to download","79e2z",NA,NA,NA,NA,FALSE,TRUE
 46,"no node file listing","c9zy6",NA,NA,NA,NA,FALSE,TRUE
 47,"node holds no PDF","czs6j",NA,NA,NA,NA,FALSE,TRUE
-48,"all candidates failed to download","sm526",NA,NA,NA,"9dsep",FALSE,FALSE
+48,"all candidates failed to download","sm526",NA,NA,NA,NA,FALSE,TRUE
 49,"ok","75kqp","drwuh","I4R-DP152.pdf","De La Cruz, Marjorie; Abi-Hassan, Sahar; Denly, Michael Working Paper A Comment on ""The PhD Pipeline Initiative Works: Evidence from a Randomized Interventio...","drwuh",FALSE,FALSE
-50,"all candidates failed to download","xqgru",NA,NA,NA,"sguh9",FALSE,FALSE
+50,"all candidates failed to download","xqgru",NA,NA,NA,NA,FALSE,TRUE
 51,"node holds no PDF","yjwr8",NA,NA,NA,NA,FALSE,TRUE
 52,"ok","fzy8x","yh9xw","replicating-Porter-Wood-2022-2024-09-18.pdf","A Comment on Porter and Wood (2022)∗ Nicholas Diamond, Klajdi Puka, Justin Savoie, Thomas Vargas† This draft: September 18, 2024 Abstract Porter and Wood (20...","yh9xw",FALSE,FALSE
 53,"node holds no PDF","t76jd",NA,NA,NA,NA,FALSE,TRUE
@@ -74,7 +74,7 @@
 73,"ok","24v36","wtuc4","Strategic complexity and the value of thinking.pdf","A comment on the “Strategic Complexity and the Value of Thinking by D. Gill and V. Prowse (2023)”∗ Francesco Fallucchi Andrea Marietta Leina Rui Silva* Theod...","wtuc4",FALSE,FALSE
 74,"ok","a8cev","tvwqy","runoff_elections.pdf","Replicating “Run-off elections in the laboratory”∗ Carina I. Hausladen+ , Shiang-Hung Hu, Joel Levin December 1, 2023 Abstract Bouton et al. (2022) experimen...","tvwqy",FALSE,FALSE
 75,"ok","zb73y","c5n3m","Replication Report.pdf","A comment on “Publishing while female” by Hengel (2022) Mark Granberg (Ratio Institute)1 Joakim Jansson (Linnaeus University and the Research Institute of In...",NA,FALSE,TRUE
-76,"all candidates failed to download","af6m2",NA,NA,NA,"paju9",FALSE,FALSE
+76,"all candidates failed to download","af6m2",NA,NA,NA,NA,FALSE,TRUE
 77,"ok","czkgw","byu5q","OttawaReplication2023_Haddad_etal.pdf","Ottawa Replication Games May 5, 2023 Team: Joanne Haddad, Aqila L. Putri, Abigail Marsh, and Myra Mohnen Peer Effects in Academic Research: Senders and Recei...","byu5q",FALSE,FALSE
 78,"no node file listing","c45jb",NA,NA,NA,NA,FALSE,TRUE
 79,"ok","kbwap","jwqy8","STT_Replication-1.pdf","NON-LINEARITIES, STATE-DEPENDENT PRICES AND THE TRANSMISSION MECHANISM OF MONETARY POLICY: REPLICATION ∗ October 8, 2023 Abstract Ascari and Haber (2022) fil...","jwqy8",FALSE,FALSE
@@ -82,7 +82,7 @@
 81,"ok","bysa7","5wbcu","Labandeira_EJ_revised_V3.pdf","A comment on “Major Reforms in Electricity Pricing: Evidence from a Quasi-Experiment” (2022) Anonymous February 15, 2024 Abstract Labandeira et al. (2022) ex...","5wbcu",FALSE,FALSE
 82,"node holds no PDF","4cx86",NA,NA,NA,NA,FALSE,TRUE
 83,"no node file listing","296re",NA,NA,NA,NA,FALSE,TRUE
-84,"all candidates failed to download","w48tf",NA,NA,NA,"hnmzd",FALSE,FALSE
+84,"all candidates failed to download","w48tf",NA,NA,NA,NA,FALSE,TRUE
 85,"node holds no PDF","h8ct2",NA,NA,NA,NA,FALSE,TRUE
 86,"ok","gqukr","wj8st","i4r_replication_games_corrupt_algs.pdf","Replication Report: Corrupted By Algorithms? How AI-generated And Human-written Advice Shape (Dis)Honesty ∗ Lachlan Deer Adithya Krishna Lyla Zhang February,...","wj8st",FALSE,FALSE
 87,"no node file listing","p4m98",NA,NA,NA,NA,FALSE,TRUE
@@ -146,7 +146,7 @@
 145,"no node file listing","5d4q9",NA,NA,NA,NA,FALSE,TRUE
 146,"url_r is a file guid","guekw",NA,NA,NA,"guekw",FALSE,FALSE
 147,"url_r is a file guid","qz5g6",NA,NA,NA,"8rsqg",FALSE,FALSE
-148,"ok","nfvbg","zet63","Reproduction_Robustness_Report.pdf","Robustness Report on “How Merchant Towns Shaped Parliaments: From the Norman Conquest of England to the Great Reform Act”, by Charles Angelucci, Simone Merag...","vg745",TRUE,FALSE
+148,"ok","nfvbg","zet63","Reproduction_Robustness_Report.pdf","Robustness Report on “How Merchant Towns Shaped Parliaments: From the Norman Conquest of England to the Great Reform Act”, by Charles Angelucci, Simone Merag...","zet63",FALSE,FALSE
 149,"url_r is a file guid","n7r9z",NA,NA,NA,"vg745",FALSE,FALSE
 150,"ok","scgbt","gzt6x","Replication_ABL2022.pdf","Assessing Robustness to Varying Clustering Methods and Samples in Ambuehl, Bernheim, and Lusardi (2022): Replication and Sensitivity Analysis∗ Chi Danh Dao, ...","gzt6x",FALSE,FALSE
 151,"no node file listing","eg2as",NA,NA,NA,"nwds7",FALSE,FALSE
@@ -190,3 +190,53 @@
 189,"no node file listing","yvxwd",NA,NA,NA,NA,FALSE,TRUE
 190,"ok","zn98a","sx34z","Laouenan_Rathelot_2020_replication_231101_final.pdf","Computational reproduction and replication of Laouénan and Rathelot (2020) Stephan B. Bruns1 Tuan Nguyen2 Abstract Laouénan & Rathelot (2022) investigate the...","sx34z",FALSE,FALSE
 191,"node holds no PDF","pqsem",NA,NA,NA,NA,FALSE,TRUE
+192,"ok","s4et7","56pk4","Reproducibility Report Röer Ostermann Appelbaum.pdf","A comment on ""A practical significance bias in laypeople’s evaluation of scientific findings"" Jan Philipp Röer, Thomas Ostermann, and Sebastian Appelbaum Wit...",NA,FALSE,TRUE
+193,"ok","z5pjq","6a845e79ce25f8dfe5bb65ba","Reproduction_Report_1.pdf","A comment on “A field study on the impacts of workplace diversity on the recruitment of minority group members” Jenny Chang (Carnegie Mellon University) and ...",NA,FALSE,TRUE
+194,"ok","f8zn3","p7yr2","Reproduction report.pdf","A comment on “Borrowing Constraints and Demand for Remedial Education: Evidence from Tanzania” Michelle Bronsard1 Thuy Le1 Aleksandr Lutsenko1 Alvise Scarabo...",NA,FALSE,TRUE
+195,"ok","rn8t7","am5d2","Snyder, Bernales, & Snyder Template Replication Report Psych Science - FInal.pdf","A comment on “Caricaturing Shapes in Visual Memory” by Sun, Han, & Firestone (2024) Joel S. Snyder*, Anika Bernales, & Lark Snyder (University of Nevada, Las...",NA,FALSE,TRUE
+196,"ok","94b28","r7sgx","Reproduction report Crisis and the trajectory.pdf","A comment on “Crisis and the Trajectory of Science: Evidence from the 2014 Ebola Outbreak” Mehrzad Baktash∗ Sven A. Hartmann† Pascal Langer‡ Manuel Walz§ Jan...",NA,FALSE,TRUE
+197,"ok","wbhdc","7y3se","Report_Cumulative_Impact_updated.pdf","A comment on “Cumulative Impacts of Conditional Cash Transfer Programs: Experimental Evidence from Indonesia”∗ Tobias Auer Didier Ruedin January 19, 2026 Abs...",NA,FALSE,TRUE
+198,"ok","j65xf","s7wkt","A comment on Deconfounding Sex and Sex of Partner in Mate-Preference Research.._ (002).pdf","1 A comment on “Deconfounding Sex and Sex of Partner in Mate- Preference Research” Kimberly Drinkell, Audrey-Anne Forget, Joséphine C.P. Levy, Ben Thomas (Mc...",NA,FALSE,TRUE
+199,"ok","w8gd7","njv74","Fath & Proudfoot (2024) Report Psych Science.pdf","A comment on “Devaluation by Omission: Limited Identity Options Elicit Anger and Increase Identification” Nathan Digby (University of Illinois, Chicago) Davi...",NA,FALSE,TRUE
+200,"ok","k6ntc","7crvq","FinalReplicationReport.pdf","A comment on “Disagreement Gets Mistaken for Bad Listening” Lena Hahn [1, 2], Emily Kubin[3, 4], Finn Luebber[5, 6], David F. Urschler[7]* [1] Trier Universi...",NA,FALSE,TRUE
+201,"ok","gexqa","q4k3v","replication_report.pdf","Running head: REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023) 1 Computational Reproducibility of Heiserman & Simpson (2023) Ann-Kathrin Torka1 , Lukas Wallrich...",NA,FALSE,TRUE
+202,"ok","2ac69","5wndh","Michaud-Leclerc_Munteanu_Vasey_ReplicationBietenbeck2025.pdf","Replication of “DO MOTIVATED CLASSMATES MATTER FOR EDUCATIONAL SUCCESS?”∗ Catherine Michaud-Leclerc†, Andrei Munteanu‡, Gabrielle Vasey§ May 2025 Abstract We...",NA,FALSE,TRUE
+203,"ok","ejsb9","9ht7y","Reproduction Report.pdf","Pawel, Samuel; Kutlar, Luisa; Knöpfle, Philipp Working Paper A Robustness Report of ""Do We Become More Lonely With Age? A Coordinated Data Analysis of Nine L...",NA,FALSE,TRUE
+204,"ok","grvnq","fe6pr","Reproduction_Report.pdf","REPRODUCTION REPORT ON PROWTEN ET AL. (2024) 1 Reproduction Report on Prowten et al. (2024) – ‘Does Physiological Arousal Increase Social Transmission of Inf...",NA,FALSE,TRUE
+205,"ok","9yve3","yjfuq","Reproduction Report.pdf","A comment on “Does Valuing Happiness Lead to Well-Being?” Ensar Acem* (Kadir Has University, Istanbul, Türkiye) ensar.acem@khas.edu.tr * Corresponding Author...",NA,FALSE,TRUE
+206,"ok","ts2mp","3vqf5","Replication Games report.pdf","A comment on “Effects of Voice Pitch on Social Perceptions Vary With Relational Mobility and Homicide Rate” Abstract The study by Aung et al. (2024) analysed...",NA,FALSE,TRUE
+207,"ok","mhrf7","ke9sd","Replication Report Psych Science Damiano 2024.pdf","A comment on «Exploring the Semantic-Inconsistency Effect in Scenes Using a Continuous Measure of Linguistic-Semantic Similarity» Arne Hansen[1, 2], Bruno He...",NA,FALSE,TRUE
+208,"ok","f5p78","69ca9e9c2c0d55b10a2592e3","Replication_Lasser2023_BrummernhenrichFeistauerEickmannVaporova2026 after author response.pdf","COMMENT: „FROM ALTERNATIVE CONCEPTIONS OF HONESTY“ 1 A comment on “From alternative conceptions of honesty to alternative facts in communication by US politi...",NA,FALSE,TRUE
+209,"ok","6smqd","t726x","Del Sordo et al. Comment on Roth 2024.pdf","A comment on Roth et al.’s (2024) “Gaze Behavior Reveals Expectations of Potential Scene Changes” Giovanna Del Sordo1, Haden Dewis2, Emma Deverill2, Prasad M...",NA,FALSE,TRUE
+210,"ok","rcngs","wh7dx","AkhtarSeri_Final_Report.pdf","A comment on “Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap”∗ Shumi Akhtar and Raffaello Seri February 14, 2026...",NA,FALSE,TRUE
+211,"ok","p9twk","2347e","NW_Replication_Sept_Update.pdf","A Reproduction and Replication of “Hidden Income and the Perceived Returns to Migration” (Baseler 2023, AEJ:App)∗ Emory Economics Replication Team September ...",NA,FALSE,TRUE
+212,"ok","9jzvk","nskeb","replication_report_psych_science_mpox_v1(1).pdf","A comment on “Identity Concealment May Discourage Health-Seeking Behaviors: Evidence From Sexual-Minority Men During the 2022 Global Mpox Outbreak” Zofia Dan...",NA,FALSE,TRUE
+213,"ok","mepbv","bk3ag","Reproduction Report.pdf","Transparency statement for “Reproducibility Report for: The Forecasting Collaborative. Insights into the accuracy of social scientists’ forecasts of societal...",NA,FALSE,TRUE
+214,"ok","mg95t","mjs86","Lackner I4R Rep.pdf","A comment on “Intermediate levels of scientific knowledge are associated with overconfidence and negative attitudes towards science” March 2026 Abstract Lack...",NA,FALSE,TRUE
+215,"ok","hbpcs","njme9","Pavlov_Investigating Inattentional Blindness Through the Lens of Fear Chemosignals_Template Replication Report Psych Science.pdf","A comment on “Investigating Inattentional Blindness Through the Lens of Fear Chemosignals” Yuri G. Pavlov (University of Tuebingen) Abstract Semin, DePhillip...",NA,FALSE,TRUE
+216,"ok","7cd2s","6a216eefee84266e775b8113","Revised Report.pdf","A comment on “Learning from Aggregated Opinion”* Federico D’Atri1 Abstract Oktar, Lombrozo, and Griffiths (2024) conducted a series of three online experimen...",NA,FALSE,TRUE
+217,"ok","db26h","xm3nj","Enke 2023 Replication Report NHB.pdf","Comment on “Market exposure and human morality” Abstract Enke (2023) uses cultural folklore data from 943 pre-industrial ethnolinguistic groups to examine wh...",NA,FALSE,TRUE
+218,"ok","8czs5","6a20616134f2a044f3db115d","DelecourtMooreRoth.pdf","Mindful-Gratitude Practice Reduces Prejudice at High Levels of Collective Narcissism: A Replication of Golec de Zavala et al. (2023) Solène Delecourt Don A. ...",NA,FALSE,TRUE
+219,"ok","w69fu","7b84z","Network formation and efficiency in linear-quadratic games An experimental study.pdf","A comment on “Network formation and efficiency in linear-quadratic games: An experimental study” Gefry B. Alapini∗, Jesugnon E. Djima†, Kirill Zhazhin‡ Septe...",NA,FALSE,TRUE
+220,"ok","5c9aj","6ruqx","Reproduction report.pdf","van den Berg, Anthony et al. Working Paper Replication Report: On the Robustness and Provenance of the Gambler's Fallacy by Xiang, Dorst, and Gershman (2025)...",NA,FALSE,TRUE
+221,"ok","wg2sv","xu7hb","Reproduction_report_on-Rude_and_Shaddy_2024-People_endorse_harsher_policies_in_principle_than_in_practise.pdf","Reproducibility Report on Rude and Shaddy (2024) Replication Games 2024 at the University of Innsbruck∗ Sebastian Bachler Armando Holzknecht sebastian.bachle...",NA,FALSE,TRUE
+222,"ok","xg3h9","nb6s3","Replication_Report_final_Yousif_Brannon_2025.pdf","Replication Report of Yousif and Brannon (2025): Evidence for the Role of Topology in Visuospatial Representation Ruben Laukenmann1 and Liz Wilson2 1 Institu...",NA,FALSE,TRUE
+223,"ok","jybu2","7yhnc","replication_report (1).pdf","A comment on “Personal Misconduct Elicits Harsher Professional Consequences for Artists (vs. Scientists): A Moral- Decoupling Process” Daniel Woods (Universi...",NA,FALSE,TRUE
+224,"ok","4kbna","698cf125709b984670e24afe","Commentary.pdf","A Comment on “Public Pension Reforms and Labor Force Participation” Mohamed A. Abubraidaa∗ Thibaut Duprey† Forough Ghadamyari‡ May 28, 2025 Abstract Bi and Z...",NA,FALSE,TRUE
+225,"ok","529en","wqxbe","Hutchings et al. (2024) Psych Science Report(1).pdf","A comment on “Racial Prejudice Affects Representations of Facial Trustworthiness” Vlada Trofimchuk (University of Illinois Chicago) Neharika Nair (University...",NA,FALSE,TRUE
+226,"ok","6vmpz","udepx","Reproduction Report.pdf","A comment on “Racial/ethnic disparities in PM2.5-attributable cardiovascular mortality burden in the United States”∗ Stephanie Huang, Ignatius Menzies, Sam S...",NA,FALSE,TRUE
+227,"ok","qt7kr","q463m","Report Psych Science Reducing Facial.pdf","A comment on Hong, Chua, and Freeman (2024), “Reducing Facial Stereotype Bias in Consequential Social Judgments: Intervention Success With White Male Faces” ...",NA,FALSE,TRUE
+228,"ok","t68dc","zb642","DeKay Dou 2024 Replication Report Psych Science v2.pdf","A comment on “Risky-choice framing effects result partly from mismatched option descriptions in gains and losses” Amélie Gourdon-Kanhukamwe (King’s College L...",NA,FALSE,TRUE
+229,"ok","exb67","69cab276bba2493e10639980","Reproduction report should cash.pdf","Replication Report: A comment on “Should Cash Transfers Be Conditional? Conditionality, Preventive Care, and Health Outcomes” Sven A. Hartmann∗ Yue Huang† Fe...",NA,FALSE,TRUE
+230,"ok","gh7cv","yvxr8","A comment on The Affect Misattribution Procedure Revisited - An Informational Account.pdf","A comment on “The Affect Misattribution Procedure Revisited: An Informational Account” Harry D. Coulson [1], Joanna M. Rutkowska [2], Nicole C. Engeler [1]* ...",NA,FALSE,TRUE
+231,"ok","3b8z4","k6xce","report_games.pdf","A comment on “The Extended Mind in Young Children: Cost-Dependent Trade-Off Between External and Internal Memory” Abstract Liang et al. (2025) examine the co...",NA,FALSE,TRUE
+232,"ok","q9vw7","khg54","Replication Report Psych Science Ebeid_Gök_Oueis_Ouimet_2025-08-20.v2.pdf","A comment on “The Interactive Effect of Incentive Salience and Prosocial Motivation on Prosocial Behaviour” Mohamed Ebeid1, B. Göktürk Gök1,2, Jeremy Oueis1,...",NA,FALSE,TRUE
+233,"ok","kpm3d","9b6fr","Reproduction report.pdf","Replication Report A comment on “The Language of (Non)Replicable Social Science” Files: https://osf.io/qy8ev/ Supplements: https://docs.google.com/document/d...",NA,FALSE,TRUE
+234,"ok","s59j2","pb6ns","Reproduction_Wu2024_v2.pdf","A comment on “The Motion-Silencing Illusion Depends on Object-Centered Representation” Pablo R. Grassi1,2 and Benedikt Stöckle1,2,3 1 Department of Psycholog...",NA,FALSE,TRUE
+235,"ok","4wxms","uvf8k","Reproduction Report for The Motivating Effect of Monetary Over Psychological Incentives is Stronger in WEIRD Cultures - revised AA.docx.pdf","A comment on: Medvedev, D., Davenport, D., Talhelm, T., & Li, Y. (2024). The motivating effect of monetary over psychological incentives is stronger in WEIRD...",NA,FALSE,TRUE
+236,"ok","a8kp5","w295u","NHB replication report (Jackson et al 2022).pdf","A comment on “Valence-dependent mutation in lexical evolution” Kristijan D. Jovanoski (Nuffield Department of Clinical Neurosciences, University of Oxford, O...",NA,FALSE,TRUE
+237,"ok","r6p98","r4dkz","Joris Frese PsychSci Reproduction.pdf","Report for the Psychological Science Mass Reproduction Initiative: Computational Reproducibility and Robustness of Guérette et al. 2024∗ Joris Frese January...",NA,FALSE,TRUE
+238,"ok","auw49","d4sx9","Replication Report Psych Science.pdf","A comment on “Visual Preference for Socially Relevant Spatial Relations in Humans and Monkeys” Linda Arrighi* (University of Durham, linda.arrighi@durham.ac....",NA,FALSE,TRUE
+239,"ok","nh568","8f3e6","Reproduction report.pdf","A comment on “When and Why People Conceal Infectious Disease” May 27, 2024 Abstract We conduct a direct Reproduction of Merrell et al.’s paper (2024) by us- ...",NA,FALSE,TRUE
+240,"ok","rqc9p","9zdwf","Reproduction Report.pdf","A comment on “Where Motivated Reasoning Withers and Looms Large: Fear and Reaction to the COVID-19 Pandemic” Jotham Talemwa (University of Mannheim) Abstract...",NA,FALSE,TRUE
+241,"ok","ym9dn","j9mt4","Reproduction Report - Why Twitter Sometimes Rewards What Most People Disapprove of.pdf","Reproduction Report A comment on “Why Twitter Sometimes Rewards What Most People Disapprove of: The Case of Cross-Party Political Relations” Audrey Linden,1 ...",NA,FALSE,TRUE

@@ -1,0 +1,67 @@
+[
+  {
+    "row": 201,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "report finds seven minor reporting discrepancies between manuscript, supplement and reproduced output, including a transcription error",
+    "computational_quote": "We identified seven minor reporting discrepancies between the manuscript, supplement,\nand reproduced output. The clearest is a likely transcription error for the control group\nmean in Study 2 bonus expectations (2.38 in the manuscript versus 2.96 in the supplement\nand our reproduction). None of these discrepancies affects the sign, statistical significance, or\nsubstantive interpretation of the published results.",
+    "computational_page": 19,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "pooled negative-binomial models leave the core contrast standing but make the two smaller contrasts only marginal",
+    "robustness_quote": "Beyond direct reproduction, the extension analyses provide a slightly more qualified\npicture. While the authors’ own supplement demonstrates robustness across variable\ntransformations, our meta-analytic pooling of count models — which the supplement does\nnot perform — reveals that the core finding (disadvantaged workers reduce effort relative to\ncontrol) is robust even under the negative binomial, but the smaller contrasts (advantage\nvs. control; disadvantage vs. advantage) become marginal when overdispersion is\naccommodated.",
+    "robustness_page": 19
+  },
+  {
+    "row": 211,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all analytical findings reproduced from raw data; coefficients, standard errors and p-values matched to the digits reported",
+    "computational_quote": "We were able to fully\n       reproduce all analytical findings presented in the paper from each of the raw\n       data sources using the scripts provided in the replication package. Our re-\n       produced coefficients, standard errors, and p-values/statistical significance all\n       matched the digits at which they were presented in the original study.",
+    "computational_page": 1,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "findings only 'largely robust'; removing winsorization changed magnitudes and significance of some results",
+    "robustness_quote": "With few obstacles, replication of Baseler’s findings was straightforward given\nthe packages and data provided. Besides the subjective choices on data truncation in\nmethodology and issues with handling high proportions of zero value in the sample,\nthe findings were largely robust to extensions.",
+    "robustness_page": 8
+  },
+  {
+    "row": 221,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "all checked parts reproduced; only deviations named are rounding differences, which the codebook exempts",
+    "computational_quote": "all parts we\nlooked into reproduced to a high degree. Sometimes rounding lead to slightly different\nnumerical results.",
+    "computational_page": 2,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states added robustness checks did not qualitatively change any result",
+    "robustness_quote": "Adding robustness checks did not qualitatively change any of the results and all parts we\nlooked into reproduced to a high degree. Sometimes rounding lead to slightly different\nnumerical results.",
+    "robustness_page": 2
+  },
+  {
+    "row": 231,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "one descriptive statistic differs (SD 0.14 reported vs 1.14 produced), attributed to a typo; all other values identical",
+    "computational_quote": "All reported effects in the paper correspond to those produced by the analytical code,\nas did all graphs. We identified one minor discrepancy in the descriptive statistics that\nis likely attributable to a typographical error. Specifically, in Experiment 2a, the\nstandard deviation for the number of trips in the long-delay condition is reported as SD\n= 0.14 in the paper, whereas the analytical script outputs SD = 1.14. All other means\nand standard deviations were identical across the paper and the code. In sum, we\nsuccessfully reached computational reproducibility from raw data.",
+    "computational_page": 3,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report's verdict is that effects are highly robust, though adding trial changed significance of one Experiment 1 effect",
+    "robustness_quote": "Specifically, including\nthe trial number in the model of Experiment 1 resulted not only in a better model fit for\nstreak correct but also changed the significance of the treatment effect. In Experiment\n2a, the full model yielded the best fit, but the main results remained unchanged. In\nExperiment 2b, the model selected by the authors proved to be the best-fitting model.\nTaken together, the observed effects appear to be highly robust",
+    "robustness_page": 6
+  },
+  {
+    "row": 241,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "key Study 3 results reproduced exactly from raw data and unedited script; reported values align with no deviations",
+    "computational_quote": "We successfully computationally reproduced the key results from Study 3 (i.e., the first three lines\nof H&L’s Table 3) from the raw data and unedited analysis script. See Table 1 below for a\ncomparison of the original results with our reproduction results.",
+    "computational_page": 5,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states it completed no robustness checks",
+    "robustness_quote": "We did not complete any robustness checks on the paper for two main reasons. Firstly, the authors\nconducted a large number of additional robustness analyses, reported in both the main paper and\nsupplementary information.",
+    "robustness_page": 7
+  }
+]

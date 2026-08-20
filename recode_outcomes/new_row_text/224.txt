@@ -1,0 +1,1045 @@
+[[page 1]]
+      A Comment on “Public Pension Reforms and
+            Labor Force Participation”
+            Mohamed A. Abubraidaa∗    Thibaut Duprey†
+                       Forough Ghadamyari‡
+                                    May 28, 2025
+
+
+                                        Abstract
+          Bi and Zubairy (2022) study public pension reforms using narrative evi-
+      dence from ten OECD countries. We confirm the computational and robust-
+      ness reproducibility of their main results, though enforcing a balanced sample
+      across the impulse response horizon alters some specific findings. We also find
+      that pension reforms slowly implemented reduce macroeconomic uncertainty
+      in the medium term, but at the expense of higher chances of weaker labor
+      force participation and slower pension spending adjustments. When pension
+      reforms are instead implemented immediately, it can limit upside risks to
+      inflation.
+          Keywords: pension reform, labor force participation, narrative identifi-
+      cation, local projections, replication study
+
+         JEL codes: H55, E62, J14, J22, J26, C23
+
+
+
+
+  ∗
+     PhD Candidate, Department of Economics, University of Simon Fraser.             Email:
+mabubrai@sfu.ca .
+   †
+     Bank of Canada A. Email: tduprey@bank-banque-canada.ca. Does not represent the view of
+the Bank of Canada.
+   ‡
+     Ph.D. Candidate, Department of Economics, University of Victoria. Email: ghadam-
+yari@uvic.ca.
+
+
+                                            1
+
+[[page 2]]
+1     Introduction
+
+Bi and Zubairy (2023) (BZ) posit that, in response to pension retrenchments imple-
+mented immediately, people close to retirement stay in the workforce longer. But
+news about future pension retrenchments with implementation lags lead people close
+to the retirement age to exit the labor market earlier. BZ compile narrative-based
+dummy variables on pension reforms for 10 countries and use local projections to
+trace their impact for up to 10 years after the announcement. Building on this
+framework, our commentary contributes in three ways.
+    In this commentary, we first confirm the computational reproducibility in BZ.
+Second, we explore BZ’s robustness reproducibility. Using a consistent sample
+across the impulse response horizon alters some specific outcomes, highlighting the
+importance of recent pension reforms in BZ’s sample. However, it does not change
+the overall conclusions.
+    We also go beyond BZ’s results and explore the effect of pension reforms on
+future labor and macroeconomic risks using a quantile local projection framework.
+We find that pension reforms that are slowly implemented with a phased-in period
+reduce overall macroeconomic uncertainty by planning over multiple years, but at
+the cost of lower odds of strong labor force participation and lower odds of immediate
+pension spending reduction. Conversely, we find that pension reforms that are
+immediately implemented lower the odds of a weak labor force participation and
+limit upside risks to future inflation by better managing pension spending.
+
+2     Computational Reproducibility
+
+Using BZ’s replication package here, all three of us were able to independently
+computationally reproduce all the main results from the raw data. We only found
+one small discrepancy: in Figure 14, the code splits by median growth while the
+paper reports a split by mean growth.
+
+3     Robustness Reproducibility
+
+To assess the robustness reproducibility in BZ’s results, we focus only on BZ’s main
+results, namely BZ’s Figure 7 (1) and explore robustness not already covered by the
+authors.
+    Overall, the qualitative results are robust to our alternative set of robustness
+checks (different start date, enforcing a balanced sample, changing the computation
+of the standard errors, dropping some countries, placebo specification), and the
+quantitative results and significance levels tend to vary in either direction. Enforc-
+ing a balance sample across all horizons of the impulse responses generates most
+differences with BZ’s benchmark results, highlighting the importance of the most
+recent pension reforms in BZ’s sample.
+
+3.1    Using a balanced sample across horizon of the impulse response
+Footnote 34 in BZ mentions that ”in order to estimate impulse responses at horizon
+j, the local projection estimation requires getting rid of the last j observations from
+the sample, and therefore the longer-run responses are constructed with even more
+
+
+                                          2
+
+[[page 3]]
+limited samples.” We instead ensure that the same information set is used for all
+horizon of the impulse response by imposing the same sample across all horizon.
+Specifically, we use the data available for the longest horizon (10 years since BZ
+report an impulse response for 10 years) and impose the same sample for the shorter
+horizon. It ensures that the exact same pension reforms are used to compute each
+horizon.
+   Figures 2 and 3 display the same as in Figures 7 and 8 in BZ, but now imposing
+the same sample across each horizon. We find that the significance of some impulse
+responses is diminished or disappears, while other previously insignificant results
+become significant.
+      • Lagged pension reforms significantly decrease overall labor force participation,
+        with a stronger and more persistent effect for the 55+ age group. By contrast,
+        BZ’s results were driven mainly by those aged 60–64, leaving the aggregate
+        effect insignificant.
+
+      • Pension reforms implemented immediately have a positive effect on labor force
+        participation on average, similar to BZ. But we find smaller and less significant
+        effects for the older age group, that is now significant only at the one standard
+        deviation level, compared to two standard deviations in BZ.
+
+      • In terms of pension-spending-to-GDP ratio, an average pension retrenchment
+        reform with no lags leads to a decline of about 0.3 percentage points about 6
+        years after the reform is enacted, about twice as much as what BZ reported.
+
+      • The change in the labor force participation in the age group 55 and above is
+        exclusively driven by women, with larger and more significant estimates, while
+        the effects are insignificant for men. Compared to BZ, our results are more
+        clear-cut (e.g. BZ’s results were largely insignificant for women when pension
+        reforms are implemented with lags) and BZ had some significant response of
+        men labor force participation.
+The results highlight that the last few years at the end of the sample matter to assess
+the quantitative effect of the pension reforms. As recognized by BZ themselves, some
+reforms have not been fully phased in by the end of the sample.
+
+3.2    Placebo using future pension reforms
+As BZ acknowledge, ”the foresight channel is likely to be at play for policy changes
+implemented with lags.” We directly test this expectation channel by replacing the
+pension reform dummies by their values ten years later. In principle, if pension re-
+forms are not expected, reforms ten years in the future should not have a significant
+effect on today’s labor force participation or pension spending. However, if future
+reforms are correlated with persistent pension reform challenges already existing
+today, future reforms could be expected.
+    Figure 4 runs the same code as Figure 7 in BZ (1), but now replaces the pension
+reform dummies by their values ten years later.
+      • The labor force participation increases today as a result of reforms that would
+        be enacted 10 years down the road but implemented beyond the 10 years (plain
+        blue line, left panel).
+
+                                             3
+
+[[page 4]]
+      • The pension spending to GDP is decreasing today as a result of reforms that
+        would be enacted 10 years down the road but implemented beyond the 10
+        years (plain blue line, right panel).
+This confirms the intuition that reforms that are implemented with lags are the
+most likely to be driven by persistent underlying factors correlated over time. The
+same underlying reasons lead to higher labor force participation today and a de-
+crease in pension spending today, and further lagged pension reforms in the future.
+Expectations around pension reforms is a relevant transmission channel.
+
+3.3        Using a balanced panel of countries
+The labor force participation data starts in 1983 in Denmark, and Belgium, in 1984
+for the United Kingdom, in 1986 in New Zealand.1
+    In Figure 5, we enforce a balanced panel starting in 1986 for the main labor force
+participation data. Despite some differences, the main qualitative results remain.
+      • The main results on the impact of pension reforms on labor force participation
+        is quantitatively larger and more significant than BZ benchmark results.
+      • However, for the 60 to 64 age group, the effect of pension reforms implemented
+        immediately mostly disappears. For the younger age group we now find a
+        significant effect of pension reforms on labor force participation, while the
+        effect was largely insignificant for BZ benchmark results.
+      • When starting in 1986 instead of 1980 for the pension-spending-to-GDP ratio,
+        the effect of immediate pension reforms changes signs after 5 years.
+    Alternatively, we can get a balanced panel by keeping only the 6 countries that
+have labor force participation data starting in 1978 (Figure 6), the same start date
+as the unbalanced panel in BZ. The main qualitative results remain. But the sig-
+nificance level of the response of labor force participation to pension reforms with
+immediate implementation is now barely significant at the 1 standard deviation
+threshold.
+
+3.4        Changing the sample of countries
+We noticed from Figure 1 in BZ that pension spending is flat over time for two
+countries: the United Kingdom and Australia, unlike the other eight countries.
+Given the different long-run dynamic, we remove those two countries from the
+sample in Figure 7.
+      • The main results on the impact of pension reforms on labor force participation
+        is qualitatively similar, with more significant results than BZ in the case of
+        pension reforms implemented with delays.
+      • We also find similar qualitative results on the impact of pension reforms on
+        the pension-spending-to-GDP ratio, although the effect of immediate pension
+        reforms is less significant.
+Despite some differences, the main qualitative results remain.
+      1
+          Note that for the sub-panel for young people, it starts in 1983 for Italy and 1989 for Finland.
+
+
+                                                      4
+
+[[page 5]]
+3.5    Extending the data to start in the 1960s
+The labor force participation data and the control variables are available starting
+earlier than 1978, starting as early as 1962 for France, 1963 for Finland, 1966
+for Australia, 1968 for Japan, 1970 for Italy, 1972 for Spain, 1983 for Belgium
+and Denmark, 1984 for the United Kingdom, 1986 for New Zealand. Since the BZ
+specification uses both expansions and retrenchments, starting in 1978, we expanded
+the sample to start as early as the data become available.
+
+      • Adding eight events of pension expansion with immediate implementation in
+        the 1960s and 1970s does reduce the significance of the effect, especially for
+        the age group 60 to 64.
+
+      • Adding three events of pension expansion with delayed implementation in the
+        1970s does not change the qualitative results, with most of the effect still
+        concentrated on the age group 60 to 64.
+
+      • The split across gender in the 55 to 64 age group is essentially unchanged (not
+        shown) compared to the main BZ estimates.
+
+3.6    Allowing for serial correlation in the standard errors
+BZ use country-clustered heteroskedastic-robust standard errors and display the
+1 standard error confidence bands. BZ acknowledges in footnote 33 that several
+results do not survive a 2 standard errors threshold. We instead investigate here
+the role of possible serial correlation in the residuals.
+    The residuals of the panel regressions used to produce Figure 7 in BZ (1) have
+some serial autocorrelation. Using the actest command, we observe some possi-
+ble autocorrelation, even for longer horizons, for up to 8 lags for the labor force
+participation rate and up to 2 lags for the pension-spending-to-GDP ratio. So we
+computed Newey-West standard errors that are robust to a maximum of 6 lags
+of autocorrelation for all regressions. We use the newey2 command for panel re-
+gressions where the error structure is assumed to be heteroskedastic and possibly
+autocorrelated up to some lag.
+    Figure 9 shows the results with the alternative method of computing the confi-
+dence bands of one standard error. Overall, the same results remain, but with wider
+confidence bands, especially in the case of pensions reforms implemented without
+lags.
+
+4     Exploring pension reforms and macroeconomic risks using quantile regressions
+
+Pension reforms can impact the mean response of a variable of interest, as shown
+by BZ. But pension reforms may change the distribution of the variable of interest.
+In other words, pension reforms affect not just the average outcome but also the
+likelihood of extreme increases or decreases in labor force participation and pension
+spending.
+    To go beyond mean effects, we implement local quantile projections (Loria et al.
+2025) to examine how pension reforms shift the distribution of outcomes over time.
+This approach shares similarities with the concept of growth-at-risk (Adrian et al.
+2019).
+
+                                            5
+
+[[page 6]]
+    We use the xtqreg command from Machado and Santos Silva (2019) that allows
+for the estimation of quantile regressions on panel data with fixed effects. To focus
+on the distributional effects of the variable of interest and minimize the number of
+parameters to estimate, we rely on Canay (2011). We first regress the dependent
+variable on the control variables and year fixed effects using OLS. We then regress
+the unexplained part on the pension reforms dummy variables in the panel quantile
+regression.2 This two-step estimation assumption implies that controls and yearly
+fixed effects can only change the scale of the distribution–not its shape. But the
+pension reforms dummy variables and the constant can also influence the shape of
+the distribution of the explained variable.
+
+4.1       Pension reforms and risks to labor force participation and pension spending
+Figure 10 displays the results for the 10th percentile, the median and the 90th
+percentile, for the labor force participation rate (top row) and the pension spending
+to GDP ratio (bottom row). The results tend to be as expected and support BZ’s
+narrative.
+      • When comparing our median effect (middle column) with the mean response
+        of Figure 7 in BZ (1), we observe broadly similar qualitative results.
+
+      • Pension reforms implemented immediately have no effect on the upper per-
+        centiles of the distribution of the future labor force participation (top right
+        panel, red line). That is, when the labor force participation rate is already
+        likely to be high, an immediate pension retrenchment reform is unlikely to
+        further increase the labor force participation of the marginal worker.
+
+      • Pension reforms implemented with a lag reduce the odds of a positive surprise
+        to the labor force participation (top right panel, blue line). That is, delayed
+        pension reforms are more likely to incentivize workers to retire earlier before
+        the reforms are implemented.
+
+      • Pension reforms implemented with a lag increases the left tail of the pension-
+        spending-to-GDP ratio in the first three years (lower left panel, blue line).
+        That is, pension reforms implemented with a lag lower the odds of a reduction
+        in pension-spending to GDP in the short-run.
+
+4.2       Pension reforms and risks to inflation and GDP growth
+Figure 11 displays a similar set of results on the impact of pension reforms on the
+10th percentile, median and 90th percentile of the distribution of inflation and real
+GDP growth per capita up to 10 years later.
+      • When the pension reforms are implemented with a lag, after a few years,
+        the lower percentile of inflation increases (top left panel, blue line) while the
+        upper percentile of inflation decreases (top right panel, blue line). That is, the
+        uncertainty around future inflation is becoming more narrow in the medium
+        run.
+      2
+     Otherwise, adding more controls or yearly dummy variables directly in the panel quantile
+regression results in too many estimation parameters and the estimator may not always converge
+properly.
+
+
+                                              6
+
+[[page 7]]
+    • When the pension reforms are implemented with a lag, in the initial years after
+      the announcement, the lower percentile of GDP growth increases (bottom left
+      panel, blue line) while the upper percentile of GDP growth decreases (bottom
+      right panel, blue line). That is, the uncertainty around future GDP growth is
+      becoming more narrow in the short run.
+
+    • When the pension reforms are implemented immediately, the upper percentile
+      of inflation decreases (top right panel, red line). That is, pension reforms
+      successfully reduce upside risks to inflation, likely by keeping pension spending
+      under control. This is consistent with BZ’s finding that immediate pension
+      reforms reduce the pension-spending-to-GDP ratio.
+
+5   Conclusion
+
+We computationally reproduce all the main results from BZ from the raw data.
+Overall, the qualitative results are robust to our alternative set of specifications,
+with the quantitative results and significance levels varying in either direction, as
+one would expect.
+   Going beyond the mean effects discussed by BZ, we find that pension retrench-
+ment reforms influence labor and macroeconomic risks. Gradual pension reforms
+reduce macroeconomic uncertainty in the medium term, but at the expense of higher
+chances of weak labor force participation and slow pension spending adjustments.
+In contrast, pension reforms that are immediately implemented reduce the risk of
+low labor force participation and reduce future inflation risks by better managing
+pension spending.
+
+
+
+
+                                           7
+
+[[page 8]]
+References
+
+Adrian, T., Boyarchenko, N. and Giannone, D.: 2019, Vulnerable growth, American
+ Economic Review 109(4), 1263–89.
+ URL: http://www.aeaweb.org/articles?id=10.1257/aer.20161923
+
+Bi, H. and Zubairy, S.: 2023, Public pension reforms and retirement decisions: Nar-
+  rative evidence and aggregate implications, American Economic Journal: Eco-
+  nomic Policy 15(4), 142–182.
+
+Canay, I. A.: 2011, A simple approach to quantile regression for panel data, Journal
+  of Econometrics 14(3), 368–386.
+
+Loria, F., Matthes, C. and Zhang, D.: 2025, Assessing macroeconomic tail risk, The
+  Economic Journal 135(665), 264–284.
+  URL: https://ideas.repec.org/a/oup/econjl/v135y2025i665p264-284..html
+
+Machado, J. A. F. and Santos Silva, J. M. C.: 2019, Quantiles via moments, Journal
+ of Econometrics 213(1), 145–173.
+
+
+
+
+                                         8
+
+[[page 9]]
+6   Figures
+
+
+Figure 1: Responses of Labor Market and Pension Spending to Structural Pension
+Retrenchments (Original)
+Panel A. Labor force participation rates
+
+
+
+
+Panel B. Old-age pension spending
+
+
+
+
+Note: This is the original figure 7 from Bi and Zubairy (2023) (BZ) . The blue solid lines =
+lagged reforms; red dashed lines = immediate reforms. The corresponding bands show 1 standard
+deviation confidence bands. LFPR stands for the labor force participation rate
+
+
+
+
+                                             9
+
+[[page 10]]
+                     Figure 2: Reproducing Figure 7 With The Same Sample Across Horizons
+Panel A. Labor force participation rates
+                                  LFPR - 55 to 59                                                    LFPR - 60 to 64                                                             LFPR - 55 to 64
+                    1.5                                                                                                                                         1.5
+                                                                                        1
+
+
+                      1
+                                                                                                                                                                 1
+                                                                                       .5
+
+
+
+
+  Percentage pts.                                                    Percentage pts.                                                          Percentage pts.
+                     .5
+                                                                                                                                                                 .5
+                                                                                        0
+                      0
+                                                                                                                                                                 0
+                                                                                       -.5
+                    -.5
+
+                                                                                                                                                                -.5
+                     -1                                                                -1
+                          0   2       4          6       8      10                           0   2        4              6           8   10                           0     2        4          6       8   10
+                                          Year                                                                Year                                                                       Year
+
+
+                                          LFPR                                                       LFPR - 20 to 49
+                    .6
+                                                                                       .4
+
+
+                    .4
+                                                                                       .2
+
+
+
+
+  Percentage pts.                                                    Percentage pts.
+                    .2
+                                                                                        0
+
+
+
+                     0                                                                 -.2
+
+
+
+                    -.2                                                                -.4
+                          0   2       4          6       8      10                           0   2        4              6           8   10
+                                          Year                                                                Year
+
+
+
+
+Panel B. Old-age pension spending
+                                                 Pension spending                                                                                               Pension spending/GDP
+                     2                                                                                                   .2
+
+
+
+
+                     0
+                                                                                                                             0
+
+
+
+
+  Percent                                                                                                      Percent
+                    -2
+
+
+                                                                                                                         -.2
+
+
+                    -4
+
+
+
+
+                                                                                                                         -.4
+                    -6
+                          0       2                  4          6                            8       10                          0        2                           4          6                  8       10
+                                                         Year                                                                                                             Year
+
+
+
+Notes: This is analogous to Figure 7 in BZ, but we now enforce the use of the same sample for each
+horizon of the impulse response function. Blue solid lines = lagged reforms; red dashed lines =
+immediate reforms. The corresponding bands show 1 standard deviation confidence bands. LFPR
+stands for the labor force participation rate, possibly across age groups.
+
+
+
+
+                                                                                                          10
+
+[[page 11]]
+                     Figure 3: Reproducing Figure 8 With The Same Sample Across Horizons
+
+                                  LFPR Female - 55 to 59                                            LFPR Female - 55 to 64
+                    3                                                                 2
+
+
+
+                    2
+                                                                                      1
+
+
+
+
+  Percentage pts.                                                   Percentage pts.
+                    1
+
+
+                                                                                      0
+                    0
+
+
+
+                    -1                                                                -1
+                          0   2      4             6       8   10                           0   2      4             6       8   10
+                                           Year                                                              Year
+
+
+                                   LFPR Male - 55 to 59                                              LFPR Male - 55 to 64
+                    1.5                                                                1
+
+
+                     1
+                                                                                      .5
+
+
+
+
+  Percentage pts.                                                   Percentage pts.
+                     .5
+                                                                                       0
+                     0
+
+                                                                                      -.5
+                    -.5
+
+
+                     -1                                                               -1
+                          0   2       4            6       8   10                           0   2       4            6       8   10
+                                           Year                                                              Year
+
+
+
+
+Notes: This is analogous to Figure 8 in BZ, but we now enforce the use of the same sample for
+each horizon of the impulse response function. The blue solid lines show the responses to reforms
+implemented with lags, and the red dashed lines correspond to reforms implemented without lags.
+The corresponding bands show 1 standard deviation confidence bands. LFPR stands for the labor
+force participation rate, possibly across age groups and gender.
+
+
+
+
+                                                                11
+
+[[page 12]]
+                                  Figure 4: Reproducing Figure 7 With a Placebo Test
+
+                                          LFPR                                             Pension spending/GDP
+                                                                             .4
+                    .5
+
+
+
+
+                                                                             .2
+
+
+
+
+  Percentage pts.
+                                                                   Percent
+                     0                                                        0
+
+
+
+
+                                                                             -.2
+
+
+
+
+                    -.5
+                                                                             -.4
+                          0   2       4          6   8   10                        0   2       4          6       8   10
+                                          Year                                                     Year
+
+
+
+
+Notes: This is analogous to Figure 7 (Panel A fourth chart, and Panel B second chart) in
+BZ, but we now replace the pension reform dummies by their values ten years later. The
+blue solid lines show the responses to reforms implemented with lags, and the red dashed lines
+correspond to reforms implemented without lags. The corresponding bands show 1 standard
+deviation confidence bands. LFPR stands for the labor force participation rate.
+
+
+
+
+                                                              12
+
+[[page 13]]
+                         Figure 5: Reproducing Figure 7 With a Balanced Panel Starting in 1986
+Panel A. Labor force participation rates
+                                      LFPR - 55 to 59                                                             LFPR - 60 to 64                                                            LFPR - 55 to 64
+                    2                                                                            1                                                                          1.5
+
+
+                                                                                             .5
+                                                                                                                                                                             1
+                    1
+
+
+
+
+  Percentage pts.                                                        Percentage pts.                                                                  Percentage pts.
+                                                                                                 0
+                                                                                                                                                                             .5
+
+                                                                                            -.5
+                    0
+                                                                                                                                                                             0
+                                                                                             -1
+
+
+                                                                                                                                                                            -.5
+                    -1                                                                     -1.5
+                          0       2       4          6       8      10                                   0   2        4              6           8   10                           0     2        4          6       8   10
+                                              Year                                                                        Year                                                                       Year
+
+
+                                              LFPR                                                               LFPR - 20 to 49
+                                                                                           .6
+                    .6
+
+
+                                                                                           .4
+                    .4
+
+
+
+
+  Percentage pts.                                                        Percentage pts.
+                                                                                           .2
+                    .2
+
+
+
+                     0                                                                      0
+
+
+
+                    -.2                                                                    -.2
+                          0       2       4          6       8      10                               0       2        4              6           8   10
+                                              Year                                                                        Year
+
+
+
+
+Panel B. Old-age pension spending
+                                                     Pension spending                                                                                                       Pension spending/GDP
+                     2                                                                                                               .2
+
+
+
+
+                     0                                                                                                               .1
+
+
+
+
+  Percent                                                                                                                  Percent
+                    -2                                                                                                                   0
+
+
+
+
+                    -4                                                                                                               -.1
+
+
+
+
+                    -6                                                                                                               -.2
+                              0       2                  4          6                                8           10                          0        2                           4          6                  8       10
+                                                             Year                                                                                                                     Year
+
+
+
+Notes: This is analogous to Figure 7 in BZ where the unbalanced panel starts in 1978, but the
+panel data is now fully balanced and starts in 1986. Out of 10 countries, labor force participation
+data starts in 1978 only for 6 countries, with the data fully available only from 1986 onwards.
+The blue solid lines show the responses to reforms implemented with lags, and the red dashed
+lines correspond to reforms implemented without lags. The corresponding bands show 1 standard
+deviation confidence bands. LFPR stands for the labor force participation rate, possibly across
+age groups.
+
+
+
+
+                                                                                                                      13
+
+[[page 14]]
+                     Figure 6: Reproducing Figure 7 With a Balanced Panel Starting in 1978
+
+                                          LFPR                                             Pension spending/GDP
+                    .8
+                                                                             .2
+
+
+
+                    .6
+                                                                             .1
+
+
+
+                    .4
+
+
+
+
+  Percentage pts.
+                                                                              0
+
+
+                                                                   Percent
+                    .2                                                       -.1
+
+
+
+                     0                                                       -.2
+
+
+
+                    -.2                                                      -.3
+
+
+                          0     2     4          6   8   10                        0   2       4          6       8   10
+                                          Year                                                     Year
+
+
+
+
+Notes: This is analogous to Figure 7 (Panel A fourth chart, and Panel B second chart) in
+BZ, but we now keep only a balanced panel with countries starting in 1978. The blue solid
+lines show the responses to reforms implemented with lags, and the red dashed lines correspond
+to reforms implemented without lags. The corresponding bands show 1 standard deviation
+confidence bands. LFPR stands for the labor force participation rate.
+
+
+
+                          Figure 7: Reproducing Figure 7 While Dropping the UK and Australia
+
+                                          LFPR                                             Pension spending/GDP
+                    .6                                                       .2
+
+
+
+
+                                                                             .1
+                    .4
+
+
+
+
+  Percentage pts.
+                                                                              0
+
+
+                                                                   Percent
+                    .2
+
+                                                                             -.1
+
+
+                     0
+                                                                             -.2
+
+
+
+
+                    -.2                                                      -.3
+                          0     2     4          6   8   10                        0   2       4          6       8   10
+                                          Year                                                     Year
+
+
+
+
+Notes: This is analogous to Figure 7 (Panel A fourth chart, and Panel B second chart) in
+BZ, but we now drop the United Kingdom and Australia. The blue solid lines show the responses
+to reforms implemented with lags, and the red dashed lines correspond to reforms implemented
+without lags. The corresponding bands show 1 standard deviation confidence bands. LFPR
+stands for the labor force participation rate.
+
+
+
+
+                                                              14
+
+[[page 15]]
+                              Figure 8: Reproducing Figure 7A With Data Starting in the 1960s
+Labor force participation rates
+                                    LFPR - 55 to 59                                            LFPR - 60 to 64                                            LFPR - 55 to 64
+                    1.5                                                           1                                                         1.5
+
+
+
+                      1                                                          .5                                                          1
+
+
+
+
+  Percentage pts.                                              Percentage pts.                                            Percentage pts.
+                     .5                                                                                                                      .5
+                                                                                  0
+
+
+                      0
+                                                                                                                                             0
+                                                                                 -.5
+
+
+                    -.5
+                                                                                                                                            -.5
+                                                                                 -1
+                          0     2     4          6    8   10                           0   2     4          6    8   10                           0   2     4          6    8   10
+                                          Year                                                       Year                                                       Year
+
+
+                                          LFPR                                                 LFPR - 20 to 49
+                     1                                                           .4
+
+
+
+                                                                                 .2
+                    .5
+
+
+
+
+  Percentage pts.                                              Percentage pts.
+                                                                                  0
+
+
+                     0
+                                                                                 -.2
+
+
+
+                    -.5                                                          -.4
+
+                          0     2     4          6    8   10                           0   2     4          6    8   10
+                                          Year                                                       Year
+
+
+
+
+Notes: This is analogous to Figure 7 Panel A in BZ, but instead of starting in 1978, we
+start as early as the data becomes available in the 1960s. Note that Figure 7 panel B is not
+displayed since the data starts in 1980. The blue solid lines show the responses to reforms
+implemented with lags, and the red dashed lines correspond to reforms implemented without
+lags. The corresponding bands show 1 standard deviation confidence bands. LFPR stands for
+the labor force participation rate, possibly across age groups.
+
+
+
+
+                                                                                                15
+
+[[page 16]]
+                              Figure 9: Reproducing Figure 7 With Newey-West Standard Errors
+
+                                             LFPR                                             Pension spending/GDP
+                    .6
+
+                                                                                .1
+
+
+
+                    .4
+                                                                                 0
+
+
+
+
+  Percentage pts.
+                                                                      Percent
+                    .2
+                                                                                -.1
+
+
+
+
+                     0
+                                                                                -.2
+
+
+
+
+                    -.2                                                         -.3
+                          0        2     4          6   8   10                        0   2       4          6       8   10
+                                             Year                                                     Year
+
+
+
+
+Notes: This is analogous to Figure 7 (Panel A fourth chart, and Panel B second chart) in
+BZ, but we now compute Newey-West autocorrelation robust standard errors up to 6 lags. The
+blue solid lines show the responses to reforms implemented with lags, and the red dashed lines
+correspond to reforms implemented without lags. The corresponding bands show 1 standard
+deviation confidence bands. LFPR stands for the labor force participation rate.
+
+
+
+
+                                                                 16
+
+[[page 17]]
+Figure 10: Response of The Distribution of Labor Market and Pension Spending
+After Pension Reforms
+
+                                     LFPR: P10                                                    LFPR: P50                                                    LFPR: P90
+                                                                                 .8                                                           .8
+                    .8
+
+
+
+
+                                                                                                                                              .4
+                                                                                 .4
+
+
+
+
+  Percentage pts.                                              Percentage pts.                                              Percentage pts.
+                    .4
+
+
+
+                                                                                                                                               0
+                     0                                                            0
+
+
+
+                                                                                                                                              -.4
+
+                    -.4                                                          -.4
+                          0   2       4          6   8    10                           0   2       4          6   8    10                           0   2       4          6   8    10
+                                          Year                                                         Year                                                         Year
+
+
+                              Pension spending/GDP: P10                                    Pension spending/GDP: P50                                    Pension spending/GDP: P90
+                    .2                                                           .2                                                           .2
+
+
+
+
+                     0                                                            0                                                            0
+
+
+  Percent                                                      Percent                                                      Percent
+
+                    -.2                                                          -.2                                                          -.2
+
+
+
+
+                    -.4                                                          -.4                                                          -.4
+                          0   2       4          6   8    10                           0   2       4          6   8    10                           0   2       4          6   8    10
+                                          Year                                                         Year                                                         Year
+
+
+
+
+Notes: This is to be compared to Figure 7 (Panel A fourth chart, and Panel B second
+chart) in BZ. But instead of estimating the mean effect (local projection), we now estimate the
+effect on the median (P50), the 10th percentile (P10) and the 90th percentile (P90) using a
+quantile regression estimator (quantile local projection). The blue solid lines show the responses
+to reforms implemented with lags, and the red dashed lines correspond to reforms implemented
+without lags. The corresponding bands show 1 standard deviation confidence bands. LFPR
+stands for the labor force participation rate.
+
+
+
+
+                                                                                                  17
+
+[[page 18]]
+Figure 11: Response of the Distribution of Inflation and GDP Growth Per Capita
+After Pension Reforms
+
+                                                  CPI inflation: P10                                                               CPI inflation: P50                                                               CPI inflation: P90
+                                 .6                                                                               .6                                                                               .6
+
+
+                                 .4                                                                               .4                                                                               .4
+
+
+
+
+  Percentage pts. (annualized)                                                     Percentage pts. (annualized)                                                     Percentage pts. (annualized)
+                                 .2                                                                               .2                                                                               .2
+
+
+                                  0                                                                                0                                                                                0
+
+
+                                 -.2                                                                              -.2                                                                              -.2
+
+
+                                 -.4                                                                              -.4                                                                              -.4
+
+
+                                 -.6                                                                              -.6                                                                              -.6
+                                       0     2        4          6     8      10                                        0     2        4          6     8      10                                        0     2        4          6     8      10
+                                                          Year                                                                             Year                                                                             Year
+
+
+                                           real GDP growth per capital: P10                                                 real GDP growth per capital: P50                                                 real GDP growth per capital: P90
+                                  1                                                                                1                                                                                1
+
+
+
+
+  Percentage pts. (annualized)                                                     Percentage pts. (annualized)                                                     Percentage pts. (annualized)
+                                 .5                                                                               .5                                                                               .5
+
+
+
+                                  0                                                                                0                                                                                0
+
+
+
+                                 -.5                                                                              -.5                                                                              -.5
+
+
+
+                                 -1
+                                                                                                                  -1                                                                               -1
+                                       0     2        4          6     8      10                                        0     2        4          6     8      10                                        0     2        4          6     8      10
+                                                          Year                                                                             Year                                                                             Year
+
+
+
+
+Notes: This is to be compared to Figure 7 (Panel A fourth chart, and Panel B second
+chart) in BZ. But instead of estimating the mean effect (local projection), we now estimate the
+effect on the median (P50), the 10th percentile (P10) and the 90th percentile (P90) using a
+quantile regression estimator (quantile local projection). The blue solid lines show the responses
+to reforms implemented with lags, and the red dashed lines correspond to reforms implemented
+without lags. The corresponding bands show 1 standard deviation confidence bands. LFPR
+stands for the labor force participation rate.
+
+
+
+
+                                                                                                                                     18
+

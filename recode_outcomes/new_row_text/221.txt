@@ -1,0 +1,1020 @@
+[[page 1]]
+                    Reproducibility Report on
+                     Rude and Shaddy (2024)
+
+Replication Games 2024 at the University of Innsbruck∗
+
+            Sebastian Bachler                             Armando Holzknecht
+       sebastian.bachler@uibk.ac.at                   armando.holzkecht@uibk.ac.at
+           Christian König-Kersting                        Rene Schwaiger
+          christian.koenig@uibk.ac.at                  rene.schwaiger@uibk.ac.at
+
+                                            July 2024
+
+
+
+
+   ∗
+     We thank Felix Holzmeister for hosting the Replication Games 2024 at the University of Innsbruck.
+We also thank Derek Mikola and the team of the Institute for Replication for organizing these fantastic
+efforts to enhance the reliability and credibility of scientific publications.
+
+
+                                                  1
+
+[[page 2]]
+1     Introduction
+In this report, experiments 1–4 and 5A & 5B of Rude and Shaddy (2024) are checked
+for computational reproducibility, consistency with the pre-registration (see Rude and
+Shaddy; 2022), and robustness of the results. The supplementary experiments are only
+checked for computational reproducibility. For all analyses in this report, the reproduction
+package that the authors supplied via https://osf.io/69rjm/ is used.
+There have been minor issues in running the R code provided by the authors. The packages
+“knitr”, “markdown”, “pacman” are needed but not properly included. Further, the package
+“printy” needs to be installed manually due to a conflict with the R version 4.3.2 the
+ authors reported to have used (see https://github.com/tjmahr/printy). Also, the supplied
+ code does not generate any of the figures in the paper but only the relevant numbers to
+ create them.
+We found that the exclusion criteria are slightly different than pre-registered and that a
+more clear explanation for the respective sample sizes would have been helpful.
+Adding robustness checks did not qualitatively change any of the results and all parts we
+looked into reproduced to a high degree. Sometimes rounding lead to slightly different
+numerical results.
+Table 1 gives and overview of the total reproducibility.
+
+               Table 1: Replication Package Contents and Reproducibility
+                    Replication Package Item          Fully   Partial    No
+                    Raw data provided                  ✓
+                    Analysis data provided             ✓
+
+                    Cleaning code provided              ✓
+                    Analysis code provided              ✓
+
+                    Reproducible from raw data          ✓
+                    Reproducible from analysis data     ✓
+                   This table summarizes the replication package contents.
+
+The remaining report covers all experiments in separate sections, each following the
+same format. First, an overview of the experiment is given. Second, the computational
+reproducibility is addressed. Third, any discrepancies between the pre-registration and the
+paper are listed. Fourth, additional robustness checks are implemented and their results
+reported. Fifth and finally, a brief conclusion is provided.
+
+
+
+
+                                               2
+
+[[page 3]]
+2     Experiment 1
+2.1    Overview
+Experiment 1 utilized a 2x2 between-subjects design, manipulating policy (punishment
+vs. reward) and frame (prevent vs. fix). For the punishment policy, participants read
+one of two prompts. In the “Punishments-Prevent” condition, they were informed that a
+policy being designed to punish people would result in two mistakes, but only one could
+be prevented. In the “Punishments-Fix” condition, they were told that a policy designed
+to punish people had resulted in two mistakes, with only one mistake capable of being
+fixed. Participants were then asked which mistake should be prevented or fixed, choosing
+between “10 individuals will be punished but will not deserve it” (false positives) and “10
+individuals will deserve to be punished but will not be” (false negatives).
+For the reward policy, the procedure was similar. In the “Rewards-Prevent” condition,
+participants learned that a policy being designed to reward people would result in two
+mistakes, with only one preventable. In the “Rewards-Fix” condition, they were informed
+that a policy designed to reward people had resulted in two mistakes, with only one
+mistake fixable. Again, participants were asked which mistake should be prevented or fixed,
+choosing between “10 individuals will be rewarded but will not deserve it” (false positives)
+and “10 individuals will deserve to be rewarded but will not be” (false negatives).
+Participants were more inclined to correct false-positive punishments than to prevent
+them, and more likely to correct false-negative rewards than to prevent them.
+
+2.2    Computational Reproducibility
+The provided R-Markdown file successfully generates a PDF on the first run and provides
+all data reported in the paper. The results presented in the paper (both in the text and in
+Figure 1) are consistent with those produced by the R-Markdown file.
+Comments: Four participants did not complete the survey entirely based on the results
+markdown (final N = 296). This is consistent with the information in the paper. Furthermore,
+the information on demographics (age, gender ratio) is consistent with paper as well. The
+per-cell sample size is not specified next to the test statistics in the text of the paper.
+Furthermore, in Table 2 of the R-Markdown file, the meanings of the variable names in
+the regression are not easily recognizable. It would be beneficial to include a description
+of the variables in the table notes. For the regression results, the authors present only log
+odds, not odds ratios or marginal effects, which makes the interpretation less intuitive.
+The code for Figure 1, as presented in the paper, is not included in the R-Markdown file.
+Nevertheless, it is possible to create this figure based on the results from Table 1 in the
+R-Markdown file.
+
+2.3    Discrepancies between pre-analysis plan and article
+The authors registered the following analyses on “As Predicted”: “We will create a contrast-
+coded variable for condition and a contrast-coded variable for frame and conduct a logistic
+regression of choice upon condition, frame, and their interaction. We will also decompose
+the interaction into simple effects by condition.” The authors adhered strictly to this
+
+
+                                             3
+
+[[page 4]]
+pre-registered plan, conducting all the specified analyses without deviation. They did not
+perform or report any additional, non-pre-registered results.
+
+2.4    Additional robustness checks
+We performed a robustness check by including all elicited covariates as control variables.
+Compared to the other experiments, the authors did not include any attention checks to
+filter inattentive participants in Experiment 1. Table 2 indicates that the results remain
+qualitatively consistent with the original model and the paper.
+
+                              Table 2: Primary Regression Results
+                                                      Dependent variable:
+                                                              pref
+                                                 Original       Controls Added
+                                                     (1)              (2)
+                     prev fix con                  0.021             0.030
+                                                  (0.129)           (0.131)
+                                                 p = 0.871         p = 0.817
+
+                     pun rew con                  0.538∗∗∗          0.550∗∗∗
+                                                   (0.129)           (0.131)
+                                                p = 0.00004       p = 0.00003
+
+                     age                                             0.016
+                                                                    (0.025)
+                                                                   p = 0.524
+
+                     female                                          0.349
+                                                                    (0.295)
+                                                                   p = 0.237
+
+                     non-binary                                     −0.887
+                                                                    (0.989)
+                                                                   p = 0.370
+
+                     prev fix con:pun rew con     0.654∗∗∗          0.655∗∗∗
+                                                   (0.129)           (0.131)
+                                                p = 0.00000       p = 0.00000
+
+                     Constant                      0.299∗           −0.294
+                                                  (0.129)           (0.637)
+                                                 p = 0.021         p = 0.645
+
+                     Observations                   296               296
+                     Log Likelihood              −180.891          −179.323
+                     Akaike Inf. Crit.            369.781           372.646
+                     Note:                      ∗ p<0.05; ∗∗ p<0.01; ∗∗∗ p<0.001
+
+
+
+
+2.5    Conclusion Experiment 1
+The results from the code are consistent with the presented results in the paper. There
+are no deviations form the pre-registration and the results hold when controlling for age
+and gender.
+
+
+
+
+                                                 4
+
+[[page 5]]
+3     Experiment 2
+3.1    Overview
+In this experiment 917 participants finished an incentivized Amazon Mechanical Turk
+Human Intelligence Task (MTurk HIT). At the beginning, participants had to solve
+a CAPTCHA and give consent before being able to continue. In the main part, each
+participant was first assigned to one of four conditions in a 2 by 2 treatment design
+(between subject-design). The first dimension (policy) varied if decisions were about
+punishments or rewards. The second dimension (frame) varied if decisions were about
+preventing or fixing errors the policy caused. After the assignment to one of these four
+conditions (combinations of policy and frame), participants were faced with three scenarios
+and one binary choice per scenario. All binary choices consisted of two statements, on
+addressing a false negative and the other a false positive error the policy induced. Following
+this, participants had to fill in a survey consisting of an attention check, elicitation of
+gender and age, as well as the option to leave a comment.
+
+3.2    Computational Reproducibility
+The results calculated in the supplied R code, for the most part, are in line with the
+results reported in the paper. One exception are the results reported in Figure 2 in the
+paper. In this figure mean statistics for all of the dimensions (policy, frame, and scenario)
+are reported separately. However, the code does not generate any figures and also only
+calculates mean statistics aggregated across the third dimension (scenario).
+When calculating the missing statistics, the means exactly match the ones reported in the
+figure.
+Since the error bars in the figure are plotted without accompanying data labels, we are
+not able to check them precisely. Nevertheless, comparing the ranges in the figure with the
+calculated results, they seem to be in line too. In Tables 3–5 we report the additionally
+calculated values.
+
+                        Table 3: Data for Figure 2 - Panel 1 - Pay
+                            Figure                         R-code
+                            Mean     Mean    Std. Error   CI - Lower   CI - Upper     N
+           punish-prevent    0.54     0.54         0.03         0.47          0.6   234
+           punish-fix        0.09     0.09         0.02         0.05         0.12   221
+           reward-prevent    0.37     0.37         0.03         0.31         0.44   218
+           reward-fix        0.87     0.87         0.02         0.83         0.91   244
+
+
+
+
+                     Table 4: Data for Figure 2 - Panel 2 - Insurance
+                            Figure                         R-code
+                            Mean     Mean    Std. Error   CI - Lower   CI - Upper     N
+           punish-prevent    0.53     0.53         0.03         0.47          0.6   234
+           punish-fix        0.17     0.17         0.03         0.12         0.22   221
+           reward-prevent    0.45     0.45         0.03         0.38         0.52   218
+           reward-fix        0.87     0.87         0.02         0.83         0.91   244
+
+
+
+                                                5
+
+[[page 6]]
+                       Table 5: Data for Figure 2 - Panel 3 - Taxes
+                            Figure                         R-code
+                            Mean     Mean    Std. Error   CI - Lower   CI - Upper     N
+           punish-prevent    0.53     0.53         0.03         0.47         0.59   234
+           punish-fix        0.14     0.14         0.02         0.09         0.19   221
+           reward-prevent    0.46     0.46         0.03         0.39         0.53   218
+           reward-fix        0.84     0.84         0.02          0.8         0.89   244
+
+
+
+
+3.3    Discrepancies between pre-analysis plan and article
+For the main analysis the following was pre-registered: “Mixed effects logistic regression
+of DV on condition (between-subjects), frame (between-subjects), and scenario (within-
+subjects). Will collapse over scenario if no three-way interaction.”. The authors deviated
+from this and conducted an OLS regression of policy, frame, and their interaction upon
+mean preferences instead. This deviation as well as the reason for it is noted in the main text
+of the paper. Further, the pre-registration only describes exclusion of observations upon
+failing the manipulation check (attention check). When cleaning the data, observations of
+participants that did not finish or did not fill in their age are also excluded. Regarding
+sample size, the pre-registrations asks to be precise about exactly how it will be determined.
+The authors did not do this and without any explanation state the number 1000 for that
+item. In the end 1208 observations were collected, of which 917 remained after cleaning
+the data.
+
+3.4    Additional robustness checks
+For robustness checks, we alter the model in three separate ways (see Table 6). First,
+we add the control variables age, female, and non-binary gender. Second, we compute
+robust standard errors. Third, we include also those participants, who failed the attention
+check. Table 7 shows the estimated marginal means of linear trends reported in-text and
+compares them to the respective results of our robustness checks.
+
+
+
+
+                                                6
+
+[[page 7]]
+                      Table 6: Main regression results - Experiment 2
+                                                        Dependent variable:
+                                                                 pref
+                            Original Data     Controls Added            Robust SE            No exclusions
+                                 (1)                  (2)                  (3)                    (4)
+prev fix con                    0.008                0.007                0.008                  0.014
+                               (0.011)              (0.011)              (0.011)                (0.011)
+                              p = 0.494            p = 0.510            p = 0.495              p = 0.217
+
+pun rew con                    0.155∗∗∗             0.156∗∗∗             0.155∗∗∗               0.150∗∗∗
+                                (0.011)              (0.011)              (0.011)                (0.011)
+                              p = 0.000            p = 0.000            p = 0.000              p = 0.000
+
+female                                               0.031
+                                                    (0.023)
+                                                   p = 0.174
+
+nonbinary                                            0.123
+                                                    (0.155)
+                                                   p = 0.429
+
+age                                                  0.001
+                                                    (0.001)
+                                                   p = 0.129
+
+prev fix con:pun rew con       0.209∗∗∗             0.210∗∗∗             0.209∗∗∗               0.205∗∗∗
+                                (0.011)              (0.011)              (0.011)                (0.011)
+                              p = 0.000            p = 0.000            p = 0.000              p = 0.000
+
+Constant                       0.488∗∗∗             0.413∗∗∗             0.488∗∗∗               0.493∗∗∗
+                                (0.011)              (0.040)              (0.011)                (0.011)
+                              p = 0.000            p = 0.000            p = 0.000              p = 0.000
+
+Observations                      917                917                   917                   1,012
+R2                               0.370              0.373                 0.370                  0.353
+Adjusted R2                      0.368              0.369                 0.368                  0.352
+Residual Std. Error        0.344 (df = 913)   0.343 (df = 910)      0.344 (df = 913)       0.347 (df = 1008)
+F Statistic                   178.552∗∗∗          90.297∗∗∗            178.552∗∗∗              183.695∗∗∗
+                             (df = 3; 913)      (df = 6; 910)         (df = 3; 913)          (df = 3; 1008)
+                                                                           ∗
+Note:                                                                          p<0.05; ∗∗ p<0.01; ∗∗∗ p<0.001
+
+
+
+
+                                               7
+
+[[page 8]]
+                           Table 7: In-text tests - Experiment 2
+                       Original                     No exclusions                     Controls
+             Punishment         Reward     Punishment          Reward      Punishment          Reward
+    b             -0.2            0.22          -0.19            0.22           -0.2             0.22
+   SE             0.02           0.02           0.02             0.02           0.02             0.02
+95% CI (b)   -0.23 – -0.17   0.19 – 0.25   -0.22 – -0.16     0.19 – 0.25   -0.23 – -0.17    0.19 – 0.25
+    t            -12.5           13.55         -12.48           14.11          -12.61           13.61
+    p          p < .001        p < .001      p < .001         p < .001       p < .001         p < .001
+    d            1.17             1.26           1.09           1.28            1.17             1.26
+95% CI (d)    0.97 – 1.37    1.06 – 1.46    0.91 – 1.28      1.08 – 1.47    0.97 – 1.37     1.06 – 1.46
+
+
+
+
+3.5    Conclusion Experiment 2
+All test statistics reported in the text match those calculated in the supplied R code.
+The test statistics reported in the figure are not calculated. Instead, test statistics on
+aggregated data in line with the deviation from the pre-registration are. It seems that
+this deviation came about when parts of the analysis, including the data for the figure,
+were already incorporated into the paper. Therefore, the code not producing the data
+for the figure anymore probably was not noticed. The code to generate Figure 2 is not
+provided. Adding robustness checks does not change the results qualitatively. Experiment
+2 reproduces fully.
+
+
+
+
+                                                8
+
+[[page 9]]
+4       Experiment 3
+4.1     Overview
+This is a standard 2-by-2 between-subject design varying the frame (prevent vs. fix) and
+the policy (punish vs. reward). It can be seen as a robustness check for Experiments 1
+and 2. The main dependent variable is the preference of participants for false positive
+(coded as 0) or false negative (coded as 1) errors.
+
+4.2     Computational Reproducibility
+4.2.1    Summary statistics reported in text
+There are slight differences between the values reported in the main text and the actual
+analysis code. These are the result of rounding to the nearest integer for percentages. Not
+a problem.
+
+                       Table 8: Summary Statistics - Experiment 3
+                                         Paper     R-code       No exclusion
+                          N              983.00    983.00         991.00
+                          age mean       39.76      39.76          39.77
+                          age sd         14.18      14.18          14.19
+                          male           50.00      50.36          50.45
+                          female         48.00      48.22          48.13
+                          non-binary      1.00       1.42           1.41
+                         Note that values reported in the main text are
+                        presumably rounded to the nearest integer for
+                        readability.
+
+
+4.2.2    Figure 3
+Figure 3 contains data that is generated in R. The data produced by the analysis file
+matches what is reported in the figure. The code for the figure itself is not provided.
+
+                    Table 9: Data provided in Figure 3 - Experiment 3
+                                           Paper       R-code    No exclusion
+                        punish-prevent      0.25        0.25         0.25
+                        punish-fix          0.14        0.14         0.14
+                        reward-prevent      0.60        0.60         0.60
+                        reward-fix          0.72        0.72         0.71
+
+
+
+In addition, the text provides 95% confidence intervals. The numbers provided in text are
+identical to the results of running the R code.
+
+4.2.3    Main regression results
+The main regression results are only provided in the text, not as a table. The values
+presented match those generated by the analysis files exactly. The main variable of interest
+is the interaction term “prev fix con:pun rew con”. The original data is shown in the first
+columns of Tables 10, 11, and 12.
+
+                                                   9
+
+[[page 10]]
+4.3    Discrepancies between pre-analysis plan and article
+The pre-analysis plan states to exclude participants who did not answer attention check
+question Q22 correctly. This is implemented in the code. In addition, the code only works
+with completed questionnaires that included a non-missing age response. This seems
+reasonable despite not being pre-registered.
+
+4.4    Additional robustness checks
+In a first robustness check we include also those participants, who failed the attention
+check. Table 8, last column, shows how the summary statistics change.
+We have added a second robustness check in which we added the control variables age,
+female, and non-binary gender. Note that there are only 14 observations with non-binary
+gender.
+The last columns of Tables 10, 11 and 12 show how the regression results and the test
+statistics reported in-text change. Differences are minor and the main result does not
+change qualitatively.
+
+                     Table 10: Main regression results - Experiment 3
+                                                    Dependent variable:
+                                                           pref
+                                    Original Data     No exclusions      Controls Added
+                                         (1)                 (2)               (3)
+         prev fix con                  −0.051              −0.047            −0.057
+                                       (0.076)             (0.075)           (0.076)
+
+         pun rew con                    1.064               1.048             1.073
+                                       (0.076)             (0.075)           (0.077)
+
+         age                                                                  0.005
+                                                                             (0.005)
+
+         female                                                              −0.114
+                                                                             (0.149)
+
+         nonbinary                                                           −1.806
+                                                                             (0.811)
+
+         prev fix con:pun rew con       0.300               0.300             0.301
+                                       (0.076)             (0.075)           (0.076)
+
+         Constant                      −0.391              −0.393            −0.531
+                                       (0.076)             (0.075)           (0.229)
+
+         Observations                    983               991                 983
+         Log Likelihood               −550.021          −557.045            −545.961
+         Akaike Inf. Crit.            1,108.043         1,122.090           1,105.922
+                                                       ∗
+         Note:                                             p<0.05; ∗∗ p<0.01; ∗∗∗ p<0.001
+
+
+
+
+                                               10
+
+[[page 11]]
+                             Table 11: In-text tests - Experiment 3
+                                        Original      No exclusions     Controls
+                     b                    0.3              0.3            0.301
+                     95% CI (b)      0.152 - 0.451    0.153 - 0.449   0.152 - 0.452
+                     z                   3.949            3.977           3.939
+                     p                 p < .001         p < .001        p < .001
+                     OR                   1.35             1.35           1.351
+                     95% CI (OR)      1.165 - 1.57    1.165 - 1.567   1.164 - 1.571
+
+
+
+
+                       Table 12: Simple Effects (in-text) - Experiment 3
+                   Orig. Pun.   Orig. Rew.    NoExcl. Pun.    NoExcl. Rew.     Cont. Pun.    Cont. Rew.
+ *b*                 -0.351       0.249          -0.347          0.253           -0.357        0.244
+ SE                   0.118       0.096           0.117          0.095           0.118         0.097
+ 95% CI, Lower       -0.583       0.061          -0.576          0.066           -0.589        0.055
+ 95% CI, Upper        -0.12       0.438          -0.118           0.44           -0.126        0.433
+ z*                  -2.976         2.6           -2.97          2.651           -3.022        2.524
+ p*                  0.003        0.009           0.003          0.008           0.003         0.012
+ Odds Ratio           0.704       1.283          0.707           1.288             0.7         1.276
+ OR - Lower          0.558        1.063           0.562          1.068           0.555         1.057
+ OR - Upper          0.887         1.55           0.889          1.553           0.882         1.542
+ The table presents the results of three models. The first two columns show the original data generated by
+the authors’ code. The next two columns show the results for running the same analyses without excluding
+those who answered Q22 incorrectly. The last two columns show the analysis with control variables added
+to the original regression model.
+
+
+
+4.5     Conclusion Experiment 3
+There are minor issues in running the code provided by the authors (missing packages need
+to be installed). The exclusion criteria are slightly different from the pre-registration, but
+this seems to be an oversight rather than an issue. No code is provided that would generate
+Figure 3. All test statistics reported in the text and in the figure match those calculated
+in R. Adding robustness checks did not change the results qualitatively. Experiment 3
+reproduces to a high degree.
+
+
+
+
+                                                     11
+
+[[page 12]]
+5       Experiment 4
+5.1     Overview
+The main objective of experiment 4 is to test whether relative vividness mediates the
+ effect of framing (prevent vs. fix) on preferences for false negatives vs. false positives. In
+ order to do that, the authors implement a 2x2 between-subject treatment design, where
+ they vary the framing of a policy (prevent vs. fix, denoted as “framing”) in one dimension,
+ and the policy domain (punishment vs. reward, denoted as “policy” or “reward scheme”)
+ in the other. Each subject was confronted with a decision problem where they had to
+ indicate their preferred option between preventing/fixing a false positive or a false negative
+“mistake”, which was also this experiment’s main variable of interest (preference for false
+ negative coded as 1 and for false positive coded as 0). Additionally the researchers elicited
+ subjects’ vividness for false positives and false negatives, respectively, using six items
+ adapted from Keller & Block (1997) each (all items were measured on a scale from 1 - not
+ at all, 4 - unsure, 7 - extremely, respectively). They constructed their mediator by taking
+ the difference of mean vividness for false positives and mean vividness for false negatives,
+which they call “relative vividness”. The raw sample in the replication kit includes 706
+ observations, where 135 had at least one of the following issues (i) flagged to not have
+ finished the experiment (44 observations), (ii) did not state their age (94 observations), or
+(iii) failed the pre-registered attention check (53 observations). Excluding those who are
+ categorized in at least one of these three categories (141 observations in total), the sample
+ ends up with 535 observations, which were used for the analysis in the paper. Shortly
+ summarized, the authors (i) replicate findings from Experiment 2, (ii) show that relative
+vividness also depends on the interaction between policy framing and policy domain, and
+(iii) find suggestive evidence for the relative vividness being a mediator for the effect of
+ framing on preferences for false positives and false negatives.
+
+5.2     Computational Reproducibility
+Identical to the prior experiments, the results of the main analysis are presented in-text
+without tables, and for this experiment without any figures. Every result referred to in the
+main text is fully reproducible (except, similar to before and not an issue at all, that for
+the summary statistics the metrics were rounded to the nearest integer, while the output
+in the RMarkdown file is rounded to the next two digits after the decimal).
+
+5.3     Discrepancies between pre-analysis plan and article
+The experimental design and analysis almost completely corresponds to the one specified
+in the pre-registration. However, there are two deviations worth mentioning. First,
+the exclusion criteria were slightly expanded. While the authors registered to exclude
+participants who failed the attention check, they additionally excluded participants who
+did not finish or did not declare their age. Second, there is a slight under-specification
+regarding the pre-registered mediation analysis, in which the authors claim to test whether
+relative vividness mediates the effect of framing-domain interaction on preferences.1
+    1
+    Citing their pre-registration, the authors state that they want to conduct a “Bootstrapped mediation
+analysis (10,000 resamples) exploring whether relative vividness mediates the effect of condition-type
+interaction upon DV”. Condition hereby stands for framing (i.e., prevent vs. fix), while type stands
+
+
+                                                  12
+
+[[page 13]]
+Following the script and the analyses described in the paper, they do a mediation analysis
+testing whether relative vividness mediates the effect of framing (i.e., prevent vs. fix) on
+preferences, but separately for punishment and rewards schemes, which is not exactly the
+same as specified in the pre-registration highlighting an interaction effect in particular.
+As such it is not quite clear, whether the authors specified the exact mediation analysis
+shown in the paper, or they missed to pre-register a potential moderating effect of the
+punishment/reward scheme. Given the cautious wording in the paper (i.e., “suggestive
+evidence”) regarding the results, the fact that they highlighted previous deviations (see
+Experiment 2), and that a potential moderator would need more clarification, i.e., stating
+whether the moderator influences the effect of framing on relative vividness, or the indirect
+effect of relative vividness on stated preferences, or both, we assume that that authors
+did what they specified in the pre-registration plan.
+
+5.4     Discrepancies between pre-analysis plan/article and code
+When reviewing the code, one minor issue regarding the second mediation analysis
+appeared. In the pre-registration as well as in the paper the authors describe that they
+did a mediation analysis with 10,000 bootstrapped sample for punishments and reward
+policies each, testing whether relative vividness mediates the effect of frame (prevent
+vs. fix) on preferences. Using boostrapped samples is true for the mediation analysis
+in the punishment treatment as indicated by boot = TRUE argument in the mediate
+function (line 302 - 313). However, for the mediation analysis in the reward treatment they
+have set the corresponding argument boot = FALSE, which then leads to quasi-Bayesian
+approximation for confidence intervals (line 330 - 341). For this reason, an additional
+column will be added to the robustness checks regarding the second mediation analysis
+(i.e., Table 16).
+
+5.5     Additional robustness checks
+In a similar vein to experiments before, we run two very simple robustness checks for
+the regression results of this experiment. First we include full observations who failed
+the attention check. Including those subjects the sample constitutes 612 observations,
+compared to the 535 included in the main analysis of the paper. Second, we add a very
+small battery of control variables, using additional information elicited (i.e., age, female
+and non-binary dummies). The results are shown below. Utilizing our robustness checks,
+the results only change very slightly. The order of the tables for these checks correspond
+to their appearance in the main text of the paper.2
+gain/loss schemes (i.e., punishment vs. reward).
+   2
+     The “results” reporting the means of preferences and relative vividness across policy-frame
+combinations is left out of these robustness checks. The same holds for the sensitivity analysis of
+the mediation regressions.
+
+
+
+
+                                                13
+
+[[page 14]]
+Table 13: Two way policy-frame interaction effect. Logistic regression of preference on
+policy (punishment vs reward) and frame (prevent vs. fix) - Experiment 4
+                                            Original       No exclusions     Controls
+                       b                      1.11             1.08            1.12
+                       95% CI (b)          0.89 - 1.34      0.87 - 1.30     0.89 - 1.35
+                       z                      9.64             9.80            6.64
+                       p                        0                0               0
+                       OR                     3.04             2.94            3.05
+                       95% CI (OR)         2.44 - 3.83      2.38 - 3.67     2.45 - 3.86
+                       Notes: P-values are rounded to three digits. They are
+                      technically not 0 but smaller than 0.001.
+
+
+
+Table 14: Two way policy-frame interaction effect. Ordinary least squares of relative
+vividness on policy (punishment vs reward) and frame (prevent vs. fix) - Experiment 4
+                                          Original        No exclusions       Controls
+                   b                       -0.14               -0.15            -0.14
+                   95% CI (b)          -0.23 - -0.05       -0.23 - -0.06    -0.23 - -0.05
+                   test statistic     t(561) = -3.12      t(608) = -3.43   t(558) = -3.01
+                   p                       0.003                  0             0.003
+                   f2                       0.02                0.02             0.02
+                   95% CI (f 2 )        0.002 - 0.05        0.003 - 0.05    0.002 - 0.05
+                   Notes: P-values are rounded to three digits.
+
+
+
+Table 15: Relative vividness as mediator in punishment. Mediation analysis testing relative
+vividness as a mediator of the effect of frame on preference in punishment treatments -
+Experiment 4
+                                             Original            No exclusions         Controls
+         b                                    -0.008                -0.010              -0.008
+         95% CI (b)                      -0.0198 - -0.0007     -0.0218 - -0.0014   -0.0192 - -0.0003
+         p                                     0.026                 0.016               0.036
+         proportion mediated                   0.05                   0.06                0.05
+         95% CI (prop. mediated)           0.004 - 0.127         0.009 - 0.138       0.002 - 0.122
+         Notes: P-values are rounded to three digits.
+
+
+
+Table 16: Relative vividness as mediator in reward. Mediation analysis testing relative
+vividness as a mediator of the effect of frame on preference in punishment treatments -
+Experiment 4
+                                       Original           boot = TRUE      No exclusions       Controls
+    b                                    0.007                0.007            0.007             0.007
+    95% CI (b)                      0.0002 - 0.0187      0.0003 - 0.0182   0.0005 - 0.017   0.0003 - 0.018
+    p                                    0.042                0.037            0.027             0.038
+    proportion mediated                   0.04                 0.05             0.04             0.05
+    95% CI (prop. mediated)          0.001 - 0.114        0.002 - 0.111     0.003 - 0.11     0.002 - 0.110
+    Notes: P-values are rounded to three digits. The boot = TRUE argument, causing confidence
+   intervals being calculated via nonparametric bootstrapping instead of quasi-Bayesian approximation,
+   is used for all columns except the one referring to the original paper.
+
+
+
+
+                                                         14
+
+[[page 15]]
+5.6    Conclusion Experiment 4
+All test statistics reported in the text match those calculated in R. Adding robustness
+checks did not change the results qualitatively. Also adjusting for the slight coding error
+did not change the results. Experiment 4 reproduces to a high degree.
+
+
+
+
+                                            15
+
+[[page 16]]
+6     Experiments 5A and 5B
+6.1     Overview
+Experiments 5a and 5b employed a 2 (frame: prevent vs. fix) × 2 (goal: motivation vs.
+no motivation) between-subjects design, adapting the taxes scenario from Experiment 2.
+Experiment 5a focused on punishments, while Experiment 5b examined rewards.
+ In the motivation condition for both experiments, participants read the following scenario:
+“Smallville [is experiencing/recently experienced] a drought, prompting the local government
+ to [pilot/piloted] a program to determine if collecting water usage information from ‘smart
+ meters’ can effectively encourage households to reduce their water consumption. The
+ government [plans to randomly select/randomly selected] 100 households for the program
+ based on the last digit of their telephone number.”
+In Experiment 5a’s motivation condition, participants learned: “At the end of [the coming
+year/the year], the government [will assess/assessed] a $500 fine on any household that
+[increases/increased] their water use by 25% or more.” Participants then chose whether to
+prevent or fix either false negatives (“10 households [will deserve/deserved] to be fined
+$500 but [will not be/were not]”) or false positives (“10 households [will be/were] fined
+$500 but [will/did] not actually deserve it”).
+In Experiment 5b’s motivation condition, participants were informed: “At the end of [the
+coming year/the year], the government [will issue/issued] a $500 rebate to any household
+that [reduces/reduced] their water use by 25% or more.” Participants then chose whether
+to prevent or fix either false negatives (“10 households [will deserve/deserved] a $500
+rebate but [will not be/were not]”) or false positives (“10 households [will be/were] issued
+a $500 rebate but [will/did] not actually deserve it”).
+The no motivation conditions in Experiments 5a and 5b were identical. Participants read:
+“Smallville [will be piloting/piloted] a program to test the effectiveness of collecting water
+ usage information from ‘smart meters.’ The government [plans to randomly select/randomly
+ selected] 100 households for the program based on the last digit of their telephone number.”
+ Participants then chose whether to prevent or fix either false negatives (“10 households
+ should [be/have been] enrolled in the program but [will not be/were not]”) or false positives
+(“10 households [will be/were] enrolled in the program but should not [be/have been]”).
+The order of all choices was counterbalanced in Experiments 5a and 5b.
+
+6.2     Computational Reproducibility 5A
+The provided R-Markdown file successfully generates a PDF on the first run and provides
+all data reported in the paper. The results presented in the paper (both in the text and in
+Figure 5a) are consistent with those produced by the R-Markdown file.
+Comments: Based on the data, the authors recruited 406 participants who completed
+the experiment and indicated their age on MTurk but write to have recruited only 400
+in the paper and the R-Markdown file. From those 406 participants they excluded 46
+who did not pass a pre-registered attention check. They ended up with N = 360. This
+is consistent with the information given in the paper. This is also true regarding the
+information on demographics (age and gender ratio). Details on proportions in the “No
+
+
+                                             16
+
+[[page 17]]
+Motivation” condition are missing from the paper (0.48 for “prevent” and 0.58 for “fix”).
+There is no code to generate Figure 4 in the paper, but it can be produced based on the
+results in the analysis script. Furthermore, the description of the regression in Table 2
+produced by the R-Markdown file is wrong as it describes the variable of policy (-1 =
+Punishments; 1 = Rewards) and not the variable of motivation (-1 no Motivation; 1 =
+Motivation).
+
+6.3    Discrepancies between pre-analysis plan and article 5A
+The authors registered the following analyses on “As Predicted”: “We will create contrast-
+coded variables for condition and frame and conduct a logistic regression of our DV on
+condition (contrast-coded), frame(contrast-coded), and their interaction”. The authors
+adhered strictly to this pre-registered plan, conducting all the specified analyses without
+deviation. They did not perform or report any additional, non-pre-registered results except
+for summary statistics and the decomposition of the registered effect.
+
+6.4    Additional robustness checks 5A
+We performed a robustness check by (i) including all elicited covariates as control variables
+and (ii) also including the participants who failed the attention check. We re-calculated
+the proportions used in Figure 5a in the paper for the full sample and show the results in
+Table 17.
+Furthermore, we ran the robustness checks on the main regression analyses. The results
+are shown in the second and third column in Table 18.
+
+                         Table 17: Data provided in Figure 5a
+                                        Paper R-code No exclusion
+                Motivation-Prevent       0.55     0.55        0.53
+                Motivation-Fix           0.14     0.14        0.16
+                No-Motivation-Fix        0.48     0.48        0.47
+                No-Motivation-Prevent 0.58        0.58        0.59
+
+
+6.5    Conclusion Experiments 5A
+The Markdown file produces the results PDF on the first run. There are no deviations
+form the pre-registration and the results are robust when using the full sample and when
+including age and gender as control variables.
+
+
+
+
+                                             17
+
+[[page 18]]
+                    Table 18: Primary Regression Results
+                                                 Dependent variable:
+                                                        pref
+                                    Original      No Exclusions     Controls Added
+                                       (1)             (2)                 (3)
+prev fix con                        −0.399∗∗        −0.329∗∗           −0.408∗∗∗
+                                     (0.121)         (0.111)            (0.122)
+                                    p = 0.002       p = 0.004          p = 0.001
+
+motive nomotive con                −0.453∗∗∗       −0.446∗∗∗           −0.459∗∗∗
+                                     (0.121)         (0.111)             (0.123)
+                                   p = 0.0002      p = 0.0001          p = 0.0002
+
+age                                                                      −0.002
+                                                                         (0.009)
+                                                                        p = 0.845
+
+female                                                                    0.270
+                                                                         (0.229)
+                                                                        p = 0.239
+
+non-binary                                                                0.645
+                                                                         (1.247)
+                                                                        p = 0.605
+
+prev fix con:motive nomotive con    −0.597∗∗∗       −0.565∗∗∗           −0.600∗∗∗
+                                     (0.121)         (0.111)             (0.122)
+                                   p = 0.00000     p = 0.00000         p = 0.00000
+
+Constant                            −0.328∗∗        −0.322∗∗             −0.409
+                                     (0.121)         (0.111)             (0.414)
+                                    p = 0.007       p = 0.004           p = 0.324
+
+Observations                           360            406                  360
+Log Likelihood                      −226.348        −255.368            −225.553
+Akaike Inf. Crit.                    460.696        518.736              465.107
+Note:                                               ∗ p<0.05; ∗∗ p<0.01; ∗∗∗ p<0.001
+
+
+
+
+                                        18
+
+[[page 19]]
+6.6    Computational Reproducibility 5B
+The provided markdown file successfully generates a PDF on the first run and provides
+all data reported in the paper. The results presented in the paper (both in the text and in
+Figure 5a) are consistent with those produced by the R-Markdown file.
+Comments: Based on the data, the authors recruited 408 participants on “CloudResearch”
+who completed the experiment and did indicate their age. In the paper and the markdown
+they write to have aimed to recruite only 400. From those 408 participants they excluded
+45 who did not pass a pre-registered attention check. They ended up with N = 363. This
+is consistent with information in the paper. This is also true regarding the information
+on demographics (age and gender ratio). Details on proportions in the “No Motivation”
+condition are missing from the paper (0.49 for “prevent” and 0.59 for “fix”). There is no
+code to generate Figure 4 in the paper, but it can be produced based on the results in the
+analysis script. Furthermore, the description of the regression in Table 2 produced by the
+R-Markdown file is wrong as it describes the variable of policy (-1 = Punishments; 1 =
+Rewards) and not the variable of motivation (-1 no Motivation; 1 = Motivation).
+
+6.7    Discrepancies between pre-analysis plan and article 5B
+The authors registered the following analyses on “As Predicted”: “We will create contrast-
+coded variables for condition and frame and conduct a logistic regression of our DV on
+condition (contrast-coded), frame (contrast-coded), and their interaction”. The authors
+adhered strictly to this pre-registered plan, conducting all the specified analyses without
+deviation. They did not perform or report any additional, non-pre-registered results except
+for summary statistics and the decomposition of the registered effect.
+
+6.8    Additional robustness checks 5B
+We performed a robustness check by (i) including all elicited covariates as control variables
+and (ii) also including the participants who failed the attention check. We re-calculated
+the proportions used in Figure 5b in the paper for the full sample and show the results in
+Table 19.
+Furthermore, we ran the robustness checks on the main regression analyses. The results
+are shown in the second and third column in Table 20.
+Importantly, the results are not consistent with original model by the authors. The second
+model shows that not excluding participants who failed the attention check leads to a
+statistically significant interaction effect. However, this goes in the opposite direction of
+the interaction in 5A, thus, this does not contradict the conclusion by the authors.
+Furthermore, the authors have a typo in their paper. They write “For Experiment 5b, a
+logistic regression revealed a two-way frame-goal interaction”. This is not true based on
+the provided R-Markdown file and also the text in the paper which refers to the original
+model.
+
+
+
+
+                                             19
+
+[[page 20]]
+                  Table 19: Data provided in Figure 5b
+                                 Paper R-code No exclusion
+         Motivation-Prevent       0.57     0.57        0.56
+         Motivation-Fix           0.83     0.83        0.84
+         No-Motivation-Fix        0.49     0.49        0.51
+         No-Motivation-Prevent 0.59        0.59        0.60
+
+
+
+
+                    Table 20: Primary Regression Results
+                                                 Dependent variable:
+                                                        pref
+                                    Original      No Exclusions     Controls Added
+                                       (1)             (2)                (3)
+prev fix con                        0.439∗∗∗        0.438∗∗∗            0.460∗∗∗
+                                     (0.116)         (0.109)             (0.117)
+                                   p = 0.0002      p = 0.0001          p = 0.0001
+
+motive nomotive con                  0.395∗∗∗        0.357∗∗            0.370∗∗
+                                      (0.116)        (0.109)            (0.117)
+                                    p = 0.001       p = 0.002          p = 0.002
+
+age                                                                      0.015
+                                                                        (0.009)
+                                                                       p = 0.091
+
+female                                                                  −0.364
+                                                                        (0.232)
+                                                                       p = 0.116
+
+prev fix con:motive nomotive con      0.219           0.271∗             0.218
+                                     (0.116)         (0.109)            (0.117)
+                                    p = 0.060       p = 0.014          p = 0.062
+
+Constant                             0.558∗∗∗        0.575∗∗∗            0.128
+                                      (0.116)         (0.109)           (0.379)
+                                   p = 0.00001     p = 0.00000         p = 0.736
+
+Observations                           363            408                 363
+Log Likelihood                      −224.612        −251.481           −222.266
+Akaike Inf. Crit.                    457.224        510.961             456.532
+Note:                                               ∗ p<0.05; ∗∗ p<0.01; ∗∗∗ p<0.001
+
+
+
+
+                                        20
+
+[[page 21]]
+6.9    Conclusion Experiments 5B
+The R-Markdown file produces the results PDF on the first run. There are no deviations
+form the pre-registration and the results are not qualitatively consistent when using the
+full sample but they are when including age and gender as control variables. However,
+using the full sample would not change the conclusions in the paper.
+
+
+
+
+                                           21
+
+[[page 22]]
+7     Supplemental Experiment 1
+7.1    Overview
+Supplementary Experiment 1 was identical to Experiment 1 with the only difference that
+participants indicated which errors to both prevent and fix, either for punishments or
+rewards. In particular, they implemented the same 2x2 treatment design as in Experiment
+1, in which they varied the policy (punishment vs. reward) between-subjects, but altered
+the framing (prevent vs. fix) within-subjects. Essentially, every participant was confronted
+with both frames in counterbalanced order.
+
+7.2    Computational Reproducibility
+The sub-experiment comes with its own pre-registration, data, and analysis file. However,
+like in the main experiments, files generating figures in the web appendix of the paper
+are missing. All of the code runs without issue and reproduces the statistics and tests
+reported in the included “clean results” file.
+
+
+
+
+                                            22
+
+[[page 23]]
+8     Supplemental Experiment 2
+8.1     Overview
+ In the main experiments, the authors held the number of false positives and false negatives
+ constant (i.e., ten for each mistake), which eliminated the uncertainty about the number
+ of errors in question, but prevented the “relative sensitivity” of participants towards each
+ error type. Hence, in Supplemental Experiment 2 they elicited preferences via titration
+(similar to temporal discounting tasks where the quantity of errors in the first non-preferred
+ choice increases by one until the participants prefers the other error type), yielding them an
+“exchange rate” for each type of mistake. They used a slightly modified pay version of the
+ 2x2 between-subject design of Experiment 2, where participants were first asked between
+ preventing or fixing on false positive or false negative error. Then, on separate screens,
+ they increased the number of errors for the type which was not initially preferred by the
+ participants. This continued until the participant switched preferences, or the number ten
+ in the opposing error is reached. Their main variable of interest is the difference between
+ the number of false positives and false negatives in the final trial a participant completed.
+
+8.2     Computational Reproducibility
+The sub-experiment comes with its own pre-registration, data, and analysis file. However,
+like in the main experiments, files generating figures in the web appendix of the paper
+are missing. All of the code runs without issue and reproduces the statistics and tests
+reported in the included “clean results” file.
+
+
+
+
+                                              23
+
+[[page 24]]
+9     Supplemental Experiment 3
+9.1    Overview
+Supplemental Experiment 3 consists of 5 separate experiments, A to E. Table 21 shows
+topics and pre-registration dates. The data collection usually started about 1-2 hours after
+the pre-registration was created. It is notable that each experiment only tests a single
+variation.
+Note: For Supplemental Experiment 3E the main test of interest does not show a statistically
+significant difference. The other supplemental experiments produce results in line with
+the main finding reported in the paper.
+
+                   Table 21: Supplemental Experiments 3A to 3E
+         Experiment                Topic              Pre-registration date
+          SE - 3A          Grades / Honor code         19 September 2022
+          SE - 3B         Red Light Cam Tickets         31 Ocotber 2022
+          SE - 3C             Asset Sanctions           31 October 2022
+          SE - 3D              Tax Penalty              3 November 2022
+          SE - 3E    Repeat offenders / Three strikes   5 December 2022
+
+
+9.2    Computational Reproducibility
+Each sub-experiments comes with its own pre-registration, data, and analysis files. The
+materials appear to be complete. All of the code runs without issue and reproduces the
+statistics and tests reported in the included “clean results” file.
+
+
+
+
+                                            24
+
+[[page 25]]
+10     Supplemental Experiment 4
+10.1     Overview
+Supplemental Experiment 4 was pre-registered on 21 July 2022. It reports on another
+between-subject experiment on the prevent / fix distinction and presents 5 scenarios within
+person (Supplemental Nutrition Assistance Program, Voter ID checks, Stimulus Checks,
+Student Loan Forgiveness, Immigration Visas).
+The pre-registration is notably different from those for the Supplemental Experiments 3.
+It is more detailed and pre-registers regression analyses instead of (non-)parametric tests.
+
+10.2     Computational Reproducibility
+The replication package includes the data set, materials, pre-registration, and analysis
+files. It appears to be complete.
+Running the code presents an error with the “glmer” function provided by the Matrix and
+lme4 packages. The problem was solved by installing “lme4” from sources by invoking:
+utils::install.packages(’lme4’, type = ’source’)
+The results reported in the “CleanResults.pdf” are perfectly reproduced by the analysis
+files.
+The linear mixed model that was pre-registered as an exploratory analysis is neither
+included in the analysis files nor in the report.
+
+
+
+
+                                            25
+
+[[page 26]]
+References
+Rude, E. D. and Shaddy, F. (2024). People endorse harsher policies in principle than in
+  practice: Asymmetric beliefs about which errors to prevent versus fix, Psychological
+ Science 35(5): 529–542.
+
+Rude, E. and Shaddy, F. (2022). Punishments vs. rewards - rel. vividness mediation
+ [mturk may 2022], AsPredicted. Pre-registration.
+ URL: https://aspredicted.org/84da6.pdf
+
+
+
+
+                                           i
+

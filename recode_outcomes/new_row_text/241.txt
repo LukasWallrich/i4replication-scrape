@@ -1,0 +1,253 @@
+[[page 1]]
+                               Reproduction Report
+ A comment on “Why Twitter Sometimes Rewards What Most People
+       Disapprove of: The Case of Cross-Party Political Relations”
+
+Audrey Linden,1 Annajiat Alim Rasel,2 Richard Brown,3* and Johannes Hönekopp,3
+
+
+1. Department of Psychology and Counselling, The Open University, UK, and Centre for
+  Research in Autism and Education, Institute of Education, University College London, UK
+2. Department of Computer Science and Engineering, School of Data and Sciences, Brac
+  University, Dhaka, Bangladesh
+3. Department of Psychology, Northumbria University, Newcastle, UK
+
+
+* You may address correspondence to Richard Brown, Department of Psychology,
+Northumberland Building, Northumbria University, Newcastle, NE1 8SG.
+richard.brown@northumbria.ac.uk
+
+
+Note: This report was done during the UKRN community project's replication games on
+December 5th, 2024.
+
+[[page 2]]
+                                              Abstract
+Heltzel and Laurin (2024) investigate the apparent discrepancy between online behaviours and
+reported preferences towards U.S. Senators’ tweets, finding that dismissive tweets receive more
+Likes and Retweets despite people’s more general preference for engagement over dismissal. Our
+reproduction report focuses on Heltzel and Laurin’s preregistered Study 3, which provides the key
+results to support the main findings of the paper. Study 3 finds that frequent reactors to political
+tweets differ from other twitter users in their preferences, favouring dismissive over engaging
+tweets. Study 3 also suggests that a silent majority of twitter users, while disapproving of
+dismissive content, may still be likely to reward such posts, contributing to the distortion of online
+political discourse. For our reproduction attempt, first, we test the Computational Reproducibility
+of the main claims of Study 3. We find that the reported results align exactly with the original
+analyses, with no detected errors or deviations. Second, we evaluate the consistency of the
+methodological approach reported by Heltzel and Laurin (2024) with that of their registered pre-
+analysis plan, which also aligns well. Finally, we discuss challenges in the reproducibility of these
+results in the context of open science practices.
+
+[[page 3]]
+  1.    Introduction
+In the present report, we investigate whether the central analytical results reported by Heltzel and
+Laurin (2024), hereafter H&L or the authors, in ‘Why Twitter Sometimes Rewards What Most
+People Disapprove of: The Case of Cross-Party Political Relations’ are computationally
+reproducible. We further evaluate the consistency of the methodological approach reported in the
+published article with the registered pre-analysis plan. Finally, we discuss the utility of the data,
+analysis scripts, and study materials in facilitating reproduction attempts and consider this in the
+context of open science practices.
+
+
+        1.1.    Overview of target article for reproduction
+H&L examined the notion that politically divisive content, compared to content that engages
+constructively with political opponents, is more rewarded on Twitter (now X), despite evidence
+that people in general disapprove of inter-party conflict and negativity (Heltzel & Laurin, 2021).
+The authors showed that U.S. Senators’ tweets that dismiss opposing political views receive more
+Likes and Retweets than their tweets that engage constructively. At the same time, H&L’s US
+participants showed a preference for engaging over dismissing tweets. The main contribution of
+the paper is to offer an explanation for this disconnect. First, it argues that the influential minority
+of Twitter users who frequently react to politicians' content (hereafter, frequent reactors) have
+unique preferences when compared to other users (hereafter, infrequent reactors), i.e., frequent
+reactors prefer dismissive tweets whereas infrequent reactors prefer engaging tweets. Second, the
+authors suggest that a silent majority of Twitter users, while disapproving of dismissive tweets,
+may still reward such posts, thereby contributing to the distortion of online political discourse.
+
+
+        1.2.    Rationale for selecting the focus of our reproduction
+We chose to focus on H&L’s Study 3 because its key results were novel and particularly important
+for the authors’ conclusions. Moreover, Study 3 was pre-registered thereby allowing for a more
+detailed assessment of open science practices. Replicating the results of further studies from this
+paper was not feasible, given the time and resources available for our reproduction attempt.
+        In Study 3, H&L analysed frequent and infrequent reactors’ responses to Senators’
+dismissing and engaging tweets on three outcome variables: approval of tweets, feeling towards
+Senator, and intention to like/re-tweet. For the approval and feeling outcomes, the authors found
+
+[[page 4]]
+statistically significant interactions showing that frequent reactors are more favourable of
+dismissive tweets (relative to engaging tweets) than infrequent reactors. Despite these preference
+differences, Study 3 found no significant difference between frequent and infrequent reactors
+regarding their intention to like or retweet dismissive versus engaging tweets. This discrepancy
+suggests a potential contradiction between expressed preferences and actual behaviors,
+highlighting a potential misalignment between what users prefer and how they interact with
+Twitter content. As H&L’s abstract shows, these two findings are central to their paper, “First,
+users who frequently react to politicians’ tweets are an influential yet unrepresentative minority,
+rewarding dismissing posts because, unlike most people, they prefer them. Second, the silent
+majority admit that they too would reward dismissing posts more, despite disapproving of them”
+(p976). These claims are also central to H&L’s general discussion, “First, users who respond to
+senators’ posts genuinely prefer dismissive tweets. Second, everyone else approves more of
+engaging tweets, but their occasional Likes and Retweets further amplify dismissing ones” (p990).
+Hence, our focus on these findings.
+
+
+       1.3.    Summary of data and methods for Study 3
+Study 3 aimed to examine the preferences of frequent reactors to political tweets and compare
+them to a broader majority of users (infrequent reactors). Participants (n = 323) were recruited
+from Prolific Academic, with equal representation of Democratic and Republican political
+affiliations. The study used tweets from U.S. Senators, categorised as either engaging with or
+dismissing of opposing political views. Participants saw engaging and dismissing tweets from
+copartisan Senators and were randomly assigned to rate either their approval of tweets, feelings of
+warmth toward the authors of the tweets, or their intentions to like or retweet the content. The goal
+was to capture differences in preferences between frequent and infrequent reactors. Participants
+also reported demographic and individual difference measures to explore factors associated with
+their preferences, which are beyond our focus here.
+
+
+       1.4.    Key analyses and findings from Study 3
+Study 3 used a single multilevel model (nesting observations within tweet and participant) to
+predict participants’ preferences (approval of tweets, feelings of warmth, and tweet intentions)
+
+[[page 5]]
+from tweet type (dismissing vs engaging), participant group (frequent reactor vs infrequent), and
+their interaction.
+        Our reproduction attempt focused on the preferences of frequent vs. infrequent reactors
+(first three rows in H&L’s Table 3, reproduced as column 2 in our Table 1). For the approval and
+feeling outcomes, the authors found statistically significant interactions showing that frequent
+reactors are more favourable of dismissive tweets (relative to engaging tweets) than infrequent
+reactors. Despite these preference differences, Study 3 found no significant difference between
+frequent and infrequent reactors regarding their intention to like or retweet dismissive versus
+engaging tweets. Heltzel and Laurin (2024) used the reported results to support their claim that,
+“Intriguingly, however, the broader majority was indistinguishable from frequent reactors when
+it came to which tweets they intended to like and retweet.”
+
+
+  2.    Computational Reproducibility
+        2.1.    Reproduction approach
+For the computational reproduction of the selected analyses, we used the complete, uncleaned data
+and the analysis scripts made publicly available by the authors on the Open Science Framework
+(OSF): osf.io/7acm6. We are grateful to H&L for providing an initially missing codebook referred
+to by the study materials, which in response to our request the author promptly added to the OSF.
+All analyses (by H&L and us) were conducted in R.
+
+
+        2.2.    Computational reproducibility of results
+We successfully computationally reproduced the key results from Study 3 (i.e., the first three lines
+of H&L’s Table 3) from the raw data and unedited analysis script. See Table 1 below for a
+comparison of the original results with our reproduction results. We thereby describe the findings
+as ‘Computationally Reproducible from Raw Data: cleaning code and analysis code start from
+raw data and reproduce the output presented in the paper.’ But see our caveat below.
+
+[[page 6]]
+Table 1. A comparison of original results with reproduction results
+                                Original results                Reproduction results
+
+ Frequent reactors
+
+ Approval of tweet                                 b = -0.27, t = -4.34***                          b = -0.27, t = - 4.34, p < .001
+ Feeling toward senator                            b = -0.26, t = -4.02***                          b = -0.26, t = -4.02, p < .001
+
+ Intention to like or retweet                      b = -0.21, t = -4.69***                          b = -0.21, t = -4.69, p < .001
+
+ Infrequent reactors
+
+ Approval of tweet                                 b = 0.28, t = 4.30***                            b = 0.28, t = 4.30, p < .001
+
+ Feeling toward senator                            b = -0.08, t = -1.20                             b = -0.08, t = -1.20, p = .229
+
+ Intention to like or retweet                      b = -0.12, t = -2.35*                            b = -0.12, t = -2.35, p = .019
+
+ Frequent reactors vs
+ Infrequent reactors
+ Approval of tweet                                 b = -0.55, t = -6.24***                          b = -0.55, t = -6.24, p < .001
+
+ Feeling toward senator                            b = -0.19, t = -2.02*                            b = -0.19, t = -2.02, p = .043
+
+ Intention to like or retweet                      b = -0.10, t = -1.52                             b = -0.10, t = -1.52, p = .128
+Note. The original results are found in the first three lines of Table 3 in ‘Why Twitter Sometimes Rewards What Most People Disapprove of: The
+Case of Cross-Party Political Relations’ by (Heltzel & Laurin, 2024).
+
+
+
+To aid interpretation of the results, we note that all dependent variables were standardised by H&L
+prior to the analysis. Therefore, regression slopes b can be interpreted as Cohen’s d. More
+specifically, a positive b indicates that participants, on average, reacted more positively to
+engaging as compared to dismissive tweets. For example, frequent reactors provided moderately
+higher approval ratings for dismissive as compared to engaging tweets (b = -0.27, see the first line
+of Table 1).
+           We note the following caveat. The computational reproducibility of results from Study 3
+does not directly confirm that these results address what they are reported to address. We note that
+the original analyses were extensive and complex. The original code contained limited annotations.
+Moreover, variable names were not intuitive (e.g., the independent variable for the analysis
+investigating whether tweets were dismissive or engaging was coded as “behavior”, the central
+grouping of participants in frequent and infrequent reactors was coded across two variables
+
+[[page 7]]
+“interact_freqREV” and “interact_freq”). These shortcomings made the original analysis code
+challenging to interpret. To further assess the plausibility of the reported results, we computed
+means for the approval outcome for the four relevant cells of the design (dismissive/engaging
+tweets x frequent/infrequent reactors). These are shown in Table 2 below and the differences
+closely correspond to the respective bs in the first line of Table 1. This increases our confidence
+that the original and successfully reproduced results indeed address what they were intended to
+address.
+
+
+Table 2. Cell means for approval outcome computed in our reproduction effort.
+                         Engaging tweets          Dismissing tweets        Difference
+ Frequent reactors       -0.034                    0.242                   0.276
+ Infrequent reactors      0.021                    -0.256                  0.277
+
+
+
+
+       2.3.    Robustness checks
+We did not complete any robustness checks on the paper for two main reasons. Firstly, the authors
+conducted a large number of additional robustness analyses, reported in both the main paper and
+supplementary information. This meant that there were few areas left to consider exploring.
+Secondly, the dense nature of the code and lack of annotation limited our confidence in
+successfully interpreting, replicating, and amending these analyses.
+
+
+ 3.    Consistency between pre-analysis plan and article
+The originally proposed research protocol was preregistered with the OSF. With respect to Study
+3, the authors state in their open science practice statement, “Study 3 was preregistered on March
+29, 2023, prior to data collection on the same day; after realizing not all stimuli had an
+observation for our key dependent variable, but before analyzing our data, we preregistered an
+amended plan on April 26, 2023 to collect more data (osf.io/7acm6.)” To the best of our
+knowledge, the methods and analyses pre-registered by the original authors were followed
+precisely for Study 3. Consistent with their preregistration, the authors inform the reader where
+additional non-registered analyses are exploratory, “Observing this figure [figure 7] led us to two
+sets of exploratory analyses that are reported in the Supplemental Material.”
+
+[[page 8]]
+ 4.    Discussion
+We commend the original authors for their efforts in making their data, analysis scripts, and study
+materials fully accessible on the OSF, as well as for the precision that enabled our team to
+successfully reproduce their results. The authors' adherence to their preregistered analysis plan
+illustrates the use of a valuable tool that can enhance open science practices and support peers in
+verifying research findings (Lakens et al., 2024). The computational reproducibility of Study 3
+does not directly confirm, however, that these results address what they are reported to address.
+Given the challenges that resulted from the complexity of the analyses, H&L’s infrequent
+annotations of their analysis code, as well as the use of variable names that were not intuitive to
+us, we found it difficult to fully understand the authors’ code. A recent examination of data
+availability and code sharing in psychological research underscored the need for clear variable
+descriptions and fully annotated code to enhance study reproducibility (Obels et al., 2020). Despite
+a successful plausibility check based on observed means (see Table 2), the complexity and
+difficulty of interpreting the analysis script have tempered our confidence that the reported (and
+successfully reproduced) parameters accurately address the effects of interest.
+
+[[page 9]]
+References
+Heltzel, G., & Laurin, K. (2021). Seek and Ye Shall Be Fine: Attitudes Toward Political-
+       Perspective       Seekers.       Psychological      Science,       32(11),     1782-1800.
+       https://doi.org/10.1177/09567976211011969
+Heltzel, G., & Laurin, K. (2024). Why Twitter Sometimes Rewards What Most People Disapprove
+       of: The Case of Cross-Party Political Relations. Psychological Science, 35(9), 976-994.
+       https://doi.org/10.1177/09567976241258149
+Lakens, D., Mesquida, C., Rasti, S., & Ditroilo, M. (2024). The benefits of preregistration and
+       Registered       Reports.       Evidence-Based       Toxicology,       2(1),     2376046.
+       https://doi.org/10.1080/2833373X.2024.2376046
+Obels, P., Lakens, D., Coles, N. A., Gottfried, J., & Green, S. A. (2020). Analysis of Open Data
+       and Computational Reproducibility in Registered Reports in Psychology. Advances in
+       Methods       and     Practices     in    Psychological      Science,    3(2),   229-237.
+       https://doi.org/10.1177/2515245920918872
+

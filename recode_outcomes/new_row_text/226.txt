@@ -1,0 +1,345 @@
+[[page 1]]
+   A comment on “Racial/ethnic disparities in
+   PM2.5-attributable cardiovascular mortality
+          burden in the United States”∗
+               Stephanie Huang, Ignatius Menzies, Sam Siljee
+                                    January 5, 2026
+
+
+                                          Abstract
+           Ma et al. (2023) explore racial/ethnic disparities in cardiovascular mortal-
+       ity burden attributable to fine particulate matter air pollution in the continen-
+       tal United States. They report a disproportionate burden of cardiovascular
+       deaths among Black populations relative to White populations, driven by
+       both higher exposure to PM2.5 and increased vulnerability. We attempted to
+       computationally reproduce the main claims of the paper. While access to re-
+       stricted CDC mortality data presented a barrier, our replication was primarily
+       limited by the absence of data cleaning scripts, which prevented a full audit
+       of the data preparation workflow. We were, however, able to successfully
+       reproduce the geospatial visualisations (Figures 1a and 1b) using a program-
+       matic, open-source approach in R. Finally, we commend the authors’ rigorous
+       sensitivity analyses and suggest a further robustness test: evaluating whether
+       these disparities persist when exposure is defined by daily exceedances of the
+       WHO PM2.5 air quality guideline. Further potentially confounding factors
+       could also be explored to test the robustness of the identified associations,
+       including social deprivation, smoking rates, green space exposure, and addi-
+       tional metrics of air quality.
+
+          Keywords:
+       Racial/ethnic disparities, PM2.5 exposure, Cardiovascular mortality, Repro-
+       ducibility
+
+
+
+
+   ∗
+   Authors: Huang: Victoria University of Wellington. E-mail: stephanie.huang@vuw.ac.nz.
+Menzies: Garvan Institute of Medical Research. E-mail: i.menzies@garvan.org.au Siljee: Victoria
+University of Wellington. E-mail: sam.siljee@vuw.ac.nz.
+
+
+                                              1
+
+[[page 2]]
+1   Introduction
+
+PM2.5 air pollution is a leading risk factor for mortality, in particular for cardio-
+vascular diseases (CVD). There has been an improvement in air quality in the US
+as a result of legistlation and policy changes. Ma et al. (2023) investigate whether
+there are racial/ethnic disparities in the health improvements associated with the
+improvement in ambient fine particulate matter (PM2.5 ) concentrations in the US.
+    Ma et al. (2023) estimate the associations between long-term exposure to ambi-
+ent PM2.5 and cause-specific CVD mortality rate, and assess the PM2.5 attributable
+CVD deaths by race/ethnicity. A 1 µg m-3 increase in PM2.5 concentration was
+associated with increases of 7.16 (95% confidence interval (CI): 3.81, 10.51) CVD
+deaths per 1,000,000 Black people per month, significantly higher than the estimates
+for non-Hispanic white people (1.76 (95% CI: 1.37, 2.15); difference in coefficients:
+5.40 (95% CI: 2.03, 8.77), P =.001). No significant difference in this association
+was observed between Hispanic (2.66 (95% CI: -0.03, 5.35)) and non-Hispanic white
+people (difference in coefficients: 0.90 (95% CI: -1.81, 3.61), P =.523). From 2001
+to 2016, the absolute disparity in PM2.5 -attributable CVD mortality burden was
+reduced by 44.04% between non-Hispanic Black and white people and by 2.61%
+between Hispanic and non-Hispanic white people. However, in 2016, the burden
+remained 3.47 times higher for non-Hispanic Black people and 0.45 times higher for
+Hispanic people than for non-Hispanic white people.
+    In the present report prepared for the Institute for Replication, we investigate
+whether their analytical results are computationally reproducible and suggest a
+further replicability and robustness test: testing if the observed racial and ethnic
+disparities in cardiovascular mortality persist when exposure is defined by the fre-
+quency of days exceeding the WHO daily PM2.5 guideline, rather than long-term
+average concentrations.
+
+
+
+2   Computational Reproducibility
+
+We used the replication package on Zenodo and also looked at the repository on
+GitHub. The replication package contains a subset of the tidied analysis data for
+the paper (excluding mortality-related data), and a “Analysis description.pdf” that
+
+                                         2
+
+[[page 3]]
+included a description of the each of the fields in the analysis dataset used in the
+paper. See Table 1 for details.
+    The Data Availability section of the paper states that “The monthly county-level
+cause-specific mortality data can be requested from the National Center for Health
+Statistics (https://www.cdc.gov/nchs/index.htm)”. Only in the “Analysis descrip-
+tion.pdf” was it mentioned that the mortality-related variables were not included in
+the replication package to protect personally identifiable information (in accordance
+to a Data Use Agreement). We emailed the communicating author asking for avail-
+ability of the raw data for a replication study. They replied immediately, stating
+that the raw data had been deleted in accordance with the Data Use Agreement.
+It is commendable that the author replied so quickly and acted in accordance with
+the Data Use Agreement.
+    No cleaning code was provided in the replication package. We were able to access
+a simplified set of the required mortality data from CDC WONDER. However, the
+reduced grouping variables the and the lack of cleaning code proved problematic.
+We were unable to run the analysis scripts with our cleaned version of the data,
+including analyses of ungrouped overall mortality, presumably due to differences in
+grouping variables and cleaning steps.
+    The Reporting Summary included details about the R version used. Version
+information of only one of the R packages used was listed. Tools like renv are
+useful for recording versions of all packages used in a project. One of the required
+R packages had been archived from CRAN (phtt).
+    Despite these data access and cleaning challenges, the analysis scripts were well
+organised and easy to follow. We computationally reproduced figures 1a and 1b
+from the provided cleaned data. See Section 6 for details.
+
+
+
+3   Robustness, Reproduction, and Replication with New Data
+
+The paper includes extensive sensitivity analyses to test robustness against alter-
+native model specifications (e.g., TWFE, degrees of freedom for temperature, and
+trend control), covariate selection (adjusting for NO2 , O3 , or dew-point), sample
+restrictions (excluding extreme population sizes), and definitions of both the out-
+
+
+                                          3
+
+[[page 4]]
+                      Table 1: Replication Package Contents and Reproducibility
+
+
+
+               Replication Package Item                  Fully       Partial      No
+
+               Raw data provided                                       ✓
+               Analysis data provided                                             ✓
+
+               Cleaning code provided                                             ✓
+               Analysis code provided                      ✓
+
+               Reproducible from raw data                                         ✓
+               Reproducible from analysis data                         ✓
+
+ Notes: This table summarizes the replication package contents contained in Ma et al. (2023).
+
+
+
+come and the reference concentrations used for attributable deaths. Additionally,
+spatial and temporal randomization tests were conducted to confirm that the main
+results were not driven by spurious associations or model misspecification.
+   After reading the paper and looking at the analysis code, we identified an ad-
+ditional check that would be valuable. The World Health Organisation global air
+quality guidelines (World Health Organization 2021) include a daily air quality
+guideline level (as well as an annual). The daily PM2.5 guideline is primarily rele-
+vant because of acute (short-term) exposure health effects, which are distinct from
+the chronic effects. Exposure to high PM2.5 levels within 24 hours is causally linked
+to increases in both a) deaths on or immediately following high-pollution days; and,
+b) emergency room visits for cardiovascular and respiratory issues (e.g., asthma
+attacks, heart attacks) (Orellano et al. 2020).
+   Aside from daily PM2.5 exposure, other potentially confounding factors could be
+used to test the robustness of the authors’ conclusions. Factors potentially linked
+to both race/ethnicity, cardiovascular mortality, and PM2.5 exposure include social
+derivation, smoking rates, access to green space, and other measures of air quality
+such as NO2 , O3 , and dew-point used for covariate selection.
+   Our plan was to extend the original analysis to determine if the racial disparities
+observed in chronic PM2.5 exposure also persist in short-term (daily) exposure-
+response relationships. Unfortunately, due to unavailability of mortality data, this
+was not possible.
+
+
+
+
+                                                 4
+
+[[page 5]]
+4   Conclusion
+
+Our ability to evaluate the reproducibility and replicability of Ma et al. (2023)’s
+results was hampered by a lack of access to raw data and cleaning code from the
+replication package. We are very grateful to the authors for their speedy reply when
+we asked about data availabililty. It is challenging to balance reproducibility with
+data use restrictions. In these cases it helps to be as explicit as possible about
+which specific data were requested, how they were requested, to facilitate others to
+request the same data. The omission of the cleaning code is a critical gap; data
+preparation often represents the bulk of the analytical effort, and without these
+scripts, we cannot audit the workflow for potential pre-processing errors such as
+misclassification, duplication, or incorrect merges.
+    We were able to computationally reproduce figures 1a and 1b (see 6, using the sf
+package in R. To improve the reproducibility of geospatial analyses, we recommend
+adopting a programmatic approach (e.g., using R and the sf package) rather than
+relying on GUI-based software such as ArcGIS. Unlike proprietary platforms, R is
+open-source and freely accessible, lowering barriers to replication. Furthermore,
+script-based workflows ensure that all analytical steps and cartographic decisions
+are explicitly documented in code, facilitating transparency and sharing.
+    We commend the authors for the rigour of their original analysis, which included
+extensive sensitivity checks covering model specifications, covariate selection, and
+sample restrictions. Furthermore, their inclusion of spatial and temporal randomisa-
+tion tests provides strong evidence that the main results were not driven by spurious
+associations or model misspecification. To further evaluate the replicability of these
+findings, future research could extend this analysis to include acute exposure met-
+rics and potential confounding factors. Specifically, testing whether the observed
+racial and ethnic disparities persist when exposure is defined by the frequency of
+days exceeding the WHO daily PM2.5 guideline would provide valuable insight into
+the health burdens of short-term pollution episodes alongside chronic exposure.
+
+
+
+
+                                          5
+
+[[page 6]]
+References
+
+Ma, Y., Zang, E., Opara, I., Lu, Y., Krumholz, H. M. and Chen, K.: 2023,
+ Racial/ethnic disparities in PM2.5 -attributable cardiovascular mortality burden
+ in the United States, Nature Human Behaviour 7, 2074–2083.
+ URL: https://www.nature.com/articles/s41562-023-01694-7
+
+Orellano, P., Reynoso, J., Quaranta, N., Bardach, A. and Ciapponi, A.: 2020, Short-
+  term exposure to particulate matter (pm10 and pm2.5), nitrogen dioxide (no2),
+  and ozone (o3) and all-cause and cause-specific mortality: Systematic review and
+  meta-analysis, Environment International 142, 105876.
+  URL: https://www.sciencedirect.com/science/article/pii/S0160412020318316
+
+World Health Organization: 2021, WHO Global Air Quality Guidelines: Particulate
+ Matter (PM2.5 and PM10 ), Ozone, Nitrogen Dioxide, Sulfur Dioxide and Car-
+ bon Monoxide, Geneva. Available at: https://iris.who.int/handle/10665/
+ 345329.
+ URL: https://www.who.int/publications/i/item/9789240034228
+
+
+
+
+                                        6
+
+[[page 7]]
+5     Appendix Figures
+
+
+
+
+    Figure A1: The original image of Figure 1 on page 2076 of the primary research article from Ma et al. (2023).
+              50°N
+
+
+
+
+              45°N
+
+
+
+
+              40°N
+
+
+
+
+              35°N
+
+
+
+
+                                                                                             Average PM2.5
+                                                                                         concentration (µg/m³)
+              30°N
+                                                                                                   2.15-3.00
+                                                                                                   3.00-6.00
+                                                                                                   6.00-9.00
+                                                                                                   9.00-12.00
+              25°N
+                                                                                                   12.00-13.74
+
+                         120°W         110°W        100°W         90°W          80°W           70°W
+
+
+
+
+Figure A2: Replication of Figure 1a. See code chunk under the header ”Figure 1a Replication’ in the script
+replicationReportWorking.Rmd for more details.
+
+              50°N
+
+
+
+
+              45°N
+
+
+
+
+              40°N
+
+
+
+
+              35°N
+
+
+
+
+                                                                                            Change in PM2.5
+                                                                                            concentration (%)
+              30°N
+                                                                                                  -60.43--40.00
+                                                                                                  -40.00--20.00
+                                                                                                  -20.00-0.00
+                                                                                                  0.00-20.00
+              25°N
+                                                                                                  20.00-52.99
+
+                         120°W         110°W        100°W         90°W          80°W           70°W
+
+
+
+
+Figure A3: Replication of Figure 1b. See code chunk under the header ’Figure 1b Replication’ in the script
+replicationReportWorking.Rmd for more details.
+
+
+
+
+                                                            7
+
+[[page 8]]
+6   Replication of Figures
+
+An attempt to replicate the figures was made based on the available data. Figures
+1a and 1b were successfully replicated using the provided data and scripts from
+Zenodo and GitHub. However, additional code/processing in R was required to
+produce the plots, as the proprietary software ArcGIS Pro, described in the Analysis
+Description.pdf, was not available.
+    Specific replication details are as follows. First, data was obtained from Zenodo
+(https://zenodo.org/records/8121894), and the corresponding script ’Figure 1ab.R’
+from the GitHub repository. A small amount of additional code was written to
+load the data into RStudio. Next, the provided script ’Figure 1ab.R’ was run to
+generate the processed data (such as average PM2.5 & change in PM2.5 ), which was
+then joined to the corresponding shapefile (using the sf package in R). This ran
+smoothly, and the script itself was clear. However, as mentioned above, the original
+plotting was done in ArcGIS. As it was unavailable, further code in R was written to
+match the grouping boundaries (using the case when() function from the R package
+dplyr). Lastly, this further processed data was then plotted using the geom sf()
+function from the sf package with ggplot2 in R.
+    The resulting figures appear almost identical (see A1 vs. A2 & A3). The only
+distinguishing feature is the projection, as the original paper did not specify a
+coordinate reference system. Otherwise, both figures 1a and 1b were successfully
+replicated.
+
+
+
+
+                                         8
+

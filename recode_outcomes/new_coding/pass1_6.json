@@ -1,0 +1,67 @@
+[
+  {
+    "row": 197,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quote states no difference between reproduced output and published results; all do-files ran without corrections",
+    "computational_quote": "We observe no difference between our output and the published results, and all\ndo-files, as well as the master do-file run without requiring any further corrections\nor modifications. We also computationally verified the Romano Wolf p-values for\none of the tables (Table 5) and found no discrepancies.",
+    "computational_page": 4,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states key findings stable without baseline controls and placebo assignment yields no effects",
+    "robustness_quote": "Beyond computational reproducibility, we successfully implemented robustness\nchecks focusing on the main outcome tables. The key findings remain stable when\nomitting baseline controls, and as expected, placebo treatment assignment produces\nno significant treatment effects. Taken together, these checks support the credibility\nof the original analysis.",
+    "robustness_page": 6
+  },
+  {
+    "row": 207,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "quote reports numerical differences across R versions and an undocumented exclusion missing from the analysis code",
+    "computational_quote": "Second, small numerical differences\nin test statistics can arise from differences between R versions, although significance and\ndirection are unaffected. Third, objects with zero fixation duration were excluded in the\npaper (resulting in 461 instead of 502 observations), but this exclusion is not implemented\nin the analysis code.",
+    "computational_page": 5,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states robustness reproductions confirm substantive conclusions stable to reasonable analytic variations",
+    "robustness_quote": "Overall, while the replication package does not allow full reproducibility from raw data and\ncontains several avoidable shortcomings, all main claims of the paper are computationally\nreproducible from the provided analysis data, and our robustness reproductions confirm\nthat the substantive conclusions are stable to reasonable analytic variations.",
+    "robustness_page": 10
+  },
+  {
+    "row": 217,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "quote says results only largely reproducible, with occasional minor discrepancies against the manuscript",
+    "computational_quote": "In terms of reproducibility, Enke provides data and Stata code to successfully reproduce his\nresults. I find that Enke’s results are largely reproducible, with only occasional and very\nminor discrepancies between my results and those reported in the manuscript.",
+    "computational_page": 3,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "adding language subfamily fixed effects renders trust IV estimates non-significant",
+    "robustness_quote": "As shown in Table 2 below, I find similar results to those reported by Enke. Including\nlanguage subfamily fixed effects tends to produce similar results to those reported by Enke,\nbut with greater uncertainty in the estimates. One notable difference is in the IV regression\nresults predicting trust motifs. Conditioning on language family tends to dramatically\nreduce IV estimates and renders the results non-significant. However, I do not observe this\npattern when predicting prosociality, universalism, or moral emotions.",
+    "robustness_page": 4
+  },
+  {
+    "row": 227,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "three of six analyses could not be reproduced because code was missing; others matched apart from rounding",
+    "computational_quote": "The results from studies 1A.1, 1B1, and 2A reported by the authors match with our own\nreproductions (except for very minor rounding differences), but we were unable to\nreplicate results from 1A2, 1B2, and 2B due to a lack of appropriate code.",
+    "computational_page": 1,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "asinh transformation of trustworthiness ratings did not substantially change the authors' conclusions",
+    "robustness_quote": "We also conducted a robustness reproducibility check by applying a\nnon-standardized asinh transformation to some variables the standardized rating of\ntrustworthiness, and these transformations did not substantially change the authors’\nconclusions.",
+    "robustness_page": 1
+  },
+  {
+    "row": 237,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "quote states all reported results fully reproducible, statistics accurate and graphs identical",
+    "computational_quote": "Regarding computational reproducibility, I found that all results reported in the\noriginal paper are fully computationally reproducible. Despite some minor inconve-\nniences related to the speed and the one-click reproducibility of the original scripts,\nall test statistics reported in the tables and text of the main paper are accurately\nreproducible and all reproduced graphs are identical to those in the paper.",
+    "computational_page": 7,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "main result robust to three pre-registered alternative specifications",
+    "robustness_quote": "Regarding robustness, I found that the main result, which states that verbal ag-\ngressions against MLB umpires lead them to make more favorable decisions toward\nthe aggressing team in their aftermath, is robust to three pre-registered alternative\nspecifications. This suggests that the original finding is not an artifact of model\nchoice or an idiosyncratic combination of control variables. Rather, the conclusions\nfrom the original paper have been further strengthened by this reproduction effort.",
+    "robustness_page": 7
+  }
+]

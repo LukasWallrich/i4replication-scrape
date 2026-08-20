@@ -1,0 +1,302 @@
+[
+  {
+    "row": 192,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 193,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Quote says findings 'largely consistent'; female-applicant quality effect did not hold when controlling for rater and job roles."
+  },
+  {
+    "row": 194,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report says results are only 'broadly robust' across the alternative checks, a hedge rather than an unqualified verdict."
+  },
+  {
+    "row": 195,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states all BF10 values show good robustness across prior widths and sequential data"
+  },
+  {
+    "row": 196,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Excluding Sierra Leone changes results notably; interaction term becomes negative and significant."
+  },
+  {
+    "row": 197,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Key findings stable without baseline controls; placebo assignment null; checks support original analysis."
+  },
+  {
+    "row": 198,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative analytical decision (removing age from trait dimensions) tested; quote states significant results held."
+  },
+  {
+    "row": 199,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Re-run negative affect analyses mirrored original anger results; report states basic robustness regardless of measure used."
+  },
+  {
+    "row": 200,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "medium",
+    "robustness_reason": "quote states no robustness checks were conducted for this study"
+  },
+  {
+    "row": 201,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Smaller contrasts become marginal under negative binomial models accommodating overdispersion; picture called more qualified."
+  },
+  {
+    "row": 202,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Findings stated robust to alternative versions of the main explanatory variable."
+  },
+  {
+    "row": 203,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Quote states main quadratic age effect is robust to alternative heterogeneity estimation and study inclusion/exclusion choices."
+  },
+  {
+    "row": 204,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative methods bolstered findings, and report states reproduction robustness of the original results."
+  },
+  {
+    "row": 205,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "corrected specification left direction and significance of main estimates unchanged"
+  },
+  {
+    "row": 206,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Frequentist re-analysis gives very similar results and does not change the authors' interpretation."
+  },
+  {
+    "row": 207,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Robustness reproductions confirm substantive conclusions stable to reasonable analytic variations."
+  },
+  {
+    "row": 208,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Quote states all robustness checks without exception confirm stability of the original estimates and primary conclusions."
+  },
+  {
+    "row": 209,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states core conclusions are robust to participant exclusion, with minor deviations attributed to reduced power."
+  },
+  {
+    "row": 210,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "evidence for gender-differentiated experience effect weakens and sometimes loses conventional significance"
+  },
+  {
+    "row": 211,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Only 'largely robust', with noted issues over truncation choices and high proportions of zero values."
+  },
+  {
+    "row": 212,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results only 'largely consistent'; alternative simpler model fits equally well and questions the original model."
+  },
+  {
+    "row": 213,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Robustness check produced improbable, out-of-range values; report questions ability to interpret any results, giving no robust verdict."
+  },
+  {
+    "row": 214,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Despite partial support in some checks, report's explicit verdict is results are highly robust and insensitive to modeling decisions."
+  },
+  {
+    "row": 215,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "primary finding remains robust to alternative models, exclusion rules, and outcome definitions"
+  },
+  {
+    "row": 216,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Under alternative belief-rigidity definition and MAE measure, model ordering changes and Bayesian model performs worse."
+  },
+  {
+    "row": 217,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Conditioning on language family dramatically reduces IV estimates for trust motifs and renders them non-significant."
+  },
+  {
+    "row": 218,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 219,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states all results are robust across five listed alternative specifications and measures."
+  },
+  {
+    "row": 220,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "low",
+    "robustness_reason": "authors state robustness checks confirm main conclusions, though detectable gambler's fallacy patterns appear"
+  },
+  {
+    "row": 221,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states robustness checks did not qualitatively change any of the results."
+  },
+  {
+    "row": 222,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Conclusions robust to ANOVA and post-hoc pairwise comparisons."
+  },
+  {
+    "row": 223,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Hedged verdicts only: results 'largely robust' to individual responses and 'mostly robust' to added controls."
+  },
+  {
+    "row": 224,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Only qualitative results called robust; quantitative results and significance vary, with balanced sample generating most differences."
+  },
+  {
+    "row": 225,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "in Study 1 feeling thermometers did not predict outcomes as expected; only White-target trust predicted"
+  },
+  {
+    "row": 226,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "Planned extension was impossible because mortality data was unavailable."
+  },
+  {
+    "row": 227,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Asinh transformation check did not substantially change the authors' conclusions; no failure reported."
+  },
+  {
+    "row": 228,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Framing and valence effects survived demographic controls; report states the effects are robust."
+  },
+  {
+    "row": 229,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Effect of After FRD on preventive care visits is not statistically significant in the most saturated specification, unlike original."
+  },
+  {
+    "row": 230,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "checks only 'generally hold'; hedged wording despite overall statement supporting authors' conclusions"
+  },
+  {
+    "row": 231,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report concludes effects appear highly robust, though adding trial number changed one treatment effect's significance."
+  },
+  {
+    "row": 232,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Regression with log-transformed variable did not produce a significant interaction effect."
+  },
+  {
+    "row": 233,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Extended over-time analysis shows conclusions robust to cutoff year and predictive metric; no failing check reported."
+  },
+  {
+    "row": 234,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Significance changes only with unfiltered trials; report concludes overall results are robust to different analysis strategies."
+  },
+  {
+    "row": 235,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "inconsistent evidence across studies; monetary reward effect present in 2A but absent in 2C"
+  },
+  {
+    "row": 236,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states no additional analyses were conducted, relying on the original sensitivity analyses."
+  },
+  {
+    "row": 237,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Main result robust to three pre-registered alternative specifications; conclusions further strengthened."
+  },
+  {
+    "row": 238,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Sensitivity and robustness checks supported the original conclusions; no failing check mentioned."
+  },
+  {
+    "row": 239,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Re-running with a pairwise t-test to mitigate Type I errors gave results similar to the initial test."
+  },
+  {
+    "row": 240,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "consistency established across variable exclusions and model specification changes"
+  },
+  {
+    "row": 241,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states no robustness checks were completed."
+  }
+]

@@ -1,0 +1,247 @@
+[[page 1]]
+  A comment on “Investigating Inattentional Blindness Through
+              the Lens of Fear Chemosignals”
+
+
+                        Yuri G. Pavlov (University of Tuebingen)
+
+
+                                         Abstract
+
+
+Semin, DePhillips, and Gomes (2024) reported that exposure to fear-induced body odor
+increased the likelihood that observers would notice unexpected objects in a virtual-reality
+inattentional-blindness task. Participants who inhaled fear chemosignals detected an
+unexpected stimulus significantly more often than those who inhaled a neutral “rest” odor,
+χ²(1) = 6.10, p = .014, an absolute rise from 14.8 % to 24.4 %. We successfully
+reproduced this finding using original replication package. Moreover, conducted
+robustness checks left the core finding intact: (1) replacing the Poisson model with a
+mixed-effects logistic regression produced nearly identical Condition estimates, largest p
+= .028; (2) reinstating eleven undocumented participant exclusions trimmed the effect
+size by about 6 %, yet the Condition term remained significant, p = .035. (3) The published
+analysis summed detections of the two unexpected items (dolphin and shark) and
+concluded that fear chemosignals heighten vigilance regardless of whether a stimulus is
+potentially threatening. Introducing a Condition × Item interaction showed that dolphin
+detection rose more than shark detection, interaction p = .010, though separate logistic
+mixed-effects models for each item were non-significant. These results slightly temper
+the claim of a stimulus-general vigilance boost but leave the primary conclusion – fear
+chemosignals enhance noticing of unexpected events – both reproducible and robust
+across alternative analytic choices, sample definitions, and outcome specifications.
+
+
+
+1. Introduction
+
+People often fail to notice unexpected objects or events when their attention is engaged
+elsewhere, a phenomenon known as inattentional blindness, well known from the
+
+[[page 2]]
+“invisible gorilla” experiments (Simons & Chabris, 1999). Semin, DePhillips, and Gomes
+(2024) proposed that this limitation can be mitigated by chemosensory signals of fear.
+They extracted axillary sweat from donors who had watched horror films and delivered
+the resulting fear odor to new participants during a virtual-reality (VR) task designed to
+elicit inattentional blindness.
+
+In the experiment, each participant wore a VR headset and focused on counting how
+many food morsels blue fish consumed while an open vial containing either fear or neutral
+(“rest”) body odor was positioned beneath the nose. During the counting task two task-
+irrelevant shapes – a dolphin and a shark – swam from left to right in the background
+(their order was counterbalanced and randomized). After the trial, participants were asked
+whether they had noticed the dolphin and the shark. Exposure to fear chemosignals
+increased the overall detection rate from 14.8 % to 24.4 %, a difference that the authors
+reported as χ²(1) = 6.10, p = .014 (Semin et al., 2024, p. 77).
+
+The study materials, data set, analysis scripts, and preregistration are openly available
+on the Open Science Framework (OSF). Building on this transparency, the present
+robustness-reproduction report, prepared in collaboration with the Institute for Replication
+and Psychological Science (Hardwicke & Vazire, 2023), pursues two goals. First, we
+assess computational reproducibility, verifying that the published results can be
+regenerated verbatim from the shared code and data. Second, we test the robustness of
+the main finding by (a) re-running every analysis specified in the preregistration rather
+than those reported in the article, (b) applying the preregistered exclusion criteria, and (c)
+replacing the original Poisson regression with a mixed-effects logistic model that better
+matches the binary detection outcome. We also conduct formal statistical tests for claims
+mentioned in the Discussion of the original paper but not analyzed there. Together, these
+steps probe whether the evidence for a chemosensory reduction of inattentional blindness
+survives reasonable analytic and methodological perturbations.
+
+
+
+2. Computational Reproducibility
+All materials needed for replication were obtained from the project page on OSF
+(https://osf.io/me9hv). The repository contains raw behavioral data, saved in a JASP
+
+[[page 3]]
+package along with the authors’ analysis scripts (as it is coded in JASP). The only initial
+preprocessing step implemented in JASP is a filter that removes participants flagged for
+exclusion; we applied the same filter when importing the data into R.
+
+
+Using the original JASP file, we regenerated every result reported in the article without
+modification. We then re-implemented the complete analysis pipeline in R (version 4.3.1)
+and reproduced every inferential statistic to three decimal places. Both the R code and a
+comma-separated export of the original data are available on OSF (https://osf.io/2phm7).
+Table 1 in this report lists the main results. The values obtained with our R scripts are
+identical to those published by Semin et al. (2024).
+
+
+3. Discrepancies Between Pre-analysis Plan and Article
+The study was preregistered on OSF (https://osf.io/kfbq2), and the article does not
+describe any departures from that plan. However, a close comparison reveals several
+discrepancies that are methodologically defensible but remain unreported. The
+preregistration specified a total sample of 128 “receivers,” yet the final analysis included
+256 participants – 131 in the fear-odor group and 125 in the rest-odor group – and the
+paper notes that another 32 individuals were excluded for technical or eligibility reasons.
+The dataset on OSF contains 283 rows, suggesting that data from a few additional
+sessions were never logged.
+
+Several exclusion labels appear in the shared file but are absent from both the
+preregistration   and the    published    Methods      section,   including   “breastfeeding,”
+“participated previously,” and “misunderstood instruction.” While each criterion seems
+reasonable, none is documented in the paper.
+
+The preregistration also called for separate analyses of shark and dolphin detections
+using a log-linear model, yet the article pools these detections into a single count variable
+that serves as the main outcome. Likewise, a planned Student t test comparing the
+number of blue-fish bites across odor conditions was replaced with a Mann–Whitney U
+test, and a fixation-count measure that was slated for analysis is neither reported nor
+shared.
+
+[[page 4]]
+Despite these changes, the study still addresses its original research question. However,
+the analytic model, sample size, and exclusion rules drifted away from the preregistered
+plan without disclosure. The deviations do not appear to inflate the Type I error rate, but
+the lack of transparency means the work is better classified as “preregistered with
+amendments” rather than a fully confirmatory study.
+
+
+
+
+4. Robustness Reproduction
+
+4.1 Task-engagement check
+
+To honor the preregistration, we first revisited the measure of task engagement – the
+number of food morsels the blue fish consumed – using the preregistered t-test rather
+than the Mann-Whitney test reported in the article. The result of application of Welch
+two-sample t-test did not affect the conclusion: participants in the fear-odor and rest-
+odor groups did not differ in counting accuracy, t(246) = 0.96, p = .338.
+
+4.2 Manipulation check with baseline odor
+
+The original paper noted that the baseline-odor group detected more task-irrelevant
+items than the body-odor groups but did not analyze that difference. Adding the
+baseline condition to the primary Poisson model produced a strong omnibus effect, χ²(2)
+= 12.4, p < .001. Detection rates were 14.8 percent in the rest-odor group, 24.4 percent
+in the fear-odor group, and 57.9 percent in the baseline group. These figures confirm
+that the task to count food morsels elicited inattentional blindness.
+
+4.3 Influence of exclusion criteria
+
+The preregistration lists “NA” under exclusion criteria, although another section specifies
+that only non-smoking, heterosexual, right-handed women aged 18 to 35 years with no
+anxiety-related disorders would be recruited. In addition, eleven participants were
+excluded for reasons such as 'Breastfeeding', 'Misunderstood Instruction', 'Participated
+
+[[page 5]]
+previously', 'VisionProblem' none of which appeared in the preregistration. Reinstating
+those cases left the condition effect essentially intact. With all exclusions applied, the
+estimate was B = 0.50, SE = 0.21, z = 2.43, p = .015, 95% CI [0.10, 0.92]. After
+reinstatement, the effect became B = 0.42, SE = 0.20, z = 2.11, p = .035, 95% CI [0.04,
+0.82]. The small attenuation shows that the main finding is not driven by these
+additional exclusions.
+
+It is important to restate that these additional criteria are defensible, the absence of a
+single, transparent exclusion policy therefore represents a reporting omission rather
+than a questionable post hoc decision.
+
+4.4 Alternative model specification
+
+The published analysis summed shark and dolphin detections and fitted a Poisson
+regression. As an alternative approach, we treated each detection as a binary outcome
+and fitted a mixed-effects logistic model with a random intercept for participants, which
+avoids the Poisson equidispersion assumption and respects the nested data structure.
+This alternative model yielded a comparable estimate, B = 0.94, SE = 0.43, z = 2.20, p
+= .028, reinforcing the robustness of the condition effect.
+
+4.5 Item-specific effects
+
+The article’s Discussion section suggested that fear odor improves detection of both a
+threatening stimulus (shark) and a non-threatening stimulus (dolphin) but offered no direct
+statistical test. To evaluate this claim, I fitted a logistic mixed-effects model that included
+a Condition × Item interaction. The main effect of Condition remained significant, B = 3.29,
+SE = 1.25, z = 2.63, p = 0.0087, confirming an overall boost in detection under fear odor.
+The main effect of Item was also significant, B = 4.89, SE = 1.01, z = 4.84, p = 1.3 × 10⁻⁶,
+indicating that sharks were noticed more often than dolphins across conditions. Crucially,
+the Condition × Item interaction reached significance, B = -2.84, SE = 1.10, z = -2.57, p
+= 0.010, implying that the odor effect differed by stimulus.
+
+[[page 6]]
+To clarify this interaction, I estimated separate mixed-effects logistic models for each item.
+For dolphins the condition effect was not significant, B = 1.11, SE = 2.10, z = 0.53, p =
+0.60. For sharks the effect was also nonsignificant, B = 0.39, SE = 0.29, z = 1.36, p =
+0.17. A complementary view is that the gap between shark and dolphin detection changes
+with odor condition. In the rest-odor group detection was 8 percent for dolphins and 21.6
+percent for sharks, yielding B = 5.68, SE = 1.25, z = 4.53, p = 5.81 × 10⁻⁶. In the fear-
+odor group detection rose to 19.8 percent for dolphins and 29.0 percent for sharks, and
+the shark-over-dolphin advantage shrank to B = 0.96, SE = 0.48, z = 2.01, p = 0.0443.
+Together, these findings show that the chemosignal’s influence on inattentional blindness
+is not a uniform vigilance boost. Instead, it depends on how detections are aggregated
+and may be driven largely by increased noticing of the non-threatening dolphin.
+
+
+
+
+4. Conclusion
+The primary finding – that fear chemosignals raise the probability of noticing task-
+irrelevant stimuli – is fully reproducible from the shared materials and remains robust to
+alternative models, exclusion rules, and outcome definitions.
+
+
+
+References
+Hardwicke, T. E., & Vazire, S. (2023). Transparency Is Now the Default at Psychological
+Science. Psychological Science, 0(0). https://doi.org/10.1177/09567976231221573
+Semin, G. R., DePhillips, M., & Gomes, N. (2024). Investigating Inattentional Blindness
+Through the Lens of Fear Chemosignals. Psychological Science, 35(1), 72–81.
+https://doi.org/10.1177/09567976231213572
+Simons, D. J., & Chabris, C. F. (1999). Gorillas in our midst: Sustained inattentional
+blindness for dynamic events. perception, 28(9), 1059-1074.
+
+[[page 7]]
+Tables
+
+
+
+Table 1
+
+Reproduction of main results
+
+
+ Effect                                Original      Reproduction
+
+Main analysis (Poisson                   0.50                  0.501
+regression): main effect of
+condition, B
+
+95% CI                                0.10, 0.92            0.102, 0.915
+
+p                                       0.015                  0.015
+
+χ2(1)                                    6.10                  6.10
+
+p                                       0.014                  0.014
+
+n                                        256                    256
+
+number of bluefish consuming
+the food morsels
+
+fear-chemosignal condition, M (SD)   46.42 (9.23)           46.42 (9.23)
+
+rest-body-odor condition, M (SD)     45.22 (10.62)         45.22 (10.62)
+
+Mann-Whitney U                         7,538.50              7,538.50
+
+p                                       0.273                  0.273
+

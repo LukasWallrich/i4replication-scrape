@@ -1,0 +1,62 @@
+[
+  {
+    "row": 195,
+    "title": "Caricaturing Shapes in Visual Memory",
+    "computational_quote": "However, some of the other data (e.g., confidence intervals) presented\nin the original paper did not reproduce. In one experiment the values we obtained were double the\nvalues in the original report. Two other values in the original report were likely typed erroneously\nin the manuscript.",
+    "robustness_quote": "In JASP, we produced two kinds of robustness, shown in Figures 1-5. For all figures, the right\npanel shows robustness of BF10 value for different prior widths; the left panels show robustness of\nBF10 value as more data points are added, separately for three different prior widths. All the BF10\nvalues show good robustness, even for the smallest BF10 value that was observed in the Perception\ncondition of Experiment 4."
+  },
+  {
+    "row": 200,
+    "title": "Disagreement Gets Mistaken for Bad Listening",
+    "computational_quote": "Overall, we found that findings were\ncomputationally reproducible from analysis data (with some exceptions). We ran into issues\nwhen reproducing the results from the raw data (Studies 1 and 2). This was mostly due to\nimprecise description of exclusion criteria.",
+    "robustness_quote": "3.3. Robustness Reproduction and Replication with New Data. In Study 3, we assessed\ncomputational reproducibility and recreation replicability. Additionally we assessed whether we\ncould reproduce results based on the pre-registration. We did not conduct any robustness checks\nfor this Study nor replicate with new data."
+  },
+  {
+    "row": 205,
+    "title": "Does Valuing Happiness Lead to Well-Being?",
+    "computational_quote": "Even after updating the code with\nthe correct variable names, the resulting models did not implement within-person fixed\neffects as intended; instead, they produced between-person estimates. Consequently,\nthis last exploratory analysis could not be fully reproduced by the code given.",
+    "robustness_quote": "The robustness reproduction confirmed that correcting the model specification did\nnot alter the direction or statistical significance of the main point estimates. Specifically,\nthe within-person fixed-effects estimates remained positive and significant:"
+  },
+  {
+    "row": 210,
+    "title": "Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap",
+    "computational_quote": "Using the original authors’ publicly available replication package, we\nfind that this claim is fully computationally reproducible. All main results from\nStudy 1—including the preferred specification reported in Table 2 of the original\narticle and the robustness specifications reported in Tables S2 and S3 of the Sup-\nplementary Material—are reproduced exactly, with no discrepancies in coefficients,\nstandard errors, test statistics, or statistical significance.",
+    "robustness_quote": "At the same time, our analysis highlights an important qualification. When\nflexible experience specifications are combined with a restriction to even-numbered\nelection years only, the statistical evidence in favor of a gender-differentiated expe-\nrience effect weakens and, in some cases, no longer reaches conventional significance\nthresholds."
+  },
+  {
+    "row": 215,
+    "title": "Investigating Inattentional Blindness Through the Lens of Fear Chemosignals",
+    "computational_quote": "Using the original JASP file, we regenerated every result reported in the article without\nmodification. We then re-implemented the complete analysis pipeline in R (version 4.3.1)\nand reproduced every inferential statistic to three decimal places. Both the R code and a\ncomma-separated export of the original data are available on OSF (https://osf.io/2phm7).\nTable 1 in this report lists the main results. The values obtained with our R scripts are\nidentical to those published by Semin et al. (2024).",
+    "robustness_quote": "The primary finding – that fear chemosignals raise the probability of noticing task-\nirrelevant stimuli – is fully reproducible from the shared materials and remains robust to\nalternative models, exclusion rules, and outcome definitions."
+  },
+  {
+    "row": 220,
+    "title": "On the Robustness and Provenance of the Gambler’s Fallacy",
+    "computational_quote": "For the Bayesian models (Table 2), our posterior summaries differed\n            slightly from those reported. Such variation is expected in MCMC estimation\n            because posterior draws depend on the computational environment (e.g., soft-\n            ware versions, compilers, operating systems, etc.) as stated in the replication\n            notes of Bürkner (2017). As these details were not documented in the original\n            article, we could not achieve exact numerical replication.",
+    "robustness_quote": "Our robustness\n            analyses, however, reveal that the gambler’s fallacy is not entirely absent from\n            probabilistic judgments, though the effect is substantially attenuated relative to\n            point predictions, consistent with XDG’s broader theoretical framework. Taken\n            together, these robustness checks confirm the main conclusions of XDG while\n            also revealing modest but detectable gambler’s fallacy patterns in probabilistic\n            judgments."
+  },
+  {
+    "row": 225,
+    "title": "Racial Prejudice Affects Representations of Facial Trustworthiness",
+    "computational_quote": "In Study 1, we observed some minor discrepancies from the stated results. First, the raw\ndata file for this study only included 217 observations, while authors reported in the main text\nthat they had recruited 218 undergraduates. Second, the authors reported that Mage= 18.69,\nSDage= 1.84. However, using the provided data and code, our replication team got Mage= 18.72,\nSDage= 1.83.",
+    "robustness_quote": "Additionally, we conducted two robustness checks for both studies, which\nproduced consistent conclusions with the main text for Study 3. However, in Study 1, individual\nfeeling thermometers did not predict outcomes as expected. Additionally, only trust towards\nWhite individuals, and not towards Black individuals, predicted the tendency to find White\nfeatures trustworthy and Black features untrustworthy."
+  },
+  {
+    "row": 230,
+    "title": "The Affect Misattribution Procedure Revisited: An Informational Account",
+    "computational_quote": "In terms of computational reproducibility, we were able to reproduce the main results of all\nthree experiments. However, we identified several minor reporting errors (e.g. missing\nnegative signs) across the studies that do not affect the significance of any results or alter the\nstudies' conclusions. More substantively, the effect sizes reported for simple effects appear to\nuse the full sample N rather than the condition-specific N, which would lead to\nunderestimated effect sizes for those comparisons.",
+    "robustness_quote": "Preliminary robustness checks indicate that the main effects of valence and\nthe instruction × valence interactions generally hold under alternative analytical choices.\nMoreover, where support for the preregistered pleasant versus control contrast was originally\nnot found, significance was reached in two out of three robustness checks (in Experiments 1\nand 2, where this interaction was present), consistent with the original authors’ predictions.\nOverall, the results support the conclusions reached by the authors, and the informational\naccount of the AMP:"
+  },
+  {
+    "row": 235,
+    "title": "The motivating effect of monetary over psychological incentives is stronger in WEIRD cultures",
+    "computational_quote": "however, there have been some edits to the display of the figure that have been made and\nnot included in the code as the figure we reproduced was not identical to that in the paper\n(see Appendix 1). For example, the y-axis title has been changed, the units for the y axis are\nincluded at each labelled point in the paper, and some points on the y axis have been\nremoved (i.e., 25, 75, 125). We cannot confirm that the data is exactly the same as that\npresented in the paper as a seed has not been set (see previous point), however, the\nnumber of iterations should make any variations in the data small.",
+    "robustness_quote": "There was inconsistent evidence as to whether monetary reward improved accuracy overall,\nwith an effect being observed in Study 2A, but not in Study 2C. Further, across analyses,\nthere was no evidence that the effect of monetary incentives differed between WEIRD and\nnon-WEIRD countries."
+  },
+  {
+    "row": 240,
+    "title": "Where Motivated Reasoning Withers and Looms Large: Fear and Partisan Reactions to the COVID-19 Pandemic",
+    "computational_quote": "ran the provided R code while loading all the provided datasets and confirmed that the code runs\nperfectly with no errors. I turn to determining whether the results reported in the tables match those\nthat are calculated by the provided code and find that the results in Tables 2, 3, and 4, plus Figures\n1, 2 and 3, match perfectly with no errors.",
+    "robustness_quote": "From the various\nrobustness checks, I establish consistency between the provided results and the various exclusions\nof the variables and changes in model specification."
+  }
+]

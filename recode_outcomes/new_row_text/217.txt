@@ -1,0 +1,236 @@
+[[page 1]]
+           Comment on “Market exposure and human morality”
+
+
+                                             Abstract
+
+Enke (2023) uses cultural folklore data from 943 pre-industrial ethnolinguistic groups to examine
+whether markets foster universalist prosociality. He finds that a pre-industrial society’s degree of
+market interaction, proxied by folklore that mentions intercommunity trade and money, is positively
+associated with folklore themes of (1) prosocial behavior, (2) interpersonal trust, (3) universalist
+moral values, and (4) moral emotions of guilt, shame, and anger. To provide evidence of a causal
+effect of markets on morality, Enke leverages geographic variation in markets across neighboring
+historical societies, and uses proximity to historical trade routes and local degree of ecological
+diversity as exogeneous instruments on market interaction. First, I successfully computationally
+reproduce the main claims of the paper but find a few minor typos in reporting of the results. Second,
+I test the sensitivity of the results to alternative specifications and find similar results to those
+reported by Enke.
+
+[[page 2]]
+1. Introduction
+
+Enke (2023) examines the hypothesis that economic markets shape a moral system of a
+universalist and internalized prosociality. Prior work on the association between markets
+and morality has largely relied on behavioral experiments conducted across a modest
+number of (mostly small-scale) contemporary societies. To complement this work, Enke
+leverages a recent dataset on historical folklore motifs for 943 pre-industrial societies.
+These motifs are thought to serve as a proxy of historical cultural norms.
+
+Enke examines whether pre-industrial societies with market-related motifs also had motifs
+related to universality prosociality. His primary predictor variable is “importance of
+markets,” which capture the degree that intercommunity trade or money are present in such
+motifs. This variable is standardized to have a mean of zero and standard deviation of one.
+Outcome variables of interest are motifs that suggest a moral system of universalist
+prosociality: (1) prosociality: constructed as the difference between prosocial concepts
+(e.g., “sharing”, “helping”, “cooperate”) and selfishness-related concepts (“selfish”, “self-
+interested”); (2) trust: quantifies interpersonal trust-related concepts that appear in a
+society’s folklore1; (3) moral universalism: quantifies the relative occurrence of universalist
+concepts (“justice”, “fairness”, “equality”) versus group-based particularist concepts
+(“family”, “homeland”, “obedience”, “cohesion”); (4) moral emotions: frequency of
+concepts related to guilt, shame, and anger in a society’s folklore. These variables are
+standardized to have a mean of zero and standard deviation of one.
+
+To test the relationship between market motifs and prosociality motifs, Enke performs a
+series of regressions. First, he conducts OLS regressions that include a number of
+covariates, including motifs per society (to control for the volume of a society’s folklore) and
+measures of agriculture, pastoralism and hunting-gathering motifs (to control for
+heterogeneity in subsistence mode). Second, Enke performs a similar set of analyses that
+include country fixed effects (i.e., compare societies that reside within the same
+contemporaneous country borders). Third, Enke performs a similar set of analyses that
+compare neighboring ethnic groups whose geographical centroid are near each other.
+Fourth, Enke performs an instrumental variable regression that leverages variation in
+markets due to historical trade routes and ecological features that are plausibly unaffected
+by the moral values of a society. In addition to these analyses, Enke performs several
+robustness checks, validation checks, and placebo tests.
+
+There are too many estimates to list here, but the general finding in Enke (2023) is that
+market interaction motifs are positively associated with folklore motifs of prosociality, trust,
+moral universalism, and moral emotions. This basic relationship holds across a number of
+specifications. Further, this relationship was not true for other indicators of modernization,
+
+
+1
+  Enke (2023) describes this variable as “the fraction of interpersonal trust-related concepts that appear in a society’s
+folklore” (p. 135). However, this variable takes only two values, which suggests that it was coded as an indicator variable
+rather than as a fractional index.
+
+[[page 3]]
+such as education (e.g., education motifs were positively associated with prosociality but
+negatively associated with moral universalism).
+
+In the present report, I investigate whether Enke’s analytical results are computationally
+reproducible and further test whether his results are robust to additional specifications.
+
+In terms of reproducibility, Enke provides data and Stata code to successfully reproduce his
+results. I find that Enke’s results are largely reproducible, with only occasional and very
+minor discrepancies between my results and those reported in the manuscript.
+
+In terms of model sensitivity, I perform the same set of analyses as Enke but that also
+include language subfamily fixed effects. While Enke clustered standard errors by language
+subfamily, his specifications do not also control for time‑invariant unobserved
+heterogeneity in language subfamily (which is achieved by adding language subfamily as a
+fixed effect). I do so here and find similar results to those reported by Enke.
+
+2. Computational Reproducibility
+
+I used the reproducibility package here: https://dataverse.harvard.edu/dataset.xhtml?
+persistentId=doi:10.7910/DVN/EEGV7A.
+
+The package provides analysis data and analysis code. Enke links to the source data
+(https://academic.oup.com/qje/article-abstract/136/4/1993/6124640) but does not
+provide raw data or cleaning code. I was able to successfully computationally reproduce
+all the key results reported in the paper (i.e., results underlying Figures 2, 3, and 4) from the
+analysis data.
+
+                                    Fully         Partial      No
+ Raw data provided                                             x
+ Cleaning code provided                                        x
+ Analysis data provided             x
+ Analysis code provided             x
+ Reproducible from raw data                                    x
+ Reproducible from analysis data    x
+
+Below I list several reporting errors uncovered when reproducing the study results.
+
+Figure 3 of Enke (2013) reports the key regression results in graphical form. I find the
+following discrepancies, listed in Table 1. As the Table below makes clear, these
+discrepancies are extremely minor and do not affect the substantive conclusions of any
+results.
+
+[[page 4]]
+Table 1: Reproduction Discrepancies in Figure 3 of Enke (2023)
+
+ Specification                             Enke (2023) reports     My results
+ Prosociality, "IV, additional controls"   z = 2.76, p = 0.006     z = 2.78, p = 0.005
+ Prosociality, "IV, additional controls    z = 3.90, p < 0.001     z = 3.91, p < 0.001
+ + Country FE"
+ Trust, "IV, baseline"                     z = 5.81, p < 0.001     z = 5.94, p < 0.001
+ Trust, "IV, additional controls"          95% CI [0.30, 0.80],    95% CI [0.30, 0.81],
+                                           z = 4.31, p < 0.001     z = 4.30, p < 0.001
+ Trust, "IV, additional controls +         95% CI [–0.15, 0.65],   95% CI [–0.16, 0.66],
+ Country FE"                               z = 1.22, p = 0.222     z = 1.21, p = 0.228
+ Universalism, "IV, additional             z = 4.34, p < 0.001     z = 4.35, p < 0.001
+ controls"
+ Moral Emotions, "IV, baseline"            z = 6.82, p < 0.001     z = 6.81, p < 0.001
+ Moral Emotions, "IV, additional           z = 5.67, p < 0.001     z = 5.66, p < 0.001
+ controls"
+ Moral Emotions, "IV, additional           z = 5.51, p < 0.001     z = 5.52, p < 0.001
+ controls + Country FE"
+
+
+Lastly, Table 3 in the SM appears to report duplicates regression results for each DV (models
+1 and 2, models 4 and 5, models 7 and 8, models 11 and 12). Figure 3 in the main text reports
+the correct estimates for each specification (notwithstanding the typos mentioned above).
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+
+Enke (2023) did not register a pre-analysis plan.
+
+3. Robustness Tests
+
+Enke (2023) reports a large number of robustness tests and alternative specifications. Also
+the replication package only includes the analysis dataset (so it is not possible, given the
+data, to look at alternative ways to code or construct variables). These two facts mean that
+I was relatively constrained in looking at additional meaningful alternative specifications.
+
+I performed the same set of analyses as in Figure 3 of Enke (which represents the key results
+of the paper) but that also include language subfamily fixed effects. While Enke’s original
+results cluster standard errors by language subfamily, his specifications do not also control
+for time‑invariant unobserved heterogeneity in language subfamily (which is achieved by
+adding the variable as a fixed effect).
+
+As shown in Table 2 below, I find similar results to those reported by Enke. Including
+language subfamily fixed effects tends to produce similar results to those reported by Enke,
+but with greater uncertainty in the estimates. One notable difference is in the IV regression
+results predicting trust motifs. Conditioning on language family tends to dramatically
+reduce IV estimates and renders the results non-significant. However, I do not observe this
+pattern when predicting prosociality, universalism, or moral emotions.
+
+[[page 5]]
+Table 2: Results With vs Without Language Subfamily Fixed Effects
+                                                     Without Lang Subfamily FE                                With Lang Subfamily FE
+
+ Outcome            Model                             Estimate               Test            p-value           Estimate            Test            p-value
+                                                      [95% CI]               Statistic                                             Statistic
+   Prosociality      OLS, baseline                    0.29                   6.82             < 0.001          0.31                5.75               < 0.001
+                                                      [0.20,0.37]                                              [0.20,0.41]
+   Prosociality      OLS, additional controls         0.27                   4.79             < 0.001          0.28                4.25               < 0.001
+                                                      [0.16,0.38]                                              [0.15,0.41]
+   Prosociality      OLS, additional controls,        0.28                   4.47             < 0.001          0.27                4.26               < 0.001
+                     country FE                       [0.15,0.40]                                              [0.15,0.40]
+   Prosociality      IV, baseline                     0.45                   2.96                0.003         0.47                1.17                 0.243
+                                                      [0.15,0.74]                                              [-0.32,1.25]
+   Prosociality      IV, additional controls          0.57                   2.76                0.006         0.65                1.36                 0.173
+                                                      [0.17,0.98]                                              [-0.29,1.59]
+   Prosociality      IV, additional controls,         1.03                   3.90             < 0.001          0.95                2.74                 0.006
+                     country FE                       [0.51,1.55]                                              [0.27,1.63]
+   Trust             OLS, baseline                    0.41                   7.00             < 0.001          0.35                6.94               < 0.001
+                                                      [0.29,0.53]                                              [0.25,0.45]
+   Trust             OLS, additional controls         0.39                   5.67             < 0.001          0.31                5.14               < 0.001
+                                                      [0.25,0.52]                                              [0.19,0.43]
+   Trust             OLS, additional controls,        0.30                   4.46             < 0.001          0.24                3.14                 0.002
+                     country FE                       [0.17,0.44]                                              [0.09,0.38]
+   Trust             IV, baseline                     0.58                   5.81             < 0.001          0.14                0.43                 0.668
+                                                      [0.39,0.78]                                              [-0.49,0.77]
+   Trust             IV, additional controls          0.55                   4.31             < 0.001          -0.06               -0.15                0.880
+                                                      [0.30,0.80]                                              [-0.87,0.75]
+   Trust             IV, additional controls,         0.25                   1.22                0.222         -0.01               -0.04                0.971
+                     country FE                       [-0.15,0.65]                                             [-0.60,0.58]
+   Universalism      OLS, baseline                    0.40                   3.83             < 0.001          0.26                2.38                 0.019
+                                                      [0.19,0.61]                                              [0.04,0.48]
+   Universalism      OLS, additional controls         0.44                   3.73             < 0.001          0.34                2.61                 0.011
+                                                      [0.20,0.67]                                              [0.08,0.59]
+   Universalism      OLS, additional controls,        0.45                   3.88             < 0.001          0.38                3.05                 0.003
+                     country FE                       [0.22,0.68]                                              [0.13,0.62]
+   Universalism      IV, baseline                     1.32                   4.74             < 0.001          1.42                3.90               < 0.001
+                                                      [0.77,1.86]                                              [0.71,2.13]
+   Universalism      IV, additional controls          1.38                   4.34             < 0.001          1.52                3.03                 0.002
+                                                      [0.76,2.00]                                              [0.54,2.51]
+   Universalism      IV, additional controls,         1.80                   5.12             < 0.001          2.06                4.13               < 0.001
+                     country FE                       [1.11,2.48]                                              [1.08,3.04]
+   Moral             OLS, baseline                    0.44                   8.21             < 0.001          0.35                7.32               < 0.001
+   Emotions                                           [0.33,0.54]                                              [0.25,0.44]
+   Moral             OLS, additional controls         0.40                   7.72             < 0.001          0.30                6.75               < 0.001
+   Emotions                                           [0.30,0.50]                                              [0.21,0.39]
+   Moral             OLS, additional controls,        0.32                   7.74             < 0.001          0.26                6.29               < 0.001
+   Emotions          country FE                       [0.23,0.40]                                              [0.18,0.34]
+   Moral             IV, baseline                     0.84                   6.82             < 0.001          0.81                3.66               < 0.001
+   Emotions                                           [0.60,1.09]                                              [0.38,1.24]
+   Moral             IV, additional controls          0.96                   5.67             < 0.001          0.94                3.21                 0.001
+   Emotions                                           [0.63,1.29]                                              [0.37,1.52]
+   Moral             IV, additional controls,         1.16                   5.51             < 0.001          1.19                4.04               < 0.001
+   Emotions          country FE                       [0.75,1.57]                                              [0.61,1.76]
+Notes: In all specifications, robust standard errors are clustered at the language family level. IV estimates are obtained by instrumenting for markets with
+proximity to historical trade routes and ecological polarization. Sample size is 943 societies for OLS estimates, and 940 societes of IV estimates. Baseline
+specifications control for number of motifs and its square and continent fixed effects (FE). Additional controls include agriculture, pastoralism, hunting
+and gathering, education, distance to the equator and continent fixed effects. The third specification controls for country fixed effects instead of continent
+fixed effect.
+
+[[page 6]]
+4. Conclusion
+
+Enke (2023) uses cultural folklore data from 943 pre-industrial ethnolinguistic groups to
+examine whether markets foster universalist prosociality. He finds that a pre-industrial
+society’s degree of market interaction, proxied by folklore that mentions intercommunity
+trade and money, is positively associated with folklore themes of (1) prosocial behavior, (2)
+interpersonal trust, (3) universalist moral values, and (4) moral emotions of guilt, shame,
+and anger. I was able to successfully reproduce the main claims of the paper but found a
+few minor typos in reporting of the results. Second, I tested the sensitivity of the results to
+alternative specifications and find similar results to those reported by Enke.
+
+[[page 7]]
+References
+
+Enke, B. (2023). Market exposure and human morality. Nature Human Behaviour, 7(1), 134-
+141.
+

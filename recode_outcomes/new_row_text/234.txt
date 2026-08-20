@@ -1,0 +1,1377 @@
+[[page 1]]
+     A comment on “The Motion-Silencing Illusion Depends on
+               Object-Centered Representation”
+                         Pablo R. Grassi1,2 and Benedikt Stöckle1,2,3
+
+1
+  Department of Psychology, University of Tübingen, Tübingen, Germany
+2
+  Centre for Integrative Neuroscience, Tübingen, Germany
+3
+  International Max Planck Research School for the Mechanisms of Mental Function and Dysfunction,
+Graduate Training Centre of Neuroscience, University of Tübingen, Tübingen, Germany
+
+
+                                            Abstract
+In a recent preregistered study by Wu & Flombaum (2024), the authors investigated motion
+silencing (MS), a visual illusion where salient stimulus changes in color and size become difficult
+to detect when stimuli move. They conducted a total of eight online experiments to test the
+hypothesis that rotational movement increases MS as it relies upon object-based representations.
+Here, we conducted reproduction and robustness analyses of all reported and preregistered
+repeated-measures ANOVAs and paired t-tests of the study. From a total of 22 reported tests, we
+could directly reproduce six tests from the provided data. A total of three tests changed
+significance. We identified two main reasons that explain some of the failed reproductions. First,
+all ANOVAs were falsely performed assuming “independent measures” despite their within-
+subject design. Second, the authors deviated from the reported filtering strategy of reaction times
+in at least two of the experiments. When considering these differences, we managed to
+numerically reproduce seven additional tests. Further, we conducted four robustness tests with
+alternative filtering and data transformations. Finally, we document deviations in experimental
+design and analyses from the preregistrations. Neither the deviations from the preregistered
+methods nor our additional reproduction and robustness analyses affect the main results.
+
+
+
+
+                                                                                                 1
+
+[[page 2]]
+1. Introduction
+
+Human observers fail to notice changes in size, shape, luminance, and color of individual
+elements if they are moving – a phenomenon called “motion-silencing” (MS) (Suchow and
+Alvarez, 2011). The MS effect is hypothesized to result from the failure of local (retinotopic)
+change detectors to track changes as elements move (Suchow and Alvarez, 2011). However,
+further studies have casted doubt on the idea that MS depends on local retinotopic change
+detectors, by showing that changes in color and size can induce silencing of motion (Peirce, 2013)
+and that MS is in part dependent on higher-order global representations and crowding (Turi and
+Burr, 2013).
+
+       A recent study investigated the role of coherent rotational movement in MS and presents
+further evidence against the role of local retinotopic change detectors in MS (Wu and Flombaum,
+2024). In eight experiments the authors investigated whether coherent rotational movement would
+increase MS compared to translational movement, as rotational movement relies upon object-
+centered representations. Here, we aim to reproduce and probe the robustness of the results to
+different aggregation methods and filtering strategies.
+
+       In the study, the authors used two-alternative forced choice (2AFC) paradigms and asked
+participants to detect and report as fast as possible which of two stimuli had dots changing color
+(Exp. 1-4a) or dots changing size (Exp. 1-4b). The dependent variable was reaction times (RT) in
+all experiments. The first two experiments (Exp. 1a and 1b) introduce the 2AFC paradigm and
+aim to replicate the MS effect from Suchow and Alvarez (2011). In Exp. 2a and 2b they investigate
+the effect of rotational compared translational movement on MS. Similarly, Exp. 3a and 3b
+examine the effect of the perception of a rotating cylinder (using a structure-from-motion illusion)
+compared to dots moving in translational motion on MS. Finally, Exp. 4a and 4b investigate the
+effect of a stationary vs. rotating patterned background on MS.
+
+       For Exp. 1a and 1b, they predict that moving rings will increase RT in detecting dot
+color/size changes, in accord to the MS effect described in Suchow and Alvarez (2011). For Exp.
+2a and 2b, the authors predict higher MS for rotational (object-centered) motion compared to non-
+rotational motion. Similarly, for Exp 3a and 3b, the authors predict an increase of MS when
+participants perceive a rotating cylinder (using dots moving in opposite directions) compared to a
+translation condition (with a column of dots moving in only one direction). For Exp. 4a and 4b the
+authors predict that a rotating patterned background will reduce MS compared to a static
+
+
+
+
+                                                                                                  2
+
+[[page 3]]
+background. Please note that Exp. 1b, 2b and 3b do not have preregistered hypotheses. Because
+of their matched design, we assume here the corresponding hypotheses.
+
+       For all eight experiments, the authors report to have filtered trials by excluding incorrect
+trials and trials with too short (< 200 ms) or too long (2000 ms) RTs. They report analyses on the
+filtered RT data using linear regression (Exp. 1a), repeated-measures ANOVAs (rmANOVA, Exp.
+2-4) and (one-sided) paired t-tests (Exp. 1b, 2-4). In accord to their corresponding predictions,
+they show that participants’ RT increases with motion speed (Exp. 1), rotational movement (Exp.
+2-3), and it decreases when adding a rotating background (Exp. 4). Data and preregistration from
+the original study can be found in: https://researchbox.org/1888.
+
+       In the current report we examined whether the reported results are reproducible (Section
+2) based on the provided intermediate data, document deviations from their preregistration
+(Section 3) and further test the robustness of the results to different aggregation methods and
+filtering strategies (Section 4). We could only partially reproduce results of 6 out of 22 tests, with
+three individual tests showing a change in significance (with alpha = 0.05). These now significant
+tests are: a paired t-test comparing “translating” > “static” of Exp 3a and the interaction terms in
+the rmANOVAs of Exp 4a and 4b. After accounting for two deviations in the analysis, we could
+further reproduce seven tests. The total number of reproducible tests was 13 out of 22 tests. We
+identified and document deviations from the preregistrations (i.e., missing tests, additional tests,
+unspecified tests, among others). Robustness analyses did not affect results beyond those from
+our reproduction. None of these deviations directly affect the main results of the manuscript but
+should be considered for a more nuanced discussion.
+
+
+
+
+                                                                                                    3
+
+[[page 4]]
+2. Computational Reproducibility
+
+The provided materials can be found here: https://researchbox.org/1888. The materials include
+intermediate data (structured data for all included participants), as well as preregistration files. No
+cleaning nor analysis code were provided, in contrast to the transparency statement provided in
+the original study (see Table 1 for an overview).
+
+
+Table 1: Overview of provided materials
+                                           Fully           Partial        No
+Raw data provided                                          X
+Cleaning code provided                                                    X
+Analysis data provided                     X
+Analysis code provided                                                    X
+Reproducible from analysis data                            X
+
+
+        For Exp. 1a and 1b, the authors report results from a linear regression (Exp. 1a) and a
+one-sided paired t-test (Exp. 1b). For Exp. 2a, 2b, 3a and 3b, the authors report results from a
+rmANOVA and three one-sided paired t-tests, for each experiment (i.e., a total of four rmANOVAs
+and 12 t-tests). For Exp. 4a and 4b, the authors report results from a rmANOVA and a one-sided
+paired t-test for each experiment. In total, the authors report results from seven ANOVAs and of
+15 paired t-tests for the eight experiments (see Table 2 for an overview).
+        We failed to reproduce all seven ANOVAs (Exp. 1a, 2a, 2b, 3a, 3b, 4a and 4b, see Tables
+3, 5-10). We managed to reproduce 8 out of the 15 paired t-tests (from Exp. 2b, 3b, 4a and 4b,
+see Tables 6, 8-10). Please note, however, that we failed to reproduce the mean difference score
+in one of the t-tests from Exp. 2b and in the t-test from Exp. 4b (see Tables 6 and 10). For Exp.
+2b, we noticed that this is due to the authors mistakenly reporting the lower end of the 95%
+confidence interval as the mean difference. This leaves the total count of fully reproducible tests
+at 6 out of 22 tests (no ANOVA and six paired t-tests, see Table 2 for an overview of the
+reproducible tests and Tables 3-10 for detailed results). Our code and results can be found in:
+https://osf.io/4ct5e/.
+        We identified two main reasons for the partial reproduction:
+        Independent-measures ANOVAs: First, the original study likely reports results from
+“independent-measures” ANOVAs (or between-subject ANOVAs) instead of “repeated-measures
+ANOVAs” (or within-subject ANOVAs). For example, for Exp1a they conduct a linear regression
+
+
+
+                                                                                                     4
+
+[[page 5]]
+on paired data and in Exp. 2a, they report an F-test with a numerator degrees of freedom (DFn)
+of 2 and a denominator degrees of freedom (DFd) of 87, F(2, 87) = 25.77, p < .001, η2 = 0.37.
+These degrees of freedom (DFs) correspond to three groups (DFn = k – 1) and a total of 90
+participants (DFd = N – k), instead of an F-test from a repeated-measures ANOVA, which would
+have a DFd of 58 (i.e., measures from 30 participants in three different conditions, DFd = (3 –
+1)x(30 – 1), see Table 5). This affects all ANOVAs (in Exp. 1a, 2a, 2b, 3a, 3b, 4a and 4b) and
+explains most differences in DFs between our reproduction and the reported results. In fact, when
+running independent-measures ANOVAs on the data, we managed to additionally reproduce the
+reported results from Exp. 2b and 3b (see Tables 6 and 8). This suggests the authors mistakenly
+report results from independent-measures ANOVAs instead of repeated-measures ANOVAs.
+Additionally, the DFs reported in the ANOVAs from Exp. 4a and 4b suggest the use of a 2x2
+imANOVA, instead of a 2x3 rmANOVA, where one of the background conditions is collapsed with
+the other. However, conducting the analyses as 2x2 imANOVAs did not reproduce the reported
+results (see Tables 9 and 10). We report these additional reproduction attempts, together with the
+original values in Table 3 and 5-10.
+
+
+        Deviations to reported cleaning strategy: Second, at least two of the experiments (Exp.
+1a and 3a) were analyzed without exclusion of trials based on reaction times, in contrast to what
+they report in the manuscript. Using this different cleaning strategy (i.e., without exclusion of trials
+with RTs < 200 ms or > 2000 ms), we managed to additionally computationally reproduce values
+from linear regression and independent-measures ANOVA from Exp. 1a and the independent-
+measures ANOVA and paired t-tests from Exp. 3a (see Tables 3 and 7).
+        While these alternative analyses increased the number of reproductions (4 out of 7
+ANOVAs and 9 out of 15 set of t-tests, a total of 13 out of 22 tests), please note that the results
+from independent-measures ANOVAs (e.g., one-way ANOVAs) are statistically inappropriate for
+repeated-measures designs and that these alternative analyses do not match the analyses
+described in the manuscript.
+        Finally, our reproduction analyses reveal three changes in significance: Exp 3a t-test
+“translating” > “static” (reported in the manuscript: t(30) = 1.26, p = .11; reproduction: t(30) = 4.20,
+p < .001, see Table 7), the interaction in Exp 4a rmANOVA (reported in manuscript: F(1,176) =
+1.085, p = .299; reproduction: F(2,58) = 54.96, p < .001, see Table 9) and the interaction in the
+rmANOVA from Exp 4b (reported in the manuscript: F(1,176) = 3.015, p = .0843; reproduction:
+F(2,58) = 53.401, p < .001, see Table 10). The authors did not specify their expectations in
+interaction terms and the t-test of Exp. 3a is within the predicted range, showing a smaller motion
+
+
+
+                                                                                                      5
+
+[[page 6]]
+silencing compared to the “rotating > static” comparison. Hence, these deviations do not affect
+the main results of the manuscript.
+
+
+Table 2: Overview of reproduction results
+ Exp.        Reproducible as                  ANOVA reproducible         Reproducible without
+             reported                         as                         RT filtering
+             rmAOV             t-test(s)      imAOV                      imAOV          t-test(s)
+ 1a          no                NA             no                         yes            NA
+ 1b          NA                no             NA                         NA             no
+ 2a          no                no(0/3)        no                         no             no
+ 2b          no                partial(2/3)   yes                        -              no
+ 3a          no                no(0/3)        no                         yes            yes(3/3)
+ 3b          no                yes(3/3)       yes                        -              -
+ 4a          no                yes            no                         no             -
+ 4b          no                no             no                         no             no
+Note: rmAOV: repeated-measures ANOVA; imAOV: independent-measures ANOVA; RT: reaction times;
+NA: not applicable as not test conducted in the manuscript; -: no reproduction test conducted. Tests with
+(partial) reproduction are shown in green. Experiments with more than one paired t-test are grouped in one
+row with the number of reproducible tests reported in parenthesis, together with the total number of tests
+conducted for that experiment. Not reproducible ANOVAs conducted as reported in the manuscript, were
+re-tested as imAOV. In a further reproduction attempt, non-reproducible tests were run without filtering trials
+based on reaction times, i.e., a different filtering strategy.
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+The authors preregistered all of the experiments and analyses and provide a total of five
+preregistration files (for Exp. 1a, 2a, 3a, 4a and Exp. 1-4b). The manuscript deviates from the
+preregistration in a number of points. None of these deviations were reported in the published
+manuscript. We identified the following deviations:
+        Missing pilot data: The preregistrations of Exp. 4a and Exp. 1-4b describe the collection
+of pilot data prior to running the preregistered experiments to replicate previous experiments and
+the commitment to report these original results. None of the pilot results are reported in the
+published report.
+        Additional Tests: In the manuscript, the authors report an additional “rotating >
+translating” paired t-test in Exp 2a and 3a and report ANOVAs in Exp. 2b, 3b and 4b that were
+not preregistered.
+
+
+
+                                                                                                             6
+
+[[page 7]]
+        Missing Tests: Exp. 4a and 4b preregistered a total of five t-tests each, some with specific
+predictions. The published manuscript presents one per experiment instead. For Exp. 4a and 4b,
+the reported t-test in the manuscript compares “rotating ring (RR), static patterned background
+(SPB)” > “RR, rotating patterned background (RPB)” (one-tailed). The following four tests were
+additionally preregistered: “static ring (SR), SPB vs. SR, static grey background (SGB)” (two-
+tailed), “SR, RPB > SR, SPB” (one-tailed), “RR with SPB > SR with SPB” (one-tailed), “RR, SGB
+vs. RR, SPB” (two-tailed). These missing paired t-tests can be found in Table 9-10. Three of the
+unreported tests deviate from the preregistered prediction. For Exp. 4a., the paired t-test “RR,
+SGB vs. RR, SPB” predicts no difference in RT, but we find that the patterned background has
+significantly slower RT. For Exp. 4b, two unreported t-test comparisons deviate from the
+preregistered predictions. For “SR, SPB vs. SR, SGB”, no difference is predicted in the
+preregistration, however, we find that RT was slower for the grey background condition. Next, the
+preregistration also predicts no difference in a paired t-test comparing “RR, SGB vs. RR, SPB”.
+We observed that the patterned background had significantly slower RTs than the grey
+background. Hence, from the eight unreported, but preregistered tests, we find that three results
+were against the preregistered hypotheses.
+        Unspecified Tests: Overall, the preregistration of statistical tests lack detail.
+Preregistered ANOVAs for Exp. 1a, 2a, 3a provide no model description (Analysis plan of Exp.
+2a and 3a read: “An ANOVA will be conducted to examine the main question.”). t-tests from Exp.
+1b, 2a, 2b, 3a and 3b were reported in the published manuscript as “planned one-tailed” t-tests,
+yet the corresponding preregistrations do not describe one-tailed t-tests (see e.g., preregistration
+of Exp. 1b: “[…] one sample t-test to compare average latency during rotating and static condition
+trials.”; Exp. 3a: “Planned tests will compare the cylinder to the static condition as well as the
+translating condition to the static one.").
+        Difference in the paradigm description: Preregistration of Exp. 1b, 2b and 4b describe
+the stimulus as moving in clockwise and counterclockwise rotational movement. The provided
+links to the experiments of Exp. 1b and 2b show the stimulus moving in clockwise and
+counterclockwise movement (Exp. 1b: https://www.qw.perceptionresearch.org/Color_motion
+_perception_30/motionSilence_exp_30.html; Exp. 2b: https://www.qw.perceptionresearch.org/
+Color_motion_perception_31/motionSilence_exp_31.html). However, the original paper reports
+only clockwise motion for these experiments. Moreover, please note that the background
+condition in Exp. 4a is reported to have three different levels: gray background static, patterned
+background static, patterned background rotating, and, but the provided demonstration of Exp.
+
+
+
+
+                                                                                                  7
+
+[[page 8]]
+4a    has      no    gray    background      condition     (https://www.qw.perceptionresearch.org/
+motion_silencing_exp_demo/motion_silencing_exp_4_demo.html).
+
+
+3. Robustness Reproduction
+The original study uses reaction times as dependent variable in each experiment. They filtered
+data from incorrect trials and with reaction times < 200 ms (based on default reaction times) and
+> 2000 ms (based on pilot data) and aggregate data using the arithmetic mean. As the distribution
+of reaction times is generally positively skewed (i.e., not normally distributed), reaction time data
+is often best described and analyzed using transformations (e.g., log-transform, inverse reaction
+time), median or model results (e.g., parameters from an ex-Gaussian distribution) (Whelan,
+2008).
+
+         To test the robustness of the results, we report here the following alternative analyses: 1)
+we reanalyze the tests reported in the manuscript including all valid data from incorrect trials
+(“incorrect included”, trials included with > 200 ms and < 2000 ms RTs), 2) without any filtering
+(“unfiltered”), 3) using the median of all trials (“unfiltered median”) and 4) using the sample means
+of log-transformed filtered data (“log-RT”). These robustness analyses can be found in the
+Appendix below (Tables 11-18). The analysis code can be found in the reproduction repository:
+https://osf.io/4ct5e/.
+
+         Many significant results were non-significant when no data filtering was applied. This is
+due to the inclusion of extreme long RT in the analysis and supports the necessity of data filtering.
+Analyses of unfiltered medians show the same pattern of results as the original tests and
+reproduction analyses, because medians are robust against outlier values. None of the
+robustness tests changed the main results, beyond the abovementioned differences in Section 2.
+
+
+
+
+                                                                                                   8
+
+[[page 9]]
+4. Conclusion
+In this report, we tested the reproducibility and robustness of the results from eight online
+experiments presented in Wu and Flombaum (2024). The online experiments tested the
+hypothesis that object-centered representations and rotational movement play an important role
+in motion silencing (MS). In particular, they hypothesized that motion reduces the detection dot
+color/size changes (Exp. 1a and 1b), that rotational motion, as compared to translational motion,
+enhances MS, because it rests upon object-centered representations (Exp 2a, 2b, 3a and 3b),
+and that the use of a coherently rotating pattern background reduce MS (Exp.4a and 4b). Using
+the provided intermediate data, we managed to computationally reproduce 6 out of 22 tests and
+identified two analyses deviations that partially account for the failed reproduction. First, the
+authors conducted “independent-measures” ANOVAs instead of “repeated-measures” ANOVAs.
+This is not disclosed in the manuscript and is an inappropriate test for their within-subject design.
+Second, the authors deviate from their cleaning strategy by including unfiltered reaction times in
+the analyses of at least two experiments (i.e., reaction times < 200 ms and > 2000 ms were
+included in the analyses). After accounting for these two deviations in the analysis scheme, we
+managed to increase the number of reproductions from 6 to 13 out of 22 tests. Two ANOVAs
+reported as “repeated-measures” ANOVAs were numerically reproduced as “independent-
+measures” ANOVAs. When conducting analyses on data without reaction time filtering, two further
+ANOVAs reported as “repeated-measures” ANOVAs were reproduced as “independent-
+measures” ANOVAs and three paired t-tests were reproduced.
+
+       Additionally, we conducted four robustness tests using different filtering and aggregation
+strategies. We ran robustness analyses by filtering data based only on reaction time, but not
+performance (i.e., including incorrect trials), without any filtering (i.e., using all recorded trials),
+using the median values of unfiltered data and using the mean of log-transformed RTs of filtered
+trials. Only when using all unfiltered trials, we observe several changes in significance due to the
+inclusion of trials with extremely long RTs. Analysis of the median of unfiltered data, which is more
+robust to outliers, show the same pattern of results as the original results and reproduction tests.
+Overall, the results are robust to different analyses strategies.
+
+       Finally, we identified and documented deviations from the preregistration and analysis
+plan. These included deviations from the preregistered experimental design and analyses (i.e.,
+missing tests, additional tests, unspecified tests and predictions). The preregistered rationale,
+paradigm description, hypotheses and tests were not specific enough to understand and
+reproduce the results without additional effort. Moreover, when running eight preregistered, but
+
+
+
+                                                                                                      9
+
+[[page 10]]
+unconducted tests (in Exp. 4a and 4b), we observed three significant results against the
+preregistered hypotheses.
+
+       Together, we failed to numerically reproduce many of the main results and documented
+several inconsistencies between reported and conducted analyses and deviations from the
+preregistered methods. However, the significance and direction of most tests remained
+unchanged, and the results were robust to corrections in the analysis and alternative filtering and
+aggregation strategies. Only the significance of three tests changed after accounting for these
+deviations and additional three preregistered tests – but not reported – tests showed results
+against the preregistered hypotheses. Accordingly, the main results of the manuscript remain
+unaffected, but invite a more nuanced interpretation on the role of rotational movement in MS in
+view of these additional results.
+
+
+
+
+                                                                                                10
+
+[[page 11]]
+References
+Peirce JW (2013) Is it just motion that silences awareness of other visual changes? Journal of
+       Vision 13:17–17.
+
+Suchow JW, Alvarez GA (2011) Motion Silences Awareness of Visual Change. Current Biology
+      21:140–143.
+
+Turi M, Burr D (2013) The “motion silencing” illusion results from global motion and crowding.
+        Journal of Vision 13:14–14.
+
+Whelan R (2008) Effective Analysis of Reaction Time Data. Psychol Rec 58:475–482.
+
+Wu Q, Flombaum JI (2024) The Motion-Silencing Illusion Depends on Object-Centered
+      Representation. Psychol Sci 35:504–516.
+
+
+
+
+                                                                                                 11
+
+[[page 12]]
+Tables
+
+Table 3 – Exp. 1a
+
+Linear Regression           R2           F-test                      p-value            N         Trials
+Motion speed                                                                                      analyzed
+
+Reported values             0.27         F(3,116) = 14.16            < .001 ***         30        7024
+
+Direct reproduction         0.323        F(3,116) = 18.42            < .001 ***         30        7024
+
+No RT cutoff                0.268        F(3,116) = 14.16            < .001 ***         30        7056
+
+Note: Reproduction of reported linear regression in original manuscript of Exp. 1a. The analyses were
+based on intermediate data available in ResearchBox (https://researchbox.org/1888). Reaction times were
+recorded during a 2AFC change detection task. Independent variable was dot motion at four different
+speeds (0, 75, 105, 135 °/sec). “Reported values” are values as reported in the manuscript. “Direct
+reproduction” is the reproduction analysis conducted as reported in manuscript. “No RT cutoff” is an
+additional test without filtering of trials with response times below 200 ms and above 2000 ms (deviating
+from the reported methods). We can reproduce results only in the “No RT cutoff” analysis. Values in Italics:
+do not reproduce reported values. Values in bold: reproduce reported values. Significant at the ***, <.001;
+**, < .01; *, < .05 level.
+
+
+Table 4 – Exp. 1b
+
+Rotating > Static        t-test            p-value          Mean            Cohen’s d        N    Trials
+                                                            difference                            analyzed
+
+Reported values          t(29) = 9.48      < .001 ***       162.44          1.73             30   3503
+
+Direct reproduction      t(29) = 9.493     < .001 ***       161.686         1.733            30   3503
+
+No RT cutoff             t(29) = 9.645     < .001 ***       169.603         1.761            30   3512
+
+Note: Reproduction of the one-sided t-test of Exp. 1b as reported in original manuscript. Note that direction
+of the test was unspecified in preregistration. The analyses were based on intermediate data available in
+ResearchBox (https://researchbox.org/1888). Reaction times were recorded during a 2AFC change
+detection task. Dot rings were either static or rotating. “Reported values” are values as reported in the
+manuscript. “Direct reproduction” is the reproduction analysis conducted as reported in manuscript. “No RT
+cutoff” is an additional test without filtering of trials with response times below 200 ms and above 2000 ms
+(deviating from the reported methods). We were unable to reproduce the results based on the provided
+data. Values in Italics: do not reproduce reported values. Values in bold: reproduce reported values.
+Significant at the ***, <.001; **, < .01; *, < .05 level.
+
+
+
+
+                                                                                                          12
+
+[[page 13]]
+Table 5 – Exp. 2a
+
+ANOVA                                     F-test                 p-value          η2           N    Trials
+Motion types                                                                                        analyzed
+
+Reported values (rmANOVA)                 F(2,87) = 25.77        < .001 ***        0.37        30   5290
+
+Direct reproduction (rmANOVA)             F(2,58) = 103.442      < .001 ***        0.431       30   5290
+
+imANOVA                                   F(2,87) = 32.949       < .001 ***        0.431       30   5290
+
+No RT cutoff (imANOVA)                    F(2,87) = 19.342       < .001 ***        0.308       30   5325
+
+Comparison                 t-test            p-value        Mean           Cohen’s d       N        Trials
+Rotating > Translating                                      difference                              analyzed
+
+Reported values            t(29) = 6.17      < .001 ***     46.03          1.13            30       5290
+
+Direct reproduction        t(29) = 6.2       < .001 ***     62.624         1.132           30       5290
+
+No RT cutoff               t(29) = 3.069     = .002 **      47.918         0.56            30       5325
+
+Rotating > Static
+
+Reported values           t(29) = 11.75      < .001 *** 238.027            2.15            30       5290
+
+Direct reproduction       t(29) = 11.287 < .001 ***         212.579        2.061           30       5290
+
+No RT cutoff              t(29) = 11.5       < .001 *** 235.344            2.1             30       5325
+
+Translating > Static
+
+Reported values           t(29) = 9.08       < .001 *** 174.52             1.66            30       5290
+
+Direct reproduction       t(29) = 9.774      < .001 *** 149.954            1.784           30       5290
+
+No RT cutoff              t(29) = 8.903      < .001 *** 187.426            1.625           30       5325
+
+Note: Reproduction of ANOVA and one-sided t-tests of Exp. 2a as reported in original manuscript. The
+analyses were based on intermediate data available in ResearchBox (https://researchbox.org/1888).
+Reaction times were recorded during a 2AFC change detection task. Dots formed a square and were either
+static, translating, or rotating. “Reported values” are values as reported in the manuscript. “Direct
+reproduction” is the reproduction analysis conducted as reported in manuscript. “No RT cutoff” is an
+additional test without filtering of trials with response times below 200 ms and above 2000 ms (deviating
+from the reported methods). As the degrees of freedom from the reported ANOVA do not correspond to
+that of a repeated-measures ANOVA (rmANOVA), we additionally conducted an independent-measures
+ANOVA (imANOVA). Neither the ANOVAs nor the paired t-tests reported in manuscript could be
+reproduced. Values in Italics: do not reproduce reported values. Values in bold: reproduce reported values.
+Significant at the ***, <.001; **, < .01; *, < .05 level.
+
+
+
+
+                                                                                                               13
+
+[[page 14]]
+Table 6 – Exp. 2b
+
+ANOVA                                 F-test                p-value       η2         N       Trials
+Motion types                                                                                 analyzed
+
+Reported values (rmANOVA)             F(2,87) = 28.02       < .001 ***    0.39       30      5128
+
+Direct reproduction (rmANOVA)         F(2,58) = 134.647     < .001 ***    0.392      30      5128
+
+imANOVA                               F(2,87) = 28.015      < .001 ***    0.392      30      5128
+
+Comparison                 t-test           p-value       Mean           Cohen’s d   N       Trials
+Rotating > Translating                                    difference                         analyzed
+
+Reported values            t(29) = 4.63     < .001 ***    51.45          0.85        30      5128
+
+Direct reproduction        t(29) = 4.629    < .001 ***    51.446         0.845       30      5128
+
+Rotating > Static
+
+Reported values            t(29) = 13.82    < .001 ***    233.20         2.52        30      5128
+
+Direct reproduction        t(29) = 13.815   < .001 ***    265.904        2.522       30      5128
+
+Translating > Static
+
+Reported values            t(29) = 10.83    < .001 ***    214.46         1.98        30      5128
+
+Direct reproduction        t(29) = 10.827   < .001 ***    214.458        1.977       30      5128
+
+Note: Reproduction of ANOVA and one-sided t-tests of Exp. 2b as reported in original manuscript. The
+analyses were based on intermediate data available in ResearchBox (https://researchbox.org/1888).
+Reaction times were recorded during a 2AFC change detection task. Dots formed a square and were either
+static, translating, or rotating. “Reported values” are values as reported in the manuscript. “Direct
+reproduction” is the reproduction analysis conducted as reported in manuscript. “No RT cutoff” is an
+additional test without filtering of trials with response times below 200 ms and above 2000 ms (deviating
+from the reported methods). As the degrees of freedom from the reported ANOVA do not correspond to
+that of a repeated-measures ANOVA (rmANOVA), we additionally conducted an independent-measures
+ANOVA (imANOVA). The reported repeated-measures ANOVA only reproduce when falsely applying an
+independent-measures ANOVA. While we managed to reproduce all T-values, the mean difference in
+“rotating vs static” differs from the reported value. The ANOVA and direction of all t-tests were not
+preregistered. Values in Italics: do not reproduce reported values. Values in bold: reproduce reported
+values. Significant at the ***, <.001; **, < .01; *, < .05 level.
+
+
+
+
+                                                                                                      14
+
+[[page 15]]
+ Table 7 – Exp. 3a
+
+ ANOVA                                 F-test                  p-value         η2           N         Trials
+ Motion types                                                                                         analyzed
+
+
+ Reported values (rmANOVA)             F(2,90) = 3.78          = .026 *         0.078       31        5421
+
+ Direct reproduction (rmANOVA)         F(2,60) = 35.330        < .001 ***       0.161       31        5421
+
+ imANOVA                               F(2,90) = 8.616         < .001 ***       0.161       31        5421
+
+ No RT cutoff (imANOVA)                F(2,90) = 3.784         = .026 *         0.078       31        5454
+
+ Comparison                   t-test            p-value       Mean            Cohen’s d      N        Trials
+ Rotating > Translating                                       difference                              analyzed
+
+ Reported values              t(30) = 5.92      < .001 ***    74.02           1.06           31       5421
+
+ Direct reproduction          t(30) = 5.654     < .001 ***    55.688          1.016          31       5421
+
+ No RT cutoff                 t(30) = 5.917     < .001 ***   74.019           1.063          31       5454
+
+ Rotating > Static
+
+ Reported values              t(30) = 5.10      < .001 ***   85.05            0.91           31       5421
+
+ Direct reproduction          t(30) = 6.332     < .001 ***   73.493           1.137          31       5421
+
+ No RT cutoff                 t(30) = 5.091     < .001 ***   85.053           0.914          31       5454
+
+ Translating > Static
+
+ Reported values              t(30) = 1.26      = .11        11.03            0.23           31       5421
+
+ Direct reproduction          t(30) = 4.204     < .001 ***   17.805           0.755          31       5421
+
+ No RT cutoff                 t(30) = 1.264     = .108       11.034           0.227          31       5454
+
+Note: Reproduction of ANOVA and one-sided t-tests of Exp. 3a as reported in original manuscript. The
+analyses were based on intermediate data available in ResearchBox (https://researchbox.org/1888).
+Reaction times were recorded during a 2AFC change detection task. Dots formed a column and were either
+static, translating in one horizontal direction, or rotating (by moving in both directions horizontally).
+“Reported values” are values as reported in the manuscript. “Direct reproduction” is the analysis as reported
+in manuscript. “No RT cutoff” is an additional test without filtering of trials with response times below 200
+ms and above 2000 ms (deviating from the reported methods). As the degrees of freedom from the reported
+ANOVA do not correspond to that of a repeated-measures ANOVA (rmANOVA), we additionally conducted
+an independent-measures ANOVA (imANOVA). The reported repeated-measures ANOVA only reproduce
+when falsely applying an independent-measures ANOVA and “No RT cutoff”. We managed to reproduce
+all T-values, only after falsely applying “No RT cutoff” as filtering strategy. Values in Italics: do not reproduce
+reported values. Values in bold: reproduce reported values. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+
+                                                                                                               15
+
+[[page 16]]
+Table 8 – Exp. 3b
+
+ANOVA                                   F-test                p-value        η2           N       Trials
+Motion types                                                                                      Analyzed
+
+Reported values (rmANOVA)               F(2,87) = 17.93       < .001 ***     0.292        30      10487
+
+Direct reproduction (rmANOVA)           F(2,58) = 141.93      < .001 ***     0.292        30      10487
+
+imANOVA                                 F(2,87) = 17.93       < .001 ***     0.292        30      10487
+
+Comparison:                  t-test            p-value      Mean           Cohen’s d      N       Trials
+Rotating > Translating                                      difference                            analyzed
+
+Reported values              t(29) = 10.96     < .001 ***   100.70         2.00           30      10487
+
+Direct reproduction          t(29) = 10.963    < .001 ***   100.704        2.001          30      10487
+
+Rotating > Static
+
+Reported values              t(29) = 13.46     < .001 ***   153.56         2.46           30      10487
+
+Direct reproduction          t(29) = 13.463    < .001 ***   153.555        2.458          30      10487
+
+Translating > Static
+
+Reported values              t(29) = 8.08      < .001 ***   52.85          1.48           30      10487
+
+Direct reproduction          t(29) = 8.08      < .001 ***   52.851         1.475          30      10487
+
+Note: Reproduction of ANOVA and one-sided t-tests of Exp. 3b as reported in original manuscript. The
+analyses were based on intermediate data available in ResearchBox (https://researchbox.org/1888).
+Reaction times were recorded during a 2AFC change detection task. Dots formed a column and were either
+static, translating in one horizontal direction, or rotating (by moving in both directions horizontally).
+“Reported values” are values as reported in the manuscript. “Direct reproduction” is the reproduction
+analysis conducted as reported in manuscript. “No RT cutoff” is an additional test without filtering of trials
+with response times below 200 ms and above 2000 ms (deviating from the reported methods). As the
+degrees of freedom from the reported ANOVA do not correspond to that of a repeated-measures ANOVA
+(rmANOVA), we additionally conducted an independent-measures ANOVA (imANOVA). The reported
+repeated-measures ANOVA only reproduce when falsely applying an independent-measures ANOVA. We
+managed to reproduce all T-values. Values in Italics: do not reproduce reported values. Values in bold:
+reproduce reported values. Significant at the ***, <.001; **, < .01; *, < .05 level.
+
+
+
+
+                                                                                                           16
+
+[[page 17]]
+Table 9 – Exp. 4a
+
+ANOVA                                    F-test                p-value       η2         N    Trials
+Ring Motion                                                                                  analyzed
+
+Reported values (2x3 rmANOVA)            F(1,176) = 47.55      < .001 ***     0.20      30   10370
+
+Direct reproduction (2x3 rmANOVA)        F(1,29) = 109.401     < .001 ***     0.219     30   10370
+
+2x3 imANOVA                              F(1,174) = 48.8       < .001 ***     0.219     30   10370
+
+No RT cutoff (2x3 imANOVA)               F(2,87) = 11.471      < .001 ***     0.062     30   10471
+
+2x2 imANOVA                              F(1,176) = 46.988     < .001 ***     0.211     30   10370
+
+Background Type
+
+Reported values (2x3 rmANOVA)            F(1,176) = 13.86      < .001 ***     0.20      30   10370
+
+Direct reproduction (2x3 rmANOVA)        F(2,58) = 55.528      < .001 ***     0.078     30   10370
+
+2x3 imANOVA                              F(2,174) = 7.348      < .001 ***     0.078     30   10370
+
+No RT cutoff (2x3 imANOVA)               F(2,174) = 1.355      = .261         0.015     30   10471
+
+2x2 imANOVA                              F(1,176) = 8.211      < .001 ***     0.045     30   10370
+
+Ring Motion x
+Background Type
+
+Reported values (2x3 rmANOVA)            F(1,176) = 1.085      = .299         0.0046    30   10370
+
+Direct reproduction (2x3 rmANOVA)        F(2,58) = 54.962      < .001 ***     0.040     30   10370
+
+2x3 imANOVA                              F(2,174) = 3.627      = .003 **      0.040     30   10370
+
+No RT cutoff (2x3 imANOVA)               F(2,174) = 0.764      = .467         0.009     30   10471
+
+2x2 imANOVA                              F(1,176) = 4.463      = .004 **      0.025     30   10370
+
+Comparison                t-test             p-value        Mean            Cohen’s d   N    Trials
+                                                            difference                       analyzed
+
+Rotating Ring & Static patterned BG >
+Rotating Ring & Rotating patterned BG
+
+Reported values           t(29) = 4.59       < .001 ***     27.29           0.84        30   10370
+
+Direct reproduction       t(29) = 4.588      < .001 ***     27.29           0.838       30   10370
+
+Preregistered, unreported test:
+Static Ring & Static patterned BG vs
+Static Ring & Static grey BG
+
+
+
+                                                                                                     17
+
+[[page 18]]
+Analyzed as preregistered t(29) = 3.521           = .001 **    17.031          0.643          30    10370
+
+Preregistered, unreported test:
+Static Ring & rotating patterned BG >
+Static Ring & static patterned BG
+
+Analyzed as preregistered t(29) = 8.549           < .001 *** 77.958            1.561          30    10370
+
+Preregistered, unreported test:
+Rotating Ring & Static patterned BG >
+Static Ring & Static patterned BG
+
+Analyzed as preregistered      t(29) = 11.218     < .001 ***   168.581         2.048          30    10370
+
+Preregistered, unreported test:
+Rotating Ring & Static grey BG vs
+Rotating Ring & Static patterned BG
+
+Analyzed as preregistered      t(29) = 7.191      < .001 ***   80.736          1.313          30    10370
+
+Note: Reproduction of ANOVA and t-tests of Exp. 4a as reported in original manuscript. We additionally
+report four t-tests that were preregistered but not reported in the manuscript (“analyzed as preregistered”).
+The analyses were based on intermediate data available in ResearchBox (https://researchbox.org/1888).
+Reaction times were recorded during a 2AFC change detection task. Dots formed a ring and were either
+static or rotating, and the background was grey, patterned, or rotating. “Reported values” are values as
+reported in the manuscript. “Direct reproduction” is the analysis as reported in manuscript. “No RT cutoff”
+is an additional test without filtering of trials with response times below 200 ms and above 2000 ms
+(deviating from the reported methods). As the degrees of freedom from the reported ANOVA do not
+correspond to that of a 2x3 repeated-measures ANOVA (rmANOVA), we additionally conducted a 2x3 and
+a 2x2 independent-measures ANOVA (imANOVA). In the 2x2 imANOVA, the two static background
+conditions are collapsed into a single factor. Although the 2x2 imANOVA reproduces the DoF, it does not
+reproduce the results of the reported rmANOVA. We managed to reproduce the reported t-test. Against the
+prediction, the unreported t-tests “Rotating ring, grey vs rotating ring, static pattern” is significant. >, <,
+denote the direction of a one-tailed t-test, vs. denotes a two-tailed t-test. Values in Italics: do not reproduce
+reported values. Values in bold: reproduce reported values. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+
+                                                                                                              18
+
+[[page 19]]
+Table 10 – Exp. 4b
+
+ANOVA                                  F-test                p-value       η2         N    Trials
+Ring Motion                                                                                Analyzed
+
+Reported values (2x3 rmANOVA)          F(1,176) = 50.364     < .001 ***    0.214      30   9978
+
+Direct reproduction (2x3 rmANOVA)      F(1,29) = 128.614     < .001 ***    0.233      30   9978
+
+2x3 imANOVA                            F(1,174) = 52.986     < .001 ***    0.233      30   9978
+
+No RT cutoff (2x3 imANOVA)             F(1,174) = 5.442      = .021 *      0.030      30   10318
+
+2x2 imANOVA                            F(1,176) = 49.967     < .001 ***    0.221      30   9978
+
+Background Type
+
+Reported values (2x3 rmANOVA)          F(1,176) = 5.449      = .0207 *     0.023      30   9978
+
+Direct reproduction (2x3 rmANOVA)      F(2,58) = 22.572      < .001 ***    0.067      30   9978
+
+2x3 imANOVA                            F(2,174) = 6.199      = .003 **     0.067      30   9978
+
+No RT cutoff (2x3 imANOVA)             F(2,174) = 0.512      = .600        0.006      30   10318
+
+2x2 imANOVA                            F(1,176) = 0.582      = .447        0.003      30   9978
+
+Ring Motion x
+Background Type
+
+Reported values (2x3 rmANOVA)          F(1,176) = 3.015      = .0843 *     0.013      30   9978
+
+Direct reproduction (2x3 rmANOVA)      F(2,58) = 53.401      < .001 ***    0.042      30   9978
+
+2x3 imANOVA                            F(2,174) = 3.786      = .0250 *     0.042      30   9978
+
+No RT cutoff (2x3 imANOVA)             F(2,174) = 1.395      = .251        0.016      30   10318
+
+2x2 imANOVA                            F(1,176) = 6.334      = .013 *      0.035      30   9978
+
+Comparison                t-test            p-value        Mean           Cohen’s d   N    Trials
+                                                           difference                      analyzed
+
+Rotating Ring & Static Patterned BG >
+Rotating Ring & Rotating Patterned BG
+
+Reported values           t(29) = 4.013     < .001 ***     51.37          0.733       30   9978
+
+Direct reproduction       t(29) = 4.01      < .001 ***     50.886         0.732       30   9978
+
+Preregistered, unreported test:
+Static Ring & Static patterned BG vs
+Static Ring & Static grey BG
+
+
+
+                                                                                                      19
+
+[[page 20]]
+Analyzed as preregistered       t(29) = -7.585   < .001 *** -132.68          -1.385          30    9978
+
+Preregistered, unreported test:
+Static Ring & Rotating patterned BG >
+Static Ring & Static patterned BG
+
+Analyzed as preregistered t(29) = 10.156         < .001 ***   113.981        1.854           30    9978
+
+Preregistered, unreported test:
+Rotating Ring & Static Patterned BG >
+Static Ring & Static Patterned BG
+
+Analyzed as preregistered      t(29) =13.495     < .001 ***   254.734        2.464           30    9978
+
+Preregistered, unreported test:
+Rotating Ring & Static grey BG vs
+Rotating Ring & Static patterned BG
+
+Analyzed as preregistered      t(29) = -3.472    = .002 **    -76.387        -0.634          30    9978
+
+Note: Reproduction of ANOVA and t-tests of Exp. 4b as reported in original manuscript. We additionally
+report four t-tests that were preregistered but not reported in the manuscript (“analyzed as preregistered”).
+The analyses were based on intermediate data available in ResearchBox (https://researchbox.org/1888).
+Reaction times were recorded during a 2AFC change detection task. Dots formed a ring and were either
+static or rotating, and the background was grey, patterned, or rotating. “Reported values” are values as
+reported in the manuscript. “Direct reproduction” is the analysis as reported in manuscript. “No RT cutoff”
+is an additional test without filtering of trials with response times below 200 ms and above 2000 ms
+(deviating from the reported methods). As the degrees of freedom from the reported ANOVA do not
+correspond to that of a 2x3 repeated-measures ANOVA (rmANOVA), we additionally conducted a 2x3 and
+2x2 independent-measures ANOVA (imANOVA). In the 2x2 imANOVA, the two static background
+conditions are collapsed into a single factor. Although the 2x2 imANOVA reproduces the DoF, it does not
+reproduce the results of the reported rmANOVA. We did not manage to reproduce the reported t-test.
+Against preregistered predictions, we found the two unreported two-tailed t-tests to be significant. >, <,
+denote the direction of a one-tailed t-test, vs. denotes a two-tailed t-test. Values in Italics: do not reproduce
+reported values. Values in bold: reproduce reported values. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+
+                                                                                                              20
+
+[[page 21]]
+Appendix – Robustness analyses
+
+ Table 11 – Robustness analyses Exp. 1a
+
+ Linear Regression            R2          F-test                      p-value             Trials      Central
+ Motion speed                                                                             analyze     tendency
+                                                                                          d
+
+ Incorrect included           0.309       F(3,116) = 17.29            < .001 ***          7166        Mean
+
+ Unfiltered                   0.258       F(3,116) = 13.47            < .001 ***          7200        Mean
+
+ Unfiltered median            0.273       F(3,116) = 14.51            < .001 ***          7200        Median
+
+ Log RT                       0.323       F(3,116) = 18.98            < .001 ***          7024        Log RT
+
+Note: Robustness analyses of t-test in Exp. 1a. The analyses were based on intermediate data available in
+ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were conducted with
+different filtering strategies and/or measure of central tendency. “Incorrect included” includes data from
+incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied). “Unfiltered median” uses
+the median as measure of central tendency instead of the mean on all unfiltered data. “Log RT” uses the
+sample means of the log-transformed reaction-time data (filtered as described in the manuscript). Tests in
+bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05 level.
+
+
+ Table 12 – Robustness analyses Exp. 1b
+
+ Rotating > Static        t-test          p-value       Mean           Cohen’s d       Trials        Central
+                                                        difference                     analyzed      tendency
+
+ Incorrect included      t(29) = 9.34    < .001 ***     158.122        1.71            3590          Mean
+
+ Unfiltered              t(29) = 9.41    < .001 ***     163.242        1.72            3600          Mean
+
+ Unfiltered median       t(29) = 8.48    < .001 ***     146.07         1.55            3600          Median
+
+ Log RT                  t(29) = 12.36   < .001 ***     0.241          2.26            3503          Log RT
+
+Note: Robustness analyses of t-test in Exp. 1b. The analyses were based on intermediate data available
+in ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were conducted with
+different filtering strategies and/or measure of central tendency. “Incorrect included” includes data from
+incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied). “Unfiltered median” uses
+the median as measure of central tendency instead of the mean on all unfiltered data. “Log RT” uses the
+sample means of the log-transformed reaction-time data (filtered as described in the manuscript). Tests in
+bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05 level.
+
+
+
+
+                                                                                                                21
+
+[[page 22]]
+Table 13 – Robustness analyses Exp. 2a
+
+rmANOVA                  F-test                   p-value          η2               Trials        Central
+Motion types                                                                        analyzed      tendency
+
+Incorrect included       F(2,58) = 100.998        < .001 ***          0.425         5362          Mean
+
+Unfiltered               F(2,58) = 84.51          < .001 ***          0.310         5400          Mean
+
+Unfiltered median        F(2,58) = 95.451         < .001 ***          0.393         5400          Median
+
+Log RT                   F(2,58) = 154.102        < .001 ***          0.455         5290          Log RT
+
+Comparison               t-test             p-value      Mean           Cohen’s d    Trials       Central
+Rotating >                                               difference                  analyzed     tendency
+Translating
+
+Incorrect included       t(29) = 6.445      < .001 ***   64.004         1.177         5362        Mean
+
+Unfiltered               t(29) = 3.224     = .002 **     50.469         0.589         5400        Mean
+
+Unfiltered median        t(29) = 6.162      < .001 ***   73.633         1.125         5400        Median
+
+Log RT                   t(29) = 6.833      < .001 ***   0.085          1.248         5362        Log RT
+
+Rotating > Static
+
+Incorrect included      t(29) = 11.143      < .001 ***   211.571        2.034         5362        Mean
+
+Unfiltered              t(29) = 11.422     < .001 ***    234.984        2.085         5400        Mean
+
+Unfiltered median       t(29) = 11.143      < .001 ***   197.117        2.034         5400        Median
+
+Log RT                  t(29) = 13.945      < .001 ***   0.314          2.546         5290        Log RT
+
+Translating > Static
+
+Incorrect included       t(29) = 9.521      < .001 ***   147.567        1.738         5362        Mean
+
+Unfiltered               t(29) = 9.024      < .001 ***   184.516        1.648         5400        Mean
+
+Unfiltered median        t(29) = 9.531      < .001 ***   123.483        1.74          5400        Median
+
+Log RT                   t(29) = 11.987     < .001 ***   0.229          2.189         5290        Log RT
+
+Note: Robustness analyses of rmANOVA and t-tests in Exp. 2a. The analyses were based on intermediate
+data available in ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were
+conducted with different filtering strategies and/or measure of central tendency. “Incorrect included”
+includes data from incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied).
+“Unfiltered median” uses the median as measure of central tendency instead of the mean on all unfiltered
+data. “Log RT” uses the sample means of the log-transformed reaction-time data (filtered as described in
+the manuscript). Tests in bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+                                                                                                            22
+
+[[page 23]]
+Table 14 – Robustness analyses Exp. 2b
+
+rmANOVA                     F-test                     p-value       η2             Trials        Central
+Motion types                                                                        analyzed      tendency
+
+Incorrect included          F(2,58) = 128.629          < .001 ***    0.383           5330         Mean
+
+Unfiltered                  F(2,58) = 81.393           < .001 ***    0.333           5400        Mean
+
+Unfiltered median           F(2,58) = 76.395           < .001 ***    0.317           5400         Median
+
+Log RT                      F(2,58) = 242.634          < .001 ***    0.430           5128         Log RT
+
+Comparison              t-test            p-value       Mean          Cohen’s d      Trials       Central
+Rotating >                                              difference                   analyzed     tendency
+Translating
+
+Incorrect included      t(29) = 4.808     < .001 ***    53.991        0.878          5330         Mean
+
+Unfiltered              t(29) = 3.842     < .001 ***    65.364        0.701          5400         Mean
+
+Unfiltered median       t(29) = 2.767     < .001 ***    34.15         0.505          5400         Median
+
+Log RT                  t(29) = 5.319     < .001 ***    0.066         0.971          5128         Log RT
+
+Rotating > Static
+
+Incorrect included      t(29) = 13.45     < .001 *** 263.834          2.456          5330         Mean
+
+Unfiltered              t(29) = 11.147    < .001 *** 295.103          2.035          5400         Mean
+
+Unfiltered median       t(29) = 10.144    < .001 *** 232.817          1.852          5400         Median
+
+Log RT                  t(29) = 18.541    < .001 *** 0.359            3.385          5128         Log RT
+
+Translating > Static
+
+Incorrect included      t(29) = 10.555    < .001 *** 209.843          1.927          5330         Mean
+
+Unfiltered              t(29) = 8.223     < .001 *** 229.738          1.501          5400         Mean
+
+Unfiltered median       t(29) = 8.378     < .001 *** 198.667          1.53           5400         Median
+
+Log RT                  t(29) = 15.122    < .001 *** 0.359            3.385          5128         Log RT
+
+Note: Robustness analyses of rmANOVA and t-tests in Exp. 2b. The analyses were based on intermediate
+data available in ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were
+conducted with different filtering strategies and/or measure of central tendency. “Incorrect included”
+includes data from incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied).
+“Unfiltered median” uses the median as measure of central tendency instead of the mean on all unfiltered
+data. “Log RT” uses the sample means of the log-transformed reaction-time data (filtered as described in
+the manuscript). Tests in bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+                                                                                                            23
+
+[[page 24]]
+Table 15 – Robustness analyses Exp. 3a
+
+rmANOVA                        F-test                 p-value         η2            Trials        Central
+Motion types                                                                        Analyzed      tendency
+
+Incorrect included             F(2,60) = 29.921       < .001 ***         0.147      5544          Mean
+
+Unfiltered                     F(2,60) = 23.002       < .001 ***         0.068      5580          Mean
+
+Unfiltered median              F(2,60) = 28.300       < .001 ***         0.144      5580          Median
+
+Log RT                         F(2,60) = 49.877       < .001 ***         0.172      5421          Log RT
+
+Comparison            t-test            p-value      Mean            Cohen’s d      Trials       Central
+Rotating >                                           difference                     analyzed     tendency
+Translating
+
+Incorrect included    t(30) = 5.198     < .001 ***   54.731          0.934          5544         Mean
+
+Unfiltered            t(30) = 6.049     < .001 ***   71.941          1.086          5580         Mean
+
+Unfiltered median     t(30) = 5.095     < .001 ***   42.097          0.915          5580         Median
+
+Log RT                t(30) = 6.831     < .001 ***   0.09            1.227          5421         Log RT
+
+Rotating > Static
+
+Incorrect included    t(30) = 5.792     < .001 ***   71.545          1.04           5544         Mean
+
+Unfiltered            t(30) = 4.921     < .001 ***   80.955          0.884          5580         Mean
+
+Unfiltered median     t(30) = 55.67     < .001 ***   56.742          1              5580         Median
+
+Log RT                t(30) = 7.496     < .001 ***   0.124           1.346          5421         Log RT
+
+Translating > Static
+
+Incorrect included    t(30) = 4.054     < .001 ***   16.813          0.728          5544         Mean
+
+Unfiltered            t(30) = 0.895     = .1889      9.015           0.161          5580         Mean
+
+Unfiltered median     t(30) = 4.263     < .001 ***   14.645          0.766          5580         Median
+
+Log RT                t(30) = 4.959     < .001 ***   0.034           0.891          5421         Log RT
+
+Note: Robustness analyses of rmANOVA and t-tests in Exp. 3a. The analyses were based on intermediate
+data available in ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were
+conducted with different filtering strategies and/or measure of central tendency. “Incorrect included”
+includes data from incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied).
+“Unfiltered median” uses the median as measure of central tendency instead of the mean on all unfiltered
+data. “Log RT” uses the sample means of the log-transformed reaction-time data (filtered as described in
+the manuscript). Tests in bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+                                                                                                            24
+
+[[page 25]]
+Table 16 – Robustness analyses Exp. 3b
+
+rmANOVA                    F-test                     p-value         η2            Trials        Central
+Motion types                                                                        Analyzed      tendency
+
+Incorrect included         F(2,58) = 135.035          < .001 ***      0.277         10724         Mean
+
+Unfiltered                 F(2,58) = 52.858           < .001 ***      0.207         10800         Mean
+
+Unfiltered median          F(2,58) = 100.243          < .001 ***      0.243         10800         Median
+
+Log RT                     F(2,58) = 234.492          < .001 ***      0.291         10487         Log RT
+
+Comparison:            t-test            p-value        Mean          Cohen’s d      Trials       Central
+Rotating >                                              difference                   analyzed     tendency
+Translating
+
+Incorrect included     t(29) = 10.79     < .001 ***     97.339        1.97          10724         Mean
+
+Unfiltered             t(29) = 8.905     < .001 ***     114.249       1.626         10800         Mean
+
+Unfiltered median      t(29) = 8.956     < .001 ***     87.200        1.635         10800         Median
+
+Log RT                 t(29) = 13.154    < .001 ***     0.137         2.402         10487         Log RT
+
+Rotating > Static
+
+Incorrect included     t(29) = 12.966    < .001 ***    149.693        2.367         10724         Mean
+
+Unfiltered             t(29) = 7.614     < .001 ***    163.394        1.39          10800         Mean
+
+Unfiltered median      t(29) = 10.862    < .001 ***    130.100        1.983         10800         Median
+
+Log RT                 t(29) = 18.331    < .001 ***    0.220          3.347         10487         Log RT
+
+Translating > Static
+
+Incorrect included     t(29) = 8.105     < .001 ***    52.354         1.48          10724         Mean
+
+Unfiltered             t(29) = 3.696     < .001 ***    49.145         0.675         10800         Mean
+
+Unfiltered median      t(29) = 8.613     < .001 ***    42.900         1.573         10800         Median
+
+Log RT                 t(29) = 10.449    < .001 ***    0.084          1.908         10487         Log RT
+
+Note: Robustness analyses of rmANOVA and t-tests in Exp. 3b. The analyses were based on intermediate
+data available in ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were
+conducted with different filtering strategies and/or measure of central tendency. “Incorrect included”
+includes data from incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied).
+“Unfiltered median” uses the median as measure of central tendency instead of the mean on all unfiltered
+data. “Log RT” uses the sample means of the log-transformed reaction-time data (filtered as described in
+the manuscript). Tests in bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+                                                                                                            25
+
+[[page 26]]
+Table 17 – Robustness analyses Exp. 4a
+
+rmANOVA                   F-test                   p-value        η2          Trials     Central
+Ring Motion                                                                   analyzed   tendency
+
+Incorrect included        F(1,29) = 100.548        < .001 ***     0.209       10668      Mean
+
+Unfiltered                F(1,29) = 21.460         < .001 ***     0.061       10800      Mean
+
+Unfiltered median         F(1,29) = 84.367         < .001 ***     0.208       10800      Median
+
+Log RT                    F(1,29) = 122.623        < .001 ***     0.213       10370      Log RT
+
+Background Type
+
+Incorrect included        F(2,58) = 50.349         < .001 ***     0.073       10668      Mean
+
+Unfiltered                F(2,58) = 1.471          = .238         0.016       10800      Mean
+
+Unfiltered median         F(2,58) = 36.219         < .001 ***     0.068       10800      Median
+
+Log RT                    F(2,58) = 71.494         < .001 ***     0.079       10370      Log RT
+
+Ring Motion x
+Background Type
+
+Incorrect included        F(1,58) = 51.338         < .001 ***     0.038       10668      Mean
+
+Unfiltered                F(2,58) = 1.691          = .193         0.009       10800      Mean
+
+Unfiltered median         F(2,58) = 36.219         < .001 ***     0.052       10800      Median
+
+Log RT                    F(2,58) = 67.035         < .001 ***     0.040       10730      Log RT
+
+Comparison           t-test           p-value        Mean         Cohen’s d   Trials     Central
+                                                     difference               analyzed   tendency
+
+Rotating ring & Static patterned BG >
+Rotating ring & Rotating patterned BG
+
+Incorrect included   t(29) = 4.151    < .001 ***     24.650       0.758       10668      Mean
+
+Unfiltered           t(29) = 2.402    = .0115 **     59.327       0.439       10800      Mean
+
+Unfiltered median    t(29) = 3.490    < .001 ***     35.883       0.637       10800      Median
+
+Log RT               t(29) = 4.671    < .001 ***     0.033        0.853       10730      Log RT
+
+Preregistered, unreported test:
+Static ring & Static patterned BG vs
+Static ring & Static grey BG
+
+Incorrect included   t(29) = 3.313    = .00248 ** 24.65           0.758       10668      Mean
+
+
+
+                                                                                                  26
+
+[[page 27]]
+Unfiltered            t(29) = 0.644     = .5246       41.702         0.118          10800        Mean
+
+Unfiltered median     t(29) = 3.251     = .00291 ** 10.733           0.594          10800        Median
+
+Log RT                t(29) = 4.21      < .001 ***    0.028          0.769          10370        Log RT
+
+Preregistered, unreported test:
+Static ring & Rotating patterned BG >
+Static ring & Static patterned BG
+
+Incorrect included    t(29) = 8.329     < .001 ***    77.565         1.521          10668        Mean
+
+Unfiltered            t(29) = 0.617     = .271        37.022         0.113          10800        Mean
+
+Unfiltered median     t(29) = 8.257     < .001 ***    75.333         1.508          10800        Median
+
+Log RT                t(29) = 9.748     < .001 ***    0.125          1.78           10370        Log RT
+
+Preregistered, unreported test:
+Rotating ring & Static patterned BG > Static
+ring & Static patterned BG
+
+Incorrect included    t(29) = 10.64     < .001 ***    162.833        1.943          10668        Mean
+
+Unfiltered            t(29) = 2.412     < .0112 *     152.411        0.440          10800        Mean
+
+Unfiltered median     t(29) = 9.056     < .001 ***    158.967        1.653          10800        Median
+
+Log RT                t(29) = 12.153    < .001 ***    0.242          2.219          10370        Log RT
+
+Preregistered, unreported test:
+Rotating ring & Static grey BG vs
+Rotating ring & Static patterned BG
+
+Incorrect included    t(29) = 6.518     < .001 ***    75.027         1.19           10668        Mean
+
+Unfiltered            t(29) = 1.784     = .0848       80.264         0.326          10800        Mean
+
+Unfiltered median     t(29) = 5.467     < .001 ***    76.467         0.998          10800        Median
+
+Log RT                t(29) = 7.36      < .001 ***    0.105          1.344          10370        Log RT
+
+Note: Robustness analyses of rmANOVA and t-tests in Exp. 4a. The analyses were based on intermediate
+data available in ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were
+conducted with different filtering strategies and/or measure of central tendency. “Incorrect included”
+includes data from incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied).
+“Unfiltered median” uses the median as measure of central tendency instead of the mean on all unfiltered
+data. “Log RT” uses the sample means of the log-transformed reaction-time data (filtered as described in
+the manuscript). Tests in bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+
+                                                                                                            27
+
+[[page 28]]
+Table 18 – Robustness analyses Exp. 4b
+
+ANOVA                         F-test                    p-value        η2          Trials       Central
+Ring Motion                                                                        Analyzed     tendency
+
+Incorrect included            F(1,29) = 109.164         < .001 ***     0.219       10397        Mean
+
+Unfiltered                    F(1,29) = 6.719           = .015 *       0.035       10800       Mean
+
+Unfiltered median             F(1,29) = 77.404          < .001 ***     0.170       10800        Median
+
+Log RT                        F(1,29) = 166.155         < .001 ***     0.259       9978         Log RT
+
+Background Type
+
+Incorrect included            F(2,58) = 20.980          < .001 ***     0.060       10397        Mean
+
+Unfiltered                    F(2,58) = 0.526           0.594          0.006       10800        Mean
+
+Unfiltered median             F(2,58) = 9.905           < .001 ***     0.042       10800        Median
+
+Log RT                        F(2,58) = 27.868          < .001 ***     0.077       9978         Log RT
+
+Ring Motion x
+Background Type
+
+Incorrect included            F(2,58) = 49.601          < .001***      0.038       10397        Mean
+
+Unfiltered                    F(2,58) = 1.540           = .223         0.016       10800        Mean
+
+Unfiltered median             F(2,58) = 25.383          < .001 ***     0.029       10800        Median
+
+Log RT                        F(2,58) = 64.379          < .001 ***     0.048       9978         Log RT
+
+Comparison           t-test                p-value        Mean         Cohen’s d    Trials       Central
+                                                          difference                analyzed     tendency
+
+Rotating ring & Static patterned BG > Rotating
+ring & Rotating patterned BG
+
+Incorrect included   t(29) = 3.713         < .001 ***     45.794       0.678        10397        Mean
+
+Unfiltered           t(29) = 1.136         = .133         427.987      0.207        10800        Mean
+
+Unfiltered median    t(29) = 3.492         < .001 ***     55.200       0.638        10800        Median
+
+Log RT               t(29) = 3.578         < .001 ***     0.055        0.653        9978         Log RT
+
+Preregistered, unreported test:
+Static ring & Static patterned BG vs Static ring
+& Static grey BG
+
+Incorrect included   t(29) = -7.435        < .001 *** -128.969         -1.357       10397        Mean
+
+
+
+                                                                                                          28
+
+[[page 29]]
+Unfiltered             t(29) = -2.93        = .007 **   -110.662       -0.535        10800        Mean
+
+Unfiltered median      t(29) = -4.911       < .001 *** -116.233        -0.897        10800        Median
+
+Log RT                 t(29) = -9.284       < .001 *** -0.183          -1.695        9978         Log RT
+
+Preregistered, unreported test:
+Static ring & Rotating patterned BG > Static
+ring & Static patterned BG
+
+Incorrect included     t(29) = 9.921       < .001 ***   111.757        1.811         10397        Mean
+
+Unfiltered             t(29) = 2.856       = .004 **    104.936        0.521         10800        Mean
+
+Unfiltered median      t(29) = 8.443       < .001 ***   107.350        1.542         10800        Median
+
+Log RT                 t(29) = 11.725      < .001 ***   0.155          2.141         9978         Log RT
+
+Preregistered, unreported test:
+Rotating ring & Static patterned BG >
+Static ring & Static patterned BG
+
+Incorrect included     t(29) = 12.292      < .001 ***   244.620        2.244         10397        Mean
+
+Unfiltered             t(29) = 1.67        = .053       629.527        0.305         10800        Mean
+
+Unfiltered median      t(29) = 10.335      < .001 ***   248.817        1.887         10800        Median
+
+Log RT                 t(29) = 15.271      < .001 ***   0.328          2.788         9978         Log RT
+
+Preregistered, unreported test:
+Rotating ring & Static grey BG vs
+Rotating ring & Static patterned BG
+
+Incorrect included     t(29) = -3.334      = .002 **    -69.513        -0.609        10397        Mean
+
+Unfiltered             t(29) = 0.622       = .5387      237.386        0.114         10800        Mean
+
+Unfiltered median      t(29) = -2.467      = .0198 *    -83.233        -0.45         10800        Median
+
+Log RT                 t(29) = -3.404      = .002 **    -0.082         -0.622         9978        Log RT
+
+Note: Robustness analyses of rmANOVA and t-tests in Exp. 4b. The analyses were based on intermediate
+data available in ResearchBox (https://researchbox.org/1888). In total, four robustness analyses were
+conducted with different filtering strategies and/or measure of central tendency. “Incorrect included”
+includes data from incorrect trials. “Unfiltered” includes data from all trials (i.e., no filtering applied).
+“Unfiltered median” uses the median as measure of central tendency instead of the mean on all unfiltered
+data. “Log RT” uses the sample means of the log-transformed reaction-time data (filtered as described in
+the manuscript). Tests in bold show changes in significance. Significant at the ***, <.001; **, < .01; *, < .05
+level.
+
+
+
+
+                                                                                                            29
+

@@ -1,0 +1,1728 @@
+[[page 1]]
+  A Reproduction and Replication of “Hidden
+    Income and the Perceived Returns to
+     Migration” (Baseler 2023, AEJ:App)∗
+                       Emory Economics Replication Team
+                                   September 11, 2024
+
+
+                                            Abstract
+       Baseler (2023) explores why low internal migration of workers from rural areas
+       to cities persists in Kenya. Using two randomized field experiments, Baseler
+       (2023) supports the claim that migration is suppressed by bad information
+       and that the information problem is furthered by heads of households mis-
+       reporting remittances of income. Marginal migration can have substantive
+       effects on the quality of life of sending households. We were able to fully
+       reproduce all analytical findings presented in the paper from each of the raw
+       data sources using the scripts provided in the replication package. Our re-
+       produced coefficients, standard errors, and p-values/statistical significance all
+       matched the digits at which they were presented in the original study. We
+       then test the robustness of the study to remove the Winsorization of outcome
+       variables in the experimental data. This has the effect of changing coefficient
+       magnitudes and statistical significance of some findings marginally, often in
+       ways that make the findings stronger.
+
+       JEL codes: C93, J31, J61, J82, O15, O18, R23
+
+
+
+
+   ∗
+    Authors: Jingzhou Huang, Ranjan Kesavan, Stephen O’Connell, Guido Romero, Isaac Shon,
+Tianqi Zhang, and one other collaborator; Department of Economics, Emory University. No
+author has any financial support, conflict of interest, or relationship with the original author to
+report.
+
+
+                                                1
+
+[[page 2]]
+1   Introduction
+
+Baseler (2023) investigates information frictions as a cause of low rates of internal
+migration from rural areas to cities in developing countries. Information frictions
+may prevent rural workers from learning about the potential returns to migration,
+which leads to the underestimation of incomes in urban areas. The underestimation
+of incomes comes from strategic misrepresentation of incomes by urban workers,
+who are incentivized to do so because many send remittances back home. These
+information asymmetries prevent potential migrants in rural areas from optimizing
+where they live and work, which may potentially explain why, despite the lack of
+formal internal labor mobility restrictions, there exists low migration and sustained
+gaps between urban and rural incomes.
+    Baseler (2023) tested this hypothesis by conducting two randomized control tri-
+als among households in Kenya. The data comes from rural household surveys con-
+ducted from 2016 to 2019 and the 2005-2006 Kenya Integrated Household Budget
+Survey (KIHBS). In the first urban labour market experiment (henceforth “ULM”),
+a sample of 497 households located in rural West Kenya were surveyed. Households
+were randomly assigned information about urban labor markets in three major
+cities (Nairobi, Kisumu, and Eldoret), and were then asked about their beliefs on
+urban incomes, migration choices, and employment outcomes following treatment
+implementation and during follow-up surveys. In the second experiment on migrant
+remittances (henceforth the “MR experiment”), a sample of 4,994 households partic-
+ipated and had beliefs elicited about potential incomes in Nairobi, in which treated
+households were randomly informed about the remittance behavior of migrants.
+    We reproduce here the main findings of the paper, which were highlighted in
+Slide 3 of the Presentation Slides provided by the author on the publishing journal’s
+website:
+
+    1. People in rural areas underestimate big-city incomes (Figure 2)
+
+    2. Information provision changes beliefs about incomes in Nairobi and increases
+      migration to Nairobi (RCT 1) (Table 2 and 3)
+
+    3. Current migrants under-report their income to friends/family (Figure 3)
+
+
+                                         2
+
+[[page 3]]
+    4. This feeds directly into belief formulation in the village (RCT 2) (Table 5)
+
+    5. Remittance obligations generate the incentive to hide income (Figure 4)
+
+    6. Hidden income incentives predict gaps in beliefs (Table 4)
+
+
+    In this paper, we investigate whether the analytical results presented in the
+paper are computationally reproducible and further test their robustness to changes
+in how the data are processed prior to analysis.
+
+
+
+2   Computational Reproducibility
+
+We used the replication package made available through the American Economic
+Association here. The replication package provided raw data from surveys con-
+ducted by the author and code to clean and process the data from raw to analysis
+forms. The replication package also provided instructions for the three datasets that
+needed to be downloaded from other sources by the user. These include the DHS-
+based migration data from Young (2013), the 2009 Kenya Population and Housing
+Census from IPUMS (Minnesota Population Center 2020), as well as data from the
+2005-2006 Kenya Integrated Household Budget Survey (KIHBS). The Young/DHS
+and IPUMS data were both available to download according to the instructions
+provided by the author. We were unable to access the KIHBS data following the
+procedure indicated, but were able to locate what appear to be analogous datasets
+publicly available from the KNBS Microdata Library.1
+    Overall, we successfully computationally reproduced from raw data all results
+in the original manuscript and online appendix (i.e., Tables 1-5, A1-A10, D1-D9,
+E1-E3, Figures 1-4, C1, D1, E1-E3). See Table 1 for details.
+
+
+    1
+      We believe the KIHBS data accessible through the attached link to likely be slightly different
+from those used by Baseler (2023) since the access process is different than described in the
+Replication Materials, the filenames of the raw data are different than those referred to in the
+code from the Replication Materials, and a small number of 1:1 merges in the original code do
+not work without some type of adjustment to the data. This latter issue potentially only affects
+Figures 1 and E3, the sole analyses in the paper that used the KIHBS data. Specifically, Section R
+of the 2005-2006 KIHBS data we downloaded was structured to not be unique on the combination
+of the merge in variables “id_clust” and “id_hh”, causing a 1:1 merge to fail when running code
+file “process_kihbs.do”. To create Figures 1 and E3, we preprocessed KIHBS data Section R to
+keep only the first occurrence of a given household within those merge variables.
+
+
+                                                 3
+
+[[page 4]]
+              Table 1: Replication Package Contents and Reproducibility
+
+
+          Replication Package Item                         Fully   Partial    No
+
+          Raw data provided (when from author)              ✓
+          Raw data available (when from external source)    ✓
+          Analysis data provided                                              ✓
+
+          Cleaning code provided                            ✓
+          Analysis code provided                            ✓
+
+          Reproducible from raw data                        ✓
+          Reproducible from analysis data                   ✓
+
+
+
+
+3     Reproduction of Analytical Results
+
+Baseler (2023) elucidates many effects of migration and information transparency
+from his experiment, and includes treatment effects of migration across urban cen-
+ters in Kenya. For the treatment of providing information on the costs and benefits
+of migration, the author designed information for the major cities of Nairobi, as
+well as smaller cities of Eldoret and Kisumu (Appendix B).
+      The treatment effects of the provision of information are shown in Table 2,
+where the reported intentions and beliefs towards migrating to cities revealed are
+different than those reported in the original baseline survey. Baseler (2023) includes
+detailed partial effects of attitudes towards more minor cities to show the economic
+and statistical significance of his intervention, but almost all of the tangible and
+significant effects are noticeable only in the major urban city of Nairobi.
+      In reference to his own paper and presentation slides, Baseler (2023) focuses on
+these significant results from Nairobi, showing clearly that there is an information
+barrier that affects migration from rural to urban areas.
+
+
+3.1    Robustness Test: Sensitivity to Winsorization
+
+Our first step in checking the robustness of the paper’s original results laid in the
+fact that almost all of the results tables in the ULM RCT were generated using a
+dataset that was reportedly winsorized using 5% of nonzero values in both tails.
+The winsorization of nonzero values was originally performed to “..reduce the influ-
+ence of outliers” by replacing values using certain percentiles rather than truncat-
+
+
+                                               4
+
+[[page 5]]
+ing/trimming data (Baseler 2023, p.335). This choice of data censoring was worth
+investigating to find how treatment effects may have varied in the full sample. We
+would like to briefly note that in the available replication code, there are also several
+other variables not specifically described in the paper that were not winsorized at
+the 5% tails of the nonzero values. Instead, they were winsorized at the 1% tails of
+the full distribution (create_dataset.do, line 2652, 2517).
+   We instead decided to reproduce the original article’s main tables without any
+such data truncation to see how results change when using the full data sample. The
+produced results can be seen in Appendix 6.1. In Table F2, without winsorization,
+13 coefficients are statistically significant at the 10% significance level, whereas
+11 are statistically significant with winsorization. Noticeably, p-values have not
+gotten smaller for coefficients under “Overall Outcomes” and fluctuated slightly for
+coefficients under “Specific Destination Outcomes”.
+   In Table F3, without winsorization, all 7 coefficients are statistically signifi-
+cant at the 10% significance level, whereas only 5 are statistically significant with
+winsorization. In this instance, winsorization produces more conservative results.
+Lastly, in Table F4, without winsorization, 13 coefficients are statistically signifi-
+cant at the 10% significance level, whereas 14 are statistically significant without
+winsorization with slight fluctuations in p-values in both directions.
+
+
+
+
+                                           5
+
+[[page 6]]
+3.2   Revision of the first RCT with Tobit model
+
+
+
+Table 2: ULM Information Increases Total Reported Income and Financial Well-
+Being (Reproduction of Table 3 in Baseler (2023))
+
+                                           Orig        PDS        Tobit      Control       N
+                                           Coef        Coef       Coef        Mean
+  Total Income                            32.674      32.874     24.910      139.951      939
+                                          (10.374)    (10.146)   (7.738)
+                                          [0.002]     [0.001]    [0.001]
+
+  Income Earned in Nairobi                31.942      31.821     108.360     20.479       939
+                                          (16.163)    (17.245)   (70.420)
+                                          [0.048]     [0.065]    [0.124]
+
+  Remittances to Origin Household          2.609       2.484      4.598      10.001       896
+                                          (2.065)     (1.995)    (3.690)
+                                          [0.212]     [0.213]    [0.213]
+
+  Savings                                  2.628       1.911      0.591      12.353       896
+                                          (2.023)     (1.971)    (2.141)
+                                          [0.194]     [0.332]    [0.783]
+
+  Food Expenditure                         3.265       2.478      1.566      35.836       896
+                                          (1.713)     (1.657)    (1.034)
+                                          [0.057]     [0.135]    [0.130]
+
+  Reports Healthy Finances = 1             0.091       0.077                  0.546       896
+                                          (0.035)     (0.033)
+                                          [0.008]     [0.021]
+
+  Mental Health (MHI-5) Index at Origin    0.243       0.226      0.149       -0.000      435
+                                          (0.097)     (0.098)    (0.073)
+                                          [0.012]     [0.021]    [0.040]
+
+P-values are presented in square brackets and household-clustered standard errors are presented in
+parentheses. Column 1 presents the results from the original paper Baseler (2023), which employs
+pdslasso command in STATA to perform Post-Double Lasso. Column 2 presents the reproduced
+results by using sklearn Lasso and logistic regression (when regressing treatment on covariates)
+with L1 regularization and liblinear solver, both with 10-fold cross-validation. Column 3 presents
+the result from the Tobit model with bootstrapped standard errors in the square brackets. We
+did not estimate the effect on financial health outcomes because it is a binary variable, which is
+not an appropriate outcome for Tobit.
+
+
+
+
+Another major robustness test we have done for this paper is replicating Table 3
+using Tobit and redoing the Post-Double Selection from scratch in Python. There
+are two main reasons that we would like to do this test: first, we noticed that the
+documentation of pdslasso command in STATA does not specify the default set-
+ting for hyperparameter tuning for lasso when the command itself does not offer
+any option for choosing such as max iterations, n-fold cross-validation, and solver.
+It also does not mention any imputation method, even though we appeared to drop
+more observations than the original paper (though this could be a result of our
+
+
+                                                  6
+
+[[page 7]]
+     Figure 1: Distributions of outcome variables in Table 3 of Baseler 2023
+
+
+
+
+selection of different covariates, as pdslasso and sklearn may tune the hyperpa-
+rameter differently). After dropping N/A for the outcome variable, we imputed the
+remaining missing values of the covariates by the averages, by which we were able
+to match the number of observations in Table 3 of the original paper.
+   Second, as the author pointed out in the paper, there is a significant amount
+of zeros in the outcome variables especially in the income-related outcomes. Linear
+models may result in biased coefficients by falsely extrapolating the values of the
+outcome variables below zero given the actual range of the outcomes. Tobit model
+renders this into a binary problem where we estimate coefficients of a latent utility
+function by maximizing the likelihood of the latent variable y ∗ = x⊤ β + ϵ given the
+observed data y = max(0, y ∗ ) (Tobin 1958). Under the assumption that the latent
+variable is normally distributed and homoskedastic, we estimate the coefficient by
+solving the following optimization problem:
+
+
+                        β = arg max L(β, σ)
+                                     β
+                               N
+                               X
+                                  1(yi = 0) log 1 − Φ(x⊤
+                                                          
+                   L(β, σ) =                           i β)
+                               i=1
+                                                              y i − x⊤
+                                                                         
+                                                    1                i β
+                               +1(yi > 0) log         ϕ
+                                                    σ              σ
+
+   We calculated the average of the partial effect for each observation as the esti-
+mate of the treatment for each outcome, except for the binary outcome for financial
+health, in the third column of Table 2 by taking the average of the derivative
+
+                                          7
+
+[[page 8]]
+δE[y|x1 ,..,xk ]
+    δxj
+                   after running the Tobit model. Column 2 shows the results of post-
+double selection performed in Python using the sklearn logistic regression with L1
+penalty and liblinear solver (when regressing treatment on covariates) and lasso,
+both with 10-fold cross-validation. We can notice that columns 1 and 2 do have
+some small discrepancies, including; the number of significant results decreases from
+4 to 3 at 5% significance level, while the direction of the effect remains the same.
+However, compared to column 3, the treatment effect changes more drastically, es-
+pecially for the outcomes (income_n, remit, and savings) composed of the highest
+proportion of zeros in Figure 1, whereas other variables with a lower proportion
+of zeros (except the binary outcome for financial health) have experienced much
+smaller changes compared to the other two columns, such discrepancy could be
+indicative of the potential biasedness of linear models when applied to a sample
+composed of a high proportion of zeros.
+
+
+4    Conclusion
+
+To conclude, the findings of this study shed light on crucial aspects of rural-urban
+migration dynamics in developing economies. Despite the substantial income dis-
+parity between urban and rural areas, many rural workers do not migrate to cities,
+largely due to a systemic underestimation of urban incomes. The research conducted
+in Kenya demonstrates that this underestimation is sustained by a strong incentive,
+remittance obligation, effectively acting as a tax on incomes. By providing accurate
+information about urban earnings, this study reveals a significant increase in migra-
+tion to the capital city, highlighting the potential impact of addressing information
+asymmetry in migration decision-making.
+     With few obstacles, replication of Baseler’s findings was straightforward given
+the packages and data provided. Besides the subjective choices on data truncation in
+methodology and issues with handling high proportions of zero value in the sample,
+the findings were largely robust to extensions. We appreciate the scale of survey
+data and analysis required to confirm the effects of information in understanding
+migration and how migration to major cities drives much of that effect.
+
+
+
+
+                                              8
+
+[[page 9]]
+References
+
+Baseler, T.: 2023, Hidden income and the perceived returns to migration, American
+  Economic Journal: Applied Economics 15(4), 321–52.
+  URL: https://www.aeaweb.org/articles?id=10.1257/app.20210571
+
+Belloni, A., Chernozhukov, V. and Hansen, C.: 2014, High-dimensional methods
+  and inference on structural and treatment effects, Journal of Economic Perspec-
+  tives 28(2), 29–50.
+  URL: https://www.aeaweb.org/articles?id=10.1257/jep.28.2.29
+
+Minnesota Population Center: 2020, Integrated public use microdata series, inter-
+ national: Version 7.3.
+ URL: https://www.ipums.org/projects/ipums-international/d020.V7.3
+
+Tobin, J.: 1958, Estimation of relationships for limited dependent variables, Econo-
+  metrica 26(1), 24–36. Accessed 26 July 2024.
+  URL: https://doi.org/10.2307/1907382
+
+Young, A.: 2013, Inequality, the urban-rural gap, and migration*, The Quarterly
+  Journal of Economics 128(4), 1727–1785.
+  URL: http://dx.doi.org/10.1093/qje/qjt025
+
+
+
+
+                                         9
+
+[[page 10]]
+5     Reproduction Figures
+
+5.1    Paper Figure – Replication Versions
+
+
+                Figure 1: Villagers Underestimate Big-City Incomes
+
+
+
+
+                                       10
+
+[[page 11]]
+Figure 2: Migrants’ Parents and Friends Underestimate Their Incomes
+
+
+
+
+                                11
+
+[[page 12]]
+Figure 3: Simulated Time Series of Beliefs at the Origin
+
+
+
+
+                          12
+
+[[page 13]]
+Figure 4: Qualitative Evidence of Hidden Income
+
+
+
+
+                      13
+
+[[page 14]]
+5.2               Appendix Figures – Replication Versions
+
+
+           Appendix Figure C 1: Phase Diagrams of Beliefs About the Migrant’s Type
+
+                               µ
+                               bt = 6                   µ
+                                                        bt = 8             µ
+                                                                           bt = 10
+
+
+
+
+P r(b
+    αt+1 > α
+           bt )
+
+
+
+
+                                 α
+                                 bt                         α
+                                                            bt                α
+                                                                              bt
+
+
+
+
+                                                  14
+
+[[page 15]]
+Appendix Figure D 1: Migrant Quality of Life in the Destination
+
+
+
+
+                              15
+
+[[page 16]]
+Appendix Figure E 1: Migrants’ Parents Underestimate Their Incomes Net of Rent,
+and Savings
+
+
+
+
+                                      16
+
+[[page 17]]
+Appendix Figure E 2: Scatter-Plot of Migrant and Parent Reports of Migrants’
+Earnings
+
+
+
+
+                                    17
+
+[[page 18]]
+Appendix Figure E 3: Perceived and True Food Prices Across Kenya
+
+
+
+
+                              18
+
+[[page 19]]
+6     Replicated Tables
+
+6.1    Paper Tables – Replication Versions
+
+
+
+               Table 1: ULM Information Changes Beliefs About Nairobi.
+
+                                         (1)                    (2)                       (3)
+                                       Would                 Potential               Would Work
+                                       Migrate              Own Income                in Treated
+                                      to (City)              in (City)               Job in (City)
+    Nairobi
+    Received Urban Info = 1            0.091                    24.8                      0.11
+                                      (0.044)                  (12.7)                   (0.045)
+                                       [0.04]                  [0.05]                    [0.02]
+
+    Dep. Var. Mean in Control           0.54                    125.5                    0.45
+    Number of Observations              497                      494                     497
+
+    Kisumu
+    Received Urban Info = 1            -0.020                   0.79                     0.072
+                                      (0.016)                  (10.4)                   (0.043)
+                                       [0.22]                  [0.94]                    [0.09]
+
+    Dep. Var. Mean in Control          0.044                    113.0                    0.34
+    Number of Observations              497                      494                     497
+
+    Eldoret
+    Received Urban Info = 1            0.047                    0.61                      0.14
+                                      (0.034)                  (9.87)                   (0.039)
+                                       [0.17]                  [0.95]                    [0.00]
+
+    Dep. Var. Mean in Control           0.16                    113.3                    0.20
+    Number of Observations              497                      494                     497
+
+    Each observation is a household. Income units are USD/month per worker. Would work in
+    treated job is a dummy = 1 when the household reports that their migrant would find one of
+    jobs mentioned in the treatment. Results are estimated through post-double LASSO regression
+    (Belloni et al. 2014). Robust standard errors in parentheses; two-sided p-values testing a zero
+    treatment effect in brackets.
+
+
+
+
+                                                  19
+
+[[page 20]]
+                      Table 2: ULM Information Increases Migration to Nairobi
+                                                    Cumulative Effect                                          Status in Reference Month
+                                           1 Year                        2 Years                   1 Year                             2 Years
+                                   ITT         Ctrl. Mean        ITT         Ctrl. Mean   ITT          Ctrl. Mean         ITT              Ctrl. Mean
+Overall Outcomes
+# Moving Outside County            0.04         0.81             0.11          1.25        0.08         0.46              0.09         0.49
+                                  (0.08)                        (0.10)                    (0.06)                         (0.07)
+                                  [0.66]                        [0.26]                    [0.21]                         [0.19]
+# Employed Anywhere                0.12         2.07             0.10          2.84        0.12         1.74              0.05         1.96
+                                  (0.12)                        (0.14)                    (0.12)                         (0.13)
+                                  [0.30]                        [0.44]                    [0.30]                         [0.69]
+# Employed in Non-Agriculture      0.18         1.19             0.20          1.77        0.23         0.93              0.09         1.46
+                                  (0.10)                        (0.11)                    (0.09)                         (0.11)
+                                  [0.06]                        [0.08]                    [0.01]                         [0.43]
+Specific Destination Outcomes
+# Moving to Nairobi                 0.14        0.22              0.18         0.48         0.07        0.10               0.08        0.17
+                                  (0.05)                        (0.07)                    (0.03)                         (0.04)
+                                  [0.01]                        [0.01]                    [0.03]                         [0.07]
+# Moving to Kisumu                 -0.01        0.07             -0.03         0.16        -0.01        0.03              -0.00        0.03
+                                  (0.02)                        (0.04)                    (0.01)                         (0.01)
+                                  [0.56]                        [0.47]                    [0.36]                         [0.74]
+# Moving to Eldoret                -0.02        0.10             -0.05         0.25        -0.02        0.05               0.00        0.02
+                                  (0.03)                        (0.04)                    (0.02)                         (0.01)
+                                  [0.39]                        [0.23]                    [0.13]                         [0.76]
+# Employed in Nairobi              0.07         0.08              0.18         0.22        0.05         0.05               0.13        0.13
+                                  (0.03)                        (0.05)                    (0.02)                         (0.04)
+                                  [0.02]                        [0.00]                    [0.04]                         [0.00]
+# Employed in Kisumu                0.01        0.02             0.02          0.03         0.00        0.01              -0.00        0.01
+                                  (0.01)                        (0.02)                    (0.01)                         (0.01)
+                                  [0.55]                        [0.35]                    [1.00]                         [0.98]
+# Employed in Eldoret              -0.01        0.03             -0.00         0.05        -0.01        0.02              0.00         0.00
+                                  (0.01)                        (0.02)                    (0.01)                            (.)
+                                  [0.36]                        [0.97]                    [0.25]                            [.]
+
+Number of Observations             485                           454                       485                             454
+
+An observation is a family (origin household + migrants). An outcome is the number of family members who migrated or found employment.
+Each cell shows a regression of an outcome on an indicator for assignment to the ULM information treatment group. Migration and employment
+outcomes for specific destinations refer to new migration after the ULM treatment in January 2017. Cumulative effect refers to the time interval
+from the information treatment to the 1 or 2-year follow-up survey (e.g., treated families sent 0.14 more migrants to Nairobi over the year following
+information provision). Status in reference month refers to migration or employment status in the months of February 2018 or March 2019 for
+the 1 and 2-year follow-ups respectively (e.g., treated families had 0.07 more new migrants living in Nairobi as of February 2018). Results are
+estimated through post-double LASSO regression (Belloni et al. 2014). Robust standard errors in parentheses; two-sided p-values testing a zero
+treatment effect in brackets.
+
+
+
+
+                                                                            20
+
+[[page 21]]
+Table 3: ULM Information Increases Total Reported Income and Financial Well-
+Being.
+
+                                               ITT              Control Mean               N
+  Total Income                                  32.7                140.0                 939
+                                               (10.4)
+                                               [0.00]
+  Income Earned in Nairobi                      31.9                 20.5                 939
+                                              (16.16)
+                                               [0.05]
+  Remittances to Origin Household               2.57                 10.0                 896
+                                               (1.99)
+                                               [0.20]
+  Savings                                       2.60                 12.4                 896
+                                               (2.01)
+                                               [0.20]
+  Food Expenditure                              3.27                 35.8                 896
+                                               (1.71)
+                                               [0.06]
+  Reports Healthy Finances = 1                 0.078                 0.55                 896
+                                               (0.03)
+                                               [0.02]
+  Mental Health (MHI-5) Index at Origin         0.24                  0                   435
+                                               (0.10)
+                                               [0.01]
+
+  Currency units are USD/month. An observation is a family (origin household + migrants) in a
+  post-treatment year. Income and remittances are measured at the individual level and aggregated
+  up to the family level. Savings and food expenditure are measured for the total origin household
+  and added to migrant values. Reports healthy finances is a dummy = 1 if the origin household
+  head reports not being concerned about the household’s financial situation. Mental health index
+  is a standardized measure of mental health of the origin household head and is only measured in
+  the 2019 follow-up survey. Data collected from household surveys and phone surveys of individual
+  household members. Income and migration data collected from neighbors at the origin for 43
+  households which could not be located during follow-up. ITT results estimated from a regression
+  of an outcome on an indicator for assignment to the ULM information treatment group, the pre-
+  treatment value of the outcome, and a time fixed effect. Results are estimated through post-double
+  LASSO regression (Belloni et al. 2014). Standard errors in parentheses are clustered at the family
+  level; two-sided p-values testing a zero treatment effect are in brackets.
+
+
+
+
+                                              21
+
+[[page 22]]
+Table 4: Strategic Misreporting Incentives Predict Low Beliefs About Migrant In-
+come.
+
+                              (1)          (2)         (3)           (4)        (5)        (6)         (7)          (8)
+                                                                                                          Perceived
+                                                   Perceived Migrant Income                              Local Income
+  True income                 0.19         0.19        0.17          0.19       0.17        0.16       0.25        0.25
+                            (0.037)      (0.038)     (0.043)       (0.038)    (0.044)    (0.045)      (0.13)      (0.13)
+                             [0.00]       [0.00]      [0.00]        [0.00]     [0.00]     [0.00]      [0.06]      [0.05]
+  Parents’ Expected                        -47.3                                -54.5      -56.2       -11.5       -11.5
+  Remittance Share                        (22.2)                               (21.4)     (21.3)      (12.8)      (12.7)
+                                          [0.03]                               [0.01]     [0.01]      [0.37]      [0.36]
+  Migrant Can’t Share                                 -33.3                     -33.0      -28.6
+  Remit Burden = 1                                   (15.2)                    (13.4)     (15.5)
+                                                     [0.03]                    [0.01]     [0.07]
+  Villager Socially Close                                           -20.6       -17.6      -16.1
+  to Migrant’s Parents =                                           (19.5)      (16.4)     (16.2)
+  1                                                                [0.29]      [0.29]     [0.32]
+
+  Type of Worker            Migrants    Migrants     Migrants      Migrants   Migrants   Migrants     Locals      Locals
+  Controls?                   N           N            N             N          N          Y            N           Y
+  Dep. Var. Mean             50.0        50.0         50.0          50.0       50.0       50.0         15.6        15.6
+  Number of Workers          242         242          181           242        181        181          155         155
+  Number of Villagers        350         350          323           350        323        323          116         116
+  Number of Observations     571         571          510           571        510        510          155         155
+
+  Each observation is a worker-villager pair (villagers include parents, neighbors, and friends who reside in the origin
+  village). Income units are USD/month. Columns (1)–(6) use a sample of migrant workers; Columns (7)–(8) use a
+  sample of local workers residing in the village. Perceived income is the worker’s income as reported by the villager;
+  True income is the worker’s income as reported by the worker. Results in Columns (6) and (8) are estimated by
+  post-double-LASSO regression (Belloni et al. 2014) with a high-dimensional set of worker, villager, and worker ×
+  villager-level controls. Standard errors are two-way cluster-robust (?) at the worker and villager level; two-sided
+  p-values are in brackets.
+
+
+
+
+                                                              22
+
+[[page 23]]
+  Table 5: MR Treatment Effects on Beliefs About the Returns to Migration
+
+                                         (1)                  (2)                   (3)                  (4)
+                                      Potential          Standardized            Potential          Standardized
+                                    Own Income          Migrant Income         Own Income          Migrant Income
+Beliefs About:                       in Nairobi           in Nairobi            in Nairobi           in Nairobi
+Panel A: Descriptive Correlations
+Ever Traveled to Nairobi = 1           24.0                   9.1
+                                       (2.8)                 (1.9)
+Ever Sought Work in Nairobi = 1        17.0                  10.0
+                                       (3.6)                 (2.4)
+Ever Worked in Nairobi = 1             19.0                  10.3
+                                       (3.5)                 (2.3)
+Adult Child in Nairobi = 1              0.4                   0.3
+                                       (3.1)                 (2.0)
+
+Number of Observations                 6,534                 6,633                6,534                 6,633
+
+Panel B: Treatment Effects
+Remittance Treatment = 1                 2.8                  -1.4                 14.2                   3.8
+                                        (4.9)                (3.3)                 (6.2)                 (4.2)
+                                       [0.56]                [0.67]               [0.02]                [0.36]
+Ever Traveled to Nairobi = 1                                                       45.5                  21.3
+                                                                                   (8.2)                (5.6)
+                                                                                  [0.00]                [0.00]
+Remittance Treatment *                                                             -21.3                  -9.8
+Ever Traveled to Nairobi = 1                                                       (9.4)                (6.4)
+                                                                                  [0.02]                [0.13]
+Placebo Treatment = 1                    4.2                  -0.9                 14.8                   2.6
+                                        (5.4)                (3.6)                 (6.9)                 (4.6)
+                                       [0.43]                [0.80]               [0.03]                [0.57]
+Placebo Treatment *                                                                -19.8                  -6.4
+Ever Traveled to Nairobi = 1                                                      (10.0)                 (6.9)
+                                                                                  [0.05]                [0.36]
+
+Dep. Var. Mean in Control               135                   115                  135                   115
+Number of Observations                 4,414                 4,465                4,414                 4,465
+Each observation is a household. Each cell in Panel A is a regression; each column in Panel B is a regression. All
+outcome variables are USD/month per worker. Potential own income in Nairobi is the income the respondent thinks
+someone from their household could earn if they migrated to Nairobi. Standardized migrant income in Nairobi is the
+earnings the respondent thinks a young man from their village could earn in Nairobi after graduating from secondary
+school. Households with adult children living in Nairobi are excluded from the experimental sample and so do not
+appear in Panel B. All regressions in Panel B include strata and enumerator fixed effects. The response Don’t Know
+is coded as missing. Robust standard errors in parenthesis. Two-sided p-values in brackets in Panel B.
+
+
+
+
+                                                       23
+
+[[page 24]]
+Appendix Tables – Reproduced Results
+
+
+
+Appendix Table A 1: Comparison of Experimental Sample to County Population
+
+                                                                           Difference
+                                        Sample            Census            (S–C)             P-Value
+  Male Head: Age                          42.9              39.2                3.7            0.00
+                                         (13.3)            (13.8)             (0.7)
+  Male Head: Education (Years)            9.00              7.97                1.0            0.00
+                                         (3.15)            (3.43)             (0.2)
+  No Male Head                            0.27              0.27               -0.0            0.64
+                                         (0.44)            (0.45)            (0.02)
+  Female Head: Age                        37.4              35.4                2.0            0.00
+                                         (12.1)            (13.7)             (0.6)
+  Female Head: Education (Years)          8.02              6.95                1.1            0.00
+                                         (3.06)            (3.41)             (0.1)
+  No Female Head                         0.046             0.075               -0.0            0.00
+                                         (0.21)            (0.26)           (0.010)
+  # Adults in Household                   2.58              2.43                0.1            0.00
+                                         (1.07)            (1.21)            (0.05)
+  # Adults Aged 18–35 in Household        1.80              1.69                0.1            0.00
+                                         (0.89)            (0.84)            (0.04)
+
+  Number of Observations                  497              15,237            15,734
+
+  First two columns show means (standard deviations) within sample villages and the 2009 national 10%
+  census, respectively. Third column shows differences in means (standard errors) and the fourth column
+  shows the p-value from a two-sided t-test of equivalence of means. Census data includes all households with
+  at least 1 member aged 18–35 in Bungoma County (where 81% of sampled households reside). Education
+  top-coded at 13 years and age top-coded at 79 years to match census coding.
+
+
+
+
+                                                     24
+
+[[page 25]]
+Appendix Table A 2: ULM Experiment Randomization Balance (N=497 Families)
+
+                                           Control        Treatment    Difference
+                                          (N=249)          (N=248)      (C–T)          P-Value
+ Demographics
+ Male Head: Age                             42.2            43.4           -1.2          0.31
+                                           (12.1)          (13.5)         (1.2)
+ Male Head: Education (Years)               9.22            9.03            0.2          0.48
+                                           (2.79)          (3.16)         (0.3)
+ No Male Head                               0.15           0.097            0.1          0.06
+                                           (0.36)          (0.30)        (0.03)
+ Female Head: Age                           37.1            37.6           -0.5          0.62
+                                           (11.8)          (12.2)         (1.1)
+ Female Head: Education (Years)             7.95            8.16           -0.2          0.44
+                                           (3.00)          (3.01)         (0.3)
+ No Female Head                            0.036           0.040           -0.0          0.81
+                                           (0.19)          (0.20)        (0.02)
+ / Adults in Family                         3.84            4.01           -0.2          0.41
+                                           (2.30)          (2.37)         (0.2)
+
+ Monthly Earnings
+ Male Head: Any Non-Farm Employment         0.56             0.60          -0.0          0.44
+                                           (0.50)           (0.49)       (0.04)
+ Male Head: Earnings Last Month             44.8             50.2          -5.5          0.55
+                                           (88.3)          (112.9)        (9.1)
+ Female Head: Any Non-Farm Employment       0.36             0.36          -0.0          0.97
+                                           (0.48)           (0.48)       (0.04)
+ Female Head: Earnings Last Month           13.3             13.8          -0.5          0.88
+                                           (40.2)           (30.4)        (3.2)
+ Saved Any Money Last Month                 0.40             0.41          -0.0          0.76
+                                           (0.49)           (0.49)       (0.04)
+ Amount Saved Last Month                    16.0             22.2          -6.1          0.37
+                                           (41.2)           (98.6)        (6.8)
+
+ Migration
+ Ever Migrated to Big City                  0.63            0.68          -0.0           0.27
+                                           (0.48)          (0.47)        (0.04)
+ Ever Migrated to Nairobi                   0.41            0.45          -0.0           0.39
+                                           (0.49)          (0.50)        (0.04)
+ Ever Migrated to Kisumu                   0.076           0.097          -0.0           0.42
+                                           (0.27)          (0.30)        (0.03)
+ Ever Migrated to Eldoret                   0.19            0.14          0.0            0.15
+                                           (0.39)          (0.35)        (0.03)
+ Has Migrant in Big City                    0.43            0.41           0.0           0.68
+                                           (0.50)          (0.49)        (0.04)
+ Has Migrant in Nairobi                     0.20            0.17           0.0           0.43
+                                           (0.40)          (0.38)        (0.04)
+ Has Migrant in Kisumu                     0.024           0.032          -0.0           0.58
+                                           (0.15)          (0.18)        (0.01)
+ Has Migrant in Eldoret                    0.076           0.028          0.0            0.02
+                                           (0.27)          (0.17)        (0.02)
+
+ First two columns show means (standard deviations) within control and treatment groups, respectively.
+ Third column shows differences (standard errors) between treatment and control means, and the fourth
+ column shows the p-value from a two-sided t-test of equivalence of means. Income units are USD/month.
+
+
+
+
+                                                     25
+
+[[page 26]]
+Appendix Table A 3: Selection Into Migration at Baseline (N=2,557 Individuals)
+
+                                          Non-Migrant       Migrant          Difference
+                                           (N=1,934)        (N=623)           (N–M)           P-Value
+ Individual Characteristics
+ Age (Years)                                  27.3             30.2              -3.0           0.00
+                                             (14.1)           (11.1)            (0.6)
+ Male = 1                                     0.44             0.52              -0.1           0.00
+                                             (0.50)           (0.50)           (0.02)
+ Single = 1                                   0.52             0.34               0.2           0.00
+                                             (0.50)           (0.47)           (0.02)
+ Education (Years)                            8.46             10.0              -1.5           0.00
+                                             (2.92)           (2.76)            (0.1)
+ Earned Money Last Month                      0.25             0.47              -0.2           0.00
+                                             (0.44)           (0.50)           (0.02)
+ Earnings, Last Month                         14.5             39.1             -24.6           0.00
+                                             (40.0)           (62.6)            (2.7)
+
+ Household Characteristics
+ Male Head: Age                               47.0             46.8              0.2            0.76
+                                             (13.2)           (14.2)            (0.6)
+ Male Head: Education (Years)                 8.84             9.25              -0.4           0.01
+                                             (3.19)           (3.18)            (0.1)
+ Female Head: Age                             41.5             42.2              -0.7           0.21
+                                             (12.0)           (13.0)            (0.6)
+ Female Head: Education (Years)               7.74             7.55              0.2            0.22
+                                             (3.06)           (3.47)            (0.2)
+ / Adults in Family                           4.90             5.30              -0.4           0.00
+                                             (2.68)           (2.83)            (0.1)
+ Male Head: Any Non-Farm Employment           0.52             0.51               0.0           0.76
+                                             (0.50)           (0.50)           (0.02)
+ Male Head: Earnings Last Month               47.8             47.6              0.1            0.98
+                                            (114.9)          (111.2)            (5.2)
+ Female Head: Any Non-Farm Employment         0.35             0.31               0.0           0.07
+                                             (0.48)           (0.46)           (0.02)
+ Female Head: Earnings Last Month             13.1             11.3               1.8           0.20
+                                             (36.6)           (28.1)            (1.4)
+ Saved Any Money Last Month                   0.36             0.36              -0.0           0.84
+                                             (0.48)           (0.48)           (0.02)
+ Amount Saved Last Month                      18.2             17.7               0.5           0.87
+                                             (63.8)           (69.7)            (3.2)
+
+ First two columns show means (standard deviations) for those who have never migrated to a big city and
+ those who have, respectively. Third column shows mean differences (standard errors) between migrants and
+ non-migrants, and the fourth column shows the p-value from a two-sided t-test of equivalence of means.
+ Big City includes Nairobi, Kisumu, Eldoret, Bungoma, Kakamega, Busia, Kitale, Nakuru, and Mombasa.
+ Income units are USD/month.
+
+
+
+
+                                                      26
+
+[[page 27]]
+Appendix Table A 4: Migration Patterns in ULM Experimental Sample From 2017–
+2019
+
+                                                                            Location in January 2017
+                                                Home village            Nairobi             Other Big City           Other
+ % Migrating Over the Following Year to:
+ Nairobi                                            0.06                 0.72                    0.13                0.08
+ Other Big City                                     0.07                 0.06                    0.59                0.08
+ Town                                               0.07                 0.05                    0.06                0.19
+ Village                                            0.05                 0.06                    0.09                0.15
+
+ % Migrating Over the Following Two Years to:
+ Nairobi                                            0.11                 0.81                    0.21                0.13
+ Other Big City                                     0.10                 0.15                    0.69                0.12
+ Town                                               0.11                 0.12                    0.10                0.26
+ Village                                            0.09                 0.11                    0.17                0.31
+
+ Number of Observations                            1,403                 115                      90                  321
+ Each observation is an individual aged 18–70 as of 2017. Migrating over the following year includes either living in the
+ destination as of 3/2018, or living there temporarily at some point between 1/2017 and 3/2018. For example, 5% of individuals
+ residing in their home village as of 1/2017 migrated to Nairobi at some point that same year, and 68% of individuals residing
+ in Nairobi as of 1/2017 were either living in Nairobi as of 3/2018, or left Nairobi after 1/2017, returned temporarily, and were
+ outside Nairobi as of 3/2018. Migrating over the following two years includes either living in the destination as of 4/2019,
+ or living there temporarily at some point between 1/2017 and 4/2019. Other big city includes 5 large cities in Kenya other
+ than Nairobi: Kisumu, Eldoret, Mombasa, Nakuru, and Kitale. Column sums can exceed 100% of a person migrates to several
+ destinations.
+
+
+
+
+                                                               27
+
+[[page 28]]
+       Appendix Table A 5: Characteristics of Attriters at 1-Year Follow-Up
+
+                                             Surveyed            Attrited           Difference
+                                             (N=485)             (N=12)              (S–A)               P-Value
+Demographics
+Male Head: Age                                 42.9                36.1                 6.8               0.11
+                                              (12.8)              (13.4)               (3.9)
+Male Head: Education (Years)                   9.13                8.93                 0.2               0.79
+                                              (2.99)              (2.39)               (0.7)
+No Male Head                                   0.12                0.17                -0.04              0.71
+                                              (0.33)              (0.39)               (0.1)
+Female Head: Age                               37.4                34.8                 2.6               0.48
+                                              (12.0)              (12.2)               (3.6)
+Female Head: Education (Years)                 8.05                8.09                -0.04              0.95
+                                              (3.03)              (2.02)               (0.6)
+No Female Head                                0.037               0.083                -0.05              0.59
+                                              (0.19)              (0.29)              (0.08)
+/ Adults in Family                             3.94                3.25                 0.7               0.19
+                                              (2.35)              (1.66)               (0.5)
+
+Monthly Earnings
+Male Head: Any Non-Farm Employment              0.58               0.58              -0.004               0.98
+                                               (0.49)             (0.51)              (0.2)
+Male Head: Earnings Last Month                  47.9               33.1               14.8                0.23
+                                              (102.3)             (37.5)             (11.8)
+Female Head: Any Non-Farm Employment            0.36               0.25                 0.1               0.40
+                                               (0.48)             (0.45)              (0.1)
+Female Head: Earnings Last Month                13.6               11.1                2.5                0.72
+                                               (35.9)             (23.5)              (7.0)
+Saved Any Money Last Month                      0.40               0.50               -0.10               0.53
+                                               (0.49)             (0.52)              (0.2)
+Amount Saved Last Month                         19.0               22.5                -3.5               0.83
+                                               (76.0)             (53.5)             (15.8)
+
+Migration
+Ever Migrated to Big City                      0.66                0.50                  0.2              0.32
+                                              (0.47)              (0.52)               (0.2)
+Ever Migrated to Nairobi                       0.43                0.25                  0.2              0.19
+                                              (0.50)              (0.45)               (0.1)
+Ever Migrated to Kisumu                       0.085                0.17                -0.08              0.48
+                                              (0.28)              (0.39)               (0.1)
+Ever Migrated to Eldoret                       0.17                  0                   0.2              0.00
+                                              (0.38)                (0)               (0.02)
+Has Migrant in Big City                        0.42                0.33                0.09               0.57
+                                              (0.49)              (0.49)               (0.1)
+Has Migrant in Nairobi                         0.19               0.083                 0.1               0.24
+                                              (0.39)              (0.29)              (0.09)
+Has Migrant in Kisumu                         0.029                  0                 0.03               0.00
+                                              (0.17)                (0)              (0.008)
+Has Migrant in Eldoret                        0.054                  0                  0.05              0.00
+                                              (0.23)                (0)               (0.01)
+
+Treatment Status
+Received Urban Info = 1                        0.50                0.50              -0.001               0.99
+                                              (0.50)              (0.52)              (0.2)
+
+First two columns show means (standard deviations) for those surveyed (directly or by proxy) at the 1-year follow-up
+and attriters, respectively, out of the 497 households in the ULM experimental sample. Third column shows mean
+differences (standard errors) between non-attriters and attriters, and the fourth column shows the p-value from a
+two-sided t-test of equivalence of means. Big City includes Nairobi, Kisumu, Eldoret, Bungoma, Kakamega, Busia,
+Kitale, Nakuru, and Mombasa. Income units are USD/month.
+
+
+
+
+                                                        28
+
+[[page 29]]
+       Appendix Table A 6: Characteristics of Attriters at 2-Year Follow-Up
+
+                                             Surveyed            Attrited           Difference
+                                             (N=454)             (N=43)              (S–A)               P-Value
+Demographics
+Male Head: Age                                 43.0                40.2                 2.8               0.18
+                                              (12.8)              (12.8)               (2.0)
+Male Head: Education (Years)                   9.11                9.25                 -0.1              0.76
+                                              (2.99)              (2.83)               (0.5)
+No Male Head                                   0.12                0.16                -0.04              0.48
+                                              (0.33)              (0.37)              (0.06)
+Female Head: Age                               37.5                35.8                 1.6               0.40
+                                              (12.0)              (12.2)               (1.9)
+Female Head: Education (Years)                 8.04                8.12                -0.08              0.86
+                                              (3.03)              (2.74)               (0.4)
+No Female Head                                0.035               0.070                -0.03              0.40
+                                              (0.18)              (0.26)              (0.04)
+/ Adults in Family                             3.95                3.60                 0.3               0.37
+                                              (2.33)              (2.42)               (0.4)
+
+Monthly Earnings
+Male Head: Any Non-Farm Employment              0.59               0.51                 0.07              0.36
+                                               (0.49)             (0.51)              (0.08)
+Male Head: Earnings Last Month                  48.9               33.3                15.6               0.14
+                                              (104.3)             (59.7)              (10.3)
+Female Head: Any Non-Farm Employment            0.36               0.37                -0.01              0.89
+                                               (0.48)             (0.49)              (0.08)
+Female Head: Earnings Last Month                13.0               19.7                 -6.8              0.39
+                                               (34.0)             (49.6)               (7.7)
+Saved Any Money Last Month                      0.40               0.42                -0.02              0.85
+                                               (0.49)             (0.50)              (0.08)
+Amount Saved Last Month                         16.8               43.8                -27.1              0.41
+                                               (44.0)            (214.1)              (32.7)
+
+Migration
+Ever Migrated to Big City                      0.66                0.58                0.08               0.32
+                                              (0.47)              (0.50)              (0.08)
+Ever Migrated to Nairobi                       0.44                0.30                 0.1               0.07
+                                              (0.50)              (0.46)              (0.07)
+Ever Migrated to Kisumu                       0.084                0.12                -0.03              0.53
+                                              (0.28)              (0.32)              (0.05)
+Ever Migrated to Eldoret                       0.17                0.16               0.002               0.97
+                                              (0.37)              (0.37)              (0.06)
+Has Migrant in Big City                        0.42                0.35                0.07               0.34
+                                              (0.49)              (0.48)              (0.08)
+Has Migrant in Nairobi                         0.19                0.14                0.05               0.36
+                                              (0.39)              (0.35)              (0.06)
+Has Migrant in Kisumu                         0.026               0.047                -0.02              0.55
+                                              (0.16)              (0.21)              (0.03)
+Has Migrant in Eldoret                        0.048               0.093                -0.04              0.34
+                                              (0.21)              (0.29)              (0.05)
+
+Treatment Status
+Received Urban Info = 1                        0.50                0.44                0.06               0.44
+                                              (0.50)              (0.50)              (0.08)
+
+First two columns show means (standard deviations) for those surveyed (directly or by proxy) at the 2-year follow-up
+and attriters, respectively, out of the 497 households in the ULM experimental sample. Third column shows mean
+differences (standard errors) between non-attriters and attriters, and the fourth column shows the p-value from a
+two-sided t-test of equivalence of means. Big City includes Nairobi, Kisumu, Eldoret, Bungoma, Kakamega, Busia,
+Kitale, Nakuru, and Mombasa. Income units are USD/month.
+
+
+
+
+                                                        29
+
+[[page 30]]
+ Appendix Table A 7: Characteristics of Attriters at 1-Year Phone Follow-Up
+
+                                Surveyed           Not Surveyed          Difference
+                                (N=309)              (N=225)              (S–N)                P-Value
+Ever Migrated to Big City         0.41                 0.34                  0.07                0.10
+                                 (0.49)               (0.47)               (0.04)
+Ever Migrated to Nairobi          0.16                 0.15                  0.01                0.71
+                                 (0.37)               (0.35)               (0.03)
+Age (Years)                       24.6                 23.4                   1.2                0.01
+                                 (4.93)               (4.68)                (0.4)
+Male = 1                          0.49                 0.47                  0.03                0.57
+                                 (0.50)               (0.50)               (0.04)
+Single = 1                        0.59                 0.64                 -0.05                0.24
+                                 (0.49)               (0.48)               (0.04)
+Education (Years)                 10.7                 10.5                  0.2                 0.33
+                                 (2.18)               (2.44)                (0.2)
+Earned Money Last Month           0.36                 0.32                  0.04                0.29
+                                 (0.48)               (0.47)               (0.04)
+Earnings, Last Month              31.4                 21.2                  10.3                0.02
+                                 (58.2)               (46.6)                (4.5)
+Received Urban Info = 1           0.48                 0.50                 -0.02                0.67
+                                 (0.50)               (0.50)               (0.04)
+
+All variables measured at baseline. First two columns show means (standard deviations) for those surveyed
+by phone at the 1-year follow-up and those who were sampled but could not be reached, respectively,
+out of the 460 households in the ULM experimental sample that were surveyed at the 1-year follow-up.
+Third column shows mean differences (standard errors) between surveyed and non-surveyed individuals,
+and the fourth column shows the p-value from a two-sided t-test of equivalence of means. Big City includes
+Nairobi, Kisumu, Eldoret, Bungoma, Kakamega, Busia, Kitale, Nakuru, and Mombasa. Income units are
+USD/month.
+
+
+
+
+ Appendix Table A 8: Characteristics of Attriters at 2-Year Phone Follow-Up
+
+                                Surveyed           Not Surveyed          Difference
+                                (N=192)              (N=100)              (S–N)                P-Value
+Ever Migrated to Big City         0.52                 0.39                  0.1                 0.04
+                                 (0.50)               (0.49)               (0.06)
+Ever Migrated to Nairobi          0.23                 0.17                  0.06                0.19
+                                 (0.42)               (0.38)               (0.05)
+Age (Years)                       24.4                 23.7                   0.6                0.26
+                                 (4.79)               (4.63)                (0.6)
+Male = 1                          0.47                 0.41                  0.06                0.30
+                                 (0.50)               (0.49)               (0.06)
+Single = 1                        0.63                 0.61                 0.02                 0.74
+                                 (0.48)               (0.49)               (0.06)
+Education (Years)                 10.8                 10.5                  0.2                 0.50
+                                 (2.26)               (2.65)                (0.3)
+Earned Money Last Month           0.36                 0.37                 -0.01                0.86
+                                 (0.48)               (0.49)               (0.06)
+Earnings, Last Month              32.6                 28.7                  3.9                 0.57
+                                 (59.1)               (53.8)                (6.9)
+Received Urban Info = 1           0.49                 0.51                 -0.02                0.81
+                                 (0.50)               (0.50)               (0.06)
+
+All variables measured at baseline. First two columns show means (standard deviations) for those surveyed
+by phone at the 2-year follow-up and those who were sampled but could not be reached, respectively,
+out of the 460 households in the ULM experimental sample that were surveyed at the 1-year follow-up.
+Third column shows mean differences (standard errors) between surveyed and non-surveyed individuals,
+and the fourth column shows the p-value from a two-sided t-test of equivalence of means. Big City includes
+Nairobi, Kisumu, Eldoret, Bungoma, Kakamega, Busia, Kitale, Nakuru, and Mombasa. Income units are
+USD/month.
+
+
+
+
+                                                   30
+
+[[page 31]]
+       Appendix Table A 9: Summary of Attrition in the ULM Experiment
+
+                                                                                      Difference
+                                                 Control          Treatment            (C–T)                 P-Value
+ 1-Year Follow-Up
+ Direct Household Survey                           0.08               0.07                  0.01                 0.62
+ Direct or Indirect Household Survey               0.02               0.02                  -0.00                0.99
+ Phone Survey                                      0.41               0.43                  -0.02                0.64
+
+ 2-Year Follow-Up
+ Direct Household Survey                           0.12               0.12                  0.00                 0.90
+ Direct or Indirect Household Survey               0.10               0.08                   0.02                0.43
+ Phone Survey                                      0.34               0.35                  -0.01                0.83
+ Each cell shows an attrition rate. Attrition rate is the number of completed surveys divided by the
+ number of sampled units. Direct household surveys were attempted in person for all 497 households
+ in the ULM experimental sample. Indirect household surveys were completed in person when the
+ household could not be reached, and included only a subset of outcomes such as migration status
+ and earnings (but not remittances, savings, expenditure, or subjective well-being). Phone surveys
+ were attempted for individuals with phone numbers aged 18–35 who are not household heads at
+ the 1-year follow-up, and individuals with phone numbers aged 18–35 who are not household heads
+ and were currently urban migrants at the 2-year follow-up. P-values computed from a two-sided
+ t-test of equivalence of means.
+
+
+
+
+            Appendix Table A 10: Correlates of Hidden Income Predictors
+
+                                                            Expected           Migrant Can’t         Villager Socially
+                                                           Remittance          Share Remit          Close to Migrant’s
+                                                             Share              Burden = 1             Family = 1
+Villager Characteristics
+Lives at Migrant’s Origin Household = 1                                                                   0.123
+Education (Years)
+Age (Years)                                                                                               0.004
+Female = 1
+Married = 1
+Has Migrated to Big City = 1
+Has Migrated to Nairobi = 1
+Employed = 1
+Earnings Last Month (USD)
+Migrant’s Remittances to Origin Household (USD/month)                              -0.017
+
+Migrant Characteristics
+Education (Years)
+Age (Years)
+Female = 1
+Married = 1
+Lives in Big City
+Lives in Medium City
+Years in Current City
+Commute Time Between Residence and Job (Minutes)
+Number of Job Changes in Past Year
+Employed = 1
+Uses Improved Toilet = 1
+Uses Improved Water Source = 1
+Uses Improved Fuel Source = 1
+Recent Experienced Safety Issue in City = 1
+Recently Injured = 1
+Recently Had Financial Emergency = 1
+Speaks with Origin Household Frequently = 1
+
+Number of Observations                                          510                 510                    510
+
+Each observation is a migrant-villager pair (villagers include parents, neighbors, and friends who reside in the origin
+village). Currency units are USD/month. Each column shows estimates from a post-LASSO regression (?) of a
+hidden income predictor on a set of 40 controls (occupation fixed effects and treatment and survey-round dummies
+not shown). Lasso penalty loadings account for two-way clustering at the migrant and villager level.
+
+
+
+
+                                                           31
+
+[[page 32]]
+Appendix Table D 1: ULM Treatment Effect Heterogeneity on Migration to Nairobi
+
+                                                     ITT Effect Over 1 Year                   ITT Effect Over 2 Years
+                                            Below            Above                   Below            Above
+                                            Mean             Mean         P-Value    Mean             Mean          P-Value
+ Demographics
+ Male Head: Age                              0.11             0.15            0.67    0.19              0.18            0.93
+                                            (0.07)           (0.08)                  (0.08)            (0.1)
+ Male Head: Education (Years)               0.094              0.19           0.39    0.18             0.17             0.95
+                                            (0.07)           (0.08)                   (0.1)            (0.1)
+ No Male Head                                0.15            0.067            0.70    0.18              0.23            0.88
+                                            (0.05)            (0.2)                  (0.08)            (0.3)
+ Female Head: Age                            0.12             0.14            0.86    0.22              0.12            0.51
+                                            (0.06)           (0.09)                  (0.08)            (0.1)
+ Female Head: Education (Years)              0.11             0.19            0.47    0.22              0.11            0.49
+                                            (0.07)           (0.08)                  (0.10)            (0.1)
+ No Female Head                              0.14             -0.10           0.56    0.20             -0.25            0.46
+                                            (0.05)            (0.4)                  (0.08)            (0.6)
+ / Adults in Family                          0.12             0.13            0.93    0.22             0.085            0.37
+                                            (0.06)           (0.10)                  (0.08)            (0.1)
+
+ Monthly Earnings
+ Male Head: Any Non-Farm Employment          0.14             0.14            0.99    0.22             0.16             0.68
+                                            (0.10)           (0.06)                   (0.1)           (0.09)
+ Male Head: Earnings Last Month              0.11             0.19            0.50    0.19             0.15             0.81
+                                            (0.06)            (0.1)                  (0.09)            (0.2)
+ Female Head: Any Non-Farm Employment        0.12             0.15            0.81    0.16             0.22             0.70
+                                            (0.07)           (0.09)                  (0.10)            (0.1)
+ Female Head: Earnings Last Month            0.13             0.16            0.78    0.13             0.34             0.25
+                                            (0.06)            (0.1)                  (0.09)            (0.2)
+ Saved Any Money Last Month                  0.17            0.086            0.43    0.19             0.17             0.90
+                                            (0.07)           (0.07)                   (0.1)            (0.1)
+ Amount Saved Last Month                     0.15            0.051            0.41    0.18             0.18             0.99
+                                            (0.06)            (0.1)                  (0.09)            (0.2)
+
+ Migration
+ Ever Migrated to Big City                  0.049              0.16           0.22    0.15             0.17             0.88
+                                            (0.05)           (0.07)                  (0.10)            (0.1)
+ Ever Migrated to Nairobi                    0.10             0.15            0.64    0.16              0.17            0.96
+                                            (0.04)            (0.1)                  (0.07)            (0.1)
+ Ever Migrated to Kisumu                     0.11             0.39            0.15    0.17              0.29            0.64
+                                            (0.06)            (0.2)                  (0.08)            (0.3)
+ Ever Migrated to Eldoret                    0.12             0.21            0.58    0.21             0.076            0.57
+                                            (0.06)            (0.1)                  (0.08)            (0.2)
+ Has Migrant in Big City                    0.066              0.24           0.13    0.20              0.17            0.82
+                                            (0.05)           (0.10)                  (0.08)            (0.1)
+ Has Migrant in Nairobi                      0.13              0.25           0.49    0.19              0.25            0.79
+                                            (0.05)            (0.2)                  (0.07)            (0.2)
+ Has Migrant in Kisumu                       0.12             0.46            0.26    0.18              0.26            0.85
+                                            (0.05)            (0.3)                  (0.08)            (0.5)
+ Has Migrant in Eldoret                      0.15             -0.14           0.25    0.22             -0.40            0.11
+                                            (0.05)            (0.3)                  (0.08)            (0.4)
+ Outcome is the number of migrants traveling to Nairobi over the 1 or 2 years following the ULM experiment. Treatment
+ effects are estimated within subgroups using a regression of an outcome on a treatment dummy, a subgroup indicator
+ dummy, and an interaction term. Subgroups are defined by a split around the mean value (for example, the treatment
+ effect on the number of migrants traveling to Nairobi over 1 year for households with an above-average male head age
+ is 0.15). P-values taken from a two-sided t-test of equivalence of means. Robust standard errors in parentheses. Big
+ City includes Nairobi, Kisumu, Eldoret, Nakuru, Mombasa, Kitale, Kakamega, Bungoma, and Mumias.
+
+
+
+
+                                                            32
+
+[[page 33]]
+Appendix Table D 2: ULM Information Treatment Effects on Migration to Other
+Destinations
+
+                                                    1 Year                                   2 Years
+                                           ITT               Ctrl. Mean           ITT                  Ctrl. Mean
+  # moving to Bungoma Town                  -0.00                 0.16            -0.02                 0.33
+                                           (0.04)                                (0.06)
+                                           [0.93]                                [0.70]
+  # Moving to Kakamega Town                 -0.05                 0.09            -0.12                 0.23
+                                           (0.03)                                (0.04)
+                                           [0.06]                                [0.01]
+  # Moving to Busia Town                     0.04                 0.03            -0.00                 0.13
+                                           (0.03)                                (0.04)
+                                           [0.14]                                [0.95]
+  # Moving to Kitale                         0.02                 0.05            -0.07                 0.19
+                                           (0.05)                                (0.04)
+                                           [0.67]                                [0.07]
+  # Moving to Nakuru                         0.00                 0.05            -0.04                 0.16
+                                           (0.02)                                (0.04)
+                                           [0.99]                                [0.30]
+  # Moving to Mombasa                        0.02                 0.03            -0.02                 0.16
+                                           (0.02)                                (0.04)
+                                           [0.29]                                [0.52]
+  # Moving to Other City                    -0.02                 0.52             0.01                 0.75
+                                           (0.07)                                (0.09)
+                                           [0.73]                                [0.89]
+  # Moving to Rural Destination             -0.00                 0.12            -0.07                 0.28
+                                           (0.05)                                (0.05)
+                                           [0.94]                                [0.18]
+
+  Number of Observations                    485                                   454
+
+  An observation is a family (origin household + migrants). An outcome is the number of family
+  members who migrated from the information treatment to the 1 or 2-year follow-up survey. Each
+  cell shows a regression of an outcome on an indicator for assignment to the ULM information
+  treatment group. Other city excludes Nairobi, Kisumu, Eldoret, Bungoma, Kakamega, Busia,
+  Kitale, Nakuru, and Mombasa. Results are estimated through post-double LASSO regression
+  (Belloni et al. 2014). Robust standard errors in parentheses; two-sided p-values testing a zero
+  treatment effect in brackets.
+
+
+
+
+Appendix Table D 3: ULM Treatment Effects on Perceived Encome for Existing
+Migrants
+
+                                    (1)                   (2)                   (3)                  (4)
+                              Reported Migrant      Reported Migrant      Reported Migrant     Reported Migrant
+                              Income, Feb 2018      Income, Feb 2018        Income, 2017         Income, 2017
+ Received Urban Info = 1           0.87                   0.87                  22.4                 22.4
+                                  (12.4)                 (12.2)               (137.8)              (136.4)
+                                  [0.94]                 [0.94]                [0.87]               [0.87]
+
+ Dep. Var. Mean in Control         51.4                  51.4                  539.7                   539.7
+ Demographic Controls?              N                     Y                      N                       Y
+ Number of Observations            164                   164                    164                     164
+
+ Each observation is a migrant who lived in a treated ULM city (Nairobi, Kisumu, or Eldoret) prior to the
+ ULM experiment. Income units are USD/month as reported by household head. Income includes formal
+ wages, casual labor, and business profits. Results in Columns (2) and (4) are estimated through post-double
+ LASSO regression (Belloni et al. 2014) with individual-level pre-treatment controls. All regressions control
+ for baseline income. Standard errors in parentheses are clustered at the family level; two-sided p-values
+ testing a zero treatment effect are in brackets.
+
+
+
+
+                                                       33
+
+[[page 34]]
+Appendix Table D 4: ULM Treatment Effects on Quality of Life (Household Head
+Reports)
+
+                                           (1)                              (2)                      (3)
+                                    Major Dispute b/t                  Individual Is            Individual Is
+                                    Head and Migrant                  Happy Most of            Happy Most of
+                                      in Past Year                       the Time                 the Time
+  Received Urban Info = 1                    -0.006                        0.04                    -0.005
+                                            (0.029)                      (0.033)                  (0.051)
+                                             [0.83]                       [0.28]                   [0.92]
+
+  Sample                                    Migrants                       All                   Migrants
+  Dep. Var. Mean in Control                   0.11                        0.58                     0.63
+  Number of Observations                      608                         2,258                    608
+  Each observation is an individual. Data are taken from surveys with household heads in April
+  2019. Columns (2) and (3) ask how often each individual in their family was happy during March
+  2019. Column (3) restricts the sample to individuals who are migrants as of March 2019. Results
+  are estimated through post-double LASSO regression (Belloni et al. 2014). Standard errors in
+  parentheses are clustered at the family level; two-sided p-values testing a zero treatment effect in
+  brackets.
+
+
+
+
+Appendix Table D 5: ULM Treatment Effects on Other Beliefs About Migration
+
+                                    (1)                     (2)                     (3)                 (4)
+                               Expected Time            Estimated                Range of       Confidence (10-Point)
+                              to Find a Job in         Cost of Trip          Expected Income         in Potential
+                              Nairobi (Weeks)           to Nairobi              in Nairobi       Income in Nairobi
+ Received Urban Info = 1            -1.1                    5.9                     9.9                -0.06
+                                   (0.94)                 (7.13)                   (13.3)             (0.28)
+                                   [0.25]                 [0.41]                   [0.46]             [0.83]
+
+ Dep. Var. Mean in Control          9.10                   99.3                    115.4               6.48
+ Number of Observations             497                    497                      458                460
+
+ An observation is an origin household. Currency units are USD/month. ITT results estimated from a regression of an
+ outcome on an indicator for assignment to the ULM information treatment group. Expected time to find a job and
+ estimated cost of trip are measured during baseline surveys immediately after ULM information provision. Range
+ of expected income and confidence in expected income are measured only during the 1-year follow up. Don’t Know
+ is coded as missing. Results are estimated through post-double LASSO regression (as in Belloni, Chernozhukov,
+ and Hansen 2014). Robust standard errors in parentheses; two-sided p-values testing a zero treatment effect are in
+ brackets.
+
+
+
+
+                                                          34
+
+[[page 35]]
+            Appendix Table D 6: MR Treatment Effects (Pilot Sample)
+
+                                             ITT           Control Mean           N
+Beliefs About Nairobi
+Perceived Migrant Income                      12.8             177.0              339
+                                             (11.6)
+                                             [0.27]
+Potential Own Income                          1.32             117.6              339
+                                             (9.66)
+                                             [0.89]
+Income Share Their Migrant Would Remit       -0.062            0.34               326
+                                            (0.016)
+                                             [0.00]
+
+Nairobi Migration Outcomes
+Plans to Migrate in 2018                     0.073             0.22               339
+                                            (0.047)
+                                             [0.12]
+Number of Migrants in 2018                   0.084             0.15               317
+                                            (0.048)
+                                             [0.08]
+Plans to Migrate in 2019                     0.077             0.28               311
+                                            (0.053)
+                                             [0.14]
+
+Each observation is a family. Income units are USD/month per worker. Perceived Migrant Income
+is the respondent’s belief about mean earnings for migrants living in Nairobi. Potential Own
+Income is how much a hypothetical migrant from their household could earn in Nairobi. The top
+four outcomes were measured in March 2018; the bottom two outcomes were measured in April
+2019. Results are estimated through post-double LASSO regression (Belloni et al. 2014). Robust
+standard errors in parentheses; two-sided p-values testing a zero treatment effect in brackets.
+
+
+
+
+                                              35
+
+[[page 36]]
+Appendix Table D 7: ULM Information Changes Beliefs About Nairobi (No Con-
+trols).
+
+                                      (1)                    (2)                       (3)
+                                    Would                 Potential               Would Work
+                                    Migrate              Own Income                in Treated
+                                   to (City)              in (City)               Job in (City)
+ Nairobi
+ Received Urban Info = 1            0.091                    22.4                      0.11
+                                   (0.044)                  (12.6)                   (0.045)
+                                    [0.04]                  [0.08]                    [0.02]
+
+ Dep. Var. Mean in Control           0.54                    125.5                    0.45
+ Number of Observations              497                      494                     497
+
+ Kisumu
+ Received Urban Info = 1            -0.020                   0.79                     0.074
+                                   (0.016)                  (10.4)                   (0.043)
+                                    [0.22]                  [0.94]                    [0.09]
+
+ Dep. Var. Mean in Control          0.044                    113.0                    0.34
+ Number of Observations              497                      494                     497
+
+ Eldoret
+ Received Urban Info = 1            0.041                    2.27                      0.14
+                                   (0.035)                  (10.2)                   (0.039)
+                                    [0.24]                  [0.82]                    [0.00]
+
+ Dep. Var. Mean in Control           0.16                    113.3                    0.20
+ Number of Observations              497                      494                     497
+
+ Each observation is a household. Income units are USD/month per worker. Would work in
+ treated job is a dummy = 1 when the household reports that their migrant would find one of jobs
+ mentioned in the treatment. Robust standard errors in parentheses; two-sided p-values testing a
+ zero treatment effect in brackets.
+
+
+
+
+                                               36
+
+[[page 37]]
+Appendix Table D 8: ULM Information Increases Migration to Nairobi (No Con-
+trols).
+                                                        Cumulative Effect                                         Status in Reference Month
+                                             1 Year                           2 Years                    1 Year                            2 Years
+                                     ITT          Ctrl. Mean          ITT          Ctrl. Mean   ITT           Ctrl. Mean           ITT          Ctrl. Mean
+ Overall Outcomes
+ # Moving Outside County             0.04             0.81            0.14              1.25     0.07             0.46             0.11              0.49
+                                    (0.09)                           (0.12)                     (0.07)                            (0.08)
+                                    [0.67]                           [0.22]                     [0.29]                            [0.15]
+ # Employed Anywhere                 0.16             2.07            0.21              2.84     0.16             1.74             0.12              1.96
+                                    (0.14)                           (0.17)                     (0.13)                            (0.14)
+                                    [0.23]                           [0.21]                     [0.20]                            [0.40]
+ # Employed in Non-Agriculture       0.22             1.19            0.27              1.77     0.25             0.93             0.12              1.46
+                                    (0.11)                           (0.14)                     (0.10)                            (0.12)
+                                    [0.05]                           [0.05]                     [0.01]                            [0.31]
+ Specific Destination Outcomes
+ # Moving to Nairobi                  0.13            0.22             0.18             0.48     0.08             0.10              0.09             0.17
+                                    (0.05)                           (0.08)                     (0.04)                            (0.05)
+                                    [0.01]                           [0.02]                     [0.03]                            [0.05]
+ # Moving to Kisumu                  -0.01            0.07            -0.03             0.16     -0.01            0.03             -0.00             0.03
+                                    (0.02)                           (0.04)                     (0.01)                            (0.01)
+                                    [0.57]                           [0.44]                     [0.36]                            [0.74]
+ # Moving to Eldoret                 -0.02            0.10            -0.07             0.25     -0.02            0.05              0.00             0.02
+                                    (0.03)                           (0.05)                     (0.02)                            (0.01)
+                                    [0.43]                           [0.12]                     [0.13]                            [0.76]
+ # Employed in Nairobi                0.07            0.08            0.18              0.22      0.05            0.05             0.13              0.13
+                                    (0.03)                           (0.05)                     (0.02)                            (0.04)
+                                    [0.02]                           [0.00]                     [0.03]                            [0.00]
+ # Employed in Kisumu                 0.01            0.02             0.02             0.03     0.00             0.01             -0.00             0.01
+                                    (0.01)                           (0.02)                     (0.01)                            (0.01)
+                                    [0.56]                           [0.36]                     [1.00]                            [0.98]
+ # Employed in Eldoret               -0.01            0.03            -0.00             0.05     -0.01            0.02              0.00             0.00
+                                    (0.01)                           (0.02)                     (0.01)                               (.)
+                                    [0.36]                           [0.97]                     [0.26]                               [.]
+
+ Number of Observations              485                              454                        485                               454
+
+ An observation is a family (origin household + migrants). An outcome is the number of family members who migrated or found employment.
+ Each cell shows a regression of an outcome on an indicator for assignment to the ULM information treatment group. Migration and employment
+ outcomes for specific destinations refer to new migration after the ULM treatment in January 2017. Cumulative effect refers to the time interval
+ from the information treatment to the 1 or 2-year follow-up survey (e.g., treated families sent 0.13 more migrants to Nairobi over the year following
+ information provision). Status in reference month refers to migration or employment status in the months of February 2018 or March 2019 for the
+ 1 and 2-year follow-ups respectively (e.g., treated families had 0.08 more new migrants living in Nairobi as of February 2018). Robust standard
+ errors in parentheses; two-sided p-values testing a zero treatment effect in brackets.
+
+
+
+
+                                                                              37
+
+[[page 38]]
+Appendix Table D 9: ULM Information Increases Total Reported Income and Fi-
+nancial Well-Being (No Controls).
+
+                                                ITT                  Control Mean            N
+  Total income                                   32.7                     140.0              939
+                                                (10.4)
+                                                [0.00]
+  Income Earned in Nairobi                       31.9                     20.5               939
+                                               (16.21)
+                                                [0.05]
+  Remittances to Origin Household                2.62                     10.0               896
+                                                (2.10)
+                                                [0.21]
+  Savings                                        2.64                     12.4               896
+                                                (2.03)
+                                                [0.20]
+  Food Expenditure                               3.27                     35.8               896
+                                                (1.72)
+                                                [0.06]
+  Reports Healthy Finances = 1                  0.091                     0.55               896
+                                                (0.03)
+                                                [0.01]
+  Mental Health (MHI-5) Index at Origin          0.24                      0                 435
+                                                (0.10)
+                                                [0.01]
+
+  Currency units are USD/month. An observation is a family (origin household + migrants) in a
+  post-treatment year. Income and remittances are measured at the individual level and aggregated
+  up to the family level. Savings and food expenditure are measured for the total origin household
+  and added to migrant values. Reports healthy finances is a dummy = 1 if the origin household
+  head reports not being concerned about the household’s financial situation. Mental health index
+  is a standardized measure of mental health of the origin household head and is only measured in
+  the 2019 follow-up survey. Data collected from household surveys and phone surveys of individual
+  household members. Income and migration data collected from neighbors at the origin for 43
+  households which could not be located during follow-up. ITT results estimated from a regression
+  of an outcome on an indicator for assignment to the ULM information treatment group, the
+  pre-treatment value of the outcome, and a time fixed effect. Standard errors in parentheses are
+  clustered at the family level; two-sided p-values testing a zero treatment effect are in brackets.
+
+
+
+
+Appendix Table E 1: Share of Households Under- and Overestimating Incomes, by
+City
+
+                                 Share                       Share
+                             Underestimating             Overestimating                 N
+  Kakamega Town                     0.37                      0.59                     216
+  Kitale                            0.50                      0.16                     215
+  Kisumu                            0.44                      0.16                     215
+  Eldoret                           0.70                      0.06                     218
+  Nairobi                           0.59                      0.06                     215
+  See Figure 1 for information on sample. Share underestimating is the share of households who
+  believe that the income gap between each city and Bungoma Town is less than half of the true gap
+  (for example, 50% of households believe that Kitale incomes are 1.3 times as high as Bungoma
+  Town incomes or less, when the true gap is 1.6). Share overestimating is the share of households
+  who believe that the income gap between each city and Bungoma Town is more than double the
+  true gap.
+
+
+
+
+                                                  38
+
+[[page 39]]
+                       Appendix Table E 2: Perception Gaps for Urban Amenities
+
+                                                                    Migrant                        Origin
+                                                                    Report                         Belief                     P-Value                          N
+  Positive Amenities
+  Has Improved Toilet                                                0.57                           0.42                        0.01                          91
+  Has Improved Main Water Source                                     0.85                           0.91                        0.22                          102
+  Has Improved Main Fuel Source                                      0.73                           0.48                        0.00                          104
+
+  Negative Amenities
+  Neighborhood Safety Issue, Last Month                              0.16                           0.09                        0.12                          105
+  Was Sick or Injured, Last Month                                    0.24                           0.26                        0.73                          109
+  Days Missed Work From Sickness/Injury                              1.15                           2.40                        0.03                          109
+  Data from surveys of migrants living in a city as of March 2018. First column shows the mean incidence
+  of each urban amenity using data from migrant reports. Second column shows the mean belief about the
+  incidence of each urban amenity using data from matched origin household surveys. Third column shows
+  the p-value from a two-sided paired t-test of equivalence of means. Robust standard errors in parentheses.
+  Has improved toilet is a dummy = 1 if the migrant has a flush toilet or VIP latrine. Has improved water
+  source is a dummy = 1 if the migrant obtains most of their water from a pipe, borehole with pump, or
+  protected spring/well. Has improved main fuel source is a dummy = 1 if the migrant’s main household fuel
+  source is gas/LPG, electricity, or paraffin. Don’t Know s from origin respondents are coded as missing.
+
+
+
+
+Tables – Unwinsorized Results
+
+
+
+      Unwinsorized Table F 2: ULM Information Increases Migration to Nairobi
+                                                           Cumulative Effect                                                   Status in Reference Month
+                                              1 Year                              2 Years                            1 Year                                2 Years
+                                     ITT               Ctrl. Mean         ITT           Ctrl. Mean          ITT               Ctrl. Mean         ITT             Ctrl. Mean
+ Overall Outcomes
+ # Moving Outside County              0.06                0.82            0.14              1.27             0.12                0.46             0.11               0.50
+                                     (0.10)                              (0.12)                             (0.08)                               (0.08)
+                                     [0.55]                              [0.25]                             [0.14]                               [0.17]
+ # Employed Anywhere                  0.15                2.08            0.20              2.85             0.17                1.74             0.11               1.98
+                                     (0.14)                              (0.17)                             (0.13)                               (0.14)
+                                     [0.27]                              [0.24]                             [0.19]                               [0.43]
+ # Employed in Non-Agriculture        0.22                1.20            0.27              1.78             0.27                0.94             0.12               1.46
+                                     (0.11)                              (0.14)                             (0.10)                               (0.12)
+                                     [0.05]                              [0.05]                             [0.01]                               [0.32]
+ Specific Destination Outcomes
+ # Moving to Nairobi                   0.13               0.23            0.18              0.48              0.09               0.10              0.09              0.17
+                                     (0.06)                              (0.08)                             (0.04)                               (0.05)
+                                     [0.02]                              [0.02]                             [0.02]                               [0.04]
+ # Moving to Kisumu                   -0.00               0.07            -0.03             0.18             -0.02               0.03             -0.01              0.03
+                                     (0.03)                              (0.04)                             (0.02)                               (0.02)
+                                     [0.89]                              [0.44]                             [0.28]                               [0.57]
+ # Moving to Eldoret                  -0.03               0.12            -0.09             0.27             -0.04               0.06             -0.01              0.03
+                                     (0.03)                              (0.05)                             (0.02)                               (0.02)
+                                     [0.29]                              [0.07]                             [0.08]                               [0.67]
+ # Employed in Nairobi                0.07                0.08             0.20             0.22              0.06               0.05              0.13              0.13
+                                     (0.03)                              (0.06)                             (0.03)                               (0.04)
+                                     [0.02]                              [0.00]                             [0.02]                               [0.00]
+ # Employed in Kisumu                  0.00               0.02             0.01             0.04             -0.00               0.02             -0.00              0.01
+                                     (0.02)                              (0.02)                             (0.01)                               (0.01)
+                                     [0.79]                              [0.53]                             [0.74]                               [0.98]
+ # Employed in Eldoret                -0.01               0.03            -0.00             0.05             -0.01               0.02             -0.00              0.01
+                                     (0.01)                              (0.02)                             (0.01)                               (0.01)
+                                     [0.36]                              [0.97]                             [0.25]                               [0.99]
+
+ Number of Observations               485                                 454                                485                                  454
+
+ An observation is a family (origin household + migrants). An outcome is the number of family members who migrated or found employment.
+ Each cell shows a regression of an outcome on an indicator for assignment to the ULM information treatment group. Migration and employment
+ outcomes for specific destinations refer to new migration after the ULM treatment in January 2017. Cumulative effect refers to the time interval
+ from the information treatment to the 1 or 2-year follow-up survey (e.g., treated families sent 0.14 more migrants to Nairobi over the year following
+ information provision). Status in reference month refers to migration or employment status in the months of February 2018 or March 2019 for
+ the 1 and 2-year follow-ups respectively (e.g., treated families had 0.07 more new migrants living in Nairobi as of February 2018). Results are
+ estimated through post-double LASSO regression (Belloni et al. 2014). Robust standard errors in parentheses; two-sided p-values testing a zero
+ treatment effect in brackets.
+
+
+
+
+                                                                                  39
+
+[[page 40]]
+Unwinsorized Table F 3: ULM Information Increases Total Reported Income and
+Financial Well-Being
+
+                                               ITT              Control Mean               N
+  Total Income                                  81.0                153.7                 939
+                                               (23.9)
+                                               [0.00]
+  Income Earned in Nairobi                      33.5                 21.7                 939
+                                              (16.41)
+                                               [0.04]
+  Remittances to Origin Household               7.39                 10.9                 896
+                                               (4.35)
+                                               [0.09]
+  Savings                                       6.29                 13.4                 896
+                                               (3.52)
+                                               [0.07]
+  Food Expenditure                              4.11                 37.3                 896
+                                               (2.28)
+                                               [0.07]
+  Reports Healthy Finances = 1                 0.091                 0.55                 896
+                                               (0.03)
+                                               [0.01]
+  Mental Health (MHI-5) Index at Origin         0.24                  0                   435
+                                               (0.10)
+                                               [0.01]
+
+  Currency units are USD/month. An observation is a family (origin household + migrants) in a
+  post-treatment year. Income and remittances are measured at the individual level and aggregated
+  up to the family level. Savings and food expenditure are measured for the total origin household
+  and added to migrant values. Reports healthy finances is a dummy = 1 if the origin household
+  head reports not being concerned about the household’s financial situation. Mental health index
+  is a standardized measure of mental health of the origin household head and is only measured in
+  the 2019 follow-up survey. Data collected from household surveys and phone surveys of individual
+  household members. Income and migration data collected from neighbors at the origin for 43
+  households which could not be located during follow-up. ITT results estimated from a regression
+  of an outcome on an indicator for assignment to the ULM information treatment group, the pre-
+  treatment value of the outcome, and a time fixed effect. Results are estimated through post-double
+  LASSO regression (Belloni et al. 2014). Standard errors in parentheses are clustered at the family
+  level; two-sided p-values testing a zero treatment effect are in brackets.
+
+
+
+
+                                                 40
+
+[[page 41]]
+Unwinsorized Table F 4: Strategic Misreporting Incentives Predict Low Beliefs
+About Migrant Income
+
+                              (1)          (2)         (3)           (4)        (5)        (6)         (7)          (8)
+                                                                                                          Perceived
+                                                   Perceived Migrant Income                              Local Income
+  True income                 0.15         0.15        0.13          0.14       0.13        0.10       0.29        0.29
+                            (0.025)      (0.025)     (0.036)       (0.026)    (0.037)    (0.036)      (0.15)      (0.15)
+                             [0.00]       [0.00]      [0.00]        [0.00]     [0.00]     [0.00]      [0.07]      [0.06]
+  Parents’ Expected                        -54.8                                -64.4      -62.0       -11.5       -11.5
+  Remittance Share                        (27.0)                               (26.3)     (26.8)      (13.3)      (13.1)
+                                          [0.04]                               [0.01]     [0.02]      [0.39]      [0.38]
+  Migrant Can’t Share                                 -38.9                     -38.3      -23.6
+  Remit Burden = 1                                   (17.5)                    (15.3)     (18.5)
+                                                     [0.03]                    [0.01]     [0.20]
+  Villager Socially Close                                           -27.8       -24.1      -20.8
+  to Migrant’s Parents =                                           (23.2)      (19.8)     (19.5)
+  1                                                                [0.23]      [0.22]     [0.29]
+
+  Type of Worker            Migrants    Migrants     Migrants      Migrants   Migrants   Migrants     Locals      Locals
+  Controls?                   N           N            N             N          N          Y            N           Y
+  Dep. Var. Mean             52.2        52.2         52.2          52.2       52.2       52.2         16.1        16.1
+  Number of Workers          242         242          181           242        181        181          155         155
+  Number of Villagers        350         350          323           350        323        323          116         116
+  Number of Observations     571         571          510           571        510        510          155         155
+
+  Each observation is a worker-villager pair (villagers include parents, neighbors, and friends who reside in the origin
+  village). Income units are USD/month. Columns (1)–(6) use a sample of migrant workers; Columns (7)–(8) use a
+  sample of local workers residing in the village. Perceived income is the worker’s income as reported by the villager;
+  True income is the worker’s income as reported by the worker. Results in Columns (6) and (8) are estimated by
+  post-double-LASSO regression (Belloni et al. 2014) with a high-dimensional set of worker, villager, and worker ×
+  villager-level controls. Standard errors are two-way cluster-robust (?) at the worker and villager level; two-sided
+  p-values are in brackets.
+
+
+
+
+                                                              41
+

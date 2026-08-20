@@ -19,8 +19,9 @@ root <- script_dir()
 rec  <- file.path(root, "recode_outcomes")
 
 out  <- read_csv(file.path(root, "i4replication_pairs.csv"), show_col_types = FALSE)
-base <- read_csv(file.path(rec, "prior_labels_coarse.csv"), show_col_types = FALSE)
+base <- read_csv(file.path(rec, "spine.csv"), show_col_types = FALSE)
 prep <- read_csv(file.path(rec, "prep.csv"), show_col_types = FALSE)
+N <- nrow(base)
 
 fails <- character(0)
 chk <- function(ok, msg) if (!isTRUE(ok)) fails <<- c(fails, msg) else cat("ok  ", msg, "\n")
@@ -30,7 +31,10 @@ expected <- c("ref_o","doi_o","url_o","study_o","ref_r","doi_r",
               "out_quote_computational_source","outcome_robustness",
               "outcome_robustness_quote","out_quote_robust_source","url_r")
 chk(identical(names(out), expected), "column names and order match the spec")
-chk(nrow(out) == 191, "191 rows")
+chk(nrow(out) == N, sprintf("%d rows", N))
+chk(nrow(prep) == N && all(prep$row == seq_len(N)),
+    sprintf("prep.csv is rows 1..%d in order", N))
+chk(identical(prep$url_r, base$url_r), "prep.csv is aligned with the spine")
 
 COMP_VALS <- c("computationally reproducible","computational issues","technical failure","not checked")
 ROB_VALS  <- c("robust","robustness challenges","not checked")
@@ -97,9 +101,9 @@ rd <- function(dir) list.files(file.path(rec, dir), pattern = "\\.json$", full.n
 a  <- rd("results");     b  <- rd("verify")        # computational pass
 ar <- rd("results_rob"); br <- rd("verify_rob")    # robustness pass
 stopifnot(identical(a$row, b$row), identical(ar$row, br$row), identical(a$row, ar$row))
-cat(sprintf("\ncoding vs blind verification: computational %d/191, robustness %d/191\n",
-            sum(a$outcome_computational == b$outcome_computational),
-            sum(ar$outcome_robustness   == br$outcome_robustness)))
+cat(sprintf("\ncoding vs blind verification: computational %d/%d, robustness %d/%d\n",
+            sum(a$outcome_computational == b$outcome_computational), nrow(a),
+            sum(ar$outcome_robustness   == br$outcome_robustness),   nrow(ar)))
 dis <- tibble(row = a$row,
               comp_a = a$outcome_computational, comp_b = b$outcome_computational,
               rob_a  = ar$outcome_robustness,   rob_b  = br$outcome_robustness,

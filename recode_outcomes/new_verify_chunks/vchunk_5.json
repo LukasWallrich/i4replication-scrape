@@ -1,0 +1,62 @@
+[
+  {
+    "row": 196,
+    "title": "Crisis and the Trajectory of Science: Evidence from the 2014 Ebola Outbreak Unavailable",
+    "computational_quote": "Using the materials contained in the replication package, we successfully repro-\nduced all tables and figures reported in the original paper and its appendix.1\n    To further assess reproducibility, the Institute for Replication contacted the orig-\ninal author, who provided access to pre-matched and partially pre-cleaned data.\n    1\n     We identified one minor typographical error in column 1b of Table 3: the standard error for\nAFTER EPIDEMIC × ENDEMIC COUNTRY × NTD EXPERIENCE is reported as 0.57 instead of 0.55.\nThis discrepancy does not affect any of the reported results or conclusions.",
+    "robustness_quote": "Panel C excludes the 25 scientists from Sierra Leone and retains only researchers\nfrom Guinea and Liberia among the treated scientists. In this case, the results\nchange notably, indicating that Sierra Leone plays a central role in driving the main\nfindings. Scientists from Guinea and Liberia with prior NTD experience publish\nfewer total and non-Ebola publications relative to scientists from non-endemic coun-\ntries (columns 1b and 2b). Moreover, the interaction term EBOLA CASES (1,000s)\n× NTD EXPERIENCE becomes negative and statistically significant (column 4b)."
+  },
+  {
+    "row": 201,
+    "title": "Discrimination reduces work effort of those who are disadvantaged and those who are advantaged by it",
+    "computational_quote": "We identified seven minor reporting discrepancies between the manuscript, supplement,\nand reproduced output. The clearest is a likely transcription error for the control group\nmean in Study 2 bonus expectations (2.38 in the manuscript versus 2.96 in the supplement\nand our reproduction). None of these discrepancies affects the sign, statistical significance, or\nsubstantive interpretation of the published results.",
+    "robustness_quote": "Beyond direct reproduction, the extension analyses provide a slightly more qualified\npicture. While the authors’ own supplement demonstrates robustness across variable\ntransformations, our meta-analytic pooling of count models — which the supplement does\nnot perform — reveals that the core finding (disadvantaged workers reduce effort relative to\ncontrol) is robust even under the negative binomial, but the smaller contrasts (advantage\nvs. control; disadvantage vs. advantage) become marginal when overdispersion is\naccommodated."
+  },
+  {
+    "row": 206,
+    "title": "Effects of Voice Pitch on Social Perceptions Vary With Relational Mobility and Homicide Rate",
+    "computational_quote": "While in those instances the coefficients match after\nexponentiating, many of the credible intervals (CrI) still don’t match – we are not sure why\nthat is. The differences are small and don’t affect the claims made by the authors, but\nthey go beyond what could be explained by rounding error.",
+    "robustness_quote": "As a robustness check, we tried to reproduce the main findings of this paper using a\nfrequentist modelling approach. We used logistic regression mixed models and included\nall the variables used by the authors, except for geographic relatedness. Results can be\nfound in the replication table. Overall, the results from the frequentist models are very\nsimilar to the results from the Bayesian models and do not change the interpretation\nadvanced by the authors (see Table 2)."
+  },
+  {
+    "row": 211,
+    "title": "Hidden Income and the Perceived Returns to Migration",
+    "computational_quote": "We were able to fully\n       reproduce all analytical findings presented in the paper from each of the raw\n       data sources using the scripts provided in the replication package. Our re-\n       produced coefficients, standard errors, and p-values/statistical significance all\n       matched the digits at which they were presented in the original study.",
+    "robustness_quote": "With few obstacles, replication of Baseler’s findings was straightforward given\nthe packages and data provided. Besides the subjective choices on data truncation in\nmethodology and issues with handling high proportions of zero value in the sample,\nthe findings were largely robust to extensions."
+  },
+  {
+    "row": 216,
+    "title": "Learning From Aggregated Opinion",
+    "computational_quote": "The analysis script for Experiment 3 closely reproduced all the figures and results\n\npresent in both the main paper and the supplementary material, except for Figure 12.\n\nThis figure, which contained a table with the AIC values for the mixed-effects model\n\nanalysis of the Bayes, UPCO, and Competence models, as well as the ensemble\n\nmodels (i.e., the linear combination of these models), was not included in the provided\n\ncode. After adding the code to calculate these AIC values, the results matched those\n\nreported by the original authors, except for a small discrepancy in the AIC of the\n\nlikelihood-only model (see Table 3).",
+    "robustness_quote": "Only when\n\napplying the belief rigidity originally proposed by OLG did the order change, with the\n\nBayesian model performing worse than UPCO (both for mixed and fixed models), and\n\nsignificantly worse than the other two Bayesian models. This might indicate that the\n\nBayesian model does not integrate well with this definition of belief rigidity when evaluated\n\nbased on AIC and RMSE. When considering MAE as performance measure, UPCO\n\nmodels outperformed the Bayesian model, highlighting that the choice of performance\n\nmeasure significantly impacts model comparison."
+  },
+  {
+    "row": 221,
+    "title": "People Endorse Harsher Policies in Principle Than in Practice: Asymmetric Beliefs About Which Errors to Prevent Versus Fix",
+    "computational_quote": "all parts we\nlooked into reproduced to a high degree. Sometimes rounding lead to slightly different\nnumerical results.",
+    "robustness_quote": "Adding robustness checks did not qualitatively change any of the results and all parts we\nlooked into reproduced to a high degree. Sometimes rounding lead to slightly different\nnumerical results."
+  },
+  {
+    "row": 226,
+    "title": "Racial/ethnic disparities in PM2.5-attributable cardiovascular mortality burden in the United States",
+    "computational_quote": "No cleaning code was provided in the replication package. We were able to access\na simplified set of the required mortality data from CDC WONDER. However, the\nreduced grouping variables the and the lack of cleaning code proved problematic.\nWe were unable to run the analysis scripts with our cleaned version of the data,\nincluding analyses of ungrouped overall mortality, presumably due to differences in\ngrouping variables and cleaning steps.",
+    "robustness_quote": "Our plan was to extend the original analysis to determine if the racial disparities\nobserved in chronic PM2.5 exposure also persist in short-term (daily) exposure-\nresponse relationships. Unfortunately, due to unavailability of mortality data, this\nwas not possible."
+  },
+  {
+    "row": 231,
+    "title": "The Extended Mind in Young Children: Cost-Dependent Trade-Off Between External and Internal Memory",
+    "computational_quote": "All reported effects in the paper correspond to those produced by the analytical code,\nas did all graphs. We identified one minor discrepancy in the descriptive statistics that\nis likely attributable to a typographical error. Specifically, in Experiment 2a, the\nstandard deviation for the number of trips in the long-delay condition is reported as SD\n= 0.14 in the paper, whereas the analytical script outputs SD = 1.14. All other means\nand standard deviations were identical across the paper and the code. In sum, we\nsuccessfully reached computational reproducibility from raw data.",
+    "robustness_quote": "Specifically, including\nthe trial number in the model of Experiment 1 resulted not only in a better model fit for\nstreak correct but also changed the significance of the treatment effect. In Experiment\n2a, the full model yielded the best fit, but the main results remained unchanged. In\nExperiment 2b, the model selected by the authors proved to be the best-fitting model.\nTaken together, the observed effects appear to be highly robust"
+  },
+  {
+    "row": 236,
+    "title": "Valence-dependent mutation in lexical evolution",
+    "computational_quote": "We reran the codes after\ncorrecting these issues and could reproduce the results for the outcomes described in Tables 1\nto 3. All statistics calculated were the same sign, magnitude, and statistical significance as those\nreported in the paper. Minor differences in decimal values observed at the .01 level did not affect\nany of the conclusions stated in the paper.",
+    "robustness_quote": "We did not conduct additional analyses because the sensitivity analyses for the population-level\nstudy were quite comprehensive and addressed most of our concerns, given our non-specialist\nknowledge. The limited covariates in the study suggested that we would not expect different\nresults from additional analyses to address potential confounders."
+  },
+  {
+    "row": 241,
+    "title": "Why Twitter Sometimes Rewards What Most People Disapprove of: The Case of Cross-Party Political Relations",
+    "computational_quote": "We successfully computationally reproduced the key results from Study 3 (i.e., the first three lines\nof H&L’s Table 3) from the raw data and unedited analysis script. See Table 1 below for a\ncomparison of the original results with our reproduction results.",
+    "robustness_quote": "We did not complete any robustness checks on the paper for two main reasons. Firstly, the authors\nconducted a large number of additional robustness analyses, reported in both the main paper and\nsupplementary information."
+  }
+]

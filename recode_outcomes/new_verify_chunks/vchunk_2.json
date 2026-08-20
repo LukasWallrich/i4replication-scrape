@@ -1,0 +1,62 @@
+[
+  {
+    "row": 193,
+    "title": "A field study on the impacts of workplace diversity on the recruitment of minority group members",
+    "computational_quote": "first performed a computational reproduction using the original raw data, following the procedures outlined\n\nin the original study but using different software packages (Stata instead of R and SPSS). We successfully\n\nreproduced the main tables and figures reported in the original paper, with some minor discrepancies in\n\nthe number of observations for Analysis 1, likely due to differences in rounding between Stata and R when\n\nimplementing the exclusion criteria during the data cleaning procedures.",
+    "robustness_quote": "Our analysis successfully reproduced several key results from the original study, confirming\n\nthat the findings are largely consistent across different models and job roles. Consistent with the original\n\nstudy, we find that racial/ethnic and gender diversity cues did not significantly impact the demographic\n\ncomposition of the applicant pool.\n\n    We observed mixed results when assessing applicant quality. Specifically, while we reproduced the finding\n\nthat female applicants were rated as more qualified than male applicants, this effect did not hold when\n\ncontrolling for rater and job roles."
+  },
+  {
+    "row": 198,
+    "title": "Deconfounding Sex and Sex of Partner in Mate-Preference Research",
+    "computational_quote": "First, we successfully replicated\nall the findings reported in the paper. We uncovered one inconsistency between the coding script\nand reported analysis which had no effect on the studies’ main results.",
+    "robustness_quote": "Thirdly, we tested to what extent the results in\nthe original study are robust to alternative plausible analytical decision by removing the variable\nof age from the trait dimensions variable to satisfy the assumption of homogeneity of variance.\nImportantly, significant results held."
+  },
+  {
+    "row": 203,
+    "title": "Do We Become More Lonely With Age? A Coordinated Data Analysis of Nine Longitudinal Studies",
+    "computational_quote": "In conclusion, our robustness reproduction of Graham et al. (2024) showed that\n\ntheir meta-analyses could be reproduced based on the analysis data provided,\n\nalthough there were some undocumented computational obstacles in obtaining all\n\ndata files due to their large size.",
+    "robustness_quote": "Moreover, we showed that their main claim of a\n\nquadratic age effect is robust against plausible alternative choices regarding\n\nestimation of the heterogeneity variance and study exclusion/inclusion."
+  },
+  {
+    "row": 208,
+    "title": "From alternative conceptions of honesty to alternative facts in communications by US politicians",
+    "computational_quote": "The article included an extensive and well-structured replication package and readme file. However,\nwe could not replicate many of the findings and figures due to incomplete data—partly because of\ncopyright restrictions and partly due to premature deletion of the data. We could reproduce Figure 2,\nparts of Figure 3 and the Welch-test analysis of the section “Partisan and temporal dynamics of\nconceptions of honesty”.",
+    "robustness_quote": "All robustness checks, without exception, confirm the stability of the original estimates.\nTogether, they suggest that the primary conclusions – that belief speaking and fact speaking\nsimultaneously increase – withstand variations in sampling, statistical power, and model specification,\nreinforcing confidence in the reliability of the replicated findings."
+  },
+  {
+    "row": 213,
+    "title": "Insights into the accuracy of social scientists' forecasts of societal change",
+    "computational_quote": "The results were not computationally reproducible within the planned time. Despite spending more time\nthan initially planned (aprox. 20 hours for Ana), we were unable to reproduce the results. This is due to\nhow data, code, and instructions are provided by the authors in the reproducibility package.",
+    "robustness_quote": "We analyzed the data as intended but found results that were improbable given the range/scale of the data\nand deviated from our expected values. We then investigated the data to determine if these values were due\nto large outliers, out of range data, misalignment of values, or simply results not in line with expectations.\nAs shown below, we found potential issues with the data for this robustness check, which draw into question\nour ability to interpret any results from this analysis."
+  },
+  {
+    "row": 218,
+    "title": "Mindful-Gratitude Practice Reduces Prejudice at High Levels of Collective Narcissism",
+    "computational_quote": "Reproducibility Table 1. This table was mostly reproducible. The screenshot below\nhighlights that some parts of the code appear to be missing. If the code is present, it\nmostly reproduces the reported results. For the yellow markings, we can't explain the\nminimal deviations. Yet, they don't change the interpretation of the results.",
+    "robustness_quote": null
+  },
+  {
+    "row": 223,
+    "title": "Personal Misconduct Elicits Harsher Professional Consequences for Artists (vs. Scientists): A Moral-Decoupling Process",
+    "computational_quote": "We were able to replicate the main results of the paper using the SPSS code provided,\nand were able to independently replicate these results in Stata and R, alongside most of\nthe missing robustness checks. There were some deviations, some mentioned above,\nbut nothing major that fundamentally changes the results.",
+    "robustness_quote": "We find the results are largely robust to using individual question\nresponses instead of average responses. Finally, we control for university rank in Study 1, and\ngender and age in Studies 2, 3, and 4, and also find the main results are mostly robust to these\ncontrols."
+  },
+  {
+    "row": 228,
+    "title": "Risky-choice framing effects result partly from mismatched option descriptions in gains and losses",
+    "computational_quote": "As set, we tested the findings for their reproducibility, that is, whether we could simply\nreproduce the scripts shared with the paper, using the data also shared with the paper.\nWe confirm that the analysis was fully reproducible.",
+    "robustness_quote": "Within these models, the framing effect and\nvalence effect survived demographic variables and did not interact with them. Thus, we\nare satisfied that the findings of this paper are not only reproducible, but that the effects\nare robust."
+  },
+  {
+    "row": 233,
+    "title": "The Language of (Non)Replicable Social Science",
+    "computational_quote": "We successfully reproduced all of\nthe analyses, except for the quantities that they describe as corresponding to their\n“main analysis” and those in Table S8 in the original paper. For those results, we lacked\nthe computational resources to perform the full analysis, which involved 10,000 runs\nunder different random train-test splits. Instead, we performed a smaller attempt with\n100 runs and were able to obtain a close approximation to the published results.",
+    "robustness_quote": "Additionally, by extending the\noriginal “Over time” analysis, we are able to show that the authors’ conclusions appear\nto be robust to the choice of cutoff year and predictive metric. In practical terms, this\nindicates that the text of a study conveys information that can hint at its replicability and\nthat these signals are remarkably stable over time."
+  },
+  {
+    "row": 238,
+    "title": "Visual Preference for Socially Relevant Spatial Relations in Humans and Monkeys",
+    "computational_quote": "In summary, while the raw data, cleaning code, and analysis data were fully provided,\nsome analysis code was missing, and hence the computational reproducibility both from\nthe raw and analysis data was partial (see Table 6). Nevertheless, the original paper is\nbest described as computationally reproducible from raw data.",
+    "robustness_quote": "That being said, we successfully conceptually reproduced the main findings reported in\nthe paper and also run sensitivity and robustness checks that have supported the\nreported conclusions by Goupil et al. (2024)."
+  }
+]

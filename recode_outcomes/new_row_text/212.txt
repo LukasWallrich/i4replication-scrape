@@ -1,0 +1,501 @@
+[[page 1]]
+       A comment on “Identity Concealment May Discourage
+               Health-Seeking Behaviors: Evidence From
+                   Sexual-Minority Men During the 2022
+                             Global Mpox Outbreak”
+
+        Zofia Danek1,2, Roi S. Dishon3, Sebastian Kurten4, Andrea van Langerak5
+   [1] Faculty of Mathematics and Computer Science, Adam Mickiewicz University, Poznań
+       [2] Centre for the Methodology of Population Studies, Statistical Office in Poznań
+                   [3] Chair of Leadership, Networks and Organizations, WHU
+                [4] Faculty of Social and Behavioral Sciences, Utrecht University
+                 [5] Faculty of Social and Behavioral Sciences, Leiden University
+
+
+
+                                         Abstract
+
+Le Forestier, Page-Gould, and Chasteen (2024) examined whether identity concealment
+among sexual minority men predicted lower intention and likelihood to receive an mpox
+vaccine. Their main claim, that greater concealment at T1 predicted lower vaccine
+intention at T2, was supported through a parallel serial mediation model. In this report,
+we successfully reproduced all confirmatory analyses, including the serial mediation
+results in Table 2, with only minor numerical discrepancies. We further assessed the
+robustness of their findings by (1) modeling risk behavior as a continuous rather than
+binary variable, (2) applying Hayes' PROCESS mediation framework, and (3) isolating
+participants who were unvaccinated at T1 but vaccinated at T2 (n = 24). Across these
+checks, results remained largely consistent with the original conclusions. However, we
+identified a more parsimonious and theoretically coherent alternative model that fits the
+data equally well and raises questions about the justification for the original model's
+complexity. Concerns also arise from the fully saturated nature of the original model and
+its reliance on a small subsample, limiting generalizability. Overall, the study is
+computationally reproducible but only partially reproducible from raw data due to missing
+demographic variables.
+
+[[page 2]]
+1. Introduction
+
+Le Forestier, Page-Gould, and Chasteen (2024), henceforth FPC, tested whether people
+who conceal their stigmatized identities experience worse physical health outcomes
+during the 2022 mpox outbreak. Specifically, they investigated the impact of identity
+concealment on the likelihood of a) receiving an mpox vaccine and b) receiving an mpox
+test.
+
+        FPC surveyed sexual minority men at two timepoints when caseloads had declined
+(T2). According to their method section on p. 128, Individuals from Canada, Australia, the
+United Kingdom, and the United States, who identified as “male” or “trans male/trans
+man”, described their sexual orientation as “homosexual” or “bisexual”, and who have
+completed at least 20 Prolific experiments, were recruited for an online survey. As their
+main result (p. 131) the authors state that sexual minority men who concealed more at
+T1 “reported lower intentions to receive a vaccine to protect against mpox at [T2]”.
+
+        This reproducibility report, prepared as part of the collaboration between the
+Institute for Replication and Psychological Science (Hardwicke & Vazire, 2023), evaluates
+whether FPC’s analytical results are computationally reproducible. We also assess the
+robustness and replicability of their findings through three additional checks:
+
+        1) Risk variable modeling: In the original analysis, the risk variable was
+           dichotomized (high vs. low risk). To assess robustness, we reanalyze the
+           regression models and the serial mediation model using the original 0–7 scale
+           as a continuous variable instead of a binary cutoff. We address this issue only
+           through data modeling and analysis, leaving the theoretical discussion to its
+           validity as out of scope.
+        2) Alternative mediation approach: We examine whether the conclusions from
+           FPC’s serial mediation model remain consistent when reanalyzed using
+           Hayes’ PROCESS mediation framework.
+        3) Vaccination variable modeling: In the original analysis, FPC did not
+           specifically distinguish individuals who only got vaccinated at T2. Instead, they
+           grouped everyone vaccinated at either T1 or T2 as vaccinated at T2. Our goal
+           is to isolate and analyze the subgroup of individuals who were unvaccinated at
+
+[[page 3]]
+           T1 but received the vaccine at T2 (this also addresses the issue of inconsistent
+           participant reports for their vaccinations from T1 to T2).
+
+       In terms of reproducibility, we were able to reproduce most of original reported
+analysis, specifically, we could reproduce Table 2, containing multiple serial-mediation
+model outputs. The statistical significance and substantive interpretation of all results
+remained identical between the original and replicated analyses, with only minor
+discrepancies of approximately 0.01 across all coefficients and test statistic estimates.
+
+       We were also able to reproduce Table S10 (Results of robustness test for multiple
+parallel serial mediation model using outness as the predictor) from the supplemental
+material. While the overall pattern of statistical significance and substantive conclusions
+remained consistent with the original findings, we observed somewhat larger
+discrepancies in the estimates compared to the main analysis, though these differences
+did not alter the interpretation of which mediation pathways were statistically significant.
+
+However, we could not verify demographic information, as it was not shared, supposedly
+due to privacy protections, which is appropriate to safeguard respondent confidentiality.
+
+Ultimately, we conducted the robustness checks and found that
+
+   1) The results of the parallel serial mediation model remained robust against
+       modelling risk behavior as a continuous outcome rather than a binary outcome, as
+       in the original analysis.
+   2) When using an alternative modelling approach (Hayes’ PROCESS), we could find
+       a more parsimonious model that fit the data, with key predictors being vaccination
+       intent at T1 and resource knowledge at T2, raising questions about the rationale
+       for the more complex and less theoretically grounded original model.
+   3) The results of the serial mediation model remain generally robust when focusing
+       only on individuals who were vaccinated between T1 and T2 (n = 24). However,
+       concerns about statistical power remain.
+
+[[page 4]]
+2. Computational Reproducibility We used the replication package provided by the
+authors (https://osf.io/t6d5y/). The package included three scripts:
+
+   1. A data cleaning script for Time 1,
+   2. A data cleaning script for Time 2, and
+   3. A data analysis script for the merged dataset (Time 1 and Time 2 combined).
+
+Code                                                                   Completeness:
+The replication package includes both cleaning and analysis code. While the scripts
+appear broadly complete, we identified several issues that limit their executability and
+reproducibility:
+
+   •   First, the scripts reference demographic variables that are absent from the
+       datasets due to anonymization. Although the code helps clarify the authors'
+       intended procedure, these commands inevitably fail as the referenced columns do
+       not exist. This could have been mitigated by retaining empty columns in the data
+       (to preserve structure) or by commenting out the commands to avoid runtime
+       errors while maintaining transparency. In some cases, the code does not indicate
+       that specific commands will fail due to missing columns, suggesting a lack of
+       adequate documentation or oversight.
+   •   Second, within the analysis script, several variables ending in "_c" are used
+       repeatedly (e.g., in row 132), though they are not present in the provided merged
+       dataset. These appear to be centered versions of variables that exist only in the
+       separate Time 1 and Time 2 datasets. As such, the analysis script fails unless
+       users recreate these variables manually.
+
+
+
+Data Completeness:
+
+The replication package includes both raw and cleaned datasets, albeit partially.
+However, as noted above, all demographic information has been removed for
+anonymization purposes. This hinders the verification of models that use demographic
+controls. While privacy concerns are appreciated, a more reproducible approach would
+
+[[page 5]]
+have been to supply the demographic variables in a separate dataset without identifiers,
+thereby allowing replication of descriptive statistics and model specifications without
+compromising participant confidentiality.
+
+Computational                         Reproducibility                        Assessment:
+Given the above, we classify this study as Computationally Reproducible from Raw
+Data, but only partially. Although the raw and cleaned data, along with code, are available,
+missing demographic variables and execution errors (e.g., incorrect or undefined variable
+references) limit full reproduction of all results. Furthermore, some disqualification
+procedures based on demographic characteristics could not be validated. To align the
+raw dataset with the cleaned version provided by the authors, we had to write additional
+code based on the provided scripts.
+
+Coding                                                                              Errors:
+We encountered multiple coding errors, primarily involving incorrect or outdated variable
+names. These were corrected manually. Upon fixing these errors, we were able to
+reproduce the expected results for the available subset of analyses. All modified scripts
+have been documented and commented to indicate the nature of the changes.
+
+Beyond this, we found errors in pre-processing of the stigma consciousness scale (Pinel,
+1999). Questions were asked using different scale numbers and errors were found in
+which items were reverse coded. Nevertheless, this variable was not used in any of the
+analyses, making these errors inconsequential for the results.
+
+
+
+                          Fully    Partial                            No
+ Raw data provided                 X – only anonymized version
+ Cleaning code provided            X – missing the code for removal
+                                   of demographics columns and
+                                   data.
+ Analysis data provided   x
+ Analysis code provided   x
+ Reproducible from raw             X – everything that address
+ data                              demographics can’t be
+                                   reproduced.
+ Reproducible from        x
+ analysis data
+
+[[page 6]]
+2.1 Discrepancies Between Pre-analysis Plan and Article
+There is a preregistration with pre-analysis plan (PAP) available for T1 and T2 both. Most
+confirmatory data collection, cleaning, and analysis pre-commitments were followed. No
+reporting guidelines were preregistered. However, some deviations were found. First, the
+authors preregistered the calculation of an ICC for Mpox vaccine receipt and intention on
+T1 data to support the choice between linear regression and multilevel modelling.
+Whereas the intention ICC was reported and below the specified threshold, no receipt
+ICC was calculated. As calculation of this ICC was dependent on demographic data
+unavailable to us, it could not be reproduced. More importantly, the final paper does not
+refer to this question being asked during T1 at all. Thus, on vaccine receipt, the authors
+deviated from their preregistration in both analyses and reporting.
+With regards to robustness and exploratory analyses, the authors preregistered that
+exploratory analyses would be done but indicated no specific analyses. In the
+supplementary materials and exploratory sections of the paper, the authors a) reran all
+models with outness instead of concealment as outcome variable, and b) reran the
+regression models with seven demographic covariates added as robustness analyses.
+
+[[page 7]]
+3. Robustness Reproduction and Replication with New Data
+3.1 Risk variable modeling
+In the original analysis, risk behavior was modeled as a binary variable – based on 7
+different possible behaviors. When one answered with a “yes”, the risk indication would
+take place. We created a continuous variable (0-7) which represents the level of risk
+behavior a person has. Controlling for the new risk behavior, we found no significant
+differences in the results of the different analyses. Nonetheless, the small number of
+participants who got the vaccination and the uneven distribution across risk behavior in
+our variable limit the ability to have robust results. Furthermore, we would suggest giving
+the risk behaviors weights (based on theory and previous findings of how each behavior
+increases the risk for certain STD/STIs) and rerun the analysis with the weighted
+continuous indicator.
+
+
+3.2 Alternative mediation approach
+The original serial mediation model proposed by FPC is fully saturated, meaning it has
+zero degrees of freedom and therefore cannot be evaluated for model fit or
+generalizability (Table 2). Moreover, it involves a single predictor and multiple mediators,
+raising questions about theoretical coherence and parsimony. To assess the robustness
+of the reported findings, we applied an alternative mediation approach using Hayes’
+PROCESS (2013), a common tool for testing indirect effects. Our goal was to replicate
+the original analytical logic as closely as possible while addressing limitations in model
+structure and interpretability.
+
+       Due to the binary nature of the outcome variable in the original study (vaccination
+status), and the fact that PROCESS does not support logistic DVs within complex serial
+mediation models, we substituted T2 Resource Knowledge as the outcome variable, a
+continuous proxy conceptually related to vaccine behavior (as it arises from the original
+model and various statistic analysis, demonstrated below). The model retained the key
+variables used by FPC, with the following hypothesized paths:
+
+   •   T1 External Concealment (t1_ec) → T1 Community Connection (t1_cc)
+   •   t1_ec → T1 Disclosure of Vaccination Risk (t1_discloseRiskVax_v1)
+
+[[page 8]]
+   •   t1_cc → t1_discloseRiskVax_v1, T1 Intent to Vaccinate (t1_intentMpoxVax), and
+       T2 Resource Knowledge (t2_resourceKnowledge)
+   •   t1_discloseRiskVax_v1 → t1_intentMpoxVax
+   •   t1_intentMpoxVax → t2_resourceKnowledge
+
+All estimated paths in this model were statistically significant or marginally significant (see
+Appendix A for detailed results and path coefficients). This more parsimonious and
+theoretically consistent model raises questions about the rationale behind FPC’s original
+choice, which is more complex yet less interpretable and generalizable.
+
+       To better align the model with its intended purpose, predicting vaccine uptake, we
+excluded participants who were already vaccinated at T1. This also addressed
+inconsistencies from five individuals who reported being vaccinated at T1 but later
+indicated they were not vaccinated at T2 (Table 1).
+
+       We also attempted to test the original model’s predictive utility using a logistic
+regression including all original variables and interaction terms. Only one three-way
+interaction—t1_cc × t1_intentMpoxVax × t1_ec—was statistically significant (B = –0.31,
+SE = 0.145, Z = –2.14, p = .032; see Table 4). To simplify and clarify the model, we
+compared vaccination and non-vaccination groups using t-tests, then ran a reduced
+logistic regression including only those variables with significant group differences and no
+interaction terms. This analysis identified only T1 intent to vaccinate and T2 resource
+knowledge as significant predictors of actual vaccination behavior. The interaction
+between these two predictors was not significant.
+
+       To further validate our findings, we constructed a structural equation model (SEM)
+that mirrored the PROCESS model structure. All paths remained significant, and the
+model demonstrated good fit (Table 5). We then tested a second SEM using actual
+vaccination behavior as the final outcome. The results remained stable, with all paths
+statistically significant (Table 6).
+
+       In summary, the alternative mediation approach reveals a simpler and more
+interpretable model that performs as well or better than the original, despite being based
+
+[[page 9]]
+on fewer assumptions and higher degrees of freedom. This calls into question the
+theoretical and empirical justification for the model published by FPC.
+
+
+
+3.3 Vaccination variable modeling
+In the original analysis, FPC did not specifically distinguish individuals who only got
+vaccinated at T2 (n = 24, Table 1). Instead, they grouped everyone vaccinated at either
+T1 or T2 as vaccinated at T2 (n = 43, Table 1). Our goal is to isolate and analyze the
+subgroup of 24 individuals who were unvaccinated at T1 but received the vaccine at T2.
+First, we will specify the overall distribution of individuals vaccinated at both timepoints
+(code available in appendix).
+
+       The serial mediation model provided similar results when only looking at the 24
+individuals who got vaccinated between T1 and T2, compared to the original analysis that
+looked at 43 individuals who were vaccinated at T2.
+
+       However, the model FPC specified is fully saturated. Meaning that it is difficult to
+assess the fit of the serial mediation model. A similar concern relates to the issue that
+there are only 24 individuals who got vaccinated between T1 and T2, and the model FPC
+estimated had 24 model parameters and 0 degrees of freedom. Meaning that the main
+conclusion is mostly built on estimations of associations within those 24 (or 43 in the
+original analysis) individuals.
+
+       Another concern arises from the fact that five individuals reported being vaccinated
+at T1 but later indicated at T2 that they had not been vaccinated.
+
+
+4. Conclusion
+The confirmatory results of the original paper are reproducible and align with the
+prespecified analytical protocols. This confirms that the core statistical procedures were
+implemented as intended. However, the original model cannot be tested for fit, which
+limits the ability to evaluate its adequacy or parsimony.
+
+       In our re-analysis, we identified an alternative model that appears to better account
+for the data and reported findings. Nonetheless, several key variables remain
+
+[[page 10]]
+unaddressed, and the theoretical rationale for certain relationships is lacking. Specifically,
+some associations are not justified conceptually or supported by a latent variable
+framework, reducing the explanatory power of the model.
+
+       Moreover, the analysis is disproportionately driven by a small subset of participants
+(n = 24) whose vaccination status changed between timepoints. Building a fully saturated
+model on such a limited group raises concerns about the generalizability and robustness
+of the findings.
+
+       Future work incorporating both Hayes' mediation models and considering
+alternative structural equation models may yield a more coherent, theoretically grounded,
+and parsimonious model that might better explain the outcome behavior.
+
+[[page 11]]
+References
+     Le Forestier, J. M., Page-Gould, E., & Chasteen, A. (2024). Identity concealment
+             may discourage health-seeking behaviors: Evidence from sexual-minority
+             men during the 2022 global mpox outbreak. Psychological Science, 35(2),
+             126–136. https://doi.org/10.1177/09567976231217416
+
+
+     Hardwicke, T. E., & Vazire, S. (2023). Transparency is now the default at
+             Psychological Science. Psychological Science. Advance online publication.
+             https://doi.org/10.1177/09567976231221573
+
+
+     Hayes, A. F. (2013). Introduction to mediation, moderation, and conditional
+             process analysis: A regression-based approach. The Guilford Press.
+
+[[page 12]]
+                                                 Tables
+Table 1. Reporting of Vaccinations
+                              Vaccinated at T1       Not Vaccinated at T1   Total
+ Vaccinated at T2            19                     24                      43
+ Not Vaccinated at T2        5                     637                      643
+ Total                       24                    661                      685
+
+
+
+
+Table 2. Fit Indices for the Saturated SEM Model
+Fit Index                                        Value
+χ²                                               0.00
+df                                               0
+p-value                                          Not applicable
+Comparative Fit Index (CFI)                      1.00
+Tucker-Lewis Index (TLI)                         1.00
+Root Mean Square Error of Approximation          0.00
+(RMSEA)
+Standardized Root Mean Square Residual           0.00
+(SRMR)
+Akaike Information Criterion (AIC)               Not applicable
+Bayesian Information Criterion (BIC)             Not applicable
+
+Table 3. Welch Two-Sample t-Tests Comparing Groups on Mpox Vaccination Variables
+Variable     t          df           p-value      95% CI      95% CI    Mean        Mean
+                                                  (Lower)     (Upper)   Group 0     Group 1
+T1 Intent    -8.7197    29.5880      0.0000       -2.5179     -1.5618   -0.1648     1.8750
+to
+Vaccinate
+T1 CC        -1.9881    24.7910      0.0580       -1.2471     0.0223    0.2314      0.8438
+T1           0.0865     25.1370      0.9317       -0.6247     0.6795    -1.9309     -1.9583
+Disclose
+Risk (Vax)
+T1 EC        1.0128     24.6880      0.3210       -0.2952     0.8656    1.7575      1.4722
+T2           2.1819     26.2870      0.0382       0.0350      1.1637    -1.6923     -2.2917
+Disclose
+Risk (Vax)
+T2           -5.9035    25.2040      0.0000       -2.7703     -1.3377   -0.6374     1.4167
+Resource
+Knowledge
+T2 CC        -1.9986    24.9330      0.0567       -1.2090     0.0182    0.1754      0.7708
+T2 EC        0.4464     24.3260      0.6593       -0.5322     0.8263    1.8276      1.6806
+
+[[page 13]]
+Table 4. Logistic Regression Predicting Mpox Vaccine Uptake (T2)
+Predictor      Estimate (B)   Std. Error    z value        p-value   Significance
+Intercept      -4.4923        0.5270        -8.5240        < .001    ***
+T1 Intent to   0.5673         0.1547        3.6660         0.000     ***
+Vaccinate
+T1 CC          0.1469         0.3023        0.4860         0.627
+T2 Disclose    -0.2011        0.1661        -1.2110        0.226
+Risk (Vax)
+T2 Resource    0.6175         0.1506        4.1010         < .001    ***
+Knowledge
+T2 CC          -0.2275        0.2920        -0.7790        0.436
+
+Table 5. SEM Model Fit
+Fit Index                                   Value
+Chi-square (χ²)                             6.776
+Degrees of Freedom (df)                     3
+p-value                                     0.079
+Comparative Fit Index (CFI)                 0.989
+Tucker-Lewis Index (TLI)                    0.964
+Root Mean Square Error of Approximation     0.044
+(RMSEA)
+Standardized Root Mean Square Residual      0.020
+(SRMR)
+Akaike Information Criterion (AIC)          10153.135
+Bayesian Information Criterion (BIC)        10202.567
+
+
+
+Table 6. SEM Model Fit Indices
+Fit Index                                   Value
+Chi-square (χ²)                             6.993
+Degrees of Freedom (df)                     6
+p-value                                     0.322
+Comparative Fit Index (CFI)                 0.997
+Tucker-Lewis Index (TLI)                    0.994
+Root Mean Square Error of Approximation     0.016
+(RMSEA)
+Standardized Root Mean Square Residual      0.018
+(SRMR)
+Akaike Information Criterion (AIC)          9773.095
+Bayesian Information Criterion (BIC)        9836.007
+
+[[page 14]]
+
+[[page 15]]
+Appendix
+Appendix A - PROCESS Macro Output Summary
+
+
+**Model Information**
+This analysis used the PROCESS macro (Model: CUSTOM) by Hayes (2022) with 661
+participants. The model examined the effect of t1_ec (X) on t2_resourceKnowledge (Y) through
+three mediators: t1_cc (M1), t1_discloseRiskVax_v1 (M2), and t1_intentMpoxVax (M3).
+Bootstrapping with 5,000 samples was used to generate confidence intervals for indirect effects.
+
+
+**Direct Effect of X on Y**
+B = -0.1097, SE = 0.0552, t = -1.99, p = .047, 95% CI [-0.2181, -0.0013]
+
+
+**Total Indirect Effect of X on Y**
+Effect = -0.0428, BootSE = 0.0138, 95% BootCI [-0.0726, -0.0196]
+
+
+**Specific Indirect Effects**
+Path                    Effect           BootSE            BootLLCI          BootULCI
+Ind1: t1_ec → t1_cc →   -0.0297          0.0126            -0.0574           -0.0085
+Y
+Ind2: t1_ec → t1_cc →   -0.0073          0.0042            -0.0166           -0.0004
+t1_intentMpoxVax →
+Y
+Ind3: t1_ec →           -0.0057          0.0036            -0.0140           0.0001
+t1_discloseRiskVax_v1
+→ t1_intentMpoxVax
+→Y
+
+All confidence intervals are based on 5,000 bootstrap samples and reflect a 95% confidence
+level.
+
+
+
+
+ Appendix II – Computational Reproduction of the main table (Tabel 2) from the original
+                                       study.
+
+                label                    b         SE        Z         p       95% CI         β
+ a1_1                                  -0.20      0.04     -4.49     0.000   −0.28, −0.11   -0.17
+ a1_2                                  -0.15      0.06     -2.55     0.011   −0.26, −0.03   -0.10
+ a2_1                                  0.26       0.02     13.74     0.000    0.22, 0.30     0.53
+ a2_2                                  -0.18      0.07     -2.52     0.012   −0.32, −0.04   -0.12
+
+[[page 16]]
+ b1_1                                 0.00      0.06        0.03    0.977    −0.11, 0.12    0.00
+ b1_2                                 0.24      0.04        6.52    0.000    0.17, 0.32     0.45
+ b2_1                                 0.17      0.15        1.17    0.243    −0.14, 0.46    0.11
+ b2_2                                 0.22      0.04        5.79    0.000    0.14, 0.29     0.43
+ c'                                   -0.15     0.09       -1.63    0.103    −0.35, 0.01   -0.19
+ d1                                   0.22      0.05        4.47    0.000    0.12, 0.31     0.17
+ d2                                   -0.05     0.15       -0.36    0.722    −0.34, 0.23   -0.02
+ Defined parameters
+ a1_1 x b1_1                          -0.00     0.01       -0.03    0.977    −0.02, 0.02    0.00
+ a1_2 x b1_2                          -0.04     0.02       -2.31    0.021 −0.07, −0.01     -0.05
+ a2_1 x b2_1                          0.05      0.04        1.15    0.249    −0.04, 0.12    0.06
+ a2_2 x b2_2                          -0.04     0.02       -2.23    0.025 −0.08, −0.01     -0.05
+ a1_1 x d1_2 x b1_2                   -0.01     0.00       -2.80    0.005    −0.02, 0.00   -0.01
+ a2_1 x d2 x b2_2                     0.00      0.01       -0.35    0.730    −0.02, 0.01    0.00
+ c' + indirect effects                -0.19     0.08       -2.51    0.012 −0.36, −0.06     -0.25
+ Covariances
+ Disclosure risk ↔ community
+                                      0.10      0.03        3.39    0.001    0.05, 0.16    0.13
+ connectedness
+ Disclosure risk ↔ resource knowledge 0.09      0.04        2.45    0.014    0.02, 0.16    0.09
+ Vaccine intent ↔ community
+                                      1.00      0.12        8.59    0.000    0.78, 1.24    0.33
+ connectedness
+ Vaccination intent ↔ resource
+                                      0.40      0.14        2.77    0.006    0.13, 0.68    0.10
+ knowledge
+Red-highlighted outputs show deviations from the article values of no more than 0.01.
+

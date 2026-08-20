@@ -1,0 +1,205 @@
+[[page 1]]
+Mindful-Gratitude Practice Reduces Prejudice at High Levels of
+Collective Narcissism: A Replication of Golec de Zavala et al.
+(2023)
+Solène Delecourt
+Don A. Moore
+Leopold Roth
+
+
+Abstract
+Instructions:
+Golec de Zavala et al. (2023) report that mindful-gratitude practice reduces reported prejudice,
+especially among those high in collective narcissism. They present results from a pilot (Study 1)
+and a preregistered experiment (Study 2) in which participants completed a course in mindful-
+gratitude practice. Study 1 reports that those randomly assigned to a course in mindful-gratitude
+(but not mindfulness) display less antisemitic attitudes following the course (note that this effect
+was moderated by collective narcissism, such that the reduction in antisemitism following
+mindful-gratitude practice was greatest for those who started out most favoring their ingroup
+over outgroups). Study 2 reports evidence for this effect for other prejudicial attitudes beyond
+antisemitism (sexism, homophobia, and prejudice against Ukranians).
+
+
+
+1. Introduction
+
+We relied on the data and code posted on the OSF (as of 7 March 2024), as linked in
+the paper: https://osf.io/t7kxa/?view_only=39c692dbf3034e1593b07906cf3e635a
+
+We also consulted the preregistration for Study 2:
+https://osf.io/s9mwa?view_only=69a9c0fe16154641b3f018568c8fa4e0
+
+
+
+
+2. Reproducibility
+2.1 Study 1 is a pilot
+2.1.1 Reproduction of power, demographic and descriptive details
+The authors describe Study 1 as being a pilot study that is not pre-registered.
+Therefore, we should treat the p-values in this study with caution.
+We successfully reproduced Fig 1 from the paper.
+
+[[page 2]]
+We also were able to successfully replicate the power analysis using G*Power. The
+numerator degrees of freedom was set at 2, which seems correct to us (number of
+levels of your factor-1, which here should be 3-1=2).
+
+
+
+
+Sample descriptives: (page 140): We find a small discrepancy in terms of the sample
+descriptives reported page 140. The total sample size reported in the paper is 569 individuals,
+and the dataset provided by the authors includes 569 individuals. However, when looking at the
+age variable, we find a wide range of variation from 3 years old to 80 years old, which is beyond
+that reported in the paper (“ranging in age from 18 to 76 years”). When we exclude the
+
+[[page 3]]
+individual who is 3 years old, we find the same mean as that reported in the paper (M = 44.79),
+but the sample is then 568. But when we exclude the individual who is 80, we do not find the
+same mean as that reported in the paper. The age of 3 years old has probably been imputed as
+missing, but it is unclear why the maximum age reported is 76. We do not think this would
+meaningfully affect the results but it is worth mentioning for accuracy.
+
+
+2.1.2 Reproduction of statistical tests
+We used the OSF folder ‘Data and Analysis (revised)’ and the following files:
+    ● For data: ‘Study 1 - Pilot.sav’
+    ● For code: ‘Study 1(Pilot).R’
+General remarks. The code did not appear to be a complete documentation of the
+processing of the data and was generally undocumented. Further, the authors refer to
+having applied bootstrapping to the regression models, yet we were unable to find any
+traces of this in the code, based on our understanding. It was overall difficult and
+intransparent, which analysis file referred to which part of the presented data in the
+article.
+
+
+Reproducibility Table 1. This table was mostly reproducible. The screenshot below
+highlights that some parts of the code appear to be missing. If the code is present, it
+mostly reproduces the reported results. For the yellow markings, we can't explain the
+minimal deviations. Yet, they don't change the interpretation of the results.
+
+[[page 4]]
+Note. green = completely reproduced, yellow = reproduced with minimal deviations, red
+= not reproduced/missing code
+
+
+Reproducibility Table 2. After careful search, we did not find the respective code in the
+file to reproduce the results of this table. Note, that the code mentions a ‘mod3’, which is
+not specified anywhere. We hypothesize that the model was specified in a different
+script and still available in the environment of the authors, which caused the absent
+reproducibility of the results.
+
+
+
+
+Reproducibility Figure 1. The figure was optimally reproducible.
+
+
+2.2 Study 2
+The Study2.sav file appears to be the cleaned data; subject counts match those
+reported in the paper, with 116 assigned to group “0” and 103 assigned to group “1.”
+
+
+2.2.1 Reproduction of power, demographic and descriptive details
+Based on the details from the article, our attempt to reproduce the power analysis
+resulted in a much smaller minimum sample size (see screenshot below) of N = 34. As
+the sample size collected is much higher, this is not of concern, from our perspective.
+
+[[page 5]]
+Demographic details reported in the article were reproducible, yet the provided code
+was hard to read and we added more simple and readable code.
+
+
+2.2.2 Reproduction of statistical tests
+We used the folder ‘Data and Analysis (revised)’ and the following files:
+   ● For data: ‘Study2.sav’
+   ● For code: ‘MainAnalysis_Study2.Rmd’
+General remarks. The initial lines of the code were not usable. The code for pulling a
+function for the latent modeling did not work. The function was not in the provided
+materials. Also, the line to read the data did not work and was replaced with a custom
+code.
+
+[[page 6]]
+Fit indices. The fit indices were mostly reproducible or only deviated minimally. Yet, it is
+worth noting that the code was better documented than for study 1 but still leaves room
+for improvement.
+
+
+           Chi df     Chi       p         CFI        RMSE      SRMR       R2        R2-p
+                                                     A
+
+ Original 21          21.497    .429      1          .011      .025       .02       .017
+ (base)
+
+ reprodu ✓            ✓         ✓         ✓          ✓         .027       ✓         ✓
+ ced
+
+ Original 28          24.504    .655      1          <.001     .024       -.305     .011
+ (H1)
+
+ reprodu ✓            ✓         ✓         ✓          ✓         .027       ✓         ✓
+ ced
+
+ Original 43          42.875    .477      1          <.001     ,03        -.271     .019
+ (H2)
+
+ reprodu ✓            43.556    .448      ✓          .008      .03        ✓         .023
+ ced
+
+
+Note. The article reports the robust versions of the fit indices but doesn't specify this.
+When doing the same, the results match more, otherwise they slightly differ. All reported
+R2 changes were reproduced (.02, .109, .182).
+
+
+Table 3, Table 4 and Figure 3. Figure 3 was perfectly reproducible. Table 4 was only
+reproducible when knowing the number to search for. While the results could be found,
+it was not necessarily intuitive. The results from Table 3 could not be reproduced, either
+due to absence from the code, or because the output was too unclear to extract the
+results.
+
+
+2.3 Deviations from Preregistration for Study 2
+
+[[page 7]]
+It is unclear how or when the sample size was determined. Although the preregistration
+specifies, “The maximum number of participants will be 200,” the paper reports
+recruiting 322 potential participants and winding up with 219 after exclusions.
+
+The paper reports excluding participants using criteria absent from the pre-registration.
+The pre-registration does not mention mental health, but the paper reports, “According
+to our preregistered criteria, participants were qualified to take part in the study if they
+(a) did not indicate preexisting mental-health problems, alcohol or drug use, or recent
+experience of trauma or crisis.”
+
+A “Feeling thermometer” is listed among the measured variables in the preregistration
+but is not reported in the paper.
+
+2.4 Preregistered analyses for Study 2
+The preregistration for Study 2 (dated April 27, 2021) plans to employ a mixed ANOVA
+to test the effect of mindfulness training on a prejudice index (averaging across the
+different prejudice measures). The paper does not report this analysis, nor explain why
+the latent variables analysis the paper presents might be the superior analytical
+approach.
+
+
+
+We attempted to conduct the preregistered analyses, but were unable to do so for
+mundane practical reasons, some of which might have been easier if the authors had
+saved their data in a more universal file format, like comma-delimited text (.csv) rather
+than as SPSS data files (.sav).
+
+
+5. Other notes
+We were curious to learn more about sample recruitment, selection, and attrition for
+Study 2. We were not able to look at this data and wish we could have.
+
+
+References
+Golec de Zavala, A., Keenan, O., Ziegler, M., Mazurkiewicz, M., Nalberczak-Skóra, M.,
+       Ciesielski, P., Wahl, J. E., & Sedikides, C. (2023). Mindful-gratitude practice
+
+[[page 8]]
+reduces prejudice at high levels of collective narcissism. Psychological Science,
+09567976231220902.
+

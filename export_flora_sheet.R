@@ -1,5 +1,5 @@
-#' Write recode_outcomes/flora_reproduction_list.csv: the 191 rows in the column
-#' layout of the "reproduction list" tab of the FLoRA entry sheet
+#' Write recode_outcomes/flora_reproduction_list.csv: every coded row in the
+#' column layout of the "reproduction list" tab of the FLoRA entry sheet
 #' (docs.google.com/spreadsheets/d/1yxdCTETI-xa1HwblWtmo9S8RszKe_9i14RBjXz0uTFE).
 #'
 #' Quote-source strings follow the conventions already in that tab
@@ -21,7 +21,7 @@ rec  <- file.path(root, "recode_outcomes")
 
 pairs <- read_csv(file.path(root, "i4replication_pairs.csv"), show_col_types = FALSE)
 prep  <- read_csv(file.path(rec, "prep.csv"), show_col_types = FALSE)
-stopifnot(nrow(pairs) == 191, nrow(prep) == 191)
+stopifnot(nrow(pairs) == nrow(prep))
 
 # Repo source strings -> the tab's own vocabulary.
 to_sheet_source <- function(src) {
@@ -47,6 +47,14 @@ uuid_from <- function(x) {
           substr(h, 18, 20), substr(h, 21, 32))
 }
 
+# The two batches were coded by different models, so each row names its own.
+spine <- read_csv(file.path(rec, "spine.csv"), show_col_types = FALSE)
+stopifnot(nrow(spine) == nrow(pairs))
+coder_label <- ifelse(
+  spine$is_new,
+  "i4replication_scrape pipeline (Claude Opus coding, human-adjudicated)",
+  "i4replication_scrape pipeline (Claude Sonnet coding, human-adjudicated)")
+
 out <- tibble(
   id      = uuid_from(paste(pairs$url_r, pairs$doi_o)),
   ref_o   = pairs$ref_o,
@@ -65,7 +73,7 @@ out <- tibble(
   out_quote_robust_source        = to_sheet_source(pairs$out_quote_robust_source),
   blank_1 = NA_character_,
   id_challenge = NA_character_,
-  Coder = "i4replication_scrape pipeline (Claude Sonnet coding, human-adjudicated)",
+  Coder = coder_label,
   blank_2 = NA_character_,
   validation = NA_character_,
   validator = NA_character_,
@@ -92,9 +100,23 @@ cat("\n--- out_quote_robust_source ---\n")
 print(summary_tbl |> mutate(k = str_replace(coalesce(out_quote_robust_source, "NA"),
                                             "p\\. \\d+", "p. N")) |> count(k, sort = TRUE))
 
-# Rows whose original paper already appears in the tab.
-existing <- read_lines(file.path(rec, "sheet_existing_doi_o.txt"))
-dupes <- summary_tbl |> filter(tolower(trimws(doi_o)) %in% tolower(trimws(existing[nzchar(existing)])))
+# What the tab currently holds, as of the last `sh refresh_sheet_state.sh`.
+lc <- function(x) tolower(trimws(x))
+existing_doi <- lc(read_lines(file.path(rec, "sheet_existing_doi_o.txt")))
+existing_ids <- trimws(read_lines(file.path(rec, "sheet_existing_ids.txt")))
+existing_doi <- existing_doi[nzchar(existing_doi)]
+
+# `id` is derived from url_r and doi_o, so a row already in the tab matches on
+# it. The rows to append are the rest; of those, any whose original paper is
+# already in the tab would duplicate it and is held back instead.
+in_sheet <- summary_tbl$id %in% existing_ids
+to_append <- summary_tbl[!in_sheet, ]
+dupes <- to_append |> filter(lc(doi_o) %in% existing_doi)
 write_excel_csv(dupes |> select(id, doi_o, ref_o, url_r, outcome_computational, outcome_robustness),
                 file.path(rec, "flora_sheet_duplicates.csv"))
-cat("\nrows whose doi_o is already in the tab:", nrow(dupes), "\n")
+write_excel_csv(to_append |> filter(!lc(doi_o) %in% existing_doi),
+                file.path(rec, "flora_rows_to_append.csv"), na = "")
+
+cat("\nalready in the tab:", sum(in_sheet), "\n")
+cat("to append:", nrow(to_append) - nrow(dupes), "\n")
+cat("held back, original paper already in the tab:", nrow(dupes), "\n")

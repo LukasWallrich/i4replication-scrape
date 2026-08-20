@@ -1,0 +1,824 @@
+[[page 1]]
+    A comment on “The Interactive Effect of Incentive Salience and Prosocial
+                    Motivation on Prosocial Behaviour”
+
+
+
+       Mohamed Ebeid1, B. Göktürk Gök1,2, Jeremy Oueis1, & Allison J. Ouimet1
+ [1]School of Psychology, University of Ottawa, Canada; [2]Department of Psychology,
+                        Hacettepe University, Ankara, Turkiye
+
+
+
+
+                                          Abstract
+
+Yoon and Wooley (2024) investigate 1) the interactive effects of prosocial motivation and
+incentive salience on prosocial behaviour, and 2) whether relative consideration of self-
+interest benefits mediates the moderating effect of prosocial motivation on incentive
+salience. Across three MTurk lab experiments, the authors found that greater incentive
+salience increases prosocial behaviour when prosocial motivation is low, but not when
+prosocial motivation is already high. p-values for the statistically significant interaction
+effects were < .05; p-values for the statistically significant effect of incentive salience on
+key presses among people with low prosocial motivation ranged from < .05 to < .001. In
+experiments 2 and 3, the authors additionally found using moderation mediation analyses
+that relative consideration of self-interest benefits mediated the effect of incentive
+salience on keypresses when prosocial motivation was low (CIs did not contain zero), but
+not high (CIs contained zero). We successfully computationally reproduced the main
+claims of their three studies in R (using the original data and code) and mostly in SPSS
+(using the original data but not using the code), providing some evidence of recreate
+reproducibility. We uncovered one minor coding error that had no effect on the studies’
+results. We also note minor discrepancies in how results are reported (e.g., absolute
+value, percentage) that again, have no effect on the studies’ results.
+
+[[page 2]]
+1. Introduction
+
+Y. Rin Yoon and Kaitlin Wooley (2024), henceforth YW, investigate the impact of prosocial
+motivation and incentive salience on prosocial behaviour (i.e., intentions to donate and
+efforts to donate). Many charities offer incentives to encourage donations, but the authors
+note that the evidence is mixed on whether these incentives increase or decrease the
+prosocial behaviour of donation and unclear on the mechanism that might drive changes
+in prosocial behaviour. Some studies report that adding incentives ironically reduces
+donation behaviour (e.g., Barasch et al. 2016; Newman & Shen, 2012), with a
+hypothesized mechanism of incentives increasing consideration of self-interest benefits
+thereby reducing prosocial motivation (e.g., Gneezy & Rustichini, 2000). Recent findings
+suggest that incentive salience may increase prosocial motivation. Thus, YW tested the
+interactive effects of incentive salience and prosocial motivation on prosocial (i.e.,
+donation) behaviour.
+
+      Across 3 lab experiments conducted via MTurk and one field experiment, YW
+tested two primary hypotheses: 1) More salient incentives will increase prosocial
+behaviour among people with low prosocial motivation (compared to less salient
+incentives and/or high prosocial motivation); 2) The mechanism explaining the
+moderating effect of prosocial motivation on incentive salience increasing prosocial
+behaviour is relative consideration of self-interest benefits. YW describe their main results
+on p. 402 as follows:
+
+     …increasing incentive salience increases prosocial behavior when prosocial
+     motivation to support a charity is low (vs. high). This is because salient incentives
+     increase relative consideration of self-interest (vs. other-regarding) benefits, which
+     has a stronger effect on behavior at low (vs. high) levels of prosocial motivation
+     (Studies 2 and 3). Demonstrating ecological validity, a more (vs. less) salient
+     incentive in the field increased donation rates among infrequent alumni donors with
+     no effect for frequent donors."
+
+      In the present report prepared as part of a collaboration between the Institute for
+Replication and Psychological Science (Hardwicke and Vazire, 2023), we investigate
+whether the descriptive and analytical results from Studies 1-3 (the MTurk lab
+
+
+                                                                                           2
+
+[[page 3]]
+experiments) are computationally reproducible 1) in the software used originally by the
+authors (R; R Core Team, 2021), and 2) in SPSS (IBM Corp 2023). When reproducing
+the analyses in SPSS, we followed the description of the analyses in the published paper,
+rather than the R script, providing some evidence of recreate reproducibility.
+      In terms of reproducibility, we successfully reproduced YW’s descriptive data and
+causal claims across Studies 1-3 (with one exception in SPSS only). There were minor
+discrepancies in some standard error estimates, which we believe are likely due to
+reporting errors. There were also minor discrepancies in the direction of the t-test results
+(manipulation checks and some hypothesis tests), wherein it appears the authors
+reported the absolute value of the difference, rather than the directional value resulting
+from the code. This discrepancy did not interfere with reproducing the main claims of the
+studies. We found one minor coding error related to calculating the standard error for one
+of the manipulation checks. Finally, we found that the clarity of the replication package
+was excellent, enabling us to generally reproduce the findings across all three studies.
+
+
+2. Computational Reproducibility
+
+
+We used the replication package here: https://osf.io/63zjt/. The raw data and the cleaning
+and analysis codes for all three studies, along with all pre-test and post-test analyses
+were provided in the replication package. Note, however, that YW did not report specific
+data cleaning in Study 1. We successfully computationally reproduced all the descriptive
+outcomes (Tables 4, 7, 12), and main results, including manipulation checks and tests of
+scale reliability (Tables 1, 2, 3, 5, 6, 8, 9, 10, 11, 13, 14, and 15) from the raw data in R
+and SPSS, except for the Johnson-Neyman analysis in Study 3 in SPSS (Table 14).
+Because we were able to reproduce the results for that analysis in R, we are not sure why
+we were unable to reproduce the results in SPSS. Note, additionally, that we did not
+attempt to reproduce the moderated mediations in PROCESS for SPSS. Across the
+reproduction, there were a few minor discrepancies, likely owing to rounding differences,
+unintentional reporting errors, and reporting decisions.
+       First, although we successfully reproduced the Johnson-Neyman analyses for
+Studies 1 and 2 in both R and SPSS, we were able to do so only in R for Study 3. The
+
+
+
+                                                                                           3
+
+[[page 4]]
+reproduction in SPSS produced entirely different values (See Table 14). We are not sure
+why the reproduction in SPSS for Study 3 was unsuccessful.
+      Second, although the t- and p-values for the t-tests were reproduced successfully,
+there were occasionally minor differences in the standard errors for the means of each
+condition (e.g., Study 1 manipulation check, low incentive salience condition SE = .11 in
+original study, but .094 in reproduction; high incentive salience conditions SE = .11 in
+original study, but .084 in reproduction). Notably, when this discrepancy occurred, the
+reproduction value in R matched the reproduction value in SPSS, suggesting this
+discrepancy may have been an unintentional reporting error, though we cannot be sure
+(See Table 1).
+
+
+Table 1. Study 1: Manipulation Check t-test Results
+
+                         Original Study (R)   Replication Study      Replication Study
+                                                     (R)                  (SPSS)
+ Cronbach’s alpha α             .87                 .871                    .871
+ for three-item
+ prosocial motivation
+ scale
+ IS & ISMC
+                Mhigh           5.74                 5.736                 5.736
+             Mhigh SE           0.11                 0.084                 0.084
+                 Mlow           5.19                 5.185                 5.185
+                                0.11                 0.094                 0.094
+              Mlow SE
+                                4.38                -4.385                -4.385
+         t(806)p-value
+                               <.001                <.001                 <.001
+             Cohens d           0.31                 0.309                 0.308
+                    CI      Cohen’s d:           Cohen’s d:          Mean difference
+                             [.17, .45]          [.170, .447]         [-.797, -.304]
+ Charity & PMMC
+              Mhigh             4.96                4.963                  4.964
+           Mhigh SE             0.08                 .079                  0.079
+                Mlow            3.76               3.7578                  3.758
+            Mlow SE             0.11                 .082                  0.082
+               t(806)          10.63               -10.630                -10.630
+             p-value           <.001                <.001                  <.001
+                                0.75                0.747                  0.748
+
+
+
+
+                                                                                         4
+
+[[page 5]]
+             Cohens d        Cohen’s d: [.61,            Cohen’s d:            Mean difference
+                   CI            .89] *                  [.605, .890]           [-1.428, -.983]
+Note: IS = Incentive Salience; ISMC = Incentive Salience Manipulation Check; Charity = Prosocial
+motivation manipulation; PMMC = Prosocial Motivation Manipulation Check; For the reproduction in SPSS,
+Cohen’s d was not available; we calculated Cohen’s d from the other values, using this website:
+http://www.socscistatistics.com/effectsize/Default3.aspx; Raw and smd CI values were found to be same
+between original and replication studies in R output.
+
+
+       Third, when conducting t-tests in R, the outcome provided by R includes the
+Confidence Interval (CI) for both the mean difference (i.e., raw score difference between
+the means in each condition) and the size of the effect (i.e., of the d score; noted as
+smd in R). SPSS does not automatically calculate the d score and thus does not
+produce a confidence interval for Cohen’s d. Thus, in our SPSS reproduction, we
+derived effect size estimates by inputting the reported descriptive statistics (i.e., means,
+standard deviations, and sample sizes) for each group (High vs. Low) from the SPSS
+output into the Social Science Statistics Effect Size Calculator for t tests
+(https://www.socscistatistics.com/effectsize/default3.aspx). This calculator applies the
+following equation for Cohen’s d:
+
+
+
+
+       However, we note that the confidence intervals we reported differed from those
+presented in the original article. This discrepancy arose because we reported the
+confidence interval for the mean difference, whereas YW reported the confidence
+interval for Cohen’s d. It is not possible to directly calculate confidence intervals for
+Cohen’s d using the Social Sciences Statistics Calculator, which further explains the
+observed difference. As such, although the reproduction in SPSS produced different
+values than those reported in the article, this discrepancy is not an error, but the result
+of a valid reporting decision. Notably, the reproduction of the CIs in R produced the
+
+
+                                                                                                    5
+
+[[page 6]]
+same values as the original article (Cohen’s d CI) and SPSS (mean difference CI); in
+other words, the computational reproduction of the CIs was successful, even though the
+values reported by R and SPSS are different, given that the values in R are for the
+effect size, and the values for the SPSS replication are for the mean difference.
+      Fourth, when reporting the results of t-tests, YW appear to have reported the
+absolute values of the t-statistics (i.e., always positive). They effect-coded condition
+typically using the values of -1 and 1; we used the same values for the same conditions
+in our reproductions. We frequently produced negative t-values, but with the same value
+as the absolute value reported in the published article (See Tables 1, 2, & 3).
+
+
+Table 2. Study 2: T-test Results
+
+                        Original Study (R)     Replication Study      Replication Study
+                                                      (R)                  (SPSS)
+ Consideration of
+ self-interest
+ benefits
+                Mhigh          5.61                  5.608                  5.608
+             Mhigh SE           .08                   .082                  0.082
+                 Mlow          5.12                  5.119                  5.119
+
+             Mlow SE            .09                   .093                  0.093
+               t(764)          3.94                  -3.940                 -3.940
+                    p          <.001                 <.001                 <0.001
+           Cohen's d            .28                   .285                 0.285
+                  CI        Cohen’s d:            Cohen’s d:          Mean difference:
+                             [.14, .43]           [.142, .427]         [-.732, -.245]
+    Consideration of
+     other-regarding
+             benefits
+                Mhigh          4.52                  4.516                  4.517
+             Mhigh SE           .10                   .103                  0.103
+                 Mlow          5.08                  5.076                  5.076
+
+             Mlow SE            .09                   .093                  0.093
+               t(764)          4.02                  4.022                  4.022
+
+
+
+                                                                                          6
+
+[[page 7]]
+                  p     <.001         <.001             <.001
+        Cohen's d        .29           .291             0.291
+                 CI   Cohen’s d:    Cohen’s d:     Mean difference:
+                       [.15, .43]   [.148, .433]     [.286, .832]
+          Relative
+     Consideration
+             Mhigh     56.78%         .5678            .56783
+          Mhigh SE      .66%          .0066            .00664
+              Mlow     50.26%         .5026            .50264
+
+          Mlow SE       .65%          .0065            .00648
+            t(764)       7.03         -7.026           -7.026
+                  p     <.001         <.001             <.001
+        Cohen's d        .51           .507             0.509
+                 CI   Cohen’s d:    Cohen’s d:     Mean difference:
+                       [.36, .65]   [.364, .651]    [-.083, -.047]
+
+PMMC & Charity
+           Mhigh         5.76         5.763             5.763
+        Mhigh SE         .08           .077             0.077
+            Mlow         4.27         4.268             4.268
+         Mlow SE         .11           .105             0.105
+           t(764)       11.37        -11.369           -11.369
+          p-value       <.001         <.001             <.001
+       Cohen's d         .82           .822             0.826
+                 CI   Cohen’s d:    Cohen’s d:     Mean difference:
+                       [.67, .97]   [.674, .969]   [-1.752, -1.236]
+        IS & ISMC
+           Mhigh         4.44         4.444             4.444
+        Mhigh SE         .11           .109             .112
+            Mlow         3.76         3.764             3.764
+         Mlow SE         .11           .107             .110
+           t(764)        4.34         -4.344           -4.344
+          p-value       <.001         <.001             <.001
+
+
+
+                                                                      7
+
+[[page 8]]
+           Cohen's d                .31                      .314                     .314
+                     CI        Cohen’s d:                Cohen’s d:            Mean difference:
+                                [.17, .46]               [.171, .456]           [-.988, -.373]
+Note: IS = Incentive Salience; ISMC = Incentive Salience Manipulation Check; Charity = Prosocial
+motivation manipulation; PMMC = Prosocial Motivation Manipulation Check; For the reproduction in SPSS,
+Cohen’s d was not available;we calculated Cohen’s d from the other values, using this website:
+http://www.socscistatistics.com/effectsize/Default3.aspx; Raw and smd CI values were found to be same
+between original and replication studies in R output.
+
+
+Table 3. Study 3 t-test Results
+
+                           Original Study (R)        Replication Study         Replication Study
+                                                            (R)                     (SPSS)
+ Cronbach’s alpha α                 .75                    .754                       .754
+ for three-item
+ prosocial motivation
+ scale
+    Cronbach’s alpha                .95                      .947                     .947
+       for self-interest
+               benefits
+   Cronbach’s alpha                 .96                      .964                     .964
+  for other-regarding
+              benefits
+ Manipulation check
+                  Mhigh            6.14                     6.142                    6.142
+              Mhigh SE              .08                      .076                    0.076
+                   Mlow            4.91                     4.913                    4.913
+
+               Mlow SE              .11                      .107                    0.107
+                 t(627)            9.36                     -9.357                   -9.357
+                      p           <.001                     <.001                    <.001
+            Cohen’s d               .75                      .746                    0.745
+                     CI        Cohen’s d:                Cohen’s d:            Mean difference:
+                                [.58, .91]               [.584, .908]           [-1.487, -.970]
+             Relative
+     consideration of
+         self-interest
+             benefits
+                  Mhigh          53.34%                     .5334                    .53344
+              Mhigh SE             .86%                     .0086                    .00858
+
+
+                                                                                                    8
+
+[[page 9]]
+                    Mlow          48.70%                      .4870                     .48703
+
+
+               Mlow SE              .84%                      .0084                     .00841
+                  t(627)            3.86                     -3.862                     -3.862
+                       p           <.001                      <.001                      <.001
+            Cohen’s d                .31                      .308                       .308
+                      CI        Cohen’s d:                Cohen’s d:                Mean difference:
+                                 [.15, .47]               [.151, .465]              [-0.070, -0.023]
+For the reproduction in SPSS, Cohen’s d was not available; We calculated Cohen’s d from the other values,
+using this website: http://www.socscistatistics.com/effectsize/Default3.aspx; Raw and smd CI values were
+found to be same between original and replication studies in R output.
+
+
+        Finally, when reporting on their variable “relative consideration of self-benefits”,
+YW transformed the results into a percentage (which makes sense given how this variable
+is calculated). The reproductions in R and in SPSS produced the values as decimals,
+leading to a small difference in our tables. The values were nonetheless identical,
+resulting in successful reproductions across all 3 studies. For the Table below, we
+reported on the main outcomes related to the causal claims only.
+
+
+                                   Study 1                   Study 2                    Study 3
+                            Fully Partial No          Fully Partial No          Fully Partial No
+ Raw data provided          x                         x                         x
+ Cleaning          code                        x      x                         x
+ provided
+ Analysis           data x                            x                         x
+ provided
+ Analysis          code x                             x                         x
+ provided
+ Reproducible in R x                                  x                         x
+ from raw data
+ Reproducible          in x                           x                                  x
+ SPSS from raw data
+
+
+
+
+                                                                                                       9
+
+[[page 10]]
+ Reproducible in R x                            x                      x
+ from analysis data
+ Reproducible         in x                      x                             x
+ SPSS from analysis
+ data
+
+
+        We now describe one minor coding error that we uncovered while reproducing
+Study 1 and Study 2. For the manipulation check testing for the effect of the prosocial
+motivation manipulation, the authors reported in the published manuscript means and
+standard errors for each condition. However, the R code did not include a command for
+calculating the standard errors. We added the appropriate command, and, as indicated
+previously, found slightly different standard errors than reported in the article for Study 1
+(Incentive Salience Manipulation Check, Mhigh SE and Mlow SE; Prosocial Motivation
+Manipulation Check, Mlow SE). Notably, the values from our reproduction in R were
+identical to the reproduction in SPSS. We are not sure why the standard errors were
+different. For Study 2, after adding the appropriate command in R, we reproduced the
+same standard errors as in the manuscript in both R and SPSS.
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+
+
+The authors registered pre-analysis plans (PAP) for the three online experiments (Studies
+1-3).
+
+
+2.2.1 Study 1 Pre-Analysis Plan
+        For Study 1, the PAP (registered via As Predicted; #131891) was complete in that
+all questions were answered; however, some details about the research design, data
+collection, and data analysis were missing. For example, although YW described the
+names of the different conditions, they did not explain the nature of the manipulations.
+There was no plan for how data would be cleaned or potentially excluded. They clearly
+described the hypotheses, including the direction of the effects, and outlined the various
+planned tests for their manipulation check and hypothesis testing.
+
+
+
+                                                                                          10
+
+[[page 11]]
+       In the published article, YW carried out the study as described in their PAP.
+Similarly, they conducted and reported all analyses described in their PAP. There were
+two minor discrepancies, wherein analyses that were not described in the PAP were
+reported in the published article. First, in the procedure section, YW described a “posttest”
+to verify that participants viewed the incentives as believable; they provided full details in
+the supplemental material. The term posttest implies that the analysis was exploratory,
+though they did not specifically use the term “exploratory”. Second, the authors described
+testing the effect of incentive salience on prosocial motivation. Although the authors
+referred to this test as exploratory in the supplemental materials, they did not identify it as
+such in the manuscript. However, both tests appear to have been conducted to test for
+alternative explanations for their statistically significant findings (i.e., selection bias,
+wherein more prosocial people may have decided to participate in a study on charity
+donation; the possibility that the effect of incentive salience could be attributable to the
+believability of the incentive), suggesting that these additional analyses were essentially
+sensitivity analyses, rather than additional tests of hypotheses.
+
+
+2.1.2 Study 2 Pre-Analysis Plan
+       For Study 2, the PAP (registered via As Predicted, Study #63383) was complete
+in that all questions were answered. More details were provided than for Study 1 (e.g.,
+questionnaire item wording). YW described exactly how they would exclude participants.
+They clearly described the research questions but did not include the hypothesized
+direction of the effects. They clearly outlined the various planned tests for their
+manipulation checks and hypothesis testing. They also pre-registered a plan to measure
+some variables for exploratory purposes: intrinsic motivation, perceived behavior morality
+and instrumentality, and perception of the task.
+       In the published article, YW carried out the study as described in their PAP. They
+described the hypothesized direction of the effects, for both the main research question
+and secondary moderated mediation (not in PAP). They also carried out all the analyses
+that were described in the PAP. One potentially important discrepancy was related to the
+moderated mediation analysis. The authors referred in the published article to the variable
+“consideration of self-interest benefits,” and explained clearly that they had referred to
+
+
+
+                                                                                            11
+
+[[page 12]]
+this variable as “extrinsic motivation” in the PAP. The discrepancy arises however in their
+calculation of another variable, relative consideration of self-interest benefits, which is
+calculated by dividing consideration of self-benefits by the sum of consideration of self-
+benefits and “consideration of other-regarding benefits.” When describing this latter
+variable, the authors clearly indicated that it was an exploratory variable, not included in
+the pre-registration, making the relative consideration of self-benefits also exploratory. In
+the PAP, YW planned to conduct a moderated meditation model in PROCESS (Model
+14), with extrinsic motivation (i.e., consideration of self-benefits) as the mediator. They
+carried out that analysis as described, and then carried out a second moderated
+mediation model with relative consideration of self-benefits as the mediator (clearly
+marked as exploratory). However, at the beginning of the Method section (p 394), the
+authors stated “To test the underlying process, we measured relative (italics added)
+consideration of self-interest (vs. other-regarding benefits)”, perhaps leaving the readers
+with the impression that this measurement was part of the planned analyses. We note
+again, however, that in the results section, the authors clearly described these analyses
+as exploratory, and thus were consistent with their PAP throughout.
+       There were also minor deviations related to participant exclusion. In the pre-
+registration, YW reported that they would remove duplicate IP addresses/worker IDs and
+would exclude participants whose number of clicks (dependent variable indicating
+prosocial behaviour) were three standard deviations above the sample mean. In the
+published article, they stated carrying out their pre-registered exclusions, resulting in the
+exclusion of 41 participants (approximately 5% of the sample). However, in the
+supplemental material, they reported additionally excluding participants who 1) had
+participated in previous studies, 2) failed attention checks prior to the random assignment,
+and 3) were unable to participate in the type-a-thon. Notably, they stated in supplemental
+material that the exclusion of those unable to participate in the type-a-thon was part of
+the pre-registration; however, we could not find this plan in their PAP. Nonetheless, as
+mentioned, all the exclusions were described clearly in either the manuscript or the
+supplementary material. Moreover, the exclusions were all reasonable given the potential
+effect of instead retaining those data.
+
+
+
+
+                                                                                          12
+
+[[page 13]]
+2.1.3 Study 3 Pre-Analysis Plan
+
+
+      For Study 3, the PAP (registered via As Predicted; #127685) was complete in that
+all questions were answered. YW described exactly how they would exclude participants.
+They clearly described the research questions but did not include the hypothesized
+direction of the effects. They clearly outlined the various planned tests for their
+manipulation checks and hypothesis testing. They also pre-registered additional items
+they would measure at the end of the study, along with supplementary analyses and a
+moderated mediation analysis via PROCESS.
+      In the published article, YW carried out the study mostly as described in their PAP.
+They were generally transparent about any deviations from their PAP. They described
+one important deviation from their PAP, related to the measurement of their mediator.
+They originally pre-registered 4 scales (including 2 single-item scales) to assess
+perceptual attention to benefitting others, perceptual attention to benefitting oneself,
+incentive importance, and charity importance. However, a factor analysis of these items
+clearly supported a two-factor structure, which they ultimately included as consideration
+of self-interest benefits and consideration of other-regarding benefits. They then used
+these two scales to calculate relative consideration of self-interest benefits, as in Study
+2. They reported the results of the analyses using the pre-registered 4-scale
+measurement in supplementary material. Although YW were transparent in their reporting
+of the deviation from 4 scales to 2 scales, there were other moments where the reader
+could be left with the impression that the major hypotheses and analyses were tested and
+conducted exactly as planned.
+      This confusion is especially important with respect to the hypotheses and analyses
+regarding the mediated moderation. In the PAP, YW planned to test whether relative
+attention paid to incentives (computed from perceptual attention to benefitting others and
+perceptual attention to benefitting oneself) mediates the effect of incentive salience on
+keypresses. There are two potential issues here. First, as YW noted in the manuscript,
+they erroneously planned for PROCESS Model 7 (moderated a path), but meant to plan
+for PROCESS Model 14 (moderated b path). This deviation is not problematic, given the
+transparent reporting in the manuscript. However, the second issue is that because YW
+
+
+
+                                                                                        13
+
+[[page 14]]
+moved to a two-factor scale (rather than a 4-factor scale), the moderated mediation tested
+instead the moderating effect of prosocial motivation on the mediating effect of relative
+consideration of self-interest benefits. Although YW explicitly stated that they were using
+2 scales instead of 4, there was less clarity around the impact of that change on their
+hypotheses. Indeed, in the Method section for Study 3 (p 397), they state: “We expected
+incentive salience to again increase relative consideration of self-interest (vs. other-
+regarding) benefits, which would in turn drive greater prosocial engagement at lower (vs.
+higher) levels of prosocial motivation.” Note that this hypothesis was not included in their
+pre-registration, given the two deviations noted above (which again, were reported
+relatively transparently in the later procedure and results sections). Note that YW also
+reported standardizing prosocial motivation (which was measured continuously in Study
+3, rather than manipulated as in Studies 1 and 2), though this transformation was not
+included in their PAP. Thus, although YW reported all deviations (along with reports of all
+alternative analyses carried out), it requires a very close read of the PAP, the published
+manuscript, and the supplemental materials to understand the potential impact of those
+deviations on the results and conclusions. That said, the analyses reported in the
+supplemental analyses using the pre-registered 4-factor scale generally followed the
+same pattern of results as those in the published manuscript (using the 2-factor scale).
+       Another potentially major discrepancy relates to YW’s dependent variable, number
+of keypresses. Although they planned in the PAP to log-transform the dependent variable,
+they ultimately used the raw scores, given the normal distribution of the variable. In the
+supplemental material, they reported the results of the analyses using the log-transformed
+variable, stating in the published article that the pattern of results was similar for the raw
+vs log-transformed variable. Although the decomposed interaction with the log-
+transformed variable produced similar results to the decomposed interaction with the raw
+score variable, the regression with the log-transformed variable did not produce a
+significant interaction effect. Given that YW did not pre-register a plan to decompose the
+interaction even if it was not statistically significant (i.e,. no planned comparison), this
+difference, while described relatively transparently, is an important one. Had the authors
+reported the regression with the log-transformed variable, as indicated in their PAP, they
+may not have observed support for their interaction.
+
+
+
+                                                                                           14
+
+[[page 15]]
+15
+
+[[page 16]]
+                                      References
+Barasch, A., Berman, J. Z., & Small, D. A. (2016). When payment undermines the pitch:
+    On the persuasiveness of pure motives in fund-raising. Psychological Science,
+    27(10), 1388–1397.
+Gneezy, U., & Rustichini, A. (2000). Pay enough or don’t pay at all. Quarterly Journal of
+    Economics, 115(3), 791–810.
+Hardwicke, T. E., & Vazire, S. (2023). Transparency Is Now the Default at Psychological
+    Science. Psychological Science, 0(0). https://doi.org/10.1177/09567976231221573
+IBM Corp. Released 2023. IBM SPSS Statistics for Windows, Version 29.0.2.0 Armonk,
+    NY: IBM Corp
+Newman, G. E., & Shen, Y. J. (2012). The counterintuitive effects of thank-you gifts on
+    charitable giving. Journal of Economic Psychology, 33(5), 973–983.
+R Core Team (2021). R: A language and environment for statistical computing. R
+    Foundation for Statistical Computing, Vienna, Austria. https://www.R-project.org/.
+Yoon, Y. R., & Woolley, K. (2024). The interactive effect of incentive salience and
+    prosocial motivation on prosocial behavior. Psychological Science, 35(4), 390-404.
+
+
+
+
+                                                                                      16
+
+[[page 17]]
+                                           Tables
+Table 4. Study 1 Charity Website Study Participants
+
+                         Original Study (R)    Replication Study   Replication Study
+                                                      (R)               (SPSS)
+ Participants                   808                   808                 808
+ Gender, n (male)               392                   392                 392
+ Gender, n                       7                     7                   7
+ (nonbinary)
+ Mage                          42.67                  42.67             42.668
+
+
+Table 5. Study 1 Prosocial Engagement Regression Results
+
+                          Original Study       Replication Study   Replication Study
+                                                      (R)                SPSS
+ V1: Prosocial
+ motivation
+                   B            .38                   .379               .378
+                  SE            .08                   .081               .081
+                     t         4.66                   4.662             4.662
+
+                    p          <.001                  <.001             <.001
+ V2: Incentive
+ salience
+                    B           .11                   .109              .109
+                   SE           .08                   .081              .081
+                     t         1.34                   1.345             1.345
+                    p          .179                   .179              .179
+ V1 x V2: Interaction
+                   B            -.20                   -.200             -.200
+                  SE            .08                    .081              .081
+                    t          -2.47                  -2.467            -2.467
+                   p           .014                    .014              .014
+
+
+Table 6. Study 1 Jeyson-Neyman (JN) point at the 95% threshold (p < .05)
+                         Original Study     Replication Study     Replication Study
+                                                    (R)                (SPSS)
+ -1 SD*
+ B                             .31                 .309                   .309
+ SE                            .11                .1147                  .1147
+ t(804)                       2.70                2.698                  2.698
+
+
+
+                                                                                   17
+
+[[page 18]]
+ p                              .007                   .007                .0071
+ +1 SD
+ B                              -.09                   -.091               -.091
+ SE                              .11                  .11495                .115
+ t(804)                         -.79                   -.792               -.792
+ p                              .428                    .428                .428
+
+
+Table 7. Study 2 Participant Descriptive Statistics
+
+                         Original Study (R)    Replication Study   Replication Study
+                                                      (R)               (SPSS)
+ Participants                   766                   766                 766
+ Gender, n (male)               421                   421                 421
+ Gender, n                       4                     4                   4
+ (nonbinary)
+ Mage                          40.10                  40.10             40.10
+
+
+Table 8. Study 2 Prosocial Engagement Regression Results
+
+                          Original Study       Replication Study   Replication Study
+                                                      (R)                SPSS
+ V1: Prosocial
+ motivation
+                   B           12.07                  12.072            12.072
+                  SE           8.19                    8.193             8.193
+                     t         1.47                   1.473             1.473
+
+                    p          .141                    .141                .141
+ V2: Incentive
+ salience
+                    B          15.38                  15.38             15.382
+                  SE           8.19                   8.193              8.193
+                     t         1.88                   1.877              1.877
+                    p          .061                    .061               .061
+ V1 x V2: Interaction
+                   B          -19.22                  -19.218          -19.218
+                  SE           8.19                     8.193            8.193
+                    t          -2.35                   -2.346           -2.346
+                   p           .019                      .019             .019
+
+
+Table 9. Study 2 Jeyson-Neyman (JN) point at the 95% threshold (p < .05)
+
+
+                                                                                       18
+
+[[page 19]]
+                           Original Study         Replication Study      Replication Study
+                                                         (R)                  (SPSS)
+ -1 SD*
+ B                               34.60                     34.600             34.600
+ SE                              11.43                     11.433             11.433
+ t(762)                           3.03                      3.026              3.026
+ p                                .003                       .003               .003
+ +1 SD
+ B                               -3.84                     -3.836             -3.836
+ SE                              11.74                     11.739             11.739
+ t(762)                           -.33                      -.327              -.327
+ p                                .744                       .744               .744
+
+
+Table 10. Study 2 Two-item correlation (r) of scales
+
+                           Original Study         Replication Study      Replication Study
+                                                         (r)                  (SPSS)
+ Self-interest                    .73                   .735                    .735
+ benefits scale
+ Prosocial                        .96                       .958                .958
+ motivation scale
+
+
+Table 11. Study 2 Moderated mediation (M14) using relative consideration of self-
+interest benefits as a mediator
+
+                                         Original Study             Replication Study (R)
+ Moderated mediation
+                        Bindex               -12.12                        -12.118
+                     BootSE                   4.54                          4.505
+                      BootCI             [-21.67, -3.75]              [-21.613, -3.938]
+ Relative consideration of
+ self-interest
+ (vs. other-regarding)
+ benefits mediated the
+ effect
+ of incentive salience on
+ keypresses when prosocial
+ motivation
+ was low
+                            B                11.49                         11.489
+                     BootSE                   3.24                          3.219
+                      BootCI             [5.54, 18.26]                 [5.576, 18.357]
+
+
+
+                                                                                            19
+
+[[page 20]]
+ No significant effect when
+ prosocial motivation
+ was high
+                           B                 -.63                        -.630
+                      BootSE                2.91                         2.933
+                      BootCI            [-6.60, 4.89]               [-6.560, 4.967]
+
+
+Table 12. Study 3 Participant Descriptive Statistics
+
+                          Original Study (R)    Replication Study     Replication Study
+                                                       (R)                 (SPSS)
+ Participants                    629                   629                   629
+ Gender, n (male)                292                   292                   292
+ Gender, n                        7                     7                     7
+ (nonbinary)
+ Mage                           40.49                   40.49               40.49
+
+
+Table 13. Study 3 Prosocial Behavior Regression Results
+
+                           Original Study       Replication Study     Replication Study
+                                                       (R)                 (SPSS)
+ Prosocial
+ motivation
+                    B           5.18                    5.180               5.180
+                   SE           3.72                    3.718               3.718
+                t(625)          1.39                    1.393               1.393
+                     p          .164                    .164                .164
+ Incentive salience
+                    B           9.12                    9.120               9.120
+                   SE           3.71                    3.712               3.712
+                t(625)          2.46                    2.457               2.457
+                     p          .014                    .014                .014
+ Prosocial
+ motivation
+ X
+ Incentive salince
+                    B          -11.23                   -11.233            -11.233
+                   SE           3.72                      3.718              3.718
+                      t         -3.02                    -3.021             -3.021
+               p(625)           .003                      .003               .003
+
+
+Table 14. Study 3 Johnson-Neyman (JN) point at the 95% threshold (p < .05)
+
+
+                                                                                      20
+
+[[page 21]]
+                            Original Study         Replication Study     Replication Study
+                                                          (R)                 (SPSS)
+ -1 SD*
+ B                                20.35                    20.353             16.413
+ SE                                5.25                     5.248              5.372
+ t(625)                            3.88                     3.878              3.056
+ p                                <.001                    <.001                .002
+ +1 SD
+ B                                -2.11                    -2.112              -6.052
+ SE                                5.26                     5.260               5.143
+ t(625)                            -.40                     -.402              -1.177
+ p                                 .688                      .688               .240d
+
+
+Table 15. Study 3 Moderated mediation (M14) using relative consideration as a
+mediator
+
+                                          Original Study            Replication Study (R)
+ Moderated mediation
+                         Bindex           Not reported                      -.549
+                       BootSE             Not reported                       .445
+                       BootCI             Not reported                 [-1.567, .172]
+ When prosocial motivation
+ is low (−1 SD), relative
+ consideration of self-
+ interest benefits mediated
+ the effect of incentive
+ salience on clicks made
+                             B                 2.27                         2.268
+                       BootSE                   .89                          .885
+                       BootCI               [.81, 4.28]                 [.797, 4.263]
+ No significant effect when
+ prosocial motivation
+ was high
+                             B                 1.17                        1.170
+                       BootSE                   .77                         .760
+                       BootCI              [-.21, 2.82]                [-.192, 2.796]
+
+
+
+
+                                                                                            21
+

@@ -1,6 +1,7 @@
 #' Write i4replication_pairs.csv from the coder output in recode_outcomes/.
 #'
 #' Inputs:
+#'   recode_outcomes/spine.csv         the row spine and bibliographic columns
 #'   recode_outcomes/prep.csv          quotes, prior labels, quote locations
 #'   recode_outcomes/results/*.json    the coding pass (one file per chunk)
 #'   recode_outcomes/adjudication.csv  row-level overrides decided by hand
@@ -36,7 +37,9 @@ rob <- list.files(file.path(rec, "results_rob"), pattern = "\\.json$", full.name
   map_dfr(~ as_tibble(fromJSON(.x))) |>
   arrange(row) |>
   select(row, outcome_robustness, robustness_confidence, robustness_reason)
-stopifnot(nrow(comp) == 191, nrow(rob) == 191, identical(comp$row, rob$row))
+base <- read_csv(file.path(rec, "spine.csv"), show_col_types = FALSE)
+N <- nrow(base)
+stopifnot(identical(comp$row, seq_len(N)), identical(rob$row, seq_len(N)))
 coded <- left_join(comp, rob, by = "row")
 stopifnot(all(coded$outcome_computational %in% COMP_VALS),
           all(coded$outcome_robustness    %in% ROB_VALS))
@@ -47,9 +50,11 @@ for (i in seq_len(nrow(adj))) {
 }
 cat("adjudicated overrides applied:", nrow(adj), "\n")
 
+# The bibliographic columns below are taken from `base` in spine order while the
+# outcomes come from `prep`, so prep must be the same rows in the same order.
 prep <- read_csv(file.path(rec, "prep.csv"), show_col_types = FALSE)
-base <- read_csv(file.path(rec, "prior_labels_coarse.csv"), show_col_types = FALSE)
-stopifnot(nrow(prep) == 191, nrow(base) == 191)
+stopifnot(nrow(prep) == N, all(prep$row == seq_len(N)),
+          identical(prep$url_r, base$url_r))
 
 # Rows where the i4replication listing gave a link to the wrong report.
 link_path <- file.path(rec, "report_link_overrides.csv")

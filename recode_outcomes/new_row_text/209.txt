@@ -1,0 +1,419 @@
+[[page 1]]
+A comment on Roth et al.’s (2024) “Gaze Behavior Reveals Expectations
+                   of Potential Scene Changes”
+
+  Giovanna Del Sordo1, Haden Dewis2, Emma Deverill2, Prasad Mane2, Michael C. Hout1 &
+                                 Hayward J. Godwin2
+
+                                  1New Mexico State University
+
+                                   2University of Southampton
+
+
+
+
+                                              Abstract
+        Roth et al. (2024) examined how expectations about changes in visual scenes influence
+gaze behavior. They reported that gaze differed between static-image and frozen-video conditions,
+such that observers preferentially fixated regions with a high potential for change and exhibited
+increased interobserver coherence when change was expected. The authors argued that these
+effects could not be explained by other factors such as visual salience. Here we report on our
+attempt to replicate their analyses using analytic scripts and data shared on the OSF and Github.
+We were unable to computationally replicate the full sequence of raw data transformations leading
+to the final analyzed dataset, despite making multiple modifications to the provided data-
+processing code to address encountered issues. However, the authors also shared a fully processed
+dataset, which allowed us to independently re-analyze the data and replicate the reported analyses.
+We additionally observed that a high proportion of trials were skipped and repeated during data
+collection, a detail that was not reported in the published article. To assess the robustness of the
+findings, we therefore replicated the key analyses using both the full sample and a reduced sample
+that excluded participants with a high proportion of skipped trials. Using the shared final dataset,
+we were able to computationally replicate nearly all of the causal claims reported in the original
+paper.
+
+1. Introduction
+
+Roth et al. (2024) investigated how expectations about scene changes influence gaze behavior.
+They conducted an eye-tracking experiment with 23 participants, of whom three were excluded
+from the final dataset because they did not complete the study. The final analyzed sample therefore
+comprised 20 participants (10 females, with a mean age of 27.95 years and an age range of 21-38
+years, p. 1352). All participants were recruited via word of mouth and campus mailing lists, and
+received monetary payment or course credit for their participation (p. 1352). Although not
+explicitly stated, participant recruitment appears to have been conducted through the Department
+of Psychology at Humboldt-Universität zu Berlin (p. 1352).
+
+[[page 2]]
+The paper was published in Psychological Science and underwent a STARS review for
+computational reproducibility. The authors reported that the study was preregistered
+(https://doi.org/10.17605/OSF.IO/K2JTE), that all materials (https://osf.io/vj5dr/ files/osfstorage),
+analytic     code     (https://github   .com/rederoth/LPA_experimental_code)      and    raw    data
+(https://osf.io/x2gaz) were made publicly available. In addition, the authors provided access to
+intermediate stages of data processing and cleaning (https://doi.org/10.17605/OSF.IO/2M6D7).
+Several of the links as printed in the original article are not directly accessible due to an extra
+forward slash at the end of the URLs, requiring minor manual correction to access the shared
+resources.
+
+The study examined the effect of potential scene changes on gaze behavior in individuals with
+normal or corrected-to-normal vision using eye-tracking methods. In the Discussion, Roth et al.
+concluded that “our results showed a systematic difference in gaze behavior between the static-
+image and the frozen-video conditions. When expecting scene changes, observers consistently
+allocated their gaze more toward the parts of the scene that had a higher PfC” (p. 1359).
+
+For the present report, we conducted a computational replication using the datasets and scripts
+shared by the authors. We relied on the OSF and Github repositories provided in the original article
+(listed above) and reviewed the preregistration to assess its correspondence with the reported
+analyses and results. We evaluated all claims made in the article. The raw data are transformed
+into the final analytic dataset through a three-stage processing pipeline, after which the processed
+data are analyzed using scripts that generate the reported results. We were able to execute the first
+stage of data processing only after modifying the provided scripts. The scripts for the second and
+third processing stages produced errors that could not be resolved, preventing computational
+reproduction of those steps. Nevertheless, using the final dataset shared by the authors, we were
+able to computationally reproduce the analyses reported in the paper, although additional errors
+had to be addressed before the scripts could be run successfully.
+
+The   authors       preregistered   their   study   (https://doi.org/10.17605/OSF.IO/K2JTE).    This
+preregistration provided a brief description of the general study design only, but did not include a
+pre-registered analysis plan. Although specific hypotheses, stimuli, data acquisition procedures,
+and analytic pipelines were not preregistered within the initial document, the authors subsequently
+uploaded detailed descriptions of these              components to separate      OSF repositories
+
+[[page 3]]
+(https://doi.org/10.17605/OSF.IO/24GSB,                   https://doi.org/10.17605/OSF.IO/FWS93,
+https://doi.org/10.17605/OSF.IO/95VXK, https://doi.org/10.17605/OSF.IO/2M6D7). As noted in
+the original article, these repositories remained unedited following the onset of data collection
+(2022-09-30) and therefore function as a preregistration.
+
+To evaluate robustness, we re-ran the analyses originally conducted in Python using R and the
+fully processed dataset shared by the authors, first using the full analyzed sample (N = 20). Because
+a number of participants exhibited a high rate of skipped trials (N = 3; primarily due to poor eye-
+tracking calibration, which is particularly consequential given the spatial nature of the dependent
+measures), we repeated the analyses after excluding participants with a large number of skipped
+trials (e.g., more than 15% trials).
+
+2. Computational Reproducibility
+
+The authors made both the raw data and the final analyzed dataset publicly available. They also
+shared the data-processing scripts required to transform the raw data into its final analytic form, as
+well as the analytic scripts needed to computationally reproduce the reported results. The
+transformation from raw data to the final dataset was implemented through a three-stage
+processing pipeline, after which the final dataset was analyzed using a single analytic script.
+
+For the first stage of data transformation, we were unable to successfully replicate the authors’
+procedure for converting the raw data into processed data using the provided scripts as-is. To run
+this stage, the analysis code had to be manually modified to correct incorrect file paths and to
+resolve errors arising from Python library incompatibilities.
+
+The second stage of data transformation could not be successfully replicated. Despite multiple
+attempts to resolve the encountered errors, the processing scripts could not be executed to
+completion, and the corresponding intermediate dataset could not be generated. Similarly, the third
+stage of data transformation could not be reproduced. Again, despite substantial effort to address
+the reported errors, the processing script failed to run to completion, preventing replication of this
+stage of the data pipeline.
+
+The authors provided two methods for running the final analytic script used to generate the results
+reported in the manuscript. The first approach involved running the script online via Google Colab,
+
+[[page 4]]
+a cloud-based notebook environment that allows code to be executed without local installation.
+Using this approach, we were able to run the analytic script successfully without encountering
+scripting errors. The second approach involved running the analysis locally via Jupyter Notebook.
+When following this approach, several modifications to the script were required before it could be
+executed, including correcting file paths and file names. For example, the script referenced a folder
+named “LPA_5s_eval_psycsci,” which does not exist in the shared data; the correct folder name
+was “LPA_5s_eval_all.” Several similar inconsistencies had to be resolved before the script could
+run successfully.
+
+Table 1. Summary of data and code availability and computational reproducibility
+                                      Fully         Partial        No
+ Raw data provided                    x
+ Cleaning code provided               x
+ Analysis data provided               x
+ Analysis code provided               x
+ Reproducible from raw data                                        x
+ Reproducible from analysis data      x
+
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+
+The authors did not register a pre-analysis plan.
+
+3. Robustness Reproduction
+
+We first sought to reproduce all analyses reported in the original paper using the authors’ own
+analytic pipeline. Running the final analytic scripts via the authors’ recommended Google Colab
+environment, we were able to reproduce the reported results without modification, thereby
+confirming that the analyses are computationally reproducible when executed in the intended
+software environment.
+
+We next re-ran all reported analyses by independently re-implementing the authors’ analytic
+procedures in RStudio (R Core Team, 2023; version 4.3.2), using the final processed dataset they
+provided. These replications were conducted first using the full analyzed sample (N = 20) to assess
+
+[[page 5]]
+whether the reported results generalized across programming environments. The R-based
+replications reproduced the qualitative pattern of findings reported in the original paper, with
+minor numerical deviations attributable to implementation-level differences (e.g., different
+packages/libraries in R vs. Python).
+
+Finally, to evaluate the robustness of the findings to data quality considerations, we repeated all
+analyses after excluding participants with a high proportion of skipped trials. During attempts to
+reproduce the raw data processing pipeline, we observed substantial variability across participants
+in the number of skipped trials (Mean = 11.6, SD = 11.4, range = 0–37; see Figure 1). Because
+trial skips can arise from poor eye-tracking calibration and the key causal claims rely on accurate
+spatial estimation of gaze location, we re-ran all analyses after excluding participants with more
+than 25 skipped trials, corresponding to approximately 15% of all trials per participant (final N =
+17).
+
+Figure 1. Distribution of skipped trials across participants
+
+
+
+
+3.1 Replication of analyses in R
+
+3.1.a Systematic viewing differences in interobserver coherence
+
+We replicated the authors’ time-resolved analysis of interobserver coherence (normalized scanpath
+saliency; NSS) and potential-for-change at gaze position (PfA) during the first 5 s of stimulus
+presentation, when static-image and frozen-video trials were visually identical (see Table 2). We
+
+[[page 6]]
+first replicated this analysis using the full sample (N = 20). Following the published analysis
+pipeline, participant-level time courses were computed separately for static-image and frozen-
+video conditions and compared using cluster-based permutation tests on the within-subject
+difference (frozen video minus static image).
+
+Our replication reproduced the reported NSS peak timings and the onset of significant condition
+differences. Minor numerical deviations in peak timing reflect temporal binning and averaging
+differences. For PfA, the overall temporal profile and direction of effects were fully replicated.
+However, two issues emerged. First, although the manuscript states that condition labels were
+“randomly permuted for each time point,” results comparable to those reported by Roth et al.
+(2024) were obtained only when condition labels were permuted once per participant across all
+time points, preserving within-subject temporal structure. This suggests a mismatch between the
+textual description of the permutation procedure and the procedure effectively used to generate the
+reported results. Second, even under this permutation scheme - which yields overall results closest
+to those reported by Roth et al. - the onset of the first significant PfA cluster occurred substantially
+earlier in our replication (1398 ms) than the value reported in the authors’ analysis script (2503
+ms). This difference is considerably larger than expected from differences in temporal binning or
+averaging alone.
+
+We then repeated the analysis after excluding three participants with a high proportion of skipped
+trials (>25 skipped trials; final N = 17; see Table 2). As in the preceding analysis, we used a
+permutation procedure that preserved within-subject temporal structure by permuting condition
+labels once per participant across all time points, which yielded results most comparable to those
+reported by Roth et al. Under this procedure, NSS results closely matched the original findings,
+with identical peak timing for static-image trials and only a small shift in the frozen-video peak
+(499 ms vs. 531 ms). The onset of the first significant NSS difference (2606 ms) closely
+approximated the value reported by Roth et al. (2613 ms).
+
+For PfA, peak timings for both conditions differed only marginally from the original report.
+Importantly, the onset of the first significant PfA difference (2490 ms) closely matched the value
+reported in the authors’ analysis script (2503 ms), in contrast to the substantially earlier onset
+observed in the full-sample replication (N = 20). This pattern indicates that PfA cluster onset is
+
+[[page 7]]
+sensitive to participant inclusion, even when the overall temporal profile and direction of effects
+are preserved.
+
+3.1.b Systematic object-based viewing differences
+
+We next replicated the object-based regression analysis reported by Roth et al. (2024), in which
+object-level fixation-duration differences were averaged across observers and regressed on each
+object’s normalized potential-for-change (PfC) score. Analyses were conducted first using the full
+sample (N = 20) and then after excluding three participants with a high proportion of skipped trials
+(N = 17; see Table 2).
+
+Using the full sample, our replication reproduced the qualitative pattern of results reported by Roth
+et al. (2024). Across all fixation components (total fixations, detections, inspections, and returns),
+regression slopes were positive and statistically significant, matching the direction and
+significance of the original effects. Slope magnitudes for total fixations, inspections, and returns
+were larger than those reported by Roth et al. (2024), whereas detection slopes were comparable.
+Intercepts differed in magnitude but retained the same sign across components, and R² values were
+generally higher for total fixations, inspections, and returns. These differences likely reflect minor
+analysis details not fully specified in the original code, such as handling of missing fixation
+categories, object-level aggregation choices, numerical differences in averaging across observers,
+and small discrepancies between ordinary least squares implementations in R and Python, without
+affecting the direction or interpretation of the effects.
+
+After excluding three participants with a high proportion of skipped trials, the results remained
+consistent with both the original findings and the full-sample replication. All fixation components
+again showed positive, statistically significant slopes. Compared with Roth et al. (2024), slope
+magnitudes remained larger for total fixations, inspections, and returns, while detection slopes
+were slightly reduced but still significant. R² values showed modest changes but followed the same
+overall pattern. As in the full-sample analysis, these numerical differences did not alter the
+qualitative interpretation of the object-based viewing effects.
+
+Table 2. Comparison of reported and replicated results across analyses
+
+[[page 8]]
+     Analysis        Roth et al.           Our                Match?      Our replication         Match?
+ component             (2024)         replication in                        in R (N = 17)
+                     reported           R (N = 20)
+                      findings
+                            Systematic viewing differences in interobserver coherence
+
+NSS peak time      537 ms             537 ms            Yes               537 ms            Yes
+(image)
+NSS peak time      531 ms             531 ms            Yes               499 ms            Partial
+(video)
+PfA peaktime       692 ms             666 ms            Yes, minor        666 ms            Yes, minor
+(image)                                                 differences                         difference
+PfA peaktime       772 ms             789 ms            Yes, minor        762 ms            Yes, minor
+(video)                                                 differences                         difference
+NSS first          2613 ms            2614 ms           Yes               2606 ms           Yes, minor
+significant                                                                                 difference
+difference (vid
+> img)
+PfA first          2503 ms            1398 ms           No                2490 ms           Yes, minor
+significant                                                                                 difference
+difference
+Direction of       Video > Image      Video > Image     Yes               Video > Image     Yes
+NSS effect
+Direction of       Video > Image      Video > Image     Yes               Video > Image     Yes
+PfA effect
+                                   Systematic object-based viewing differences
+
+Total     fixation 211.78             273.14            Partial           268.87            Partial
+slope
+Total     fixation -40.11             -65.91            Partial           -68.46            Partial
+intercept
+Total     fixation <0.001             <0.001            Yes               <0.001            Yes
+p-value
+Total     fixation 0.149              0.248             Partial           0.219             Partial
+R2
+Detections         28.13              26.28             Yes               21.94             Yes
+slope
+
+[[page 9]]
+ Detections       -4.36          -3.58          Yes              -4.55            Yes
+ intercept
+ Detections    p- 0.0007         0.002          Yes              0.008            Yes
+ value
+ Detections R2    0.044          0.038          Yes              0.027            Partial
+ Inspections      142.96         181.83         Partial          176.06           Partial
+ slope
+ Inspections      -52.02         -68.37         Partial          -69.87           Partial
+ intercept
+ Inspections p- <0.001           <0.001         Yes              <0.001           Yes
+ values
+ Inspections R2   0.107          0.173          Partial          0.141            Partial
+
+
+ Returns slope    40.69          65.03          Partial          70.86            Partial
+
+ Returns          16.27          6.03           Partial          5.96             Partial
+ intercept
+ Returns       p- 0.001          <0.001         Yes              <0.001           Yes
+ value
+ Returns R2       0.044          0.113          Partial          0.115            Partial
+
+
+
+3.1.c Effect of animacy and saliency
+
+To assess whether viewing differences between frozen-video and static-image trials could be
+explained by animacy or visual saliency rather than potential for change (PfC), we replicated the
+authors’ time-resolved and aggregate analyses. Scenes were split into animate and inanimate
+subsets, and cluster-based permutation tests were applied to time-resolved PfA, high-level
+saliency, and low-level saliency signals at gaze position. In addition, accumulated PfA and
+saliency values over the 5-s viewing interval were analyzed using a 2 × 2 Type-II ANOVA with
+factors Video (frozen video vs. static image) and Animate (animate vs. inanimate scenes),
+matching the authors’ original statistical model. All analyses were first conducted using the full
+sample (N = 20) and then repeated after excluding three participants with a high proportion of
+skipped trials (final N = 17; see Table 3).
+
+[[page 10]]
+Time-resolved saliency control analyses replicated the original pattern in both samples: high-level
+saliency effects were restricted to animate scenes, whereas low-level saliency did not yield
+significant clusters in either scene type. For PfA, a significant time-resolved cluster was observed
+in animate scenes, whereas no significant cluster was detected for inanimate scenes. Animacy-
+specific PfA cluster statistics were not central to the authors’ inferential claims, but are reported
+here for completeness.
+
+Critically, the Type-II ANOVA results on accumulated PfA closely replicated the original findings
+in both samples. For PfA, significant main effects of Video and Animate were observed, with no
+Video × Animate interaction, indicating that PfA differences between frozen-video and static-
+image conditions were comparable across animate and inanimate scenes. This pattern was
+preserved after participant exclusion, despite reduced degrees of freedom.
+
+For saliency, the ANOVA results were likewise highly consistent across replications. In the full
+sample (N = 20), significant main effects of Video and Animate were observed, with no interaction,
+matching the original report. After excluding participants with high skip rates (N = 17), the main
+effect of Animate remained significant, and the Video main effect was reduced to trend level (p =
+.063), while the Video × Animate interaction remained non-significant. This modest attenuation is
+consistent with reduced statistical power rather than a qualitative change in the pattern of effects.
+
+Overall, both the time-resolved and aggregate analyses support the authors’ conclusion that
+potential for change provides a better account of systematic viewing differences than animacy or
+visual saliency. The consistency of PfA effects across samples, coupled with the stability of
+ANOVA outcomes, indicates that the core conclusions are robust to participant exclusion, with
+minor deviations attributable to reduced power rather than substantive differences in underlying
+viewing behavior.
+
+Table 3. Replication outcomes for animacy and saliency effects
+
+
+ Measure      Effect/Scen   Roth       et   al. Our    replication Match   Our replication Match?
+              e type        (2024) reported (N = 20)                 ?     (N = 17)
+                            findings
+                                       Cluster-based permutation tests
+
+[[page 11]]
+ PfA            Animate       Significant           Significant (Video Yes     Not significant    No
+                scenes        (Video > Image)       > Image)
+ PfA            Inanimate     Significant           Not significant      No    Not significant    No
+                scenes        (described      as
+                              similar effect to
+                              animate)
+ Saliency       Animate       Significant           Significant          Yes   Significant        Yes
+ (high-level)   scenes
+ Saliency       Inanimate     Not significant       Not significant      Yes   Not significant    No
+ (high-level)   scenes
+ Saliency       Animate       Not significant       Not significant      Yes   Not significant    No
+ (low-level)    scenes
+ Saliency       Inanimate     Not significant       Not significant      Yes   Not significant    No
+ (low-level)    scenes
+                                                   Type-II ANOVA
+
+ PfA            Video main    F(1,76) = 23.20,      F(1,76) = 22.77, p   Yes   F(1,64) = 17.50,   Yes
+                effect        p = 7.27×10⁻⁶         = 8.65×10⁻⁶                p = 8.92×10 -5
+ PfA            Animate       F(1,76) =             F(1,76) = 106.36,    Yes   F(1,64) = 77.38, Yes
+                main effect   106.09, p =           p = 4.26×10⁻⁶              p = 1.28×10 -12
+                              4.50×10⁻⁶
+ PfA            Interaction   F(1,76) = 0.54,       F(1,76) = 0.55, p = Yes    F(1,64) = 0.36, p Yes
+                              p = .466              .460                       = 0.553
+ Saliency       Video main    F(1,76) = 4.23,       F(1,76) = 4.26, p = Yes    F(1,64) = 3.57, p Partial
+                effect        p = .043              .043                       = 0.063
+ Saliency       Animate       F(1,76) = 14.01,      F(1,76) = 13.66, p   Yes   F(1,64) = 10.82, Yes
+                main effect   p = .00035            = .00041                   p = .002
+ Saliency       Interaction   F(1,76) = 1.98,       F(1,76) = 1.99, p = Yes    F(1,64) = 1.78, p Yes
+                              p = .163              .162                       = 0.186
+
+
+4. Conclusion
+
+In this report, we evaluated the computational reproducibility and robustness of the analyses
+reported by Roth et al. (2024) using the data and code shared via OSF and GitHub. We were able
+to reproduce the reported results using the authors’ recommended execution environment and to
+replicate the main analyses by independently re-implementing them in R. The central findings,
+
+[[page 12]]
+namely that systematic viewing differences are best explained by potential for change rather than
+by animacy or visual saliency, were consistently supported. At the same time, our reproduction
+efforts revealed limitations in end-to-end reproducibility from raw data, including difficulties
+running the full data-processing pipeline and incomplete documentation of analytic details.
+Additional robustness analyses showed that some quantitative aspects of the results, such as cluster
+onset timing, were sensitive to participant inclusion, though these variations did not alter the
+substantive interpretation of the effects. Overall, this work supports the core claims of Roth et al.
+(2024) while highlighting the importance of transparent, fully specified analytic pipelines for
+enabling complete computational reproducibility.
+
+References
+R Core Team (2023). R: A Language and Environment for Statistical Computing. R Foundation
+       for Statistical Computing, Vienna, Austria. https://www.R-project.org/.
+
+
+Roth, N., McLaughlin, J., Obermayer, K., & Rolfs, M. (2024). Gaze Behavior Reveals
+       Expectations of Potential Scene Changes. Psychological Science, 35(12), 1350-1363.
+       https://doi.org/10.1177/09567976241279198
+

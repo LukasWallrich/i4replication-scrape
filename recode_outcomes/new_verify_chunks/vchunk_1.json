@@ -1,0 +1,62 @@
+[
+  {
+    "row": 192,
+    "title": "A Practical Significance Bias in Laypeople’s Evaluation of Scientific Findings",
+    "computational_quote": "We are happy to report that the reproduction was largely\n\nsuccessful in that we only found minor to moderate errors that do not challenge the\n\nauthors’ core conclusions. Altogether, the scope and implications of these errors do not\n\nseem to necessitate a correction of the article.",
+    "robustness_quote": null
+  },
+  {
+    "row": 197,
+    "title": "Cumulative Impacts of Conditional Cash Transfer Programs: Experimental Evidence from Indonesia",
+    "computational_quote": "We observe no difference between our output and the published results, and all\ndo-files, as well as the master do-file run without requiring any further corrections\nor modifications. We also computationally verified the Romano Wolf p-values for\none of the tables (Table 5) and found no discrepancies.",
+    "robustness_quote": "Beyond computational reproducibility, we successfully implemented robustness\nchecks focusing on the main outcome tables. The key findings remain stable when\nomitting baseline controls, and as expected, placebo treatment assignment produces\nno significant treatment effects. Taken together, these checks support the credibility\nof the original analysis."
+  },
+  {
+    "row": 202,
+    "title": "Do Motivated Classmates Matter for Educational Success?",
+    "computational_quote": "We found that this study was perfectly replicable. The replication package is well-\n      commented, structured and the code executes without any issues. There are what\n      appeared to us small redundancies in the code when standardizing variables, but these\n      redundancies only very minimally affect the results. We also spent time making sure\n      that the data cleaning process made sense and found no major issues.",
+    "robustness_quote": "We conducted several robustness\n      checks by using different versions of the main explanatory variable (peer motivation).\n      The findings are robust to these changes."
+  },
+  {
+    "row": 207,
+    "title": "Exploring the Semantic-Inconsistency Effect in Scenes Using a Continuous Measure of Linguistic-Semantic Similarity",
+    "computational_quote": "Second, small numerical differences\nin test statistics can arise from differences between R versions, although significance and\ndirection are unaffected. Third, objects with zero fixation duration were excluded in the\npaper (resulting in 461 instead of 502 observations), but this exclusion is not implemented\nin the analysis code.",
+    "robustness_quote": "Overall, while the replication package does not allow full reproducibility from raw data and\ncontains several avoidable shortcomings, all main claims of the paper are computationally\nreproducible from the provided analysis data, and our robustness reproductions confirm\nthat the substantive conclusions are stable to reasonable analytic variations."
+  },
+  {
+    "row": 212,
+    "title": "Identity Concealment May Discourage Health-Seeking Behaviors: Evidence From Sexual-Minority Men During the 2022 Global Mpox Outbreak",
+    "computational_quote": "In terms of reproducibility, we were able to reproduce most of original reported\nanalysis, specifically, we could reproduce Table 2, containing multiple serial-mediation\nmodel outputs. The statistical significance and substantive interpretation of all results\nremained identical between the original and replicated analyses, with only minor\ndiscrepancies of approximately 0.01 across all coefficients and test statistic estimates.",
+    "robustness_quote": "We further assessed the\nrobustness of their findings by (1) modeling risk behavior as a continuous rather than\nbinary variable, (2) applying Hayes' PROCESS mediation framework, and (3) isolating\nparticipants who were unvaccinated at T1 but vaccinated at T2 (n = 24). Across these\nchecks, results remained largely consistent with the original conclusions. However, we\nidentified a more parsimonious and theoretically coherent alternative model that fits the\ndata equally well and raises questions about the justification for the original model's\ncomplexity."
+  },
+  {
+    "row": 217,
+    "title": "Market exposure and human morality",
+    "computational_quote": "In terms of reproducibility, Enke provides data and Stata code to successfully reproduce his\nresults. I find that Enke’s results are largely reproducible, with only occasional and very\nminor discrepancies between my results and those reported in the manuscript.",
+    "robustness_quote": "As shown in Table 2 below, I find similar results to those reported by Enke. Including\nlanguage subfamily fixed effects tends to produce similar results to those reported by Enke,\nbut with greater uncertainty in the estimates. One notable difference is in the IV regression\nresults predicting trust motifs. Conditioning on language family tends to dramatically\nreduce IV estimates and renders the results non-significant. However, I do not observe this\npattern when predicting prosociality, universalism, or moral emotions."
+  },
+  {
+    "row": 222,
+    "title": "Perceiving Topological Relations",
+    "computational_quote": "results, we noticed one minor coding error in Experiment 1 that did not affect the main results in\n\nthe paper. The data frame “groupedData” is produced in codeline 48 and 61 of the originally\n\nprovided analytic script, however, those data frames, slightly differ and data analysis is based on\n\nthe data frame of code line 48 and not 61 (which overwrites the former data frame).",
+    "robustness_quote": "The authors rely primarily on simple t-tests, and we find that the experiments’\n\nconclusions were robust to ANOVA and post-hoc pairwise comparison."
+  },
+  {
+    "row": 227,
+    "title": "Reducing facial stereotype bias in consequential social judgments: Intervention success with White male faces",
+    "computational_quote": "The results from studies 1A.1, 1B1, and 2A reported by the authors match with our own\nreproductions (except for very minor rounding differences), but we were unable to\nreplicate results from 1A2, 1B2, and 2B due to a lack of appropriate code.",
+    "robustness_quote": "We also conducted a robustness reproducibility check by applying a\nnon-standardized asinh transformation to some variables the standardized rating of\ntrustworthiness, and these transformations did not substantially change the authors’\nconclusions."
+  },
+  {
+    "row": 232,
+    "title": "The Interactive Effect of Incentive Salience and Prosocial Motivation on Prosocial Behavior",
+    "computational_quote": "In terms of reproducibility, we successfully reproduced YW’s descriptive data and\ncausal claims across Studies 1-3 (with one exception in SPSS only). There were minor\ndiscrepancies in some standard error estimates, which we believe are likely due to\nreporting errors.",
+    "robustness_quote": "Although the decomposed interaction with the log-\ntransformed variable produced similar results to the decomposed interaction with the raw\nscore variable, the regression with the log-transformed variable did not produce a\nsignificant interaction effect."
+  },
+  {
+    "row": 237,
+    "title": "Verbal Aggressions Against Major League Baseball Umpires Affect Their Decision Making",
+    "computational_quote": "Regarding computational reproducibility, I found that all results reported in the\noriginal paper are fully computationally reproducible. Despite some minor inconve-\nniences related to the speed and the one-click reproducibility of the original scripts,\nall test statistics reported in the tables and text of the main paper are accurately\nreproducible and all reproduced graphs are identical to those in the paper.",
+    "robustness_quote": "Regarding robustness, I found that the main result, which states that verbal ag-\ngressions against MLB umpires lead them to make more favorable decisions toward\nthe aggressing team in their aftermath, is robust to three pre-registered alternative\nspecifications. This suggests that the original finding is not an artifact of model\nchoice or an idiosyncratic combination of control variables. Rather, the conclusions\nfrom the original paper have been further strengthened by this reproduction effort."
+  }
+]

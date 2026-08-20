@@ -1,0 +1,67 @@
+[
+  {
+    "row": 193,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "reproduced sample size 1,597 vs reported 1,585; different software; estimates align closely rather than identically",
+    "computational_quote": "first performed a computational reproduction using the original raw data, following the procedures outlined\n\nin the original study but using different software packages (Stata instead of R and SPSS). We successfully\n\nreproduced the main tables and figures reported in the original paper, with some minor discrepancies in\n\nthe number of observations for Analysis 1, likely due to differences in rounding between Stata and R when\n\nimplementing the exclusion criteria during the data cleaning procedures.",
+    "computational_page": 3,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "findings only largely consistent; gender difference in applicant quality did not hold with rater and job-role controls",
+    "robustness_quote": "Our analysis successfully reproduced several key results from the original study, confirming\n\nthat the findings are largely consistent across different models and job roles. Consistent with the original\n\nstudy, we find that racial/ethnic and gender diversity cues did not significantly impact the demographic\n\ncomposition of the applicant pool.\n\n    We observed mixed results when assessing applicant quality. Specifically, while we reproduced the finding\n\nthat female applicants were rated as more qualified than male applicants, this effect did not hold when\n\ncontrolling for rater and job roles.",
+    "robustness_page": 25
+  },
+  {
+    "row": 203,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all meta-analysis figures re-ran and matched; only obstacle was downloading large data files, no numerical deviation",
+    "computational_quote": "In conclusion, our robustness reproduction of Graham et al. (2024) showed that\n\ntheir meta-analyses could be reproduced based on the analysis data provided,\n\nalthough there were some undocumented computational obstacles in obtaining all\n\ndata files due to their large size.",
+    "computational_page": 10,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states main quadratic age claim robust to heterogeneity estimators and leave-one-out study exclusion",
+    "robustness_quote": "Moreover, we showed that their main claim of a\n\nquadratic age effect is robust against plausible alternative choices regarding\n\nestimation of the heterogeneity variance and study exclusion/inclusion.",
+    "robustness_page": 10
+  },
+  {
+    "row": 213,
+    "outcome_computational": "technical failure",
+    "computational_confidence": "high",
+    "computational_reason": "authors spent about 20 hours and could not run the package to produce results; no numbers to compare",
+    "computational_quote": "The results were not computationally reproducible within the planned time. Despite spending more time\nthan initially planned (aprox. 20 hours for Ana), we were unable to reproduce the results. This is due to\nhow data, code, and instructions are provided by the authors in the reproducibility package.",
+    "computational_page": 2,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "two planned robustness checks were abandoned; the third was not interpretable due to data problems",
+    "robustness_quote": "We analyzed the data as intended but found results that were improbable given the range/scale of the data\nand deviated from our expected values. We then investigated the data to determine if these values were due\nto large outliers, out of range data, misalignment of values, or simply results not in line with expectations.\nAs shown below, we found potential issues with the data for this robustness check, which draw into question\nour ability to interpret any results from this analysis.",
+    "robustness_page": 16
+  },
+  {
+    "row": 223,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "main results replicated in other software but report notes deviations and only close reproduction of some values",
+    "computational_quote": "We were able to replicate the main results of the paper using the SPSS code provided,\nand were able to independently replicate these results in Stata and R, alongside most of\nthe missing robustness checks. There were some deviations, some mentioned above,\nbut nothing major that fundamentally changes the results.",
+    "computational_page": 5,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "results only largely or mostly robust; some question-level and control specifications lose significance",
+    "robustness_quote": "We find the results are largely robust to using individual question\nresponses instead of average responses. Finally, we control for university rank in Study 1, and\ngender and age in Studies 2, 3, and 4, and also find the main results are mostly robust to these\ncontrols.",
+    "robustness_page": 1
+  },
+  {
+    "row": 233,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "all analyses reproduced except main analysis and Table S8, where only a close approximation was obtained",
+    "computational_quote": "We successfully reproduced all of\nthe analyses, except for the quantities that they describe as corresponding to their\n“main analysis” and those in Table S8 in the original paper. For those results, we lacked\nthe computational resources to perform the full analysis, which involved 10,000 runs\nunder different random train-test splits. Instead, we performed a smaller attempt with\n100 runs and were able to obtain a close approximation to the published results.",
+    "computational_page": 4,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states conclusions robust to choice of cutoff year and predictive metric",
+    "robustness_quote": "Additionally, by extending the\noriginal “Over time” analysis, we are able to show that the authors’ conclusions appear\nto be robust to the choice of cutoff year and predictive metric. In practical terms, this\nindicates that the text of a study conveys information that can hint at its replicability and\nthat these signals are remarkably stable over time.",
+    "robustness_page": 5
+  }
+]

@@ -1,0 +1,871 @@
+[[page 1]]
+         A comment on: Medvedev, D., Davenport, D., Talhelm, T.,
+       & Li, Y. (2024). The motivating effect of monetary over
+psychological incentives is stronger in WEIRD cultures. Nature
+                              Human Behaviour, 1-15.
+
+                            Katie Allen, Lancaster University
+                          Catia M. Oliveira, University of York
+                        Amy L. Atkinson, Lancaster University
+
+
+                                           Abstract
+
+
+The original paper aims to investigate the role of incentives in influencing productivity across
+cultures. Participants completed simple online tasks (e.g. deciding whether an image
+contained a building). A range of monetary incentive and non-monetary incentive
+(psychological incentive e.g., competition) were implemented to assess how “hard people
+work” in response to different incentives and if this differs across cultures. The authors found
+that the monetary incentive led to greater productivity compared to non-monetary incentives,
+however, this effect was stronger in WEIRD cultures (e.g. the UK and the US). In this paper
+we successfully reproduced the results of the original paper. We also investigated the effects
+of some of the decisions the authors made for which little rationale was provided. Overall,
+the conclusions of the original paper are supported by our replication.
+
+
+1. Introduction
+This paper focuses on understanding the role of financial incentives in influencing the
+amount of work completed in different cultures. The authors demonstrated that the
+advantage of a monetary incentive was larger in the USA and UK than it was in several other
+countries when compared to a non-monetary incentive. This is explained by the authors as a
+difference between WEIRD and non-weird populations. For this replication we focussed on
+reproducing and replicating Study 2 since it has three sub-experiments and is where the
+paper begins to most directly address the research question the paper sets out to answer.
+
+
+We found that the analyses were computationally reproducible when the analysis scripts
+uploaded to the OSF were ran. However, this was not an entirely straightforward process
+due to the lack of commenting in the scripts and the lack of a codebook outlining what each
+variable in the datasets represented and what the levels referred to. In reproducing the
+
+[[page 2]]
+results and further exploring the robustness replicability of the findings, we identified some
+problems when reporting the exclusions, as the number of exclusions per criteria were not
+summarised at any point. This is especially problematic when the variable names and code
+lack documentation, making it hard to determine how to further explore the dataset to fully
+reproduce the results reported in the supplementary analyses. We also tested out the
+hypotheses using an alternative measure of performance which was available in the dataset
+and that could reasonably be used as a measure of effort given the simplicity of the task:
+response accuracy (i.e. the proportion of trials in which participants gave the correct
+answer). In doing so, we uncovered what we believe to be an issue with the response
+accuracy data for Study 2B. Finally, we examined the extent to which the analyses reported
+in the pre-registered study of Study 2 (Study 2C) matches the pre-registration.
+
+
+2. Computational reproducibility
+We have provided comments below relating to Study 2 and the accompanying code more
+generally, and then per sub-experiment of Study 2 for ease of interpretation.
+
+
+General comments:
+
+
+All analyses reported in the manuscript were reproducible using the code. However, the
+process of reproducing the analyses was not completely straightforward as the code lacked
+comments which made it difficult to understand what each chunk was aiming to do. Whilst
+the main chunks were commented with a heading, these were large chunks performing
+several steps of the analysis so additional commenting would have made following these
+chunks much easier. The lack of comments is especially problematic for code transparency
+when new functions are used. Whilst these streamlined the code, a reviewer with more
+limited knowledge of how functions operate may struggle to understand what is being
+accomplished and therefore be in a less favourable position to judge the adequacy of the
+approach.
+
+
+Further, variable names and the levels of the variables included in the dataset are not clear
+as no codebook is available. Only the variables used in the paper are described in the
+manuscript or supplementary materials, yet this is not always the case even for variables
+used in the analysis. Whilst it was possible for us to work out the levels of some of the
+variables by studying the dataset extensively, the dataset would benefit from an
+accompanying readme file to make this clearer. For example, it is not clear what variables
+like “DV1-8”, “M1-7”, “Growup_Type”, “Born_Type”, “Living_Type” mean and what the
+different levels of “DV” and “M” are.
+
+[[page 3]]
+We were not able to work out what the “progress” and “gc” scores relate to, meaning it was
+difficult to understand some processing of the data since some participants were removed
+on the basis of these scores. There is some discussion of exclusions in the supplementary
+material, but it is not entirely clear how these map onto the variable names for someone less
+familiar with Qualtrics. These exclusions are not discussed in the main body of the paper or
+the pre-registration for Study 2C.
+Finally, when using bootstrapping methods, it is good practice to set a seed in order to
+ensure replications produce the same values which we could not find evidence of in this
+code.
+
+
+Comments on Study 2A:
+
+
+Data preparation:
+When reproducing Study 2A, we first noticed that 7 participants were removed when the
+paper reports removing 6 in the data cleaning phase. From our analysis, it appears that 7 is
+the correct number to remove. Even though the number of exclusions is documented in the
+supplementary materials, and the number of total individuals excluded matches those
+excluded in the code, the number of conditions used in the code do not match those
+reported in the supplementary materials. As an example, the three conditions were used in
+the code for removing the participants for the survey in China (num_total_answers - N
+excluded = 718, Progress - N excluded = 220, and age - N excluded = 5), yet in the
+supplementary materials the reasons for excluding participants are more specific (i.e., not
+providing consent - N excluded = 9, failing attention checks - N excluded = 500, failing
+comprehension checks - N excluded = 168, being willing to quit the survey before getting to
+the image-ration task - N excluded = 34, being willing to quit the survey during the task that
+contained DV - N excluded = 222, not rating any images - N excluded = 5, and being
+younger than 18 years old - N excluded = 5). Unfortunately, since the variables used in the
+code are not well-documented, it is unclear how we can reproduce the exclusions reported in
+the supplementary materials, for example the “progress” variable is applied as an exclusion
+criteria however, the rationale for this is difficult to follow as no information is provided in the
+main body of the manuscript. The variable name suggests it may indicate how far through
+the experiment a participant got. Furthermore, it seems that some participants completed the
+study and have then been excluded from the analysis with no justification. From participant
+208 onwards, a lot of the participants have finished the study but would not be included in
+the analysis according to the code provided here (28 participants). Later, we reproduce the
+analyses including these people to assess any effect this has and report this later in this
+
+[[page 4]]
+report. There is also no justification given for why those reported as “status 8” were removed
+from the analyses. It seems like this may be due to the participant being reported as “spam”
+by Qualtrics, but this is not explicitly stated.
+
+
+Further, there appears to be discrepancies between the start/end dates and the recorded
+dates for a number of the participants that don’t have obvious explanations i.e., some
+participants’ end date and time and recorded date and time are not the same. We could not
+be sure what the time points referred to (e.g., was the end time the end of the allowed time
+for the study but the recorded time the time the participant pressed submit?) and why they
+were so different sometimes.
+
+
+Variable levels:
+Variable names and coding were unclear. We were unable to confirm the education levels for
+“Edu_BAorhigher” as the coding for this is not properly laid out in the analysis (it is unclear
+what each level label refers to), however, we were able to exactly reproduce the descriptive
+statistics for the study demographics. This was also the case for the regression models and
+the t-tests.
+
+
+Computational reproducibility:
+All analyses were reproducible. We were also able to reproduce Figure 2a from the paper
+using the code provided. The contents of Figure 2a are the same as presented in the paper,
+however, there have been some edits to the display of the figure that have been made and
+not included in the code as the figure we reproduced was not identical to that in the paper
+(see Appendix 1). For example, the y-axis title has been changed, the units for the y axis are
+included at each labelled point in the paper, and some points on the y axis have been
+removed (i.e., 25, 75, 125). We cannot confirm that the data is exactly the same as that
+presented in the paper as a seed has not been set (see previous point), however, the
+number of iterations should make any variations in the data small.
+
+
+Comments on Study 2B:
+
+
+When working through this code, as before, the exclusion criteria identified in the
+supplementary materials could not be fully reproduced in the code. Specifically, in this study,
+the exclusions were conducted across countries in the code and reported by country in the
+supplementary materials, thus making it difficult to verify the numbers. Using the code
+available, there appeared to be 1104 participants included in the sample for Mexico, 1110 for
+US and 1132 for US increased, however these results do not match those reported in the
+
+[[page 5]]
+supplementary materials (exclusions based on num_total_answers for the overall sample =
+336; exclusions based on progress for the overall sample = 23).
+There are also several participants who took part in multiple conditions in this study (N =
+219), however, were not removed from the analysis. There is no explanation provided for
+why they were included in the main analysis, although the analyses were conducted in the
+supplementary materials which excludes these participants. Crucially, the results only
+showed numerical differences with no impact on the conclusion of the study.
+All analyses were computationally reproducible, including those without the repeated
+participants as reported in the supplementary materials.
+
+
+Comments on Study 2C:
+
+
+As with the previous experiments in Study 2, participants are excluded if they do not meet a
+criterion that seems to assess progress. However, for Study 2C, “gc” is used to subset the
+participants with no explanation in the paper, code, or the supplementary materials for what
+“gc” is referring to. Further, as noted above regarding levels of variables not being explained,
+specific to this study, the levels of “Living_Country” are not labelled. Nonetheless, we were
+able to use the code provided to select the same group of participants and reproduce the
+results reported in the paper. Yet, as was the case for study 2B, the exclusions were
+conducted for the entire sample and using less steps in the code than those reported in the
+supplementary materials, nonetheless the total number of participants removed from the
+study match those reported in the supplementary materials (number of participants excluded
+from the overall sample based on row_number = 13; number of participants excluded from
+the overall sample based on Living_Country = 119; number of participants excluded from the
+overall sample based on num_total_answers = 1; number of participants excluded from the
+overall sample based on gc = 8).
+All other analyses were computationally reproducible.
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+
+
+Study 2C was pre-registered. For Study 2C, the manuscript appeared to adhere relatively
+well to the pre-analysis plan as a general direction, however, this plan is vague and so
+leaves a lot of scope for different decisions to be made during the analysis. Decisions that
+were made for the analysis were not outlined or justified in the pre-analysis plan, for example
+inclusion criteria. Another thing to note is that the pre-analysis plan was made public very
+late compared to the time when the data were collected (pre-registration created 3rd
+February 2023, made public 18th July 2023, data collected February 2023).
+
+[[page 6]]
+3. Robustness Reproduction and Replication with New Data
+
+
+3.1. Calculating the outcome variables using the raw values
+
+
+Within the original dataset, the column containing the number of total answers completed
+and the number of correct answers were stored as “num_total_answers” and
+“num_correct_answers”, respectively. These columns were not calculated within the R script,
+and were present from the point at which the data was loaded into R. It is not clear from the
+available resources whether this data processing step occurred in a different R script,
+automatically through Qualtrics, or through other software. We attempted to replicate the
+numbers within these columns. Given the absence of a codebook, to do this, we used the
+“accuracy_0”- “accuracy_350” columns assuming that these columns reflect participants’
+accuracy on each item. Within these columns, data was recorded as T, F, or NA (except from
+a very low number of cases, see below). T responses were interpreted as indicating that the
+participant responded correctly, F as an incorrect response, and NA were taken to indicate
+that the participant did not provide a response (i.e., they had quit the task by that point/timed
+out). We used this data to calculate the number of trials participants completed and the
+number of correct responses given. We then compared this to the numbers in the original
+columns available in the datasets on the OSF and loaded into R at the start of the authors
+original analysis scripts. We now turn to the results for these analyses for Studies 2A-C.
+
+
+Study 2A
+
+
+Out of the 2153 participants, the data in the columns calculated by us matched the data in
+the pre-calculated column for 2152 participants (99.95%). The values did not match for 1
+participant (Response ID: R_3MK9lFHBBjNggEK; 0.05%). For this participant, the number of
+responses completed was recorded as 102 in the original column, but 101 in our replication
+attempt using the raw accuracy data. Further, the number of correct answers given was 92 in
+the original column and 91 in our replication attempt. This made no difference to the
+Quit_at_10 variable: the newly calculated Quit_at_10 variable matched the original.
+
+
+Given this small discrepancy, we report the key results from Study 2A using the total number
+of responses completed, as calculated as part of this replication. We refrain from replicating
+the analysis using the Quit_at_10 variable, as the newly calculated column was identical to
+the original. Figure 1 displays the outcomes from Study 2A using the raw values to calculate
+the number of responses given.
+
+[[page 7]]
+Figure 1
+
+The outcomes from Study 2A using the “number of responses” column, calculated using the
+raw data.
+
+
+
+
+Note. This figure can be directly compared to Figure 2 in the paper. Panel A displays the
+central tendency of effort (i.e. the number of responses given), as a function of incentive type
+and country. As outlined in the paper, “the black line within each box represents the median
+and the red dot shows the mean; upper and lower bounds show the third and first quartiles,
+respectively; whiskers represent 1.5× the interquartile range, with black dots showing
+observations outside of this range. The width of each violin corresponds to the frequency of
+observations at any given number of images rated on the y axis” (pg. 459). Panel B displays
+the monetary advantage for each country. Error bars display bootstrapped 95% confidence
+intervals.
+
+
+Table 2 displays the outcomes from Study 2A using the number of responses data manually
+calculated. As demonstrated in Table 2, the small discrepancy made no difference to the
+conclusions drawn.
+
+[[page 8]]
+Table 2
+Inferential statistics in Study 2A: comparing the original values reported in the paper to outcomes from analyses using the “number of
+responses given” column calculated using the raw values.
+
+
+
+
+                                     Original values reported in the                   Values produced                   Impact on
+                                                  paper                                                                  conclusion
+                                                                                      using new values
+
+ Analysis 1: Monetary vs non-monetary conditions
+
+ Interaction between              b = 38.40, t(2,145) = 9.65, P < 0.001,   b = 38.40, t(2145) = 9.65, P < 0.001, 95%   No impact
+ incentive and culture            95% CI 30.59–46.20                       CI 30.60–46.20
+ (monetary vs non-monetary)
+
+ Analysis 2: Effect of extra pay on effort:
+
+ UK                               109.5%                                   109.5%
+
+ China                            19.9%                                    19.9%
+
+ Analysis 3: Monetary vs each of the non-monetary conditions (norm, flat-fee)
+
+ Interaction between          b = −31.55, t(2,143) = −6.96,                b = −31.55, t(2143) = −6.96, P < 0.001,     No impact
+ incentive and culture (Norm) P < 0.001, 95% CI −40.44 to −22.67           95% CI −40.44 to −22.67
+
+
+ Interaction between              b = −44.88, t(2,143) = −9.82,            b = −44.88, t(2143) = −9.82, P < 0.001,     No impact
+ incentive and culture (Flat      P < 0.001, 95% CI −53.84 to −35.91       95% CI −53.84 to −35.91
+ fee)
+
+[[page 9]]
+Analysis 4: Welch t-tests
+
+UK: Monetary vs norm          t(574.32) = 2.70, P = 0.007,             t(574.32) = 2.70, P = 0.007, PBonf = 0.029,   No impact
+                              PBonf = 0.029, Meandifference = 6.84,    Meandifference = 6.84, d = 0.20, 95% CI
+                              d = 0.20, 95% CI 1.86 to 11.82           1.86 to 11.82
+
+
+UK: Monetary vs flat fee      t(692.87) = 10.88, P < 0.001,            t(692.87) = 10.88, P < 0.001,                 No impact
+                              PBonf < 0.001, Meandifference = 22.11,   PBonf < 0.001, Meandifference = 22.11,
+                              d = 0.81, 95% CI 18.12–26.10             d = 0.81, 95% CI 18.12–26.10
+
+
+China: Monetary vs norm       t(681.11) = −2.54, P = 0.011,            t(681.07) = −2.54, P = 0.011,                 No impact
+                              PBonf = 0.045, Meandifference = −4.28,   PBonf = 0.045, Meandifference = −4.28,
+                              Cohen’s d = −0.19, 95% CI −7.58 to       Cohen’s d = −0.19, 95% CI −7.58 to
+                              −0.97                                    −0.97
+
+China: Monetary vs flat fee   t(658.54) = 0.45, P = 0.653,             t(658.50) = 0.45, P = 0.654, PBonf = 1.000,   No impact
+                              PBonf = 1.000, Meandifference = 0.73,    Meandifference = 0.72, d = 0.03, 95% CI
+                              d = 0.03, 95% CI −2.45 to 3.90           −2.45 to 3.90
+
+[[page 10]]
+Study 2B
+
+
+Out of the 3273 participants’, the data in the columns calculated by us using the raw data
+matched the data in the pre-calculated columns for 3272 participants (99.97%). The values
+did not match for 1 participant (Response ID: R_3PjKmb6ITjlJFv7; 0.03%). For this
+participant, the number of total ratings completed was 90 in the original column, but 89 when
+calculated manually. Moreover, the number of correct responses was 84 in the original
+column, but 83 in the column calculated manually. The values in the Quit_at_10 variable did
+not differ when calculated using the original values and when calculated by us using the raw
+values. As there is a small discrepancy, we report the results of the Study 2B analysis below
+using the values calculated from the raw data. We refrain from conducting analyses on the
+“Quit at 10” variable, as the data for this column did not change when we calculated it
+manually using the raw values.
+
+
+Figure 2 displays the outcomes from Study 2B using the raw values to calculate the number
+of responses given.
+
+
+
+
+Figure 2
+
+
+The outcomes from Study 2B using the “number of responses” column, calculated using the
+raw data
+
+[[page 11]]
+Note. This figure is directly comparable to Figure 3 in the paper. Panel A displays the central
+tendency of effort (i.e. the number of responses given), as a function of incentive type and
+country. As outlined in the paper, “the central tendency and distribution of effort by incentive
+type and country. The black line within each box represents the median and the red dot
+shows the mean; upper and lower bounds show the third and first quartiles, respectively;
+whiskers represent 1.5× the interquartile range, with black dots showing observations
+outside of this range. The width of each violin corresponds to the frequency of observations
+at any given number of images rated on the y axis.” (pg. 460). Panel B displays the
+monetary advantage for each country. Error bars display bootstrapped 95% confidence
+intervals.
+
+
+Table 3 displays the inferential statistics reported in the paper for Study 2B, and the
+outcomes from models using the number of responses given column calculated using the
+raw data. As demonstrated in Table 3, the discrepancy made no difference to the
+conclusions drawn.
+
+[[page 12]]
+Table 3
+
+
+Inferential statistics in Study 2B: comparing the original values reported in the paper to outcomes from analyses using the “number of
+responses given” column calculated using the raw values.
+
+
+
+                                                     Original values reported in          Values produced              Impact on
+                                                              the paper                                                conclusion
+                                                                                          using new values
+
+ Analysis 1: Monetary vs non-monetary conditions
+
+ Interaction between incentive and culture             b = 13.93, t(2,143) = 3.42,     b = 13.93, t(2143) = 3.42,       No impact
+ (monetary vs non-monetary; Mexico vs same           P < 0.001, 95% CI 5.94–21.92          P < 0.001, 95% CI
+ nominal pay [USA])                                                                           5.94–21.92
+
+ Interaction between incentive and culture             b = 19.28, t(2,167) = 4.71,     b = 19.28, t(2167) = 4.71,       No impact
+ (monetary vs non-monetary; Mexico vs same                 P < 0.001, 95% CI               P < 0.001, 95% CI
+ subjective pay [USA increased])                              11.26–27.30                     11.26–27.30
+
+ Analysis 2: Effect of extra pay on effort:
+
+ USA                                                            142.9%                          142.9%                      -
+
+ USA increased                                                  165.6%                          165.6%                      -
+
+ Mexico                                                          41.6%                          41.6%                       -
+
+ Analysis 3: Monetary vs each of the non-monetary conditions (norm, flat fee)
+
+[[page 13]]
+Interaction between incentive and culture     b = −17.69, t(2,141) = −3.81,             b = −17.69,            No impact
+(Norm). Mexico vs same nominal pay (USA).     P < 0.001, 95% CI −26.80 to       t(2141) = −3.81, P < 0.001,
+                                                         −8.58                    95% CI −26.80 to −8.58
+
+Interaction between incentive and culture     b = −10.32, t(2,141) = −2.24,             b = −10.32,            No impact
+(Flat fee). Mexico vs same nominal pay        P = 0.025, 95% CI −19.37 to       t(2141) = −2.24, P = 0.025,
+(USA).                                                   −1.27                    95% CI −19.37 to −1.27
+
+Interaction between incentive and culture     b = −25.55, t(2,165) = −5.47,             b = −25.56,            No impact
+(Norm). Mexico vs same subjective pay (USA    P < 0.001, 95% CI −34.72 to       t(2165) = −5.47, P < 0.001,
+Increased).                                              −16.38                  95% CI −34.73 to −16.39
+
+Interaction between incentive and culture     b = −13.41, t(2,165) = −2.88,             b = −13.41,            No impact
+(Flat fee). Mexico vs same subjective pay     P = 0.004, 95% CI −22.55 to       t(2165) = −2.88, P = 0.004,
+(USA Increased).                                         −4.27                    95% CI −22.55 to −4.27
+
+Analysis 4: Welch t-tests
+
+Mexico: Monetary vs norm                     t(527.85) = −3.90, P < 0.001,      t(527.85) = −3.90,             No impact
+                                             PBonf < 0.001,                     P < 0.001, PBonf < 0.001,
+                                             Meandifference = −9.03,            Meandifference = −9.03,
+                                             d = −0.30, 95% CI −13.58 to        d = −0.30, 95% CI −13.58
+                                             −4.49                              to −4.49
+
+Mexico: Monetary vs flat fee                 t(605.56) = 4.00, P < 0.001,       t(605.56) = 4.00, P < 0.001,   No impact
+                                             PBonf < 0.001,                     PBonf < 0.001,
+                                             Meandifference = 8.07, d = 0.30,   Meandifference = 8.07,
+                                             95% CI 4.11–12.03                  d = 0.30, 95% CI
+                                                                                4.11–12.03
+
+[[page 14]]
+USA (nominal pay): Monetary vs norm          t(671.05) = 5.09, P < 0.001,        t(671.05) = 5.09, P < 0.001,   No impact
+                                             PBonf < 0.001,                      PBonf < 0.001,
+                                             Meandifference = 10.97, d = 0.38,   Meandifference = 10.97,
+                                             95% CI 6.74–15.20                   d = 0.38, 95% CI
+                                                                                 6.74–15.20
+
+USA (nominal pay): Monetary vs flat fee      t(665.00) = 13.70, P < 0.001,       t(665.00) = 13.70,             No impact
+                                             PBonf < 0.001,                      P < 0.001, PBonf < 0.001,
+                                             Meandifference = 21.85, d = 1.01,   Meandifference = 21.85,
+                                             95% CI 18.72–24.99                  d = 1.01, 95% CI
+                                                                                 18.72–24.99
+
+USA (subjective pay): Monetary vs norm       t(721.26) = 7.76, P < 0.001,        t(721.29) = 7.76, P < 0.001,   No impact
+                                             PBonf < 0.001,                      PBonf < 0.001,
+                                             Meandifference = 13.13, d = 0.57,   Meandifference = 15.76,
+                                             95% CI 9.81–16.46                   d = 0.57, 95% CI
+                                                                                 11.77-19.75
+
+USA (subjective pay): Monetary vs flat fee   t(742.17) = 12.96, P < 0.001,       t(742.17) = 12.96,             No impact
+                                             PBonf < 0.001,                      P < 0.001, PBonf < 0.001,
+                                             Meandifference = 18.97, d = 0.95,   Meandifference = 22.77,
+                                             95% CI 16.10–21.85                  d = 0.95, 95% CI
+                                                                                 19.32-26.22
+
+[[page 15]]
+Study 2C
+
+
+Of the 1973 participants, the number of trials completed using the raw data was equivalent
+to the original num_completed column for 1971 participants (99.90%). The values did not
+match for 2 participants (Response IDs: “R_XXmENSbzMBEnSx3” and
+“R_8HRy7VGJha8x3XP”). For Response ID “R_XXmENSbzMBEnSx3”, the original
+num_total_answers column was equal to 31, but the number calculated by us manually was
+30. For Response ID “R_8HRy7VGJha8x3XP”, the original num_total_answers column was
+equal to 51, but the number calculated by us manually was 50. The number of correct
+responses calculated by us using the raw data was equivalent to the data in the
+num_correct_answers column for 1972 participants (99.95%). For one participant (Response
+ID: R_XXmENSbzMBEnSx3), the outcomes did not match (28 in the original
+num_correct_answer column, and 27 when calculated using the raw values). The
+Quit_at_10 variable was equivalent regardless of whether this was computed using the raw
+data or the original num_total_answers column. Given the small discrepancy in the number
+of total responses given, we re-analysed the data using the new measure computed using
+the raw data. Given that the Quit at 10 outcome did not differ for any participants, we refrain
+from re-analysing this outcome. Figure 3 displays the outcomes from Study 2C using the raw
+values to calculate the number of responses given.
+
+
+Figure 3
+The outcomes from Study 2C using the “number of responses” column, calculated using the
+raw data
+
+[[page 16]]
+Note. This figure can be directly compared to Figure 4 in the paper. Panel A displays the
+central tendency of effort (i.e. the number of responses given), as a function of incentive type
+and country. As described in the paper, “the central tendency and distribution of effort by
+incentive type and country. The black line within each box represents the median and the red
+dot shows the mean; upper and lower bounds show the third and first quartiles, respectively;
+whiskers represent 1.5× the interquartile range, with black dots showing observations
+outside of this range. The width of each violin corresponds to the frequency of observations
+at any given number of images rated on the y axis” (pg. 461). Panel B displays the monetary
+advantage for each country. Error bars display bootstrapped 95% confidence intervals.
+
+
+Table 4 displays the inferential statistics reported in the paper for Study 2C, and the
+outcomes from models using the number of responses given calculated using the raw data.
+The discrepancy made no difference to the conclusions drawn.
+
+
+Table 4
+Inferential statistics in Study 2C: comparing the original values reported in the paper to
+outcomes from analyses using the “number of responses given” column calculated using the
+raw values.
+                                          Original values     Values produced       Impact on
+                                          reported in the     using new values      conclusion
+                                              paper
+
+
+ Analysis 1: Monetary vs non-monetary conditions
+ Interaction between incentive and           b = 7.98,             b = 7.98,        No impact
+ culture (monetary vs                     t(1,303) = 1.97,     t(1303) = 1.97,
+ non-monetary; South Africa vs           P = 0.049, 95%       P = 0.049, 95% CI
+ same nominal pay [USA])                  CI 0.03–15.92          0.03–15.92
+
+ Interaction between incentive and          b = 15.40,            b = 15.40,        No impact
+ culture (monetary vs                     t(1,303) = 3.74,     t(1303) = 3.74,
+ non-monetary; South Africa vs           P < 0.001, 95%       P < 0.001, 95% CI
+ same subjective pay [USA                 CI 7.33–23.48          7.33–23.48
+ increased])
+
+ Analysis 2: Effect of extra pay on effort:
+ USA                                          126.6%               126.6%                 -
+ USA increased                                155.2%               155.2%                 -
+ South Africa                                 66.7%                 66.7%                 -
+
+[[page 17]]
+Inconsistencies in how “answer_correct” is recorded within experiments
+
+
+When doing the above analysis, we noticed a small inconsistency within experiments 2A and
+2B in how accuracy is recorded within the answer_correct_1: answer_correct_350 columns,
+as outlined below.1
+
+
+Study 2A
+
+
+In Study 2A, accuracy data is generally recorded as “T” (assumed to be true; 17,510
+observations), “F” (assumed to be false; 95,810 observations), and NA (assumed to be
+indicative of a participant not giving a response, for example, due to drop out or time out):
+640,227 observations. However, for a small number of cases (3), the outcome is recorded as
+“TRUE”. These inconsistent values (i.e. “TRUE”) affected data for the last three observations
+for one participant [Response ID = R_2165RQFe7oL8dsu, observations affected = 151-153].
+Further exploration of this issue revealed that 112 participants had a response recorded (i.e.
+not NA) in “answer_correct_151”, 110 had a response recorded in “answer_correct_152”,
+and 105 had a response recorded in “answer_correct_153”. Therefore, this issue does not
+reflect outcomes for certain columns being recorded as “TRUE”/”FALSE” rather than “T”/”F”.
+It is therefore unclear why this discrepancy may have occurred and only affect a small
+subset of observations for one participant.
+
+
+Study 2B
+
+
+In Study 2B, accuracy data is generally recorded as “T” (assumed to be true; 86,231
+observations), “F” (assumed to be false; 90,339 observations), and NA (assumed to be
+indicative of a participant not giving a response, for example, due to drop out or time out):
+968,897 observations. However, for a small number of cases, the outcome is recorded as
+“TRUE” (68 observations) or “FALSE” (15 observations). These inconsistent values (i.e.
+“TRUE”/“FALSE”) were present in data for six participants (see Appendix 2 for a complete
+list of Response IDs and responses affected). In all six cases, the inconsistent values
+appeared starting from “answer_correct_217” and continued to the end of the participants’
+attempt. The number of observations affected per participant ranged from 2 to 43. Further
+exploration of this issue revealed that only six participants reached response 217, with all
+
+
+1
+  Note that these discrepancies were resolved in the above analyses (“Calculating the
+number of total answers given from the raw values”). For example, by treating “T” and
+“TRUE” as true, and “F” and “FALSE” as false. Therefore, the discrepancies outlined above
+do not reflect this issue.
+
+[[page 18]]
+being affected. Therefore, this discrepancy could be explained by columns from
+“answer_correct_217” onwards being coded as “TRUE” and “FALSE” as opposed to “T” and
+“F”.
+
+
+Study 2C
+
+
+No inconsistencies were observed. All observations recorded as “T” (82,006 observations),
+“F” (10,645 observations), or NA (597,899).
+
+
+3.2. Examining an alternative outcome measure: accuracy
+
+
+The main outcome reported in the paper is the number of ratings completed. This was used
+to determine “how effective are different incentives in motivating effort” (pg. 457). However,
+given the simplicity of the task (deciding whether an image contained a building), an
+alternative outcome measure that could be used to reflect effort is accuracy. That is, on what
+proportion of trials do participants correctly identify whether the image contains a building or
+not? As described above, this measure was present in the data2. As such, we analysed
+whether the effect of monetary incentives differed between cultures in Studies 2A-C. Given
+the small discrepancies in the number of total responses and number of correct responses
+when comparing the raw values to the values provided in the dataset (see section 3.1), we
+calculated accuracy using the raw values.
+
+
+Study 2A
+
+
+Mean proportion correct is displayed in Figure 4A. As shown in this figure, there was
+considerably more variability in the data from participants in China relative to those in the
+UK. A linear regression model was conducted including the binary monetary condition
+(monetary vs non-monetary), culture (UK vs China) and interaction between the binary
+monetary condition and culture. The model also contained the key covariates included in
+Study 2A in the analysis reported in the main body of the paper: female, non-binary,
+education (BA or higher), and scaled age. Monetary condition (monetary vs non-monetary)
+was a significant predictor (b = 0.02, t = -2.17, p = .030, 95% CI = 0.00-0.04), with higher
+
+2
+  We note that following the correspondence from the authors of the paper, we believe caution should
+be taken when interpreting this analysis as the accuracy data may not be accurate: “We cannot verify
+that each image rating was properly coded as to whether it did or did not contain a building. It is also
+possible that a few images from the database were ambiguous regarding the presence of a
+building—for example, a part of the building might be present in a corner of an image, and not all
+participants might have noticed it, or they may have had doubts if the image did indeed contain a
+building or not. Therefore, we would advise against using this variable.”
+
+[[page 19]]
+accuracy in the monetary condition than the non-monetary condition. Culture was also a
+significant predictor (b = 0.12, t = 13.07, p < .001, 95% CI: 0.10-0.13), with higher accuracy
+in the UK than China. There was no significant interaction between monetary condition
+(monetary vs non-monetary) and culture (b = -0.02, t = -1.66, p = .096, 95% CI: -0.05-0.00).
+These findings suggest participants performed better in the monetary condition relative to
+the non-monetary condition, and in the UK relative to China. The effect of monetary incentive
+on accuracy did not significantly differ across cultures. Full model reporting is presented in
+Appendix 3.
+
+
+Study 2B
+
+
+Mean proportion correct is displayed in Figure 4B. As shown in this figure, there appears to
+be an error in the Mexico dataset, with the mean accuracy and standard error across
+participants being 0.00. Further exploration revealed a mean proportion correct of 0 for all
+1053 participants in the Mexico group. Given the large number of participants, it seems
+extremely unlikely that all participants answered incorrectly on all trials, especially
+considering some participants in this group completed a considerable number of ratings
+(maximum = 218). As such, it seems likely that there is an issue with the scoring of data in
+this group. Crucially, this does not affect any of the analyses reported in the paper, as none
+of the outcomes in the paper focus on the accuracy measure. It does, however, substantially
+affect re-use of the dataset, as it could render conclusions from such analysis incorrect. It
+may also affect readers' interpretation of the quality of the paper. We therefore recommend
+that the authors urgently explore this issue and upload a revised version of the dataset to the
+OSF at the earliest opportunity.
+
+
+Figure 4
+
+
+Mean proportion correct in Study 2A-C, as a function of incentive and culture
+
+[[page 20]]
+Note. Panel A displays data from Study 2A, Panel B displays data from Study 2B, and Panel
+C displays data from Study 2C. The black points reflect the mean across participants, and
+
+[[page 21]]
+error bars display standard error. The smaller coloured points in the background display the
+mean proportion correct for individual participants.
+
+
+Given that the accuracy data in the Mexico group is unlikely to be accurate, we refrain from
+conducting inferential analysis to investigate whether there is a significant effect of monetary
+reward, group, or an interaction, when considering the accuracy measure.
+
+
+Study 2C
+
+
+Mean proportion correct in Study 2C is presented in Figure 4C. In line with the analyses in
+the paper, two linear regression models were conducted: one comparing South Africa to
+USA (same nominal pay), and a second comparing South Africa to USA Increased (same
+subjective pay).
+
+
+Model 1: South Africa vs USA (same nominal pay): Monetary condition (monetary vs
+non-monetary) was not a significant predictor (b = 0.00, t = 0.16, p = .875, 95% CI =
+-0.01-0.01). Country was a significant predictor (b = 0.02, t = 2.97, p = .003, 95% CI:
+0.01-0.03), with higher accuracy in the USA than South Africa. There was no significant
+interaction between monetary conditions (monetary vs non-monetary) and culture (b = 0.00, t
+= -0.54, p = .592, 95% CI: -0.02-0.01). For full model output, see Appendix 3.
+
+
+Model 2: South Africa vs USA Increased (same subjective pay): Monetary condition
+(monetary vs non-monetary) was not a significant predictor (b = 0.00, t = 0.14, p = .885, 95%
+CI = -0.01-0.01). Country was a significant predictor (b = 0.01, t = 2.14, p = .032, 95% CI:
+0.00-0.02), with higher accuracy in the USA than South Africa. There was no significant
+interaction between monetary condition (monetary vs non-monetary) and country (b = 0.00, t
+= -0.04, p = .967, 95% CI:-0.02-0.02). For full model output, see Appendix 3.
+
+
+Summary of the accuracy analyses
+
+
+There was inconsistent evidence as to whether monetary reward improved accuracy overall,
+with an effect being observed in Study 2A, but not in Study 2C. Further, across analyses,
+there was no evidence that the effect of monetary incentives differed between WEIRD and
+non-WEIRD countries. This contrasts with the key measure analysed in the paper (the
+number of ratings completed), in which the effects of monetary incentives were larger in
+WEIRD countries. This adds nuance to the key findings of the paper, by suggesting that the
+
+[[page 22]]
+effects of monetary reward do not differ between WEIRD and non-WEIRD countries for all
+performance measures.
+
+
+The differential pattern of results could reflect the extent to which the monetary incentives
+related to the outcome measure used. In these studies, the monetary incentives were linked
+to the number of ratings completed. Therefore, it may be that the greater impacts of
+monetary reward in WEIRD countries are limited only to the performance metric that the
+bonus is contingent on, rather than affecting performance or approach on the whole task in
+general. It would be beneficial for further research to investigate this.
+
+
+4. Conclusion
+
+
+To summarise, we found that outcomes in Study 2 of the paper were computationally
+reproducible, when the analysis script was ran exactly as uploaded to the OSF. There were a
+number of issues identified with the data and/or analysis. These issues were generally small
+in scale and only affected a small percentage of the participants. For example, the key
+outcome measure (number of ratings completed) did not appear to be accurate for all
+participants. However, these issues had only very minor impacts on the numerical values
+reported, and did not affect the conclusions of the study. We also identified an error with the
+accuracy data in Study 2B. Although this did not affect the analyses reported, this should be
+investigated as a matter of urgency as it could result in researchers drawing erroneous
+conclusions if they reuse the data. Generally, the use of RMarkdown chunks helped guide
+the reader through the analyses, but more commenting would have been beneficial. Further,
+all datasets lacked a codebook, which made it difficult (and in some cases impossible) to
+understand what the levels of variables referred to. It was also unclear what certain variables
+referred to (including variables used in the analysis scripts (e.g. “gc” in Study 2C)). Finally,
+we commend the authors for pre-registering their analyses for Study 2C, but we did note that
+the pre-registration was quite vague in nature, meaning many decisions could be (and were)
+made post-hoc.
+
+[[page 23]]
+                                     Appendix 1
+
+Figure S1
+
+
+Figures from the manuscript and our reproduction attempt. Top = from paper, Bottom =
+reproduction
+
+
+Study 2A
+
+[[page 24]]
+Study 2B
+
+[[page 25]]
+Study 2C
+
+[[page 26]]
+     Appendix 2: Inconsistencies in the reporting in the answer_correct columns
+                        (answer_correct_1-answer_correct_350):
+
+
+Study 2A
+
+
+Table S.2.1.
+Response IDs and answer_correct_numbers values that are inconsistent with how the rest
+of the data is recorded in Study 2A
+     Response ID             Group      Incentive     Answer_correct          Value
+                                                       number (/total       recorded
+                                                         number of
+                                                     responses given)
+ R_2165RQFe7oL8dsu           China      Monetary       151-153 / (153)     “TRUE” (3)
+
+
+Study 2B
+
+
+Table S.2.2.
+Response IDs and answer_correct_numbers values that are inconsistent with how the rest
+of the data is recorded in Study 2B
+                                                       Answer_correct
+                                                           number
+                                                      (/total number of       Value
+      Response ID             Group     Incentive     responses given)       recorded
+
+                               USA                                           TRUE (3)
+ R_1LXNdp7bGagICdd          Increased   Monetary       217-220 / (220)      FALSE (1)
+
+                                                                            TRUE (11)
+ R_1rqMnfgFMvQON8L             USA      Monetary       217-229 / (229)      FALSE (2)
+
+
+                               USA                                          TRUE (35)
+ R_21Bv6OB0xhH1Zgz          Increased   Monetary       217-259 / (259)      FALSE (8)
+
+                                                                             TRUE (0)
+  R_3G3rOu0tKDE6fDl           Mexico    Monetary       217-218 / (218)      FALSE (2)
+
+[[page 27]]
+                                                             TRUE (6)
+R_3k7ZSGbLxiI4uSI     USA        Norm      217-224 / (224)   FALSE (2)
+
+                      USA                                    TRUE (13)
+R_UftKZlVrUTZQeTn   Increased   Monetary   217-229 / (229)   FALSE (0)
+
+[[page 28]]
+               Appendix 3: Full model reporting for the accuracy analyses
+
+
+Study 2A
+
+
+Table S.3.1
+Full model outcomes investigating factors that predict mean proportion correct in Study 2A
+                               b           SE             t            p          95% CI
+        (Intercept)           0.77        0.01         90.42         < .001      0.76-0.79
+        Monetary              0.02        0.01          2.17         .030        0.00-0.04
+       Country_UK             0.12        0.01         13.07         < .001      0.10-0.13
+         Female               0.00        0.01          -0.35        .730       -0.01-0.01
+        Nonbinary             0.01        0.04          0.31         .758       -0.07-0.09
+     Edu_BAorhigher           0.00        0.01          0.48         .634       -0.01-0.02
+       scale(Age)             0.00        0.00          -0.03        .977       -0.01-0.01
+  Monetary:Country_UK        -0.02        0.01          -1.66        .096       -0.05-0.00
+Abbreviations: SE = standard error; CI = confidence interval
+
+
+Study 2C
+
+
+Table S.3.2
+Full model outcomes investigating factors that predict mean proportion correct in Study 2C
+                                   b        SE             t            p         95% CI
+
+ Model 1: South Africa vs USA (same nominal pay)
+           (Intercept)          0.87       0.01        156.67        < .001      0.86-0.88
+           Monetary             0.00       0.01          0.16         0.88       -0.01-0.01
+        Country_USA             0.02       0.01          2.97         0.00       0.01-0.03
+            Female              0.00       0.00         -0.84         0.40       -0.01-0.00
+           Nonbinary            0.01       0.02          0.94         0.35       -0.02-0.04
+      Edu_BAorhigher            0.00       0.00          1.03         0.30       0.00-0.01
+         scale(Age)             0.00       0.00         -2.00         0.05       -0.01-0.00
+   Monetary:Country_USA         0.00       0.01         -0.54         0.59       -0.02-0.01
+
+ Model 2: South Africa vs USA Increased (same subjective pay)
+           (Intercept)          0.88       0.01        163.36         0.00       0.87-0.89
+           Monetary             0.00       0.01          0.14         0.89       -0.01-0.01
+        Country_USA             0.01       0.01          2.14         0.03       0.00-0.02
+            Female             -0.01       0.00         -1.32         0.19       -0.01-0.00
+
+[[page 29]]
+          Nonbinary             0.01       0.02          0.44   0.66   -0.02-0.04
+      Edu_BAorhigher            0.00       0.00         -0.60   0.55   -0.01-0.01
+         scale(Age)             0.00       0.00         -1.26   0.21   -0.01-0.00
+   Monetary:Country_USA         0.00       0.01         -0.04   0.97   -0.02-0.02
+Abbreviations: SE = standard error; CI = confidence interval
+

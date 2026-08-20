@@ -1,0 +1,390 @@
+[[page 1]]
+             A comment on “The Extended Mind in Young Children:
+
+                        Cost-Dependent Trade-Off Between
+
+                           External and Internal Memory”
+
+
+
+
+                                        Abstract
+
+Liang et al. (2025) examine the cost-to-access trade-off of the extended mind in 5- to
+8-year-olds. In a simulated virtual store, they manipulated the cost of accessing a
+shopping list by varying the delay (0–4 seconds) before the list reappeared. The
+authors focused on three main factors: (1) the number of trips (how frequently children
+accessed the shopping list), (2) dwell time (how long children studied the list), and (3)
+streak correct (the length of the run of correct choices). As predicted, children in the
+higher-cost condition made fewer trips, showed longer dwell times, and exhibited
+longer streaks. This pattern was observed both in the United States and in China and
+was consistent across the full age range studied. We can confirm the computational
+reproducibility and robustness of Liang et al. (2025). The level of detail provided
+regarding their data and code is laudable. The results reported in the paper match the
+outputs produced by the accompanying scripts, and modifications to the code yield the
+same overall patterns. All deviations to the preregistration are claimed and explained
+in their online supplement.
+
+
+
+1. Introduction
+
+Liang et al. (2025) investigate cost-to-access trade-off of the extended mind (“external
+resources to support internal cognitive processes”, p. 19) in 5- to 8-year-olds.
+Therefore, they conducted an initial experiment with 5- to 8-year olds in the United
+States, followed by a second, extended experiment with 5- to 6-year-olds in both the
+United States and China to assess the robustness of their findings and to examine
+potential cultural differences.
+
+To test the cost-to-access trade-off, the authors developed a tablet-based memory
+paradigm. In particular, children could toggle between a virtual store and a shopping
+list of symbols. In the low-cost condition, children could return to the list without any
+time delay. In the high-cost condition, switching from the store to the list incurred a
+four-second delay, accompanied by a child-friendly animation.
+
+The study tests the effect of time delay on (1) the number of trips (how frequently
+children accessed the shopping list), (2) dwell time (how long children studied the list),
+and (3) streak correct (the length of the run of correct choices). In experiment 1 we
+claim the following ones as main results (since they are claimed as main results): “Main
+effects. (Fig. 2) Trips showed a significant effect of condition (χ2 = 4.50, p = .034, d =
+0.36), revealing more trips to the list in the no-delay condition (M = 4.07 times, SD =
+1.73) than in the long-delay condition (M = 3.52 times, SD = 1.73). For dwell time, there
+was also a significant effect of condition (χ2 = 7.96, p = .005, d = 0.49), with children
+
+[[page 2]]
+studying the list longer in the long-delay condition (M = 6.7, SD = 4.00) compared with
+the no-delay condition (M = 5.81, SD = 3.70). Although there was a longer streak
+correct in the long-delay condition (M = 2.42, SD = 1.32) compared with the no-delay
+condition (M = 2.00, SD = 1.11), this was not significant (χ2 = 3.41, p = .065, d = 0.32)”
+(p. 24).
+
+For experiment 2a and 2b, we claim the following results as main results of Liang et al.
+(2025): “[the] results showed that in both Experiments 2a and 2b, children made more
+trips in the no-delay condition compared with the long-delay condition (Experiment 2a,
+no delay: M = 3.88 times, SD = 1.40, long delay: M = 3.32 times, SD = 0.14, χ2 = 5.95,
+p = .015, d = 0.29; Experiment 2b, no delay: M = 4.69 times, SD = 1.53, long delay: M
+= 3.59 times, SD = 1.35, χ2 = 10.81, p = .001, d = 0.56). Dwell time also showed a
+significant effect of condition in both experiments (Experiment 2a, χ2 = 79.62, p < .001,
+ηp2 = .53; Experiment 2b, χ2 = 37.54, p < .001, ηp2 = .52), with dwell time significantly
+longer in the long-delay condition compared with the no-delay condition (Experiment
+2a, no delay: M = 8.18 s, SD = 6.01, long delay: M = 8.76 s, SD = 5.13, t = 3.36, p =
+.001, d = 0.40; Experiment 2b, no delay: M = 4.54 s, SD = 3.32, long delay: M = 5.74
+s, SD = 2.37, t = 4.34, p < .001, d = 0.74). In addition, dwell time was significantly
+higher in the one-shot condition (Experiment 2a, M = 14.36 s, SD = 7.86; Experiment
+2b, M = 9.46 s, SD = 6.49) compared to the no-delay and the long-delay conditions
+(Experiment 2a, one shot versus no delay: t = 8.88, p < .001, d = 1.05; one shot versus
+long delay: t = 7.27, p < .001, d = 0.86; Experiment 2b, one shot versus no delay: t =
+6.03, p < .001, d = 1.03; one shot versus long delay: t = 3.66, p < .001, d = 0.63).
+Correspondingly, there was a significant effect on streak correct (Experiment 2a, χ2 =
+65.97, p < .001, ηp2 = .36; Experiment 2b, χ2 = 24.60, p < .001, ηp2 = .43). Post hoc
+analyses show that streak correct was higher in the long-delay condition compared
+with the no-delay condition, but it was only significant in Experiment 2b (Experiment
+2a, no delay: M = 1.97, SD = 0.90, long delay: M = 2.18, SD = 0.88, z = 1.75, p = .081,
+d = 0.21; Experiment 2b, no delay: M = 1.55, SD = 0.77, long delay: M = 2.16, SD =
+0.91, z = 3.16, p = .003, d = 0.53). The one-shot condition (Experiment 2a, M = 3.23,
+SD = 1.27; Experiment 2b, M = 2.56, SD = 0.82) also had a higher streak correct than
+the no-delay condition (Experiment 2a, z = 7.65, p < .001, d = 0.90; Experiment 2b, t =
+4.96, p < .001, d = 0.84). Compared to the long-delay condition, the one-shot condition
+had a higher streak correct numerically, but this was only significant in Experiment 2a
+(Experiment 2a, z = 5.43, p < .001, d = 0.64; Experiment 2b, t = 1.81, p = .070, d =
+0.31). Longer dwell time should lead to better performance” (p. 27).
+
+In the present report, we investigate whether their analytical results are
+computationally reproducible and further test their robustness by adding more
+predictors to the models and finding the optimal model structures.
+
+In terms of reproducibility, we would like to acknowledge that the computational
+reproducibility of the results has been independently confirmed by the journal’s (i.e.
+Psychological Science) STAR team.
+
+2. Computational Reproducibility
+
+The authors provided their full raw dataset and all analytical code needed to process
+and analyze the data on OSF. Please note, that the analysis data per se was not
+provided. Instead, a provided preprocessing script automatically produced and
+exported the analysis data from the raw data without problems.
+
+[[page 3]]
+All reported effects in the paper correspond to those produced by the analytical code,
+as did all graphs. We identified one minor discrepancy in the descriptive statistics that
+is likely attributable to a typographical error. Specifically, in Experiment 2a, the
+standard deviation for the number of trips in the long-delay condition is reported as SD
+= 0.14 in the paper, whereas the analytical script outputs SD = 1.14. All other means
+and standard deviations were identical across the paper and the code. In sum, we
+successfully reached computational reproducibility from raw data.
+
+                                     Fully Partial No
+ Raw data provided                   x
+ Cleaning code provided              x
+ Analysis data provided              x
+ Analysis code provided              x
+ Reproducible from raw data          x
+ Reproducible from analysis data x
+
+
+
+
+As a sidenote, we noticed that the coding of the control variable “Trial” was incorrect,
+as “Trial” was coded as an integer instead of a factor. As the models including “Trial”
+were, however, not reported in the final publication and were only estimated in the
+analysis scripts, we did not further investigate this effect.
+
+Furthermore, the amount of analysis provided was indeed very comprehensive.
+Creating a separate script that includes only the parts of the analysis relevant to the
+preregistered dependent variables would improve the readability and accessibility of
+the analyses that are actually pertinent for publication.
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+
+The authors registered three pre-analysis plans (PAP, for Experiment 1:
+https://doi.org/10.17605/OSF.IO/9QRC8;            for         Experiment           2a:
+https://doi.org/10.17605/OSF.IO/DBKJS;            for         Experiment           2b:
+https://doi.org/10.17605/OSF.IO/7CVS8). The PAP specified the exact design of the
+study and data collection (e.g. including sample sizes, number of trials, balancing of
+blocks, dependent variables to be collected), and listed detailed analyses plans and
+model checks, as well as predictions based on the hypotheses.
+
+The paper followed the pre-registered design and data collection for the most part. Five
+deviations were listed by the authors in a detailed table, including a judgment of impact
+(Table S1 “Preregistration Deviations Table” in the Supplemental Material). One
+example of a major deviation, that the authors also indicate in their Preregistration
+Deviations Table, is the change in the dependent variables analyzed. In addition to
+“Dwell time”, two other dependent variables were registered in the PAP: a) the
+proportion of items correctly selected in the store and b) false alarm rate, as the
+proportion of selected items that were not on the list. In the study, the authors opted to
+instead use “Streak Correct” as the index for performance. It is commendable that, in
+addition to the variables actually analyzed in the publication, the authors also included
+the code for analyzing the pre-registered dependent variables in the R scripts and
+
+[[page 4]]
+made the results available in the supplementary materials. Similarly, other major and
+minor deviations are listed and discussed in the Preregistration Deviations Table.
+
+3. Robustness Reproducibility
+
+In terms of robustness, we felt that the original analysis would benefit from including
+more biological predictors, especially as such data was available and in the analysis
+dataset. In detail, the original analysis fitted each response variable with condition (long
+delay or no delay) as the sole fixed effect for the main analysis. For the exploratory
+analyses of age, the authors added an interaction between conditions and age as fixed
+effects, but no further biological or demographic parameters. While the authors stated
+in the publication (but not in the PAP) that they had conducted model comparison and
+selection, we did not find any code or results for this. As we thus had no evidence that
+the published models actually provided the best fit, we expanded the original models
+by adding further fixed effects, and conducted model comparison. In particular, due to
+potential small gender differences in children´s working memory (Ibbotson & Roque-
+Gutierrez, 2023; Lowe et al., 2003), we included gender as a predictor in the model to
+account for possible confounding effects.
+
+Due to the large number of models, we randomly chose one model from each of the
+three experiments (Experiments 1, 2a and 2b) to perform exemplary robustness
+checks for. We kept the original model structure reported in the publication and first
+individually added single predictors (depending on availability in the dataset: sex, trial,
+age or race) as fixed effects to the mixed models and then built a full model that
+included all additional predictors. We then compared model fits between these
+extended models and the original model. In case we found a better model (using AIC,
+Akaike, 1973), we then compared statistical significance between the original and the
+new best model.
+
+3.1 Results of Robustness Reproducibility
+
+In Experiment 1, when testing for age effects, the authors found no significant main
+effect of condition on “streak correct” (χ = 3.530, p = .060, η = .04), and also not for
+                                                2
+                                                                       p
+                                                                        2
+
+
+the main effect age (χ = 2.772, p = .096, η = .08) and the interaction of both (χ =
+                               2
+                                                    p
+                                                     2                                   2
+
+
+0.03, p = .860, η = .0003). When we added further predictor variables to the already
+                 p
+                  2
+
+
+existing models, we found for all models in Experiment 1 that additional parameters
+significantly increased model fits (see Table 1). For the best model, which added trial,
+we now found a significant effect of condition (χ = 8.896, p = .003, η < 0.001), and
+                                                              2
+                                                                            p
+                                                                             2
+
+
+trial (χ = 7.261, p = .026, η = 0.06). The results of this model showed that children
+      2
+                                       p
+                                        2
+
+
+significantly increased the number of correct streaks from one trial to the next (for
+example, comparing trial 1 and trial 2: β-estimate: 0.397; p = 0.019), potentially
+indicating a learning process. Age (χ = 1.743, p = 0.187, η = 0.04) and the interaction
+                                            2
+                                                                  p
+                                                                   2
+
+
+of condition and age (χ = 0.397, p = 0.529, η = 0.004 ) still had no significant effect.
+                                   2
+                                                         p
+                                                          2
+
+
+These results contrast the results from the authors, who did not find any treatment
+effect, when testing for age effects. This highlights that the combination of multiple
+predictors can potentially reveal further underlying (treatment) effects.
+
+As an additional note regarding learning effects, in a supplementary analysis the
+authors did generally test if trial number and the interaction between condition and trial
+number had an effect on all response variables. Here, they did not find any support for
+a learning effect (for example: no effect of trial as a main effect on the number of trips:
+χ = 0.05, p = .825, η = 0.0004; reported in Table S7 in the Supplemental Material).
+ 2
+                       p
+                           2
+
+[[page 5]]
+As far as we are aware, however, the authors have never combined the analysis of
+age effects with learning effects.
+
+For Experiment 2a we found that the full model provided a slightly better fit (see Table
+2), but the overall results did not change between the original baseline model and the
+full model (results of the full model for condition: χ = 12.463, p < .001, η = 0.15; easy:
+                                                       2
+                                                                                 p
+                                                                                  2
+
+
+χ = 0.137, p = .712, η = 0.002; age: χ = 0.470, p = .493 , η = 0.007; sex: χ = 1.112,
+ 2
+                       p
+                        2                2
+                                                                 p
+                                                                  2                   2
+
+
+p =.291, η = 0.02; trial: χ = 0.206, p = .902, η = 0.001; interaction condition*easy:
+          p
+           2                  2
+                                                  p
+                                                   2
+
+
+χ = 0.214 , p = .644, η = 0.003).
+ 2
+                        p
+                         2
+
+
+
+
+And lastly, for Experiment 2b, did the original model prove to be the most parsimonious
+model (see Table 3).
+
+Overall, our results underscore the importance of conducting robustness checks to
+assess the sensitivity of results to different model specifications. As shown in the
+example of Experiment 1, we identified another important predictor for the number of
+correct streaks, the trial number (e.g. representing an underlying learning or habitation
+process occurring across the span of all trials). While the authors had tested for effects
+of trial as the sole main effect (Table S7 in the Supplemental Material), we argue that
+accounting for trial in combination with other predictors could potentially have
+implications for the statistical significance of the main treatment effect also in other
+parts of the analysis.
+
+Table 1: Experiment 1, model comparisons for the model estimating the effect of the
+condition*age interaction on streak correct (baseline model: streak correct ~
+condition*age + (1+condition|participant)). In bold the best model according to AIC.
+
+ Model     npar AIC          BIC   logLik    deviance Chisq           Df Pr(>Chisq)
+
+ baseline 7      671.63 694.86 -328.82 657.63
+
+ sex       10    659.52 692.7      -319.76 639.52          18.113 3      < 0.001
+
+ trial     10    653.85 687.03 -316.92 633.85              23.785 3      < 0.001
+
+ race      10    660.62 693.8      -320.31 640.62          17.011 3      < 0.001
+
+ full      14    659.87 706.33 -315.94 631.87              25.757 7      0.001
+
+
+
+Table 2: Experiment 2a, model comparisons for the model estimating the effect of the
+interaction condition*question on the dwell time. (baseline model: dwell time ~
+condition * question + (1 + condsFile | participant). In bold the best model according to
+AIC.
+
+ Model     npar AIC          BIC    logLik   deviance Chisq           Df Pr(>Chisq)
+
+ baseline 8      -1422.6 -1390.2 719.32 -1438.6
+
+ sex       9     -1421.8 -1385.3 719.9       -1439.8       1.1614 1       0.281
+
+ trial     10    -1418.8 -1378.3 719.42 -1438.8            0.2078 2       0.901
+
+[[page 6]]
+ age       9     -1421.2 -1384.7 719.58 -1439.2         0.5192 1    0.471
+
+ full      12    -1416.5 -1367.8 720.25 -1440.5         1.8651 4    0.761
+
+
+
+Table3: Experiment 2b, model comparisons for the model estimating the effect of the
+interaction condition*again on streak correct. (baseline model: streak correct ~
+condition * again + (1 + condsFile | participant). In bold the best model according to
+AIC.
+
+ Model     npar AIC       BIC      logLik   deviance Chisq      Df Pr(>Chisq)
+
+ baseline 7       634.96 658.39 -310.48 620.96
+
+ sex       8      635.73 662.51 -309.87 619.73         1.2297 1     0.268
+
+ race      13     643.79 687.3     -308.9   617.79     3.1718 6     0.787
+
+ trial     9      638.78 668.9     -310.39 620.78      0.1837 2     0.9122
+
+ full      16     649.26 702.81 -308.63 617.26         3.7024 9     0.930
+
+
+
+4. Conclusion
+
+Overall, the authors have made all of their data and analysis code available, and they
+adhered to high Open Science standards to an excellent degree. All analyses can be
+fully reproduced using the provided data and code, and the results are robust across
+multiple sensitivity analyses. We noted, however, that it may be worthwhile to consider
+potential learning effects in combination with other predictors. Specifically, including
+the trial number in the model of Experiment 1 resulted not only in a better model fit for
+streak correct but also changed the significance of the treatment effect. In Experiment
+2a, the full model yielded the best fit, but the main results remained unchanged. In
+Experiment 2b, the model selected by the authors proved to be the best-fitting model.
+Taken together, the observed effects appear to be highly robust and the authors have
+made an important contribution to research on the extended mind in young children
+
+
+
+References
+
+Akaike, H. (1973). Information theory and an extension of the maximum likelihood
+     principle. In B. N. Petrov & F. Csáki (Eds.), Proceedings of the International
+     Symposium on Information Theory (pp. 267–281). Akademiai Kiado.
+
+Ibbotson, P., & Roque-Gutierrez, E. (2023). The development of working memory:
+     Sex differences in accuracy and reaction times. Journal of Cognition and
+     Development, 24(4), 581-597. https://doi.org/10.1080/15248372.2023.2178437
+
+Lowe, P. A., Mayfield, J. W., & Reynolds, C. R. (2003). Gender differences in
+    memory test performance among children and adolescents. Archives of Clinical
+    Neuropsychology, 18(8), 865-878. https://doi.org/10.1093/arclin/18.8.865
+
+[[page 7]]
+Liang, Y., Blaser, E., Yi, J. Y., Sai, L., & Kaldy, Z. (2025). The extended mind in
+     young children: Cost-dependent trade-off between external and internal
+     memory. Psychological Science, 36(1), 19–34.
+     https://doi.org/10.1177/09567976241306424
+

@@ -1,0 +1,680 @@
+[[page 1]]
+van den Berg, Anthony et al.
+
+
+
+Working Paper
+Replication Report: On the Robustness and Provenance
+of the Gambler's Fallacy by Xiang, Dorst, and Gershman
+(2025)
+
+I4R Discussion Paper Series, No. 295
+
+
+Provided in Cooperation with:
+The Institute for Replication (I4R)
+
+
+
+
+Suggested Citation: van den Berg, Anthony et al. (2026) : Replication Report: On the Robustness and
+Provenance of the Gambler's Fallacy by Xiang, Dorst, and Gershman (2025), I4R Discussion Paper
+Series, No. 295, Institute for Replication (I4R), s.l.
+
+
+
+
+This Version is available at:
+https://hdl.handle.net/10419/341114
+
+Standard-Nutzungsbedingungen:                                          Terms of use:
+
+Die Dokumente auf EconStor dürfen zu eigenen wissenschaftlichen        Documents in EconStor may be saved and copied for your personal
+Zwecken und zum Privatgebrauch gespeichert und kopiert werden.         and scholarly purposes.
+
+Sie dürfen die Dokumente nicht für öffentliche oder kommerzielle       You are not to copy documents for public or commercial purposes, to
+Zwecke vervielfältigen, öffentlich ausstellen, öffentlich zugänglich   exhibit the documents publicly, to make them publicly available on the
+machen, vertreiben oder anderweitig nutzen.                            internet, or to distribute or otherwise use the documents in public.
+
+Sofern die Verfasser die Dokumente unter Open-Content-Lizenzen         If the documents have been made available under an Open Content
+(insbesondere CC-Lizenzen) zur Verfügung gestellt haben sollten,       Licence (especially Creative Commons Licences), you may exercise
+gelten abweichend von diesen Nutzungsbedingungen die in der dort       further usage rights as specified in the indicated licence.
+genannten Lizenz gewährten Nutzungsrechte.
+
+[[page 2]]
+No. 295
+I4R DISCUSSION PAPER SERIES
+
+
+Replication Report:
+On the Robustness and Provenance
+of the Gambler’s Fallacy by Xiang,
+Dorst, and Gershman (2025)
+
+
+Anthony van den Berg     Karlo Doroc
+Changfa Fu               Max R.P. Grossmann
+Joshua B. Miller         Lana Pavlovic
+
+
+
+
+                                              May 2026
+
+[[page 3]]
+       I4R DISCUSSION PAPER SERIES
+
+
+
+       I4R DP No. 295
+
+       Replication Report: On the Robustness and
+       Provenance of the Gambler’s Fallacy by
+       Xiang, Dorst, and Gershman (2025)
+       Anthony van den Berg1, Karlo Doroc1, Changfa Fu1,
+       Max R.P. Grossmann1, Joshua B. Miller1, Lana Pavlovic2
+       1The University of Melbourne/Australia
+
+       2University of Western Australia, Crawley/Australia
+
+
+
+
+       MAY 2026
+
+
+Any opinions in this paper are those of the author(s) and not those of the Institute for Replication (I4R). Research published in this series may
+include views on policy, but I4R takes no institutional policy positions.
+I4R Discussion Papers are research papers of the Institute for Replication which are widely circulated to promote replications and meta-
+scientific work in the social sciences. Provided in cooperation with EconStor, a service of the ZBW – Leibniz Information Centre for Economics,
+and RWI – Leibniz Institute for Economic Research, I4R Discussion Papers are among others listed in RePEc (see IDEAS, EconPapers).
+Complete list of all I4R DPs - downloadable for free at the I4R website.
+I4R Discussion Papers often represent preliminary work and are circulated to encourage discussion. Citation of such a paper should account
+for its provisional character. A revised version may be available directly from the author.
+
+
+Editors
+Abel Brodeur                    Jörg Ankel-Peters
+University of Ottawa            RWI – Leibniz Institute for Economic Research
+
+
+
+
+E-Mail: joerg.peters@rwi-essen.de                             Hohenzollernstraße 1-3                                   www.i4replication.org
+RWI – Leibniz Institute for Economic Research                 45128 Essen/Germany
+                                                                                                                              ISSN: 2752-1931
+
+[[page 4]]
+Institute for Replication                                                                                     I4R DP No. 295
+
+
+
+
+               Replication Report: On the Robustness and
+                Provenance of the Gambler’s Fallacy by
+                  Xiang, Dorst, and Gershman (2025)‗
+
+                Anthony van den Berg                †1 , Karlo Doroc          ‡1 , Changfa Fu          §1 ,
+
+                  Max R. P. Grossmann                ¶1 , Joshua B. Miller           ‖ 1 , and Lana
+
+                                                   Pavlovic        ‗‗2
+
+                                      1 The University of Melbourne
+                                    2 University of Western Australia
+
+
+
+                                                   May 11, 2026
+
+
+                                                        Abstract
+                       Xiang et al. (2025) investigate whether the gambler’s fallacy—the false
+                   belief that a random event is less likely to occur if it has occurred recently—is
+                   robust to using probabilistic (versus point) predictions and independently
+                   and identically distributed (versus non-IID) sequences. In five experiments
+                   with 150 participants each observing 18 sequences of colored balls, the
+                   authors find strong evidence of the gambler’s fallacy when eliciting point
+                   predictions or using non-IID sequences, but fail to observe a robust gambler’s
+                   fallacy when eliciting probabilistic predictions over IID sequences. We
+                   successfully reproduce all main results from the processed data and analysis
+                   code. The absence of raw data precludes robustness checks incorporating
+                   response times, attention checks, or demographic controls. We conduct two
+                   main robustness analyses that both validate the main finding that point
+                   predictions are fundamentally different from probabilistic predictions, but
+                   also find strong evidence of the gambler’s fallacy for probabilistic predictions.
+                   First, we investigate the simplest form of the gambler’s fallacy, finding that
+                   participants do expect negative autocorrelation based solely on the outcome
+                   of the final draw, which applies to both probabilistic and point predictions.
+                   Second, we find that this expectation of negative autocorrelation strengthens
+               ‗ Prepared during the 2025 Melbourne Replication Games at the University of Melbourne with
+
+            authors listed in alphabetical order. We thank Juan P. Aparicio for excellent guidance. We acknowl-
+            edge AI for copy-editing and coding assistance. All remaining errors are our own. Replication
+            materials for the analyses in this report are available at https://osf.io/pnbkh/.
+               † Aavandenberg@student.unimelb.edu.au
+               ‡ karlo.doroc@unimelb.edu.au
+               § changfa.fu@student.unimelb.edu.au
+               ¶ grossmannm@unimelb.edu.au
+               ‖ joshua.miller@unimelb.edu.au
+              ‗‗ lana_pavlovic@outlook.com
+
+
+
+
+                                                                                                                          3
+
+[[page 5]]
+Institute for Replication                                                                                    I4R DP No. 295
+
+
+
+
+                   as the streak gets longer, and that this also applies to both probabilistic and
+                   point predictions.
+
+                   JEL Classification: D91, C90, D83
+
+                   Keywords: Gambler’s fallacy, replication, probabilistic prediction, decision
+                   making, cognitive bias
+
+
+            1     Introduction
+            Xiang, Dorst, and Gershman (2025), henceforth XDG, investigates the gambler’s
+            fallacy, the false belief that a random event is less likely to occur if it has occurred
+            recently. XDG claims that the existing literature has tended to either (i) only elicit
+            point predictions from decision-makers, or (ii) use non-independent sequences
+            of events as stimuli. In the study, XDG tests whether this well-documented
+            fallacy is robust to (i) eliciting probabilistic predictions; and (ii) administering
+            truly independent sequences of events.
+                In each of XDG’s five between-subject experiments, participants saw a se-
+            quence of eight balls being drawn. Each ball was either red or blue, and the
+            participants’ task was to predict the color of the ninth ball. In experiments 1a and
+            1b, sequences were independently and identically distributed (IID) with a 50%
+            probability of producing each outcome. In experiments 2a and 2b, sequences
+            were also IID, but with a 60% probability of one outcome and a 40% probability
+            of the other. In experiment 3, XDG follows Rao and Hastie (2023) by presenting
+            non-IID sequences to participants as being IID. In fact, the sequences were
+            chosen by the experimenter such that a disproportionate number ended with
+            either long streaks or no streak at all, and too few ended with short streaks of
+            two or three outcomes.1 Finally, experiments 1a, 2a, and 3 elicited probabilistic
+            predictions, while 1b and 2b elicited point predictions (choosing red or blue).
+                XDG reports strong evidence of a gambler’s fallacy in experiments involving
+            point predictions, consistent with the previous literature (Experiments 1b and
+            2b). XDG also replicates the gambler’s fallacy findings of Rao and Hastie (2023)
+            for probabilistic predictions in non-IID sequences (Experiment 3). However,
+            XDG “failed to observe a robust gambler’s fallacy” (pp. 461–462) for probabilistic
+            predictions in IID sequences (Experiments 1a and 2a). The paper tests the effect
+            of elicitation format (point vs. probabilistic predictions) on the gambler’s fallacy
+            for online participants observing IID and non-IID sequences, using between-
+            subject experiments and Bayesian mixed-effects models.
+                The main results show that point predictions exhibit a robust gambler’s
+            fallacy, while probabilistic predictions do not in IID sequences. XDG concludes
+            that the fallacy does not arise from errors in probabilistic reasoning for two rea-
+            sons. First, the fallacy is not evident when probabilistic judgements are elicited.
+            Second, the fallacy in point predictions cannot be reconstructed from probabilis-
+            tic predictions using a sampling model—suggesting that point predictions do
+            not rely on probabilistic reasoning.
+                In this report, prepared for the Institute for Replication, we use the processed
+            data on OSF to replicate and test the robustness of XDG’s findings. The remain-
+                1 Taken from Rao and Hastie (2023), which reported a gambler’s fallacy effect u sing these
+
+            sequences.
+
+
+
+
+                                                                                                                         4
+
+[[page 6]]
+Institute for Replication                                                                                       I4R DP No. 295
+
+
+
+
+            der of the report proceeds as follows. Section 2 successfully computationally
+            reproduces XDG’s results, using the analysis code hosted on OSF, and concludes
+            that the XDG follows the pre-analysis plan. Section 3 further tests the robustness
+            of XDG’s findings to:
+
+                • A test for the simplest version of the gambler’s fallacy, the expectation
+                  that random sequences tend to alternate more than base rates suggest
+                  (Oskarsson, Van Boven, McClelland, & Hastie, 2009), using a panel data
+                  model with participant fixed effects and robust standard errors.
+                • Applying a panel data model with fixed effects to test the relationship be-
+                  tween terminal streak lengths and the prediction that the streak continues.
+                • A test of whether the gambler’s fallacy can be reconstructed from prob-
+                  abilistic predictions using a deterministic threshold model to generate
+                  point predictions.
+
+                Section 4 briefly concludes and discusses the main takeaways of the repli-
+            cation. Replication materials for our own analyses are available at https://
+            osf.io/pnbkh/.
+
+
+            2     Computational Reproducibility
+            The authors preregistered all experiments and shared processed data and anal-
+            ysis code on their OSF repository (Xiang et al., 2025).2 We had no direct com-
+            munication with the original authors. As shown in Table 1, all analyses are
+            reproducible from the analysis data. The only reproducibility limitation comes
+            from the absence of raw data. Without access to the original dataset, we
+            cannot reproduce the analysis data. Further, raw data that may be relevant—
+            response times, attention checks, or participant demographics—cannot be used
+            to conduct robustness checks that incorporate these controls. All analyses
+            in this replication thus rely on the processed data files supplied by the au-
+            thors. We verified all analysis scripts manually and using Claude Code (model
+            claude-sonnet-4-5-20250929[1m]); all scripts ran successfully and required
+            no modification.
+                               Table 1: Replication Package Contents and Reproducibility
+
+
+                                Replication Package Item            Fully    Partial   No
+
+                                Raw data provided                                       ✓
+                                Analysis data provided                ✓
+
+                                Cleaning code provided                                  ✓
+                                Analysis code provided                ✓
+
+                                Reproducible from raw data                              ✓
+                                Reproducible from analysis data       ✓
+
+              Notes: This table summarizes the replication package contents contained in Xiang et al. (2025).
+
+
+                2 https://osf.io/67nsd/
+
+
+
+
+                                                                                                                            5
+
+[[page 7]]
+Institute for Replication                                                                                        I4R DP No. 295
+
+
+
+
+                All comparative statistical analyses (normality tests, Wilcoxon tests, and
+            Bayesian 𝑡-tests) reproduced the results reported in the original study without
+            deviation. For the Bayesian models (Table 2), our posterior summaries differed
+            slightly from those reported. Such variation is expected in MCMC estimation
+            because posterior draws depend on the computational environment (e.g., soft-
+            ware versions, compilers, operating systems, etc.) as stated in the replication
+            notes of Bürkner (2017). As these details were not documented in the original
+            article, we could not achieve exact numerical replication.
+                However, the numerical discrepancies observed were small and do not raise
+            significant concerns. Following standard Bayesian analysis reporting guidelines
+            (Kruschke, 2021), we evaluated chain convergence and posterior stability to
+            support reliable inference. The replicated posterior distributions align closely
+            with those in the original paper while exhibiting full convergence (𝑅b ≈ 1.00 for
+            all parameters) and stable estimation (effective Sample Size of at least 2, 000).
+
+                               Table 2: Replication of Bayesian mixed-effects regressions.
+
+                                                                 Original
+                                           Experiment 1b                             Experiment 3
+                               Estimate      SE             95% CrI     Estimate        SE          95% CrI
+              Intercept            63.82    3.86       [56.34, 71.47]        47.81    1.76     [44.28, 51.25]
+              Streak length2        1.58    0.38         [0.82, 2.32]         0.12    0.13      [–0.12, 0.37]
+              Streak length       -15.85    2.88     [-21.40, -10.24]        -0.79    1.16       [-3.05, 1.47]
+                                                                Replicated
+                                           Experiment 1b                             Experiment 3
+                               Estimate      SE             95% CrI     Estimate        SE          95% CrI
+              Intercept           63.761   3.825     [56.522, 71.307]       47.838   1.735   [44.422, 51.193]
+              Streak length2       1.579   0.376       [0.833, 2.312]        0.125   0.124     [-0.121, 0.368]
+              Streak length      -15.845   2.843   [-21.441, -10.165]       -0.809   1.145     [-3.013, 1.450]
+            Notes: Estimates and SE are posterior means and standard errors. CrI = credible interval. Original
+            statistics were reported to two decimal places.
+
+
+
+               The replication package was released under CC0 1.0 Universal. Unlike
+            more restrictive licenses, CC0 imposes no attribution requirements or usage
+            conditions, making its usage a good practice for open science (e.g., Murray-Rust,
+            Neylon, Pollock, & Wilbanks, 2010).
+
+            2.1    Comparing pre-analysis plan to main article analyses
+            The authors submitted three pre-analysis plans for this article, each including
+            descriptions of the tested hypotheses, the measured variables, the intended
+            sample sizes, potential outliers, and the analyses to test the main hypothesis.
+            The first pre-analysis plan, registered under AsPredicted #181203 on 29 June 2024,
+            pertains to experiments 1a and 1b and was registered before data collection.
+            The authors carefully followed the plan in all aspects. Additional analyses,
+            including Bayesian t-tests and the representativeness model, were not included
+            in the plan and were presumably requested by reviewers. These analyses add
+            valuable insights, but the Open Practices section of the article does not explicitly
+
+
+
+
+                                                                                                                             6
+
+[[page 8]]
+Institute for Replication                                                                                       I4R DP No. 295
+
+
+
+
+            state that they were not part of the pre-analysis plan. The same comments apply
+            to the second pre-analysis plan (AsPredicted #182280, 9 July 2024), which refers
+            to experiment 3, and to the third pre-analysis plan (AsPredicted #183381, 17
+            July 2024), which refers to experiments 2a and 2b.
+
+
+            3     Robustness
+            In this section, we present evidence that corroborates the findings of Xiang et
+            al. (2025), namely that point predictions differ qualitatively from probabilistic
+            predictions. At the same time, we find strong evidence of the gambler’s fallacy
+            in probabilistic predictions, although the magnitude of the effect is significantly
+            smaller than with point predictions. Section 3.1 examines the simplest form
+            of the gambler’s fallacy, in which participants expect negative autocorrelation
+            based solely on the outcome of the final draw. Section 3.2 studies the impact of
+            streak length on the participant’s beliefs.
+
+            3.1    Evidence of the Gambler’s Fallacy using the Final Draw
+            To investigate the impact of the final draw on participants’ predictions, we
+            estimate panel regressions with subject fixed effects to identify the marginal
+            effect of a red outcome on the eighth draw on the prediction that red will occur
+            on the ninth draw as follows:3
+
+                             Predict Red𝑖𝑡 = 𝛼 𝑖 + 𝛽 1{Final Draw Redit = 1} + 𝜀it .                         (1)
+            Table 3 reports estimates from four panel data regressions with subject fixed
+            effects and robust standard e rrors. The dependent variable is either a proba-
+            bilistic prediction or a point prediction of red occurring, both measured on a
+            0–100 scale. Columns (1) and (2) correspond to experiments in which the true
+            probability of red is 50%. Columns (3) and (4) correspond to experiments in
+            which participants face 18 trials, the probability of red set to either 40% or 60%
+            throughout the experiment.
+
+            Experiment 1 In column (1) of Table 3 we can see that observing a red ball on
+            the final (eighth) draw reduces the reported probability of the ninth ball being
+            red by 1.5 percentage points in Experiment 1a, but we cannot reject a null effect
+            due to the relatively large standard error (0.975). This is consistent with XDG’s
+            claim that the gambler’s fallacy was not observed in participants’ probability
+            judgments (p. 458).
+                By contrast, when probabilistic predictions are converted into point predic-
+            tions using a threshold rule—mapping reports above 50 to 100, reports below
+            50 to 0, and leaving reports of 50 unchanged—the coefficient on Final Draw Red
+            becomes statistically significant a nd n egative, a s s hown i n c olumn ( 2). This
+            effect is not driven by long streaks of red or blue outcomes, as it remains robust
+            when restricting analysis to sequences that terminate in streaks of length three
+            or less. Thus, while XDG do not observe a gambler’s fallacy in probabilistic
+               3 Matched-pair t-tests yield similar results. These tests compare, within participant, the rate of
+            predicting red after red versus red after blue. Two-sample tests that compare the corresponding
+            differences in prediction rates for each participant across treatments also produce similar findings.
+
+
+
+
+                                                                                                                            7
+
+[[page 9]]
+Institute for Replication                                                                                                           I4R DP No. 295
+
+
+
+
+                                            Table 3: Effect of final draw on predicting red
+
+                                                 Exp. 1a          Exp. 1a vs. 1b           Exp. 2a          Exp. 2a vs. 2b
+                                               Probability      Pseudo vs. Point         Probability       Pseudo vs. Point
+               Final Draw Red                    −1.500             −4.936                −5.099               −8.692
+                                                  (0.975)            (2.154)               (1.170)              (2.037)
+                                               [p = 0.126]         [p = 0.023]           [p < 0.001]          [p < 0.001]
+               Final Draw Red × Point                              −12.236                                    −11.936
+                                                                     (3.462)                                    (3.174)
+                                                                   [p < 0.001]                                [p < 0.001]
+               Num. obs.                           2700                5400                 2700                  5400
+               Num. subjects                        150                 300                  150                   300
+              Note. In each model, the dependent variable is a prediction that red will occur on a 0–100 scale, representing
+             either a probability or a point prediction. The Pseudo vs. Point models combine: (i) point predictions directly
+             elicited in the b-variant of the experiment, and (ii) pseudo–point predictions constructed from the a-variant’s
+             probabilistic prediction. For the a-variant, a strict thresholding rule is applied: probability predictions strictly
+             above 50 are mapped to red (100), those strictly below 50 to blue (0), and predictions exactly at 50 remain
+             unchanged. Fixed subject effects. Intercept not shown. Standard errors (robust) in parentheses and 𝑝 -values in
+             brackets.
+
+
+
+            judgments as elicited, we present evidence that a gambler’s fallacy evident in
+            point predictions can indeed be recovered from probabilistic predictions once a
+            decision rule is applied.
+                However, our findings also support the XDG’s claim that qualitatively dif-
+            ferent mechanisms generate point predictions and probabilistic predictions. In
+            particular, the large coefficient on the interaction term in column (2) indicates
+            that the final draw has a substantially stronger effect on actual point predictions
+            in Experiment 1b, relative to the pseudo point predictions derived from Experi-
+            ment 1a.4 Taken together, these results provide new evidence that a gambler’s
+            fallacy signal is recoverable from probabilistic predictions if a decision rule
+            is applied, but—consistent with XDG’s findings—this s ignal i s significantly
+            weaker than in actual point predictions.
+
+            Experiment 2 Our findings from Experiment 1 largely carry over to Experi-
+            ment 2, with the key difference that we now find strong evidence of the gambler’s
+            fallacy in probabilistic predictions. The statistically significant estimate of −5.099
+            on Final Draw Red in column (3) of Table 3 indicates that the outcome of the final
+            draw affects participants’ probabilistic predictions in Experiment 2a, where the
+            true probability of red is either 40% or 60% over 18 trials. Specifically, observing
+            a red ball on the eighth draw reduces the reported probability of the ninth ball
+            being red by 5.1 percentage points.5
+                Long streaks do not drive this result, as suggested by XDG, since it remains
+            robust when restricting attention to sequences terminating in streaks of length
+            two or less (results not reported in the table). Moreover, as shown in column
+            (4), the estimated effects in Experiment 2 are larger than those in Experiment 1.
+               4 In fact, the marginal effect of observing red on the final draw on the derived point prediction
+            in Experiment 1a is equal in magnitude to the effect of observing red on the first draw on the point
+            prediction in Experiment 1b, which is also statistically significant.
+               5A likely explanation for this difference is the much higher frequency of reports near the ground
+            truth in Experiment 1a compared to Experiment 2a. In Experiment 1a, approximately 30% of
+            probabilistic predictions fall within one percentage point of the true probability (i.e., between 49
+            and 51), compared to only 12% in Experiment 2a. When restricting attention to exact reports of the
+            ground truth, the corresponding figures are 12% and 5%, respectively.
+
+
+
+
+                                                                                                                                                8
+
+[[page 10]]
+Institute for Replication                                                                                                                                                                                   I4R DP No. 295
+
+
+
+
+                                                                                        50                                           60                                              40
+
+
+
+
+                  Proportion predicting streak will repeat (%)
+                                                                 100
+
+
+                                                                 80
+
+
+                                                                 60
+                                                                 50
+                                                                 40
+
+
+                                                                 20
+
+
+                                                                   0
+                                                                       1    2   3   4        5   6   7   8   1     2      3      4        5     6    7     8         1   2   3   4        5   6   7   8
+                                                                                                                       Terminal streak length
+
+                                                                                                             Point predictions            Pseudo−point predictions
+
+
+
+
+                                                                           Figure 1: Prediction rates across streak lengths for Experiments 1 and 2.
+
+
+
+            Accordingly, the evidence for the gambler’s fallacy is stronger in Experiment 2,
+            both for probabilistic predictions and for point predictions.
+
+            3.2                                                  Gambler’s fallacy and streak length
+            To investigate how streaks influence participants’ predictions, we estimate panel
+            regressions with subject fixed effects, isolating the marginal effect of terminal
+            streak length (i.e., the length of the run at the end of the sequence) on how
+            participants predict the outcome of the ninth draw.
+                Figure 1 displays the relationship between terminal streak length and the
+            proportion of participants predicting that the streak will continue, comparing
+            actual point predictions (Experiments 1b and 2b) with “pseudo” predictions
+            derived from probabilistic responses via thresholding (Experiments 1a and 2a).
+            Error bands represent the 95% bootstrap confidence intervals used by Xiang et
+            al. (2025) for comparability.6 The figure shows that both types of predictions
+            decline as terminal streak length increases, consistent with the gambler’s fallacy,
+            though the effect is more pronounced for actual point predictions. Notably, this
+            pattern persists across different ground-truth probabilities (50%, 60%, and 40%),
+            with a negative relationship between streak length and continuation predictions
+            evident to some extent in all panels, particularly among the more frequently
+            observed sequences with shorter terminal streaks.
+                Table 4 presents estimates from four panel regressions with subject fixed
+            effects and robust standard errors as follows:
+
+
+                Predict Continue𝑖𝑡 = 𝛼 𝑖 + 𝛽 1 Streak Length𝑖𝑡
+                                         + 𝛽 2 Streak Length𝑖𝑡 × 1{Point Prediction𝑖 = 1}                                                                                                                 (2)
+                                         + 𝜀𝑖𝑡
+
+               The dependent variable is a prediction, measured on a 0–100 scale, indicat-
+            ing the perceived likelihood that the streak will continue; predictions are either
+            probabilistic or point-based. Point Prediction𝑖 is an indicator of whether individ-
+            ual 𝑖 was asked to provide point predictions. Columns (1) and (2) correspond
+               6 Note that there are no error bands for streak lengths 7 and 8 for the 40% ground truth, due to
+
+            the absence of variation in the observations.
+
+
+
+
+                                                                                                                                                                                                                        9
+
+[[page 11]]
+Institute for Replication                                                                        I4R DP No. 295
+
+
+
+
+            to experiments in which the true probability of continuation is 50%. Columns
+            (3) and (4) correspond to experiments in which the probability of the streak
+            continuing is either 40% or 60%, depending on whether the streak is red or blue.
+                Because the dependent variable reflects beliefs about streak continuation,
+            which may correspond to either red or blue, subject fixed effects cannot absorb
+            variation in the ground truth continuation probability in columns (3) and (4) (un-
+            like in Section 3.1). We therefore include a control variable, P(Streak Continues𝑖𝑡 ),
+            to capture trials with the higher continuation probability, as follows:
+
+
+                Predict Continue𝑖𝑡 = 𝛼 𝑖 + 𝛽 1 Streak Length𝑖𝑡
+                                         + 𝛽 2 Streak Length𝑖𝑡 × 1{Point Prediction𝑖 = 1}     (3)
+                                         + 𝛽 3 1{P(Streak Continues𝑖𝑡 ) = 0.6} + 𝜀𝑖𝑡
+
+            Experiment 1 In column (1) of Table 4, each unit increase in Streak Length is
+            associated with a 0.589 percentage-point decrease in the predicted probability
+            that the streak continues; however, this effect i s n ot s tatistically significant
+            given the relatively large standard error (0.447). This replicates XDG’s finding
+            that streak length does not influence participants’ probabilistic predictions in
+            Experiment 1a.
+               By contrast, when these probabilistic predictions are transformed into point
+            predictions using the thresholding rule described in Section 3.1, the coefficient
+            on Streak Length becomes significantly negative, as shown in column (2).
+               As in the analogous model from Section 3.1, the standard error is roughly
+            half the size of the point estimate, suggesting that the model may be underpow-
+            ered. Accordingly, XDG’s failure to detect a gambler’s fallacy in probabilistic
+            judgments is consistent with the presence of a weak underlying signal that
+            only becomes detectable once probabilistic predictions are mapped into point
+            predictions. Similar to before, the large coefficient on the interaction term in
+            column (2) further supports XDG’s view that qualitatively different mechanisms
+            produce point predictions and probabilistic predictions.
+
+            Experiment 2 Just as our findings on the final draw (Section 3.1) carry over
+            from Experiment 1 to Experiment 2, so too do our results on streaks. Analyzing
+            data from Experiment 2, we again find strong evidence of the gambler’s fallacy
+            in participants’ probabilistic predictions about streak continuation. Specifically,
+            column (3) of Table 4 shows a statistically significant coefficient of −2. 322 on
+            Streak Length, indicating that longer streaks are associated with lower subjective
+            probabilities that the streak will continue.
+                In column (4), we compare “pseudo” predictions derived from probabilistic
+            responses (Experiment 2a) to actual point predictions (Experiment 2b). The
+            results reveal a consistent pattern across both types of predictions: beliefs about
+            streak continuation become increasingly negative as streak length increases,
+            consistent with the gambler’s fallacy. The effect is more pronounced for actual
+            point predictions.
+
+
+
+
+                                                                                                            10
+
+[[page 12]]
+Institute for Replication                                                                                                            I4R DP No. 295
+
+
+
+
+                                Table 4: Effect of streak length on predicting streak continuation
+
+                                                Exp. 1a          Exp. 1a vs. 1b            Exp. 2a           Exp. 2a vs. 2b
+                                             Probability       Pseudo vs. Point         Probability        Pseudo vs. Point
+                Streak Length                    −0.589               −2.109              −2.322                −3.318
+                                                 (0.447)              (0.840)             (0.395)               (0.722)
+                                               [p=0.190]            [p=0.013]            [p<0.001]             [p<0.001]
+                Streak Length × Point                                 −2.814                                    −2.831
+                                                                      (1.244)                                   (1.092)
+                                                                    [p=0.024]                                  [p=0.010]
+                60% continue                                                              18.060                46.330
+                                                                                          (1.662)               (2.689)
+                                                                                         [p<0.001]             [p<0.001]
+                Num. obs.                        2700                  5400                 2700                  5400
+                Num. subjects                     150                   300                  150                   300
+              Note. In each model, the dependent variable is a prediction on a 0–100 scale, representing either a probability
+             or a point prediction that the streak will continue. The Pseudo vs. Point models combine: (i) point predictions
+             directly elicited in the b-variant of the experiment, and (ii) pseudo–point predictions constructed from the a-
+             variant’s probabilistic prediction. For the a-variant, a strict thresholding rule is applied: probability predictions
+             strictly above 50 are mapped to continue (100), those strictly below 50 to end (0), and predictions exactly at 50
+             remain unchanged. Fixed subject effects. Intercept not shown. Standard errors (robust) in parentheses and
+             𝑝 -values in brackets.
+
+
+
+            4      Conclusion
+            We successfully reproduced all computational results from Xiang et al. (2025)
+            and confirm the main finding that point predictions and probabilistic predic-
+            tions are generated by qualitatively different mechanisms. Our robustness
+            analyses, however, reveal that the gambler’s fallacy is not entirely absent from
+            probabilistic judgments, though the effect is substantially attenuated relative to
+            point predictions, consistent with XDG’s broader theoretical framework. Taken
+            together, these robustness checks confirm the main conclusions of XDG while
+            also revealing modest but detectable gambler’s fallacy patterns in probabilistic
+            judgments.
+
+
+            References
+            Bürkner, P.-C. (2017). brms : An R package for bayesian multilevel models
+                 using Stan. Journal of Statistical Software, 80(1). doi: 10.18637/jss.v080.i01
+            Kruschke, J. K. (2021). Bayesian analysis reporting guidelines. Nature Human
+                 Behaviour, 5(10), 1282–1291. doi: 10.1038/s41562-021-01177-7
+            Murray-Rust, P., Neylon, C., Pollock, R., & Wilbanks, J. (2010). Panton
+                 principles: Principles for open data in science. Retrieved from https://
+                 pantonprinciples.okfn.org/ (Accessed: 2025-12-18)
+            Oskarsson, A. T., Van Boven, L., McClelland, G. H., & Hastie, R. (2009). What’s
+                 next? judging sequences of binary events. Psychological bulletin, 135(2),
+                 262.
+            Rao, K., & Hastie, R. (2023). Predicting outcomes in a sequence of binary events:
+                 belief updating and gambler’s fallacy reasoning. Cognitive Science, 47(1),
+                 e13211.
+            Xiang, Y., Dorst, K., & Gershman, S. J. (2025). On the robustness and provenance
+                 of the gambler’s fallacy. Psychological Science, 36(6), 451–464.
+
+
+
+
+                                                                                                                                                11
+

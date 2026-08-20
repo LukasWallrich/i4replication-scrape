@@ -1,0 +1,62 @@
+[
+  {
+    "row": 194,
+    "title": "Borrowing Constraints and Demand for Remedial Education: Evidence from Tanzania",
+    "computational_quote": "Reproducing Appendix Table B8, which relies on the partialling-out LASSO\nestimator of Chernozhukov et al. (2018), we found that estimates in columns 3\nand 5 differ slightly from those in the original manuscript. The authors note in\ntheir README file that such differences result from updates in Stata (we used\nversion 18; the original was version 14).",
+    "robustness_quote": "We modify the definition of the borrowing constraint to ac-\n      count for respondents uncertain about their borrowing status, evaluate the\n      borrowing constraint index and its robustness to excluding individuals with\n      any missing credit access responses, and re-estimate the main specification\n      with additional control variables. Across these checks, we find the results to\n      be broadly robust."
+  },
+  {
+    "row": 199,
+    "title": "Devaluation by Omission: Limited Identity Options Elicit Anger and Increase Identification",
+    "computational_quote": "Three\nminor statistical discrepancies were observed across the studies, which did not alter the overall\nfindings. Specifically, in Study 1a, the reported effect sizes for happiness between conditions\ndiffered minimally, with our calculated Cohen’s d = 0.29 (relative to their d = 0.30) in one case,\nand our d = 0.10 (relative to their d = 0.11) in another case.",
+    "robustness_quote": "When the analyses were re-run to examine differences in negative affect\nbased on condition, they mirrored the results for anger in Study 1a. Participants in the identity-\nomission condition reported feeling more negative affect than those in the control condition, and\nthose in the identity-included condition. These analyses suggest the basic robustness of the results\nregardless of how the two forms of negative affect are measured."
+  },
+  {
+    "row": 204,
+    "title": "Does Physiological Arousal Increase Social Transmission of Information? Two Replications of Berger (2011)",
+    "computational_quote": "Note. The reproduction yielded the opposite sign for the effect size measures and confidence\n\nintervals. This is due to differences in factor level handling and does not call into question the\n\nreproducibility of these results.",
+    "robustness_quote": "Additional analyses employing alternative methods\n\nbolstered these findings, pointing to reproduction robustness of Prowten et al. (2024)."
+  },
+  {
+    "row": 209,
+    "title": "Gaze Behavior Reveals Expectations of Potential Scene Changes",
+    "computational_quote": "We were unable to computationally replicate the full sequence of raw data transformations leading\nto the final analyzed dataset, despite making multiple modifications to the provided data-\nprocessing code to address encountered issues. However, the authors also shared a fully processed\ndataset, which allowed us to independently re-analyze the data and replicate the reported analyses.",
+    "robustness_quote": "Overall, both the time-resolved and aggregate analyses support the authors’ conclusion that\npotential for change provides a better account of systematic viewing differences than animacy or\nvisual saliency. The consistency of PfA effects across samples, coupled with the stability of\nANOVA outcomes, indicates that the core conclusions are robust to participant exclusion, with\nminor deviations attributable to reduced power rather than substantive differences in underlying\nviewing behavior."
+  },
+  {
+    "row": 214,
+    "title": "Intermediate levels of scientific knowledge are associated with overconfidence and negative attitudes towards science",
+    "computational_quote": "First, we independently re-implemented the full analytical pipeline and successfully\nreproduced all main claims across all five datasets, with exact matches for four datasets\nand a minor sample-size discrepancy (<1%) for one (GSS).",
+    "robustness_quote": "Of thirty-one checks, twenty fully support the\noriginal findings, four partially support them, four are informative, and three show mostly\nsupportive results. Overall, we find that the results of Lackner et al. are highly\nreproducible, robust and insensitive to alternative modeling decisions."
+  },
+  {
+    "row": 219,
+    "title": "Network formation and efficiency in linear-quadratic games: An experimental study",
+    "computational_quote": "The raw data, alongside with cleaning and analysis code were provided in the repli-\ncation package. We were able to successfully reproduced all the main results com-\nputationally (i.e., P.Tables 6, 7, 8, P.A1–A4, and P.A6–A10), with only a minor\ndiscrepancy in the reported number of observations in P.Table 8, column 4.",
+    "robustness_quote": "As shown in Tables 2 to 6, all of the results are robust to the following:\n\n      • use of group average vs. group median benchmarks,\n\n      • truncated measures of extreme values,\n\n      • modeling at the pair level instead of the group level,\n\n      • including or omitting treatment dummies,\n\n      • modeling differences vs. ranks vs. absolute differences."
+  },
+  {
+    "row": 224,
+    "title": "Public Pension Reforms and Retirement Decisions: Narrative Evidence and Aggregate Implications",
+    "computational_quote": "Using BZ’s replication package here, all three of us were able to independently\ncomputationally reproduce all the main results from the raw data. We only found\none small discrepancy: in Figure 14, the code splits by median growth while the\npaper reports a split by mean growth.",
+    "robustness_quote": "Overall, the qualitative results are robust to our alternative set of robustness\nchecks (different start date, enforcing a balanced sample, changing the computation\nof the standard errors, dropping some countries, placebo specification), and the\nquantitative results and significance levels tend to vary in either direction. Enforc-\ning a balance sample across all horizons of the impulse responses generates most\ndifferences with BZ’s benchmark results, highlighting the importance of the most\nrecent pension reforms in BZ’s sample."
+  },
+  {
+    "row": 229,
+    "title": "Should Cash Transfers Be Conditional? Conditionality, Preventive Care, and Health Outcomes",
+    "computational_quote": "Using the data sets and Stata do-files contained in the replication package of At-\ntanasio et al. (2015), we are able to successfully reproduce all tables and figures\nreported in the original paper.1 See Table 1 for details. We only found one minor\ntyping error in Table 4.",
+    "robustness_quote": "In contrast to the original study, we do not observe a statistically significant\neffect of the After FRD indicator on the number of preventive care visits in the most\nsaturated specification reported in column (6). However, the estimated coefficients\nremain negative and similar in magnitude to the OLS estimates."
+  },
+  {
+    "row": 234,
+    "title": "The motion-silencing illusion depends on object-centered representation",
+    "computational_quote": "Using\nthe provided intermediate data, we managed to computationally reproduce 6 out of 22 tests and\nidentified two analyses deviations that partially account for the failed reproduction.",
+    "robustness_quote": "Only when using all unfiltered trials, we observe several changes in significance due to the\ninclusion of trials with extremely long RTs. Analysis of the median of unfiltered data, which is more\nrobust to outliers, show the same pattern of results as the original results and reproduction tests.\nOverall, the results are robust to different analyses strategies."
+  },
+  {
+    "row": 239,
+    "title": "When and Why People Conceal Infectious Disease",
+    "computational_quote": "We successfully reproduced the authors’ main\nfindings using their codes, although there were very small discrepancies in the mag-\nnitudes of the main point estimates and p-values. Finally, some codes were missing,\nmaking it difficult to reproduce, particularly in the case of Study 4.",
+    "robustness_quote": "We decided\nto rerun this analysis using a pairwise t-test to mitigate Type I errors. The results\nof the pairwise t-test were similar to the results of the initial t-test, see Table 1 for\nthe results."
+  }
+]

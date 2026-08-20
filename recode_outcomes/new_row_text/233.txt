@@ -1,0 +1,459 @@
+[[page 1]]
+                                    Replication Report
+       A comment on “The Language of (Non)Replicable Social
+                            Science”
+                                Files: https://osf.io/qy8ev/
+                                       Supplements:
+https://docs.google.com/document/d/12MX9QQEF0E8g79ZNFPQSstd9UM1MkIm-MgD
+                                  6D6E5jjw/edit?tab=t.0
+                                  Reproduction package:
+                  https://github.com/lunafazio/repro-herzenstein-2024
+
+             Luna Fazio (Department of Statistics – TU Dortmund University)
+                 Alexandra Cosmina Roșca (Independent Researcher)
+                          Siti Zahra (Independent Researcher)
+
+
+
+
+                                             Abstract
+
+Herzenstein, Rosario, Oblander, and Netzer (2024) investigated whether the text of a published
+study added predictive value about its replicability over just using information related to the
+article characteristics and replication effort. The authors found that abstract text alone was not
+informative regarding the replicability of a paper, but that using either the full study text or just
+the text describing the focal study (i.e. the target of the replication effort) provided modest but
+consistent improvements in predictive performance across a variety of specifications. We
+successfully conducted a computational reproduction of the main and supplemental results. We
+also investigate the robustness of their “Over time” analysis, which was originally based on a
+train-test split of the data at the year 2012, by re-running it on a wider range of possible cutoffs,
+and by using the Brier score as a measure of predictive performance in addition to the authors’
+AUC. Our results show that the author’s conclusion that text data provides improved prediction
+over article characteristics is robust to the choice of cutoff year and predictive metric.
+
+[[page 2]]
+1. Introduction
+
+Herzenstein et al. (2024) examine the relationship between the language employed in
+academic publications and the likelihood of these studies being replicated. The authors
+investigate whether textual features predict replicability while controlling for relevant
+metadata variables associated with each paper. In addition, they investigate the
+underlying reasons why specific textual characteristics may be indicative of replicability.
+
+The dataset consists of 299 studies in behavioral economics and psychology.
+Herzenstein et al. (2024) replication comes from replication projects such as Many
+Labs, Open Science Collaboration, Camerer et al. (2018), and other direct replications.
+The authors indicate that 42% of replication attempts in their data set were successful.
+Metadata were originally obtained from Altmejd et al. (2019) and subsequently verified
+with citation sources. Additionally, the authors extend the set of metadata considered in
+Altmejd et al. (2019) by including additional variables such as the academic rank of
+each author, the number of figures, and the absence/presence of supplementary
+materials, among others. For each original paper, text files were collected and used in
+three different forms: abstract text only, full text, and focal study text (i.e. the subset of
+text that specifically describes the study that was targeted for replication).
+
+To create textual variables, text embeddings were initially developed by training the
+Word2Vec model to generate 100 dimensional vector representations of text. This
+involved averaging the vectors for all the words in the relevant documents (abstract,
+focal study text, or full text), which were then used in the predictive analysis. Text
+features were also computed using the LIWC 2015 software to obtain LIWC scores.
+Furthermore, each text section was analyzed for Flesch (1948) Reading Ease Score,
+Abstraction index, Linguistic obfuscation, and Arc of Narrative score.
+
+In the present report, prepared as part of a collaboration with the Institute for
+Replication, we examine whether the analytical results of Herzenstein et al. (2024) are
+computationally reproducible and further investigate their robustness. In the original
+analysis, the authors investigated whether text features remain predictive across time
+by creating a train-test split between articles published before 2012 and those published
+in 2012 or later. In our re-analysis, we repeat their assessment of predictive
+
+[[page 3]]
+performance while varying the cutoff year, covering the range of 2009 to 2014.
+Additionally, for each year, we assess the stability of the results by trying different
+random seeds.
+
+
+In terms of robustness, we acknowledge that the authors have already conducted an
+extensive set of checks: (1) predictions with different models, (2) predicting replicability
+by text section, (3) assessing different text representations, among others. We add to
+this list by expanding the range of years considered in their “Over time” analysis (Table
+1 of the original paper), running the analysis with 10 different seeds instead of a single
+one, and considering the Brier score as an additional measure of predictive
+performance on top of AUC. Our results demonstrate that the authors’ conclusion that
+text information provides added predictive value on top of control variables related to
+article characteristics is robust to changes in cutoff year and predictive metric.
+
+
+2. Computational Reproducibility
+
+
+We used the authors’ replication package, available at https://osf.io/qy8ev/files. The raw
+data was not provided due to copyright considerations. However, we commend the
+authors for their transparency, as they included a list of all initial articles that encompass
+the original dataset. With this information, it would be possible to try to replicate the raw
+data as well, but we did not attempt to do so. The replication package provided us with
+the processed datasets, the computational codes, and the pre-calculated results.
+
+
+                                   Fully        Partial      No           N/A
+ Raw data provided                              x
+ Cleaning code provided                         x
+ Analysis data provided            x
+ Analysis code provided            x
+ Reproducible from raw data                                               x
+ Reproducible from analysis data   x
+
+[[page 4]]
+In terms of reproducibility, we systematically verified all shared code and results against
+the final findings presented in this paper. In particular, we reviewed the supplementary
+materials, which contain the fully detailed analyses. We successfully reproduced all of
+the analyses, except for the quantities that they describe as corresponding to their
+“main analysis” and those in Table S8 in the original paper. For those results, we lacked
+the computational resources to perform the full analysis, which involved 10,000 runs
+under different random train-test splits. Instead, we performed a smaller attempt with
+100 runs and were able to obtain a close approximation to the published results.
+Although the information and data are consistent throughout, there were minor
+discrepancies in the naming scheme of the tables as described in the replication
+package compared to the supplement, but these could be readily resolved by matching
+based on the table’s content.
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+The authors did not preregister this study; a comparison between the pre-analysis plan
+(PAP) and the article is not available. The list of original articles and replication papers
+is publicly available at http://osf.io/qy8ev/. The processed text and metadata are publicly
+available    at   http://osf.io/qy8ev/.   The    code    is      also   publicly   available   at
+http://osf.io/qy8ev/.
+
+
+2.2 Reproduction Codes
+In order to run the authors’ code, we created some additional scripts to organize their
+procedures into a single pipeline. Our additional codes for reproduction and for the
+robustness    check,    as   well   as    resulting   figures,    are   publicly   available   at
+https://github.com/lunafazio/repro-herzenstein-2024.
+
+
+3. Robustness Reproduction
+We perform a robustness reproduction on the authors’ “Over time” prediction model.
+Specifically, we test the model using alternative train-test splits of the data. In the
+original paper, data are split between papers published before 2012 and those
+published after 2012, resulting in a split close to 80% - 20%. We investigated the
+
+[[page 5]]
+stability of the original conclusions when using cutoff years between 2009 and 2014.
+The resulting dataset sizes and proportions for each split are presented in Table 1.
+Additionally, we also decided to investigate whether the conclusions hold when the Brier
+score is used to assess the models instead of AUC. The Brier score is sensitive to the
+calibration of model predictions and hence provides information about the model’s value
+for predicting the replicability of individual papers, unlike AUC, which only quantifies the
+ability to separate observations in the aggregate (Redelmeier, Bloch & Hickam, 1991).
+
+
+In Figure 1, we show the mean predictive performance over the 10 replicates for each
+year and specification, for both AUC and Brier score, using their main specification for
+the Word2Vec algorithm (sg0_window3_dim100_epochs50_stopwords1). The plot is
+also meant to include error bars, but the variation is so small that these are hardly
+noticeable. The authors’ original 2012 cutoff turns out to be the choice that both results
+in the best overall performance as measured by AUC, and the best overall improvement
+relative to the controls-only specification. Nonetheless, the author’s conclusions remain
+qualitatively unchanged for other choices of cutoff year. The crossover of the bottom left
+panel (AUC, study, in the year 2014) can be attributed to random variation due to the
+limited sample sizes and hence does not weaken the overall conclusions. When the
+Brier score is considered, performance based purely on text information occasionally
+appears to be superior to the combination of text and article features, but this result is
+not stable over time. In any case, this supports the overall notion that the text of a study
+on its own is capable of providing information regarding a paper’s replicability.
+
+
+4. Conclusion
+We were able to verify that the results of Herzenstein et al. (2024) are fully reproducible,
+given the processed data and codes used by the authors. Additionally, by extending the
+original “Over time” analysis, we are able to show that the authors’ conclusions appear
+to be robust to the choice of cutoff year and predictive metric. In practical terms, this
+indicates that the text of a study conveys information that can hint at its replicability and
+that these signals are remarkably stable over time.
+
+[[page 6]]
+Follow-up work related to these findings could benefit from expanding the general
+window of time for which papers are collected, the academic disciplines that are
+considered and could compare the classical NLP methods used here with newer text
+processing techniques representative of recent advances in Large Language Models
+(Kostina, Dikaiakos, Stefanidis, and Pallis, 2025).
+
+[[page 7]]
+                                References
+
+
+Altmejd, A., Dreber, A., Forsell, E., Huber, J., Imai, T., Johannesson, M., Kirchler,
+      M., Nave, G., & Camerer, C. (2019). Predicting the replicability of social
+      science      lab     experiments.        PloS        one,    14(12),     1-18.
+      10.1371/journal.pone.0225826
+
+Flesch, R. (1948). A new readability yardstick. Journal of Applied Psychology,
+      32(3), 221–233. https://doi.org/10.1037/h0057532
+
+Herzenstein, M., Rosario, S., Oblander, S., & Netzer, O. (2024). The Language of
+     (non) replicable social science. Psychological Science, 35(9), 1048-1061.
+     10.1177/09567976241254037
+
+Kostina, A., Dikaiakos, M. D., Stefanidis, D., & Pallis, G. (2025). Large language
+      models for text classification: Case study and comprehensive review. arXiv
+      preprint arXiv:2501.08457.
+
+Redelmeier, D.A., Bloch, D.A., & Hickam, D.H (1991). Assessing predictive
+     accuracy: How to compare Brier scores. Journal of Clinical Epidemiology,
+     44 (11), 1141-1146, https://doi.org/10.1016/0895-4356(91)90146-Z.
+
+[[page 8]]
+                                          Appendix
+Figures
+
+Figure 1. Robustness analysis of the “Over time” specification. The vertical light blue line
+highlights the authors’ original specification. The authors’ main specification for the Word2Vec
+parameters was used (sg0_window3_dim100_epochs50_stopwords1). Brier score is plotted
+as its negative to keep ordering comparable with AUC. The horizontal red dashed line
+indicates the value that a model lacking any predictive utility would obtain.
+
+
+
+
+Tables
+
+Table 1 – Train/test splits used in robustness reproduction
+
+Cutoff year    2009        2010       2011        2012        2013       2014
+
+Train          196         207        219         236         260        276
+(< Year)       (66%)       (69%)      (73%)       (79%)       (87%)      (92%)
+
+Test           103         92         80          63          39         23
+(>= Year)      (34%)       (31%)      (27%)       (21%)       (13%)      (8%)
+
+[[page 9]]
+Table 2 – Full set of numerical results for the “Over time” robustness analysis
+
+                                                           Specification
+
+
+                                                                                              Controls +
+Metric   Data       Year                                   Controls +            Controls +
+                           Statistic   Controls   Text                  LIWC                  LIWC +
+                                                           Text                  LIWC
+                                                                                              Text
+
+
+auc      abstract   2009   value       0,6607     0,5777   0,6448       0,4355   0,5402       0,5930
+
+
+auc      abstract   2009   sd          0,0090     0,0187   0,0085       0,0171   0,0125       0,0099
+
+
+auc      abstract   2010   value       0,6212     0,6116   0,6545       0,4319   0,5204       0,5975
+
+
+auc      abstract   2010   sd          0,0008     0,0076   0,0172       0,0331   0,0128       0,0124
+
+
+auc      abstract   2011   value       0,7732     0,7224   0,7993       0,3728   0,6643       0,7408
+
+
+auc      abstract   2011   sd          0,0004     0,0098   0,0044       0,0144   0,0155       0,0272
+
+
+auc      abstract   2012   value       0,7659     0,7304   0,8090       0,4704   0,7093       0,7738
+
+
+auc      abstract   2012   sd          0,0010     0,0284   0,0061       0,0065   0,0090       0,0111
+
+
+auc      abstract   2013   value       0,6581     0,7090   0,7013       0,4256   0,6496       0,6953
+
+
+auc      abstract   2013   sd          0,0000     0,0192   0,0037       0,0560   0,0053       0,0029
+
+
+auc      abstract   2014   value       0,6531     0,7255   0,7051       0,4112   0,5908       0,7000
+
+
+auc      abstract   2014   sd          0,0000     0,0246   0,0101       0,0288   0,0058       0,0232
+
+
+auc      fulltext   2009   value       0,6759     0,6726   0,6990       0,5851   0,6408       0,6799
+
+
+auc      fulltext   2009   sd          0,0016     0,0038   0,0047       0,0151   0,0425       0,0143
+
+
+auc      fulltext   2010   value       0,6467     0,6707   0,6958       0,5991   0,6505       0,6716
+
+
+auc      fulltext   2010   sd          0,0010     0,0059   0,0050       0,0137   0,0172       0,0137
+
+
+auc      fulltext   2011   value       0,7541     0,7527   0,7918       0,6497   0,7420       0,7883
+
+[[page 10]]
+auc     fulltext   2011   sd      0,0005   0,0019   0,0037   0,0394   0,0611   0,0045
+
+
+auc     fulltext   2012   value   0,6717   0,7651   0,8149   0,7385   0,7948   0,7982
+
+
+auc     fulltext   2012   sd      0,0029   0,0048   0,0105   0,0438   0,0141   0,0223
+
+
+auc     fulltext   2013   value   0,6775   0,7265   0,7287   0,7506   0,7512   0,7207
+
+
+auc     fulltext   2013   sd      0,0049   0,0101   0,0070   0,0237   0,0268   0,0083
+
+
+auc     fulltext   2014   value   0,6913   0,6873   0,7032   0,6563   0,7127   0,6754
+
+
+auc     fulltext   2014   sd      0,0025   0,0371   0,0119   0,0605   0,0277   0,0189
+
+
+auc     study      2009   value   0,6759   0,6919   0,7194   0,6532   0,7172   0,7207
+
+
+auc     study      2009   sd      0,0016   0,0052   0,0060   0,0092   0,0010   0,0044
+
+
+auc     study      2010   value   0,6467   0,6896   0,7127   0,6648   0,7111   0,7160
+
+
+auc     study      2010   sd      0,0010   0,0154   0,0109   0,0112   0,0023   0,0023
+
+
+auc     study      2011   value   0,7541   0,7621   0,7930   0,6962   0,7800   0,7939
+
+
+auc     study      2011   sd      0,0005   0,0060   0,0066   0,0171   0,0067   0,0073
+
+
+auc     study      2012   value   0,6717   0,7910   0,8203   0,7390   0,7805   0,8208
+
+
+auc     study      2012   sd      0,0029   0,0112   0,0035   0,0036   0,0039   0,0022
+
+
+auc     study      2013   value   0,6775   0,7321   0,7309   0,6929   0,7244   0,7287
+
+
+auc     study      2013   sd      0,0049   0,0043   0,0123   0,0123   0,0157   0,0163
+
+
+auc     study      2014   value   0,6913   0,6413   0,6579   0,6032   0,6722   0,6500
+
+
+auc     study      2014   sd      0,0025   0,0117   0,0059   0,0240   0,0231   0,0115
+
+
+brier   abstract   2009   value   0,2202   0,2282   0,2163   0,2547   0,2337   0,2262
+
+
+brier   abstract   2009   sd      0,0004   0,0019   0,0002   0,0025   0,0011   0,0007
+
+[[page 11]]
+brier   abstract   2010   value   0,2280   0,2229   0,2182   0,2476   0,2368   0,2261
+
+
+brier   abstract   2010   sd      0,0012   0,0005   0,0006   0,0015   0,0020   0,0010
+
+
+brier   abstract   2011   value   0,2177   0,2111   0,2089   0,2335   0,2206   0,2138
+
+
+brier   abstract   2011   sd      0,0009   0,0008   0,0003   0,0012   0,0008   0,0006
+
+
+brier   abstract   2012   value   0,2081   0,2057   0,1996   0,2283   0,2100   0,2030
+
+
+brier   abstract   2012   sd      0,0007   0,0019   0,0012   0,0004   0,0012   0,0013
+
+
+brier   abstract   2013   value   0,2018   0,2009   0,1953   0,2181   0,2044   0,2010
+
+
+brier   abstract   2013   sd      0,0005   0,0002   0,0006   0,0002   0,0003   0,0004
+
+
+brier   abstract   2014   value   0,2157   0,2023   0,2042   0,2399   0,2224   0,2115
+
+
+brier   abstract   2014   sd      0,0007   0,0016   0,0005   0,0033   0,0007   0,0004
+
+
+brier   fulltext   2009   value   0,2191   0,2136   0,2060   0,2299   0,2201   0,2117
+
+
+brier   fulltext   2009   sd      0,0003   0,0007   0,0005   0,0012   0,0011   0,0014
+
+
+brier   fulltext   2010   value   0,2252   0,2163   0,2103   0,2284   0,2249   0,2169
+
+
+brier   fulltext   2010   sd      0,0004   0,0014   0,0004   0,0011   0,0015   0,0017
+
+
+brier   fulltext   2011   value   0,2214   0,2056   0,2070   0,2130   0,2085   0,2059
+
+
+brier   fulltext   2011   sd      0,0007   0,0003   0,0007   0,0007   0,0005   0,0020
+
+
+brier   fulltext   2012   value   0,2202   0,1907   0,1939   0,2038   0,2038   0,1930
+
+
+brier   fulltext   2012   sd      0,0002   0,0006   0,0005   0,0015   0,0007   0,0004
+
+
+brier   fulltext   2013   value   0,2051   0,1971   0,1926   0,2027   0,1973   0,1965
+
+
+brier   fulltext   2013   sd      0,0012   0,0007   0,0007   0,0002   0,0004   0,0022
+
+
+brier   fulltext   2014   value   0,2278   0,2212   0,2168   0,2321   0,2263   0,2234
+
+[[page 12]]
+brier   fulltext   2014   sd      0,0005   0,0009   0,0004   0,0011   0,0007   0,0012
+
+
+brier   study      2009   value   0,2191   0,2055   0,1987   0,2144   0,2072   0,1968
+
+
+brier   study      2009   sd      0,0003   0,0023   0,0005   0,0009   0,0013   0,0008
+
+
+brier   study      2010   value   0,2252   0,2094   0,2024   0,2091   0,2064   0,1980
+
+
+brier   study      2010   sd      0,0004   0,0010   0,0004   0,0019   0,0009   0,0002
+
+
+brier   study      2011   value   0,2214   0,1930   0,1966   0,2024   0,2003   0,1902
+
+
+brier   study      2011   sd      0,0007   0,0002   0,0005   0,0018   0,0017   0,0010
+
+
+brier   study      2012   value   0,2202   0,1801   0,1845   0,1952   0,1966   0,1816
+
+
+brier   study      2012   sd      0,0002   0,0005   0,0011   0,0017   0,0013   0,0011
+
+
+brier   study      2013   value   0,2051   0,1876   0,1850   0,1977   0,1921   0,1873
+
+
+brier   study      2013   sd      0,0012   0,0002   0,0008   0,0001   0,0007   0,0002
+
+
+brier   study      2014   value   0,2278   0,2340   0,2205   0,2359   0,2295   0,2285
+
+
+brier   study      2014   sd      0,0005   0,0033   0,0006   0,0018   0,0012   0,0019
+

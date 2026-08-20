@@ -10,42 +10,57 @@
 
 ## What's here
 
-A four-stage pipeline that turns the
-<https://i4replication.org/reports/?cpt=replication-report> listing
-into a FLoRA-style table pairing each replicated paper with its
-i4replication report:
+A pipeline that turns the <https://www.i4replication.org/reports> listing into a
+FLoRA-style table pairing each replicated paper with its i4replication report.
+
+Row numbers are the spine of everything downstream: the hand-decided overrides
+in `recode_outcomes/` are keyed on the integer row, and some cached PDFs carry
+it in their filename. New reports are therefore appended after the rows already
+on file, never merged into them, and `build_spine.R` asserts that the rows
+already coded have not moved.
 
 | script                      | what it does                                                                                  |
 |----------------------------|-----------------------------------------------------------------------------------------------|
-| `scrape_i4replication.R`   | Pages through the WordPress `cpt_filter` AJAX endpoint; extracts title, URL, journal, status. |
+| `fetch_listing.R`          | Parses the live i4replication.org listing out of the Next.js React-Server-Components payload. Sourced by the two scripts below; not run on its own. |
+| `check_listing_delta.R`    | Compares the live listing with the scrape on file and writes `recode_outcomes/listing_delta.csv`. |
+| `ingest_new_rows.R`        | Appends listing rows the scrape does not cover to `i4replication_reports.csv`, after the rows already on file. Append-only: existing rows are never reordered or rewritten. |
 | `check_osf_citations.R`    | For every OSF link, fetches the OSF citation and flags links whose target doesn't match.      |
 | `update_aer_links.R`       | Replaces 14 generic *AER Robustness Project* links with the paper-specific PDFs in the project's `Robustness reports/` folder. |
-| `build_table.R`            | Resolves each paper to its Crossref DOI (using a journal-abbreviation map) and APA reference; pairs with the OSF citation of the report. |
-| `add_outcomes.R`           | Joins the public Brodeur "results" Google Sheet on title to attach a categorical outcome where available. |
+| `build_table.R`            | Resolves each paper to its Crossref DOI (using a journal-abbreviation map) and APA reference; pairs with the OSF citation of the report. Writes `i4replication_pairs_base.csv`. DOIs Crossref's search cannot find are supplied by hand in `recode_outcomes/doi_o_overrides.csv`. |
+| `add_outcomes.R`           | Joins the public Brodeur "results" Google Sheet on title to attach a categorical outcome where available, as the `outcome` column of the diagnostics. Uses the snapshot in `cache/`; set `I4R_REFRESH_SHEET=1` to pull a new one. |
+| `build_spine.R`            | Writes `recode_outcomes/spine.csv`, the row spine: one row per report in scrape order, with the bibliographic columns and whatever prior labels exist. Asserts that the coded rows have not moved. |
 | `classify_remaining.R`     | Downloads the report PDF (osfstorage → external URLs in OSF descriptions → GitHub) and classifies the remaining rows with Claude Haiku 4.5. *(Superseded by the next step but still useful for PDF discovery.)* |
 | `classify_with_quotes.R`   | Re-classifies all rows with Claude Sonnet 4.6 under a strict-quote prompt. Adds `outcome_quote` and `robustness_quote` columns; every populated category is backed by a verbatim contiguous quote that is verified against the source PDF text. |
 | `retry_quotes.R`           | Retry pass for rows the strict-quote pass left as NA: re-checks the cached answers with a more lenient verbatim verifier (alphanumeric-only fixed match + 4-gram overlap), then re-prompts Sonnet 4.6 for up to three candidate quotes per category and accepts whichever verifies. |
 | `extract_refs_from_pdfs.R` | Replaces the OSF-derived `ref_r` (which always reads "Brodeur, A.") with an APA-formatted citation built from authors / year / title that Sonnet 4.6 extracts from the report PDF's title page (or the I4R EconStor "Suggested Citation:" line). |
+| `apa_ref.R`                | The APA formatting of a report citation, shared by that script and `fold_new_refs.R`. |
 | `recode_categories.R`      | Builds the granular prior label set (`recode_outcomes/prior_labels_granular.csv`, 5 + 4 levels) from the coarse one, using each row's verbatim quote as evidence. Also surfaces uncertain rows for human review. |
-| `locate_quotes.R`          | Builds `recode_outcomes/prep.csv`: joins both prior label sets, picks the quote set of record, and finds each quote in the cached per-page PDF text so it can carry a document and page. Offline. |
+| `locate_quotes.R`          | Builds `recode_outcomes/prep.csv`: picks the quote of record for each spine row and finds it in the cached per-page PDF text so it can carry a document and page. Searches the row's own documents first. Offline. |
 | `apply_recode.R`           | Writes `i4replication_pairs.csv` from the coder output — computational values from `recode_outcomes/results/`, robustness from `recode_outcomes/results_rob/` — plus the hand-decided overrides in `recode_outcomes/adjudication.csv` and the quote locations. |
-| `repick_reports.R`         | Re-picks the report PDF for every row under the current selection rule and reports where the choice differs from the document a row's quotes came from. Writes `recode_outcomes/repick_report_choice.csv`. |
-| `check_listing_delta.R`    | Compares the live i4replication.org listing with the scrape on file and writes `recode_outcomes/listing_delta.csv`. The site now serves the listing as a Next.js payload rather than the WordPress AJAX endpoint `scrape_i4replication.R` uses. |
+| `repick_reports.R`         | Picks the report PDF for every spine row under the current selection rule, downloads it, and reports where the choice differs from the document a row's quotes came from. Writes `recode_outcomes/repick_report_choice.csv`. |
+| `build_new_chunks.R`       | For rows with no quote yet, writes the chosen report's text to `recode_outcomes/new_row_text/<row>.txt` with `[[page N]]` markers, and splits those rows into chunks for the coding agents. |
+| `check_new_coding.R`       | Checks that pass: every row coded once, levels in vocabulary, each quote a contiguous verbatim span of its report text on the page it cites. Writes `recode_outcomes/new_row_quotes.csv`. |
+| `fold_new_coding.R`        | Folds the coding and blind passes for those rows into `results/`, `results_rob/`, `verify/` and `verify_rob/`, so the rest of the pipeline sees one uniform set of results. |
+| `fold_new_refs.R`          | Turns the report title-page extraction for those rows into a `ref_r` citation (`recode_outcomes/new_row_refs.csv`). |
+| `refresh_sheet_state.sh`   | Records what the FLoRA entry sheet's *reproduction list* tab currently holds (`recode_outcomes/sheet_existing_ids.txt`, `sheet_existing_doi_o.txt`), which the export checks new rows against. |
 | `check_recode.R`           | Checks the written table: schema, level vocabularies, quotes unchanged, carried-over columns unchanged, every cited page re-searched for its quote. Also reports agreement between the coding and verification passes. |
-| `export_flora_sheet.R`     | Writes `recode_outcomes/flora_reproduction_list.csv` in the 22-column layout of the *reproduction list* tab of the [FLoRA entry sheet](https://docs.google.com/spreadsheets/d/1yxdCTETI-xa1HwblWtmo9S8RszKe_9i14RBjXz0uTFE), with that tab's own quote-source wording. |
+| `export_flora_sheet.R`     | Writes `recode_outcomes/flora_reproduction_list.csv` in the 22-column layout of the *reproduction list* tab of the [FLoRA entry sheet](https://docs.google.com/spreadsheets/d/1yxdCTETI-xa1HwblWtmo9S8RszKe_9i14RBjXz0uTFE), with that tab's own quote-source wording, plus `flora_rows_to_append.csv` — the rows not yet in that tab. |
 
 ## Outputs
 
 | file                                  | description                                                                                                     |
 |---------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| `i4replication_reports.csv`           | Raw scrape (191 rows × 6 cols).                                                                                 |
+| `i4replication_reports.csv`           | The listing on file (241 rows × 6 cols). `page` and `post_id` are empty on rows appended since the site moved to Next.js. |
 | `i4replication_reports_checked.csv`   | Raw scrape + OSF-citation check + flagged link issues.                                                          |
 | `aer_link_replacements.csv`           | Old → new URL mapping for the 14 AER-Robustness-Project rows.                                                  |
-| **`i4replication_pairs.csv`**         | **The main output.** 191 rows × 13 cols (see schema below).                                                     |
+| `i4replication_pairs_base.csv`        | Bibliographic base table (241 rows × 7 cols), before the outcome columns.                                       |
+| **`i4replication_pairs.csv`**         | **The main output.** 241 rows × 13 cols (see schema below).                                                     |
 | `i4replication_pairs_diagnostics.csv` | Per-row Crossref scores, sheet-match scores, and other diagnostics.                                             |
-| `recode_outcomes/`                    | Inputs and record of the outcome coding: `codebook.md`, the two prior label sets, `prep.csv`, the coder chunks and their JSON output, the blind verification pass, `adjudication.csv`, `disagreements.csv`. |
-| `recode_outcomes/flora_reproduction_list.csv` | The 191 rows in the FLoRA entry sheet's *reproduction list* layout, ready to paste into that tab. |
-| `recode_outcomes/flora_sheet_duplicates.csv`  | The 5 rows whose original paper is already in that tab. |
+| `recode_outcomes/spine.csv`           | The row spine: one row per report, bibliographic columns, prior labels where they exist, and `is_new`.           |
+| `recode_outcomes/`                    | Inputs and record of the outcome coding: `codebook.md` and its `codebook_new_rows.md` addendum, the prior label sets, `prep.csv`, the coder chunks and their JSON output, the blind passes, `adjudication.csv`, `adjudication_notes.csv`, `disagreements.csv`. |
+| `recode_outcomes/flora_reproduction_list.csv` | All 241 rows in the FLoRA entry sheet's *reproduction list* layout. |
+| `recode_outcomes/flora_rows_to_append.csv`    | The subset of those not yet in that tab. |
+| `recode_outcomes/flora_sheet_duplicates.csv`  | Rows held back because their original paper is already in that tab. |
 | `cache/recode_audit.csv`              | Per-row coding reason, confidence, quote source and matched document.                                           |
 
 ### `i4replication_pairs.csv` schema
@@ -56,7 +71,7 @@ i4replication report:
 | `doi_o`             | ✓       | DOI of the original paper.                                                                                 |
 | `url_o`             | —       | Empty placeholder.                                                                                         |
 | `study_o`           | —       | Empty placeholder.                                                                                         |
-| `ref_r`             | ✓       | APA citation of the replication report. Authors / year / title extracted from the PDF title page (Sonnet 4.6); falls back to OSF's `/citation/apa/` endpoint when no PDF is available. |
+| `ref_r`             | ✓       | APA citation of the replication report, built from authors / year / title read off the report's title page; falls back to OSF's `/citation/apa/` endpoint when no PDF is available. Where the title page carries no date, the year is the OSF record's, as in that fallback. |
 | `doi_r`             | —       | Empty placeholder.                                                                                         |
 | `outcome_computational`          | ✓ | `computationally reproducible` / `computational issues` / `technical failure` / `not checked`. About re-running the original code on the original data. |
 | `outcome_computational_quote`    | 183/191 | Verbatim span from the report supporting the `outcome_computational` value. |
@@ -97,53 +112,84 @@ level from the prior label sets and the Brodeur results sheet.
 # Required R packages
 install.packages(c(
   "httr2", "rvest", "dplyr", "purrr", "readr", "stringr", "tibble",
-  "tidyr", "stringdist", "jsonlite", "rlang", "pdftools"
+  "tidyr", "stringdist", "jsonlite", "rlang", "pdftools", "digest"
 ))
+```
 
-# 1. Scrape the listing
-Rscript scrape_i4replication.R
+### Adding the reports the site has published since the last run
 
-# 2. Verify OSF links + flag bad ones
+```sh
+# 1. See what the live listing carries that we do not
+Rscript check_listing_delta.R
+
+# 2. Append those rows after the rows already on file
+Rscript ingest_new_rows.R
+
+# 3. OSF citations, AER link replacement, DOIs, sheet labels, spine
 Rscript check_osf_citations.R
-
-# 3. Replace generic AER-Robustness links with paper-specific PDFs
 Rscript update_aer_links.R
-
-# 4. Resolve original-paper DOIs and build the pairs table
 Rscript build_table.R
-
-# 5. Join the public Brodeur "results" Google Sheet
 Rscript add_outcomes.R
+Rscript build_spine.R
 
-# 6. Classify with Sonnet 4.6 (requires ANTHROPIC_API_KEY)
-export ANTHROPIC_API_KEY=...
-Rscript classify_with_quotes.R   # falls back to classify_remaining.R helpers internally
+# 4. Pick and download each row's report PDF (~30 min over a full listing)
+Rscript repick_reports.R
 
-# 7. Retry quote/category extraction for any row left NA in step 6
-Rscript retry_quotes.R
+# 5. Write the report text for the rows still to code, in chunks
+Rscript build_new_chunks.R
+```
 
-# 8. Replace `ref_r` with PDF-extracted authors/title/year
-Rscript extract_refs_from_pdfs.R
+Steps 6 and 7 are the coding itself, done by Claude agents rather than by a
+script, one agent per chunk:
 
-# 9. Locate every quote in the cached PDFs (offline)
+- **coding pass** — read `recode_outcomes/codebook.md` and its
+  `codebook_new_rows.md` addendum, read one `recode_outcomes/new_chunks_*.json`,
+  extract a verbatim quote per dimension from the report text and code both
+  dimensions. Output to `recode_outcomes/new_coding/`.
+- **blind pass** — a second set of agents sees the quotes alone, with no report
+  and no other coding, and codes from them. Output to
+  `recode_outcomes/new_verify/`.
+- **report citations** — agents read each report's title page and return
+  authors / year / title. Output to `recode_outcomes/new_refs/`.
+
+```sh
+# 8. Check the coding pass and write the quote file
+Rscript check_new_coding.R
+
+# 9. Fold both passes and the citations into the pipeline's own files
+Rscript fold_new_coding.R
+Rscript fold_new_refs.R
+Rscript build_spine.R          # picks up the citations
+
+# 10. Locate every quote, write the table, check it
 Rscript locate_quotes.R
-
-# 10. Write the pairs table from the coder output, then check it
 Rscript apply_recode.R
 Rscript check_recode.R
 
-# 11. Export in the FLoRA entry-sheet layout
+# 11. Adjudicate by hand every row where the two passes disagree
+#     (recode_outcomes/disagreements.csv). Value changes go in
+#     adjudication.csv, the decision and its reason in adjudication_notes.csv,
+#     a corrected quote in quote_overrides.csv. Then re-run step 10.
+
+# 12. Export in the FLoRA entry-sheet layout
+sh refresh_sheet_state.sh      # what the tab holds right now
 Rscript export_flora_sheet.R
 ```
 
-Steps 9-11 rebuild the table from the coding stored in
-`recode_outcomes/results/`. Redoing the coding itself means re-running the
-coders over `recode_outcomes/chunks/*.json` against
-`recode_outcomes/codebook.md` — six Claude Sonnet agents, one per chunk — and
-the blind verification pass over `recode_outcomes/verify_chunks/*.json`, whose
-input holds the quotes only, no prior labels.
+The rows to append are then in `recode_outcomes/flora_rows_to_append.csv`.
 
-`cache/` is checked in (including the ~180 MB of downloaded report PDFs) so re-running the pipeline is fully offline up to the LLM calls; the LLM responses themselves are also cached in `cache/llm_quoted.rds`, so the only network call needed for a full reproduction is fetching the original-paper Crossref metadata.
+### Re-running the earlier stages
+
+`classify_remaining.R`, `classify_with_quotes.R`, `retry_quotes.R`,
+`recode_categories.R` and `extract_refs_from_pdfs.R` are the API-based path that
+produced the first 191 rows. They need `ANTHROPIC_API_KEY` and are not needed to
+add rows; the agent route above replaces them.
+
+`cache/` is checked in (including the ~180 MB of downloaded report PDFs) so
+re-running the pipeline is fully offline up to the LLM calls; the LLM responses
+themselves are also cached in `cache/llm_quoted.rds`, so the only network calls
+needed for a full reproduction are the listing, the OSF metadata and the
+original-paper Crossref metadata.
 
 ## Last run
 

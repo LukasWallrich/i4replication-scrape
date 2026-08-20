@@ -1,0 +1,1111 @@
+[[page 1]]
+Running head: REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                             1
+
+
+
+
+             Computational Reproducibility of Heiserman & Simpson (2023)
+
+
+                 Ann-Kathrin Torka1 , Lukas Wallrich2 , & Jingze Wang3
+
+                 1
+                     Department of Psychology, TU Dortmund University
+                       2
+                           Birkbeck Business School, University of London
+                                  3
+                                      UCL School of Management
+
+
+
+
+                                           Author Note
+
+
+     Author names are listed in alphabetical order.
+
+     This report was initiated as part of the Birkbeck Replication Games (January 2024).
+
+     Correspondence concerning this article should be addressed to Lukas Wallrich. E-mail:
+l.wallrich@bbk.ac.uk
+
+[[page 2]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                2
+
+
+                                          Abstract
+
+We report a computational reproducibility assessment of Heiserman and Simpson (2023),
+who examined the causal effects of workplace discrimination on employees’ work effort across
+five experiments (total analytic N = 1,041) and a manager survey (N = 107). Using the
+authors’ publicly available data and reproducing the published analyses in R (the original
+used Stata), we closely reproduce the reported reward-expectation results, the main
+work-effort pattern, the mediation decomposition, and the manager-survey results. We
+identify seven minor reporting discrepancies between the manuscript, supplement, and
+reproduced values, none of which changes the substantive conclusions. Extension analyses
+meta-analytically pool count-model results that the original supplement reports only
+per-study, conduct additional meta-analytic robustness checks (leave-one-study-out,
+exclusion sensitivity), and assess pre-registration adherence using Lakens’ severity framework.
+Overall, we find that conclusions weaken under some alternative analytical choices, but that
+the main claim is robust.
+
+     Keywords: computational reproducibility, discrimination, work effort
+
+[[page 3]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                               3
+
+
+                Computational Reproducibility of Heiserman & Simpson (2023)
+
+                                       Introduction
+
+     Heiserman and Simpson (2023) examined how workplace discrimination causally affects
+employees’ work effort. Across five experiments designed to simulate promotion situations in
+organizations and a manager survey, the authors tested four main hypotheses:
+
+
+  1. Discrimination alters employees’ beliefs about the link between effort and reward.
+  2. Being disadvantaged by discrimination reduces work effort relative to an unbiased
+     control.
+  3. Being advantaged by discrimination also reduces work effort, but less so than being
+     disadvantaged.
+  4. The resulting effort differential creates a self-fulfilling prophecy where managers judge
+     the advantaged category as more competent and deserving of rewards.
+
+
+     The authors summarize their main findings as follows: “Together, these studies show
+that when supervised by a manager with a discriminatory preference, both disadvantaged
+and advantaged workers reduce their work effort relative to a control condition where the
+manager is not discriminatory. The negative effect of discrimination is larger for those
+disadvantaged by it. These effects are mediated by employees’ beliefs about how strongly
+work will impact their chances of reward. We then demonstrate that the relatively greater
+effort of advantaged—versus disadvantaged—workers in discriminatory organizations leads to
+a self-fulfilling prophecy: when faced with this effort differential, managers (N = 119) who
+did not have a priori discriminatory attitudes judged the advantaged category as more
+competent and deserving of workplace advancement than the disadvantaged category”
+(Heiserman & Simpson, 2023, p. 1).
+
+
+     We attempted to reproduce the main text results, including reward expectations (Table
+1 and Figure 1 in the original), work effort and meta-analysis (Figure 2), the mediation
+
+[[page 4]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                               4
+
+
+decomposition (Figure 3), and self-fulfilling effects from the manager survey (Figure 4). Data
+and original Stata code are available on the Open Science Framework (OSF;
+https://osf.io/wy7nr/). The original analyses were conducted in Stata 14.2; we reproduced
+the analyses in R [Version 4.5.3; R Core Team (2026)] using metafor (Viechtbauer, 2025) for
+meta-analysis, lavaan (Rosseel, 2012) for structural equation modeling, and tidyverse
+(Wickham, 2023) for data manipulation and visualization.
+
+
+
+
+                                     Reproducibility
+
+
+      Table 1 summarizes the availability of data and code from the original study.
+
+
+Table 1
+Reproducibility checklist.
+
+
+                                                      Fully   Partial   No
+
+                    Raw data provided                                   x
+                    Cleaning code provided                              x
+                    Analysis data provided              x
+                    Analysis code provided              x
+                    Reproducible from raw data                          x
+
+                    Reproducible from analysis data     x
+
+
+
+
+Sample Sizes
+
+
+      Analytic sample sizes in the data match those reported in the manuscript’s Table 1 for
+all six studies.1
+
+[[page 5]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                       5
+
+
+Table 2
+Reward expectations: Perceived overall chance of receiving the bonus.
+
+                                                           Bonus Expectations
+
+                     Study 2 (Original) Study 2 (Reproduced)        Studies 3-5 (Original)   Studies 3-5 (Reproduced)
+
+    Control mean                    2.38                   2.961                    49.29                      49.363
+    Disadvantaged                 -0.590                   -0.586                 -14.230                     -14.225
+                                 (0.130)                  (0.130)                 (1.110)                     (1.115)
+                                [< .001]                 [< .001]                 [< .001]                   [< .001]
+    Advantaged                     0.430                   0.426                   15.200                      15.203
+
+                                 (0.130)                  (0.128)                 (1.120)                     (1.119)
+                                   [.001]                  [.001]                 [< .001]                   [< .001]
+
+    Note:      Standard errors in parentheses, p-values in brackets. Study 2 results from OLS regression; Studies 3-5
+from mixed-effects models with random intercepts for study.
+Table 3
+Reward expectations: Perceived differences in effort-reward coupling (performance slope).
+
+                                                            Performance Slope
+
+                     Study 2 (Original) Study 2 (Reproduced)        Studies 3-5 (Original)   Studies 3-5 (Reproduced)
+
+    Control mean                   0.750                   0.753                    22.17                      22.178
+    Disadvantaged                 -0.250                   -0.253                  -8.000                      -7.995
+                                 (0.070)                  (0.066)                 (0.550)                     (0.549)
+                                [< .001]                 [< .001]                 [< .001]                   [< .001]
+    Advantaged                    -0.170                   -0.165                  -6.120                      -6.124
+
+                                 (0.060)                  (0.065)                 (0.550)                     (0.551)
+                                   [.012]                  [.012]                 [< .001]                   [< .001]
+
+    Note:      Standard errors in parentheses, p-values in brackets. Study 2 results from OLS regression; Studies 3-5
+from mixed-effects models with random intercepts for study.
+
+
+Reward Expectations
+
+            Tables 2 and 3 compare the original and reproduced reward-expectations results. We
+identified three minor inconsistencies. First, the control group mean for bonus expectations
+1
+    The Study 1 data file contains 102 observations flagged as analytic cases, but one has a missing condition
+variable and is excluded from all condition-based analyses, yielding the reported N = 101.
+
+[[page 6]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                  6
+
+
+in Study 2 is reported as 2.38 in the manuscript, but our reproduction yields 2.961. The
+online supplement reports the control mean as 2.96, matching our result. The value 2.38
+reported in the manuscript appears to be the mean for the disadvantaged group rather than
+the control group. Second, the control mean for bonus expectations in Studies 3–5 is
+reported as 49.29, while our reproduction yields 49.363, a small rounding difference. Third,
+the control mean for the performance slope in Studies 3–5 is reported as 22.17, while our
+reproduction yields 22.178, also a trivial rounding difference. All regression coefficients,
+standard errors, and p-values for the condition contrasts match between the original
+publication and our reproduction. Figure 1 visualizes the reproduced reward-expectation
+patterns (underlying data in Appendix Tables 12–13).
+
+
+
+
+Work Effort
+
+
+
+
+     The meta-analytic results closely match the original manuscript (Table 4). We
+compute Cohen’s d per study via escalc() and pool with fixed-effect inverse-variance
+weighting, matching the approach in the authors’ supplementary spreadsheet. Our
+reproduced estimates are d = -0.489 (reported: –0.49) for disadvantaged versus control, d =
+-0.226 (reported: –0.23) for advantaged versus control, and d = -0.274 (reported: –0.25) for
+disadvantaged versus advantaged. The online supplement reports d = –0.27 for the
+disadvantaged-versus-advantaged contrast. Figure 2 visualizes the per-study and pooled
+condition means (underlying data in Appendix Table 14).2
+
+[[page 7]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                                      7
+
+
+
+                                           5
+
+
+
+
+     Subjective likelihood of bonus
+                                           4
+
+
+
+
+                                           3
+
+
+
+
+                                           2
+
+
+
+
+                                           1
+
+                                                0.0             2.5                    5.0                7.5               10.0
+                                                                                Tokens contributed
+
+                                          100
+
+
+
+
+     Subjective likelihood of bonus (%)
+                                          75
+
+
+
+
+                                          50
+
+
+
+
+                                          25
+
+
+
+
+                                           0
+
+                                                 Much Lower      Lower              About Same        Higher        Much Higher
+                                                              Performance relative to other employee(s)
+
+                                                                      Control        Advantage       Disadvantage
+
+
+
+
+Figure 1 . Subjective likelihood of bonus (corresponding to Figure 1 in the original). Top:
+Study 2 (N = 96), data points are mean +/- 95% CI. Bottom: Studies 3-5 pooled (N = 844),
+data points are estimated marginal means +/- 95% CI from mixed-effects models with study
+random intercepts (using asymptotic degrees of freedom, matching Stata’s z-based inference).
+
+[[page 8]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                   8
+
+
+Table 4
+Work effort: Results from mini meta-analysis (Cohen’s d).
+
+
+                                                       Original Manuscript        Reproduced
+
+                Disadvantaged (vs. control)                             -0.490           -0.489
+                                                                       (0.080)          (0.077)
+                                                                      [< .001]         [< .001]
+                Advantaged (vs. control)                                -0.230           -0.226
+                                                                       (0.080)          (0.076)
+
+                                                                         [.003]           [.003]
+                Disadvantaged vs. Advantaged                            -0.250           -0.274
+                                                                       (0.080)          (0.077)
+                                                                      [< .001]         [< .001]
+
+               Note:
+               Per-study Cohen’s d computed via escalc(measure = “SMD”, correct
+               = FALSE) and pooled with fixed-effect inverse-variance weighting,
+               matching the original supplementary spreadsheet. Coefficients in
+               regular font, standard errors in parentheses, p-values in brackets.
+
+
+Mediation Analysis
+
+         The original paper reports that a higher effort-reward slope was associated with more
+effort. We reproduce this finding: in Study 2, the standardized coefficient is β = 0.409 (d.f.
+= 94, P < .001, 95% CI: [0.210, 0.607]), whereas the manuscript reports β = 0.40. Our
+
+2
+    The original uses a fixed-effect model, which assumes a common true effect across studies. A random-effects
+model would arguably be more appropriate given that the five studies use different operationalizations of
+work effort (tokens vs. number searches). Under REML random effects, the disadvantaged-versus-control
+estimate shifts to d = -0.558, as the larger per-study effects in Studies 1–2 receive relatively more weight.
+The other two contrasts are unaffected because their between-study heterogeneity is negligible.
+
+[[page 9]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                                                    9
+
+
+
+
+                      0.5
+
+
+
+
+ Standardized mean
+                                                                                                                         p = .003
+                      0.0
+
+                                                                                                      p = .250
+                                               p = .256                               p = .046
+                             p = .079                                                                      p = .002
+                                                                 p = .593                                                             p < .001
+                     −0.5
+                                                                                          p < .001
+                                                                       p = .228
+
+                                   p < .001
+                                                    p = .001
+
+                                 1                 2                 3                  4                  5                     is
+                             ud               ud                 ud                 ud               ud                        alys
+                            St y              Sty              St  y              St  y              Sty
+                                                                                                                          −a
+                                                                                                                             n
+                                                                                                                        et a
+                                                                                                                     m
+                                                                                                                 in i
+                                                                                                                 M
+                                                                            Study
+
+                                                           Control        Advantage         Disadvantage
+
+
+
+
+Figure 2 . Standardized condition means for work effort in each study and pooled via mini
+meta-analysis (corresponding to Figure 2 in the original). Studies 3–5 use log-transformed
+search counts. Zero represents the study-level grand mean. p-values test each condition mean
+against the control mean. Error bars are 95% CI.
+
+
+
+estimate of 0.409 rounds to 0.41, suggesting a minor rounding discrepancy in the original. For
+Studies 3–5, we obtain β = 0.178 (95% CI: [0.119, 0.237]), matching the reported β = 0.18.
+
+
+                       We also reproduce the full mediation decomposition from Figure 3. The published
+analysis used the Karlson-Holm-Breen (khb) procedure in Stata with standardized
+log-transformed effort as the outcome (Supplementary Table 15). In linear models (as used
+here), khb is algebraically equivalent to the standard product-of-coefficients decomposition
+(total = direct + indirect), so SEM point estimates are directly comparable. The manuscript
+
+[[page 10]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                              10
+
+
+Table 5
+Mediation decomposition: original KHB results versus SEM reproduction (Studies 2-5).
+
+                                                      Original (KHB)      Reproduced
+
+                       Total: Advantage                         -0.190          -0.192
+
+                                                               (0.080)         (0.080)
+
+                                                                 [.015]         [.016]
+
+                       Total: Disadvantage                      -0.450          -0.449
+
+                                                               (0.080)         (0.080)
+
+                                                              [< .001]        [< .001]
+
+                       Direct: Advantage                        -0.040          -0.045
+
+                                                               (0.080)         (0.084)
+
+                                                                 [.601]         [.596]
+
+                       Direct: Disadvantage                     -0.250          -0.255
+
+                                                               (0.080)         (0.088)
+
+                                                                 [.004]         [.004]
+
+                       % mediated: Advantage                    76.8%           76.8%
+
+                       % mediated: Disadvantage                 43.2%           43.2%
+
+                      Note:      Original values from Supplementary Table 15
+
+                      (log-transformed, pooled OLS with KHB). Reproduced values
+
+                      from SEM with ML estimation. Standard errors in parentheses,
+
+                      p-values in brackets. In linear models, the KHB decomposition
+
+                      is algebraically equivalent to the SEM product-of-coefficients, so
+
+                      point estimates are directly comparable. Standard errors may
+
+                      differ due to different variance estimation methods.
+
+
+
+
+text correctly states “pooling data from Studies 2–5,” though Figure 3 reports N = 844
+(matching Studies 3–5 only); the Stata code confirms no study filter, and using Studies 2–5
+(N = 939) reproduces the supplement values exactly. Table 5 shows the comparison. The
+percentage mediated is 76.8% for advantage (reported: 76.8%) and 43.2% for disadvantage
+(reported: 43.2%). Figure 3 visualizes the total and direct effects (underlying data in
+Appendix Table 15).
+
+[[page 11]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                   11
+
+
+                                            P = .596
+
+
+
+                           0.0   P = .016
+                                                                                P = .004
+
+
+
+
+    Standardized effect
+                          −0.2
+
+                                                                     P < .001
+
+
+
+                          −0.4
+
+
+
+
+                          −0.6
+
+                                     Advantage                         Disadvantage
+
+
+                                                  Reduced model   Full model
+
+
+
+Figure 3 . Results of mediation analysis modelling total effects of condition on effort (reduced
+model) and effects of condition net of perceived effort-reward slope (full model), corresponding
+to Figure 3 in the original. Data points are estimates of the standardized marginal effect of
+condition on work effort. Error bars are 95% CI. N = 939 (Studies 2-5).
+
+
+Study 6: Self-Fulfilling Effects of Discrimination
+
+
+             We successfully reconstructed the warmth (α = 0.904) and competence (α = 0.879)
+scales, matching the values provided in the dataset. All t-tests reproduce the original results
+(Table 6).
+
+
+             We identified one inconsistency: the online supplement reports means of 5.42 for
+“prefer to work with” and 5.69 for “promote/bonus”, while the manuscript reports 1.42 and
+1.69, respectively. The difference is exactly 4, the scale midpoint used for centering. Our
+reproduced results match the manuscript values, confirming that the manuscript correctly
+reports the centered coefficients while the supplement appears to report uncentered means.
+
+[[page 12]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                    12
+
+
+Table 6
+Self-fulfilling effects of discrimination (Study 6, N = 107).
+
+
+                                         Original Manuscript    Reproduced
+
+                  Warmth                                0.430           0.427
+                                                      (0.080)          (0.084)
+                                                     [< .001]       [< .001]
+                  Competence                            1.080           1.075
+                                                      (0.090)          (0.086)
+
+                                                     [< .001]       [< .001]
+                  Prefer to work with                   1.420           1.421
+                                                      (0.120)          (0.117)
+                                                     [< .001]       [< .001]
+                  Promote / Bonus                       1.690           1.692
+
+                                                      (0.100)          (0.103)
+                                                     [< .001]       [< .001]
+                  Hire                                  1.670           1.673
+                                                      (0.110)          (0.106)
+                                                     [< .001]       [< .001]
+
+                 Note:     Single-sample t-tests comparing centered scale
+                 means against 0 (scale midpoint). Variables recoded to -3
+                 to +3 scale. Coefficients in regular font, standard errors in
+                 parentheses, p-values in brackets. ’Original Manuscript’
+                values are from the main text; the online supplement
+                 reports 5.42 and 5.69 for ’prefer to work with’ and
+                ’promote/bonus’, which are raw (uncentered) means.
+
+[[page 13]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                                 13
+
+
+Figure 4 visualizes the distribution and means (underlying data in Appendix Table 16).
+
+
+                                       3
+
+
+
+
+                                       2
+
+
+
+
+ Preference for advantaged category
+                                                                                                              P < .001
+
+
+                                                                                   P < .001
+
+                                       1
+                                                        P < .001
+
+
+
+                                       0
+
+
+
+
+                                      −1
+
+
+
+
+                                      −2
+
+                                                        Warmth                   Competence                Work outcomes
+
+
+
+
+Figure 4 . Scatterplot of manager survey responses (corresponding to Figure 4 in the original).
+Scores above 0 represent preference for the advantaged category. ‘Work outcomes’ is the
+mean of preference to ‘work with’, ‘hire’, and ‘promote/bonus’ the advantaged category.
+Black dots represent variable mean +/- 95% CI. N = 107. P values obtained from two-sided
+single-sample t-tests.
+
+
+Summary of Inconsistencies
+
+                                           In total, we identified seven inconsistencies between the manuscript, its online
+supplement, and the reproduced results (Table 7). None affect the sign, statistical
+significance, or substantive interpretation of the published findings. The clearest
+manuscript-level issue is the Study 2 control mean for bonus expectations (2.38 in the article
+versus 2.96 in both the supplement and our reproduction), which appears to be a
+
+[[page 14]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                     14
+
+
+Table 7
+Summary of inconsistencies between the original manuscript and reproduced results.
+
+   #    Location                    Description                                                        Severity
+
+   1    Reward expectations         Control mean for bonus expectations in Study 2: 2.38 in            Minor
+
+                                    manuscript text. Supplement and reproduced data yield 2.961.
+
+   2    Reward expectations         Control mean for bonus expectations in Studies 3-5: 49.29 in       Trivial
+
+                                    manuscript. Reproduced value is 49.363.
+
+   3    Reward expectations         Control mean for performance slope in Studies 3-5: 22.17 in        Trivial
+
+                                    manuscript. Reproduced value is 22.178.
+
+   4    Work effort meta-analysis   Manuscript reports d = -0.25 for disadvantaged vs. advantaged;     Minor
+
+                                    supplement reports d = -0.27. Reproduced value is -0.274.
+
+   5    Mediation (main text)       Study 2 effort-reward slope coefficient reported as β = 0.40;      Trivial
+
+                                    reproduced value is 0.409.
+
+   6    Mediation (Figure 3)        Figure 3 reports N = 844, which matches Studies 3-5 only, but      Minor
+
+                                    the Stata code and Supplementary Table 15 confirm the analysis
+
+                                    pools Studies 2-5 (N = 939). The N on Figure 3 appears to be a
+
+                                    labelling error.
+
+   7    Self-fulfilling effects     Preference coefficients: manuscript reports b = 1.42 (work with)   Trivial
+
+                                    and b = 1.69 (promote/bonus). Supplement reports 5.42 and
+
+                                    5.69 (uncentered values). Manuscript values match reproduced
+
+                                    results.
+
+
+
+transcription error, similar to the slightly different meta-analytic results for the
+disadvantaged vs. advantaged contrast. The remaining items are trivial rounding differences,
+or reporting mistakes.
+
+
+                                                  Extensions
+
+
+       The remainder of the report goes beyond direct reproduction. We did not collect new
+data, but we use the same public OSF materials (https://osf.io/wy7nr/) to examine two
+extensions: (1) meta-analytic pooling of count-model results, which the original supplement
+reports per-study but does not pool, and (2) additional meta-analytic robustness checks not
+
+[[page 15]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                               15
+
+
+reported by the authors (leave-one-study-out, exclusion sensitivity). We also assess adherence
+to the pre-registrations for Studies 4 and 5 using Lakens’ (2024) severity framework.
+
+
+Count-Model Meta-Analysis
+
+
+     The original supplement already demonstrates that the work-effort results are robust
+to alternative variable transformations (raw, log, square-root) and presents per-study results
+for Poisson and negative binomial count models (Supplementary Tables S8, S9a/b, S21).
+However, the supplement does not meta-analytically pool the count-model results across
+studies — the Goh, Hall, and Rosenthal (2016) mini meta-analysis procedure used in the
+paper does not accommodate non-linear models. This is a meaningful gap: the per-study
+count-model results in the supplement are mixed (see Supplementary Table S21), and
+whether the pooled evidence from count models supports the main claims remains an open
+question.
+
+
+     We therefore fit per-study Poisson and negative binomial regressions for Studies 3–5
+and pool the resulting log-coefficients via fixed-effect inverse-variance meta-analysis. Note
+that these coefficients are on the log-count scale and are not directly comparable in
+magnitude to the standardized mean differences reported elsewhere.
+
+
+     Table 8 presents the pooled count-model results. The Poisson model finds all three
+contrasts significant when pooled. The negative binomial, which accommodates the
+overdispersion present in these data (as the authors themselves note in their supplement,
+Section 7.1.3), yields wider confidence intervals: the disadvantage–control contrast remains
+clearly significant, but the advantage–control and the disadvantage–advantage contrasts are
+marginal. This pattern is consistent with Supplementary Table S21, where per-study
+significance was inconsistent for the negative binomial. The discrepancy between the two
+count models suggests that the statistical evidence for the smaller contrasts (advantage
+vs. control; disadvantage vs. advantage) is sensitive to how overdispersion is handled —
+
+[[page 16]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                     16
+
+
+Table 8
+Count-model regressions for Studies 3–5, pooled via fixed-effect meta-analysis.
+
+               Model                Contrast              Log-coef       95% CI              p
+
+               Negative binomial    Adv. vs Control          -0.101   [-0.219, 0.018]      .095
+
+                                    Disadv. vs Adv.          -0.120   [-0.241, 0.001]      .052
+
+                                    Disadv. vs Control       -0.220   [-0.338, -0.101]   < .001
+
+               Poisson              Adv. vs Control          -0.105   [-0.152, -0.057]   < .001
+
+                                    Disadv. vs Adv.          -0.123   [-0.174, -0.071]   < .001
+
+                                    Disadv. vs Control       -0.226   [-0.275, -0.177]   < .001
+
+               Note:     Log-coefficients from per-study GLMs pooled via fixed-effect
+
+              inverse-variance meta-analysis. These are on the log-count scale and not directly
+
+              comparable to the standardized mean differences reported elsewhere. The original
+
+              supplement reports per-study results (Tables S9a/b) but does not pool them.
+
+
+
+which the original authors articulate as a reason for preferring log-transformed OLS.
+
+
+
+
+Meta-Analytic Robustness
+
+
+      The mini meta-analysis in the main paper pools the work-effort results across five
+highly similar studies, but there are several reasonable ways to check whether that pooled
+conclusion is overly dependent on implementation choices. We therefore add two targeted
+checks: a leave-one-study-out analysis and a sensitivity analysis using the pre-exclusion
+observations available in the public dataset.
+
+
+      These checks point in the same broad direction. The leave-one-study-out results (Table
+9) show that no single study reverses the pooled conclusions: all three contrasts remain
+negative, and the pooled p-values stay below .05 in every omission. Using all observations
+(i.e. including those that were excluded) slightly changes the pooled estimates (Table 10) but
+does not alter the overall pattern.
+
+[[page 17]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                    17
+
+
+Table 9
+Leave-one-study-out ranges for pooled contrast estimates.
+
+                              contrast               Estimate range           p range
+
+                              Adv. vs Control         [-0.320, -0.190]       [.031, .003]
+
+                              Disadv. vs Adv.         [-0.343, -0.246]     [.002, < .001]
+
+                              Disadv. vs Control      [-0.649, -0.441]    [< .001, < .001]
+
+                              Note:      For each contrast, the table shows the range of
+
+                            pooled Cohen’s d estimates and p-values obtained after
+
+                            omitting each study in turn. Pooled with fixed-effect
+
+                            inverse-variance weighting, matching the original analysis.
+
+
+Table 10
+Sensitivity of pooled contrast estimates to exclusions.
+
+            Sample                         N    Contrast                 Estimate           95% CI          p
+
+            Analytic sample              1041   Adv. vs Control            -0.226    [-0.375, -0.077]     .003
+
+                                         1041   Disadv. vs Adv.            -0.274    [-0.425, -0.123]   < .001
+
+                                         1041   Disadv. vs Control         -0.489    [-0.640, -0.338]   < .001
+
+            Pre-exclusion available      1183   Adv. vs Control            -0.249    [-0.389, -0.108]   < .001
+
+                                         1183   Disadv. vs Adv.            -0.231    [-0.371, -0.091]     .001
+
+                                         1183   Disadv. vs Control         -0.471    [-0.613, -0.329]   < .001
+
+           Note:      Pooled with fixed-effect inverse-variance weighting, matching the original analysis.
+
+           The pre-exclusion sample includes observations flagged with sample = 0 in the public dataset.
+
+           Such observations are available for Studies 2, 4, and 5.
+
+
+
+Pre-registration Adherence
+
+
+     Studies 4 and 5 were pre-registered on the Open Science Framework (Study 4:
+osf.io/49je8; Study 5: osf.io/m2xs4). The authors themselves document the deviations in
+their Supplementary Information (Section 7, including Table S18). Following Lakens’ (2024)
+recommendation to evaluate deviations in terms of their consequences for test severity, we
+assess each deviation rather than simply listing it (Table 11).
+
+[[page 18]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                      18
+
+
+Table 11
+Assessment of preregistration deviations using Lakens’ severity framework. Deviations are
+documented by the original authors in their Supplementary Information, Section 7.
+
+       Deviation               Studies   Severity Assessment
+
+       Effective sample size   4 and 5   Analytic N fell slightly below targets due to exclusions (approx.
+
+       below plan                        15–16%), with no indication of optional stopping. Unlikely to
+
+                                         materially affect conclusions.
+
+       Outcome transformed     4 and 5   Pre-registrations specified OLS and Poisson on raw counts; published
+
+       from raw counts to                analyses use log-transformed z-scores. Overdispersion rules out
+
+       log-transformed                   Poisson (Supplement 7.1.3), so the closest preregistered-consistent
+
+       z-scores                          correction is a negative binomial — but the authors instead switched
+
+                                         to OLS on transformed scores, a larger departure. Our pooled
+
+                                         negative binomial meta-analysis shows the core disadvantage–control
+
+                                         contrast holds, but secondary contrasts weaken or lose significance.
+
+                                         This decision reduces the severity of the test, and only one of the two
+
+                                         headline results is robust to it.
+
+       Study 5 collapsed         5       Pre-registration specified a 2 (advantage/disadvantage) × 2
+
+       across preregistered              (minority/majority) design. Published analysis collapses across group
+
+       group-size factor                 size, removing a pre-registered source of falsification. Supplementary
+
+                                         Tables S22–S23 suggest the omitted factor did not moderate effort,
+
+                                         but the simplification reduces test severity.
+
+       Percentage correct       3–5      Not pre-registered; reported in Supplement Section 4 (Table S12). An
+
+       added as DV                       additional descriptive analysis that does not inflate Type I error for
+
+                                         the main claims.
+
+       Mediation analysis       2–5      The mediation model was constructed post hoc (Supplement 7.3).
+
+       added post hoc                    Component measures were pre-registered, but the specific pathway
+
+                                         was not. Increases flexibility for causal interpretation.
+
+       Mini meta-analysis       1–5      Pooling across all five studies was not pre-registered and increases
+
+       added post hoc                    analytic flexibility, even if motivated by parallel designs and low
+
+                                         per-study power. Nevertheless, the meta-analytical results are robust
+
+                                         across specications.
+
+
+
+
+     The authors transparently document these deviations in their supplement, which is
+commendable. Our contribution here is to assess their consequences using Lakens’ (2024)
+severity framework. The outcome transformation is well-motivated by the distributional
+
+[[page 19]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                 19
+
+
+properties of the data (overdispersion rules out the preregistered Poisson), but the switch to
+log-transformed z-scores is a larger departure from the preregistered count model than a
+negative binomial correction would have been — and the negative binomial weakens one of
+the two headline contrasts (the reduced effort among advantaged workers). The post-hoc
+mediation analysis and percentage-correct DV are exploratory additions that do not inflate
+Type I error for the main work-effort claims. By contrast, collapsing the pre-registered Study
+5 factorial design and adding the mini meta-analysis both make the headline claim less
+severely tested, because they simplify or extend the planned analysis after the data were
+collected.
+
+
+                                         Conclusion
+
+
+      Using the public data and code, we closely reproduce the published reward-expectation
+results, the main work-effort pattern, the mediation decomposition, and the Study 6
+manager-survey results from Heiserman and Simpson (2023).
+
+
+      We identified seven minor reporting discrepancies between the manuscript, supplement,
+and reproduced output. The clearest is a likely transcription error for the control group
+mean in Study 2 bonus expectations (2.38 in the manuscript versus 2.96 in the supplement
+and our reproduction). None of these discrepancies affects the sign, statistical significance, or
+substantive interpretation of the published results.
+
+
+      Beyond direct reproduction, the extension analyses provide a slightly more qualified
+picture. While the authors’ own supplement demonstrates robustness across variable
+transformations, our meta-analytic pooling of count models — which the supplement does
+not perform — reveals that the core finding (disadvantaged workers reduce effort relative to
+control) is robust even under the negative binomial, but the smaller contrasts (advantage
+vs. control; disadvantage vs. advantage) become marginal when overdispersion is
+accommodated. The leave-one-study-out and exclusion-sensitivity analyses, however, confirm
+
+[[page 20]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                               20
+
+
+that no single study drives the pooled OLS-based conclusions. Applying Lakens’ severity
+framework to the preregistration deviations suggests that collapsing the Study 5 design,
+adding the post-hoc mediation analysis, and pooling across studies all reduced the severity of
+the tests, but only the choice of using OLS models with transformed counts rather than
+negative binomials affected conclusions.
+
+     The data and code were well-organized and publicly available, facilitating independent
+reproduction. The successful reproduction across a different statistical software platform (R
+vs. Stata) provides additional confidence in the robustness of the computational results.
+
+[[page 21]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                              21
+
+
+                                        References
+
+Goh, J. X., Hall, J. A., & Rosenthal, R. (2016). Mini meta-analysis of your own studies:
+   Some arguments on why and a primer on how. Social and Personality Psychology
+   Compass, 10, 535–549. https://doi.org/10.1111/spc3.12267
+Heiserman, N., & Simpson, B. (2023). Discrimination reduces work effort of those who are
+   disadvantaged and those who are advantaged by it. Nature Human Behaviour, 7,
+   1890–1898. https://doi.org/10.1038/s41562-023-01703-9
+Lakens, D. (2024). When and how to deviate from a preregistration. Collabra: Psychology,
+   10 (1). https://doi.org/10.1525/collabra.117094
+R Core Team. (2026). R: A language and environment for statistical computing. Vienna,
+   Austria: R Foundation for Statistical Computing. Retrieved from
+   https://www.R-project.org/
+Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. Journal of
+   Statistical Software, 48 (2), 1–36. https://doi.org/10.18637/jss.v048.i02
+Viechtbauer, W. (2025). Metafor: Meta-analysis package for r. Retrieved from
+   https://www.metafor-project.org
+Wickham, H. (2023). Tidyverse: Easily install and load the tidyverse. Retrieved from
+   https://tidyverse.tidyverse.org
+
+[[page 22]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                                                                                  22
+
+
+                                                     Appendix: Figure Data Tables
+
+              Tables 12–16 report the numeric values underlying Figures 1–4. Where the original
+supplement provides corresponding tabulated data, we note the relevant supplementary table
+for comparison.
+
+Table 12
+Figure 1 data (top panel): Subjective likelihood of bonus by tokens contributed, Study 2.
+
+  Tokens       Control: Original     Advantage: Original    Disadvantage: Original       Control: Reproduced     Advantage: Reproduced    Disadvantage: Reproduced
+
+          0                 1.07                     1.80                      1.32                    1.067                     1.794                       1.312
+
+          2                 1.77                     2.47                      1.47                    1.767                     2.471                       1.469
+
+          4                 2.53                     3.17                      1.90                    2.533                     3.176                       1.906
+
+          6                 3.40                     3.88                      2.56                    3.400                     3.882                       2.562
+
+          8                 4.17                     4.27                      3.19                    4.167                     4.265                       3.188
+
+         10                 4.83                     4.73                      3.81                    4.833                     4.735                       3.812
+
+ Note:
+
+ Original condition means computed from Supplementary Table 3 (intercept + condition coefficient). Reproduced means computed directly from individual-level data.
+
+
+
+Table 13
+Figure 1 data (bottom panel): Estimated marginal means of subjective likelihood of bonus (%)
+by performance level, Studies 3–5.
+
+  Performance       Control: Original     Advantage: Original   Disadvantage: Original     Control: Reproduced    Advantage: Reproduced   Disadvantage: Reproduced
+
+  Much Lower                       6.63                 29.16                     7.59                   6.820                   29.347                      7.789
+
+  Lower                         12.74                   44.84                    17.22                  12.903                   45.002                     17.381
+
+  About Same                    44.15                   70.07                    34.35                  44.248                   70.172                     34.448
+
+  Higher                        85.73                   83.53                    49.86                  85.840                   83.643                     49.974
+
+  Much Higher                   95.55                   93.73                    64.58                  95.762                   93.945                     64.792
+
+ Note:         Original condition means computed from Supplementary Table 7 (intercept + condition coefficient from mixed-effects regression). Reproduced EMMs from
+
+mixed-effects models with study random intercepts (asymptotic df).
+
+[[page 23]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                   23
+
+
+
+
+Table 14
+Figure 2 data: Standardized condition means for work effort.
+
+                    Study      Condition         Mean       SE        95% CI              p
+
+                    Study 1    Control           0.437    0.167    [0.111, 0.764]         –
+
+                               Advantage         0.026    0.174    [-0.314, 0.366]     .079
+
+                               Disadvantage     -0.448    0.146   [-0.735, -0.162]   < .001
+
+                    Study 2    Control           0.365    0.159    [0.053, 0.678]         –
+
+                               Advantage         0.092    0.160    [-0.222, 0.406]     .256
+
+                               Disadvantage     -0.440    0.184   [-0.801, -0.079]     .001
+
+                    Study 3    Control           0.174    0.224    [-0.265, 0.612]        –
+
+                               Advantage         0.013    0.215    [-0.408, 0.434]     .593
+
+                               Disadvantage     -0.186    0.193    [-0.564, 0.192]     .228
+
+                    Study 4    Control           0.271    0.088    [0.098, 0.444]         –
+
+                               Advantage        -0.025    0.102    [-0.226, 0.175]     .046
+
+                               Disadvantage     -0.274    0.126   [-0.522, -0.027]   < .001
+
+                    Study 5    Control           0.152    0.067    [0.020, 0.283]         –
+
+                               Advantage         0.029    0.076    [-0.120, 0.177]     .250
+
+                               Disadvantage     -0.184    0.083   [-0.347, -0.021]     .002
+
+                    Meta       Advantage         0.020    0.052    [-0.083, 0.123]        –
+
+                               Control           0.229    0.047    [0.136, 0.322]      .003
+
+                               Disadvantage     -0.266    0.057   [-0.378, -0.155]   < .001
+
+                   Note:      Reproduced standardized condition means. p-values test each
+
+                   condition vs. control. The original Supplementary Table 8 reports
+
+                   contrasts between conditions (d values, Ln column): meta-analytic d =
+
+                   -0.23 (Adv. vs. Ctrl), -0.49 (Disadv. vs. Ctrl), -0.27 (Disadv. vs. Adv.).
+
+                   Per-study contrasts are compared in Table 4.
+
+[[page 24]]
+REPRODUCIBILITY OF HEISERMAN & SIMPSON (2023)                                                     24
+
+
+
+
+Table 15
+Figure 3 data: Mediation analysis effects (Studies 2–5, N = 939).
+
+                 Condition          Model              Estimate         95% CI               p
+
+                 Advantage          Full model            -0.045     [-0.209, 0.120]       .596
+
+                 Disadvantage       Full model            -0.255    [-0.426, -0.083]       .004
+
+                 Advantage          Reduced model         -0.192    [-0.348, -0.035]       .016
+
+                 Disadvantage       Reduced model         -0.449    [-0.605, -0.293]   < .001
+
+                Note:
+
+                Reduced model = total effect of condition on effort. Full model = direct
+
+                effect after controlling for effort-reward slope. Original KHB decomposition
+
+                values from Supplementary Table 15 are compared side-by-side in Table 5.
+
+
+
+
+Table 16
+Figure 4 data: Manager survey means (centered at scale midpoint, N = 107).
+
+                         Variable            Mean       SE         95% CI              p
+
+                         Warmth              0.427   0.084    [0.262, 0.592]     < .001
+
+                         Competence          1.075   0.086    [0.906, 1.244]     < .001
+
+                         Work outcomes       1.595   0.097    [1.406, 1.784]     < .001
+
+                        Note:       Scores above 0 indicate preference for the
+
+                        advantaged category. p-values from two-sided single-sample
+
+                        t-tests against 0. Original values from the manuscript and
+
+                        Supplementary Section 8 are compared side-by-side in Table
+
+                        6.
+

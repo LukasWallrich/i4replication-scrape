@@ -1,0 +1,67 @@
+[
+  {
+    "row": 194,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Estimates in columns 3 and 5 of Appendix Table B8 differ slightly from the published values, attributed to Stata version changes.",
+    "computational_quote": "Reproducing Appendix Table B8, which relies on the partialling-out LASSO\nestimator of Chernozhukov et al. (2018), we found that estimates in columns 3\nand 5 differ slightly from those in the original manuscript. The authors note in\ntheir README file that such differences result from updates in Stata (we used\nversion 18; the original was version 14).",
+    "computational_page": 4,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report calls the results only 'broadly robust' across its checks, a hedge conceding partial support.",
+    "robustness_quote": "We modify the definition of the borrowing constraint to ac-\n      count for respondents uncertain about their borrowing status, evaluate the\n      borrowing constraint index and its robustness to excluding individuals with\n      any missing credit access responses, and re-estimate the main specification\n      with additional control variables. Across these checks, we find the results to\n      be broadly robust.",
+    "robustness_page": 1
+  },
+  {
+    "row": 204,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Reproduction yielded the opposite sign for effect sizes and confidence intervals, attributed to factor level handling.",
+    "computational_quote": "Note. The reproduction yielded the opposite sign for the effect size measures and confidence\n\nintervals. This is due to differences in factor level handling and does not call into question the\n\nreproducibility of these results.",
+    "computational_page": 5,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative methods bolstered the findings; report states reproduction robustness.",
+    "robustness_quote": "Additional analyses employing alternative methods\n\nbolstered these findings, pointing to reproduction robustness of Prowten et al. (2024).",
+    "robustness_page": 8
+  },
+  {
+    "row": 214,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Four datasets matched exactly, but GSS showed a sample-size discrepancy under 1%, so not full agreement.",
+    "computational_quote": "First, we independently re-implemented the full analytical pipeline and successfully\nreproduced all main claims across all five datasets, with exact matches for four datasets\nand a minor sample-size discrepancy (<1%) for one (GSS).",
+    "computational_page": 1,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report states an overall verdict that results are highly robust and insensitive to alternative modeling decisions.",
+    "robustness_quote": "Of thirty-one checks, twenty fully support the\noriginal findings, four partially support them, four are informative, and three show mostly\nsupportive results. Overall, we find that the results of Lackner et al. are highly\nreproducible, robust and insensitive to alternative modeling decisions.",
+    "robustness_page": 1
+  },
+  {
+    "row": 224,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "All main results reproduced except one discrepancy: code splits by median growth while paper reports mean growth.",
+    "computational_quote": "Using BZ’s replication package here, all three of us were able to independently\ncomputationally reproduce all the main results from the raw data. We only found\none small discrepancy: in Figure 14, the code splits by median growth while the\npaper reports a split by mean growth.",
+    "computational_page": 2,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Qualitative results hold but significance levels vary in either direction; balanced sample alters several findings.",
+    "robustness_quote": "Overall, the qualitative results are robust to our alternative set of robustness\nchecks (different start date, enforcing a balanced sample, changing the computation\nof the standard errors, dropping some countries, placebo specification), and the\nquantitative results and significance levels tend to vary in either direction. Enforc-\ning a balance sample across all horizons of the impulse responses generates most\ndifferences with BZ’s benchmark results, highlighting the importance of the most\nrecent pension reforms in BZ’s sample.",
+    "robustness_page": 2
+  },
+  {
+    "row": 234,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Only 6 of 22 reported tests reproduced from the provided data; deviations in ANOVA type and filtering explain the rest.",
+    "computational_quote": "Using\nthe provided intermediate data, we managed to computationally reproduce 6 out of 22 tests and\nidentified two analyses deviations that partially account for the failed reproduction.",
+    "computational_page": 9,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report states overall the results are robust to different analyses strategies, despite changes under wholly unfiltered data.",
+    "robustness_quote": "Only when using all unfiltered trials, we observe several changes in significance due to the\ninclusion of trials with extremely long RTs. Analysis of the median of unfiltered data, which is more\nrobust to outliers, show the same pattern of results as the original results and reproduction tests.\nOverall, the results are robust to different analyses strategies.",
+    "robustness_page": 9
+  }
+]

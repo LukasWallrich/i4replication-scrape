@@ -1,0 +1,101 @@
+[
+  {
+    "row": 193,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Reproduced main tables in different software, but observation counts differed; discrepancy in sample sizes, only speculatively attributed to rounding.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Quote says findings 'largely consistent'; female-applicant quality effect did not hold when controlling for rater and job roles."
+  },
+  {
+    "row": 198,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "All findings replicated, but an inconsistency between coding script and reported analysis was uncovered, so agreement was not complete."
+  ,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Alternative analytical decision (removing age from trait dimensions) tested; quote states significant results held."
+  },
+  {
+    "row": 203,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "Meta-analyses reproduced from provided analysis data; only obstacle was undocumented difficulty obtaining large data files, no numerical deviation reported."
+  ,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Quote states main quadratic age effect is robust to alternative heterogeneity estimation and study inclusion/exclusion choices."
+  },
+  {
+    "row": 208,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Some figures and the Welch test were reproduced, but many findings could not be replicated because data were incomplete or deleted."
+  ,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Quote states all robustness checks without exception confirm stability of the original estimates and primary conclusions."
+  },
+  {
+    "row": 213,
+    "outcome_computational": "technical failure",
+    "computational_confidence": "high",
+    "computational_reason": "Authors were unable to reproduce any results despite ~20 hours, blocked by how data, code and instructions were provided."
+  ,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Robustness check produced improbable, out-of-range values; report questions ability to interpret any results, giving no robust verdict."
+  },
+  {
+    "row": 218,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Table only 'mostly reproducible'; some code appears missing and minimal deviations remain unexplained."
+  ,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 223,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Main results replicated in SPSS, Stata and R, but quote concedes there were some deviations."
+  ,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Hedged verdicts only: results 'largely robust' to individual responses and 'mostly robust' to added controls."
+  },
+  {
+    "row": 228,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "Quote states the analysis was fully reproducible from the shared scripts and data."
+  ,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Framing and valence effects survived demographic controls; report states the effects are robust."
+  },
+  {
+    "row": 233,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Main-analysis quantities and Table S8 not reproduced; reduced 100-run version gave only a close approximation to published results."
+  ,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Extended over-time analysis shows conclusions robust to cutoff year and predictive metric; no failing check reported."
+  },
+  {
+    "row": 238,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Computational reproducibility described as partial because some analysis code was missing, despite the report's overall reproducible verdict."
+  ,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Sensitivity and robustness checks supported the original conclusions; no failing check mentioned."
+  }
+]

@@ -1,0 +1,676 @@
+[[page 1]]
+    A comment on “Intermediate levels of scientific knowledge are
+associated with overconfidence and negative attitudes towards science”
+
+
+                                         March 2026
+
+
+
+
+Abstract
+Lackner, Francisco, Mendonca, Mata, and Goncalves-Sa (2023) investigate whether
+overconfidence in scientific knowledge peaks at intermediate knowledge levels rather
+than at the lowest levels, as the classical Dunning-Kruger effect would predict. We
+conduct a computational reproduction and robustness reproduction of these findings.
+First, we independently re-implemented the full analytical pipeline and successfully
+reproduced all main claims across all five datasets, with exact matches for four datasets
+and a minor sample-size discrepancy (<1%) for one (GSS). Second, we conduct thirty-
+one robustness and sensitivity checks spanning alternative exclusion criteria, formal
+model comparison, bootstrap inference, simulation sensitivity, binning granularity,
+straightliner removal, survey weighting, cross-national and demographic disaggregation,
+simulation envelope analysis, and attitude modelling. We find that Claims 1–3 (new
+metric, nonlinear overconfidence, cross-dataset robustness) are strongly supported for the
+four True/False/DK datasets, but the quadratic improvement is not statistically significant
+for Pew, where the pattern is better described as monotonically increasing. Claim 4
+(negative attitudes) is partially supported: it holds for the three negative-framing attitude
+items featured in the original paper’s main Figure 4 but does not extend uniformly to all
+ten Eurobarometer attitude variables. Of thirty-one checks, twenty fully support the
+original findings, four partially support them, four are informative, and three show mostly
+supportive results. Overall, we find that the results of Lackner et al. are highly
+reproducible, robust and insensitive to alternative modeling decisions.
+
+[[page 2]]
+1. Introduction
+Lackner, Francisco, Mendonca, Mata, and Goncalves-Sa (2023), henceforth LFMMG,
+investigate overconfidence in scientific knowledge using a novel indirect confidence
+metric. The study is positioned against the classical Dunning-Kruger effect (Kruger &
+Dunning, 1999), which predicts that the least-knowledgeable individuals show the
+greatest overconfidence in self-assessment. LFMMG challenge this prediction by
+demonstrating that a different form of overconfidence, the tendency to guess rather than
+admit ignorance, peaks not at the lowest knowledge levels but at intermediate levels.
+Their methodological innovation is to avoid self-assessment entirely, instead using the
+behavioural choice to guess (rather than say “don’t know”) as an indirect confidence
+indicator, thereby sidestepping the regression-to-the-mean concerns that have plagued
+traditional Dunning-Kruger studies (Krueger and Mueller, 2002; Gignac and
+Zajenkowski, 2020).
+The setting is expansive, spanning three continents and three decades. LFMMG assemble
+five datasets: the Eurobarometer (EB; N = 84469; 1989–2005, 12 True/False/DK items),
+the General Social Survey (GSS; N = 7106; 2006–2018, 9 True/False/DK items), the Pew
+American Trends Panel (Pew; N = 4464; 2019, 11 four-choice MC items), the authors’
+own survey (Lackner; N = 994; 2021, 12 True/False/DK items), and an independent
+validation dataset (Fernbach et al., 2019; N = 1559, 10 True/False/DK items). The first
+four datasets establish the main finding; Fernbach serves as an independent out-of-sample
+validation. Only the Lackner dataset includes a direct self-report confidence measure.
+The main data are publicly available from GESIS, NORC, Pew Research Center, Zenodo,
+and OSF.
+LFMMG introduce an indirect confidence metric, INCDKprop = INC/(INC+DK),
+measuring the proportion of non-correct answers that are incorrect rather than “don’t
+know.” A high INCDKprop indicates that a respondent, when wrong, tends to guess
+rather than acknowledge ignorance. They calibrate an agent-based simulation (N =
+100,000 agents) to establish the expected INCDKprop under random guessing at each
+knowledge level, and define DIOC (Difference in Observed Confidence) as the difference
+between observed and simulated INCDKprop. DIOC > 0 indicates that respondents guess
+more than the simulation predicts - excess overconfidence - while DIOC < 0 indicates
+under-confidence (excessive use of “don’t know”). The paper’s main scientific claims, as
+stated on p. 1490, are:
+        Claim 1 (New metric): “We introduce an indirect measure of confidence based
+        on answering incorrectly versus admitting not to know the answer to factual
+        questions” (p. 1490).
+        Claim 2 (Nonlinear overconfidence): “We find that overconfidence is
+        especially prevalent among people with intermediate levels of knowledge” (p.
+
+[[page 3]]
+         1490) - meaning the DIOC peaks at intermediate K, not at the lowest K as the
+         classical Dunning-Kruger effect predicts.
+         Claim 3 (Cross-dataset robustness): This pattern is “consistent across different
+         […] datasets” spanning “four large survey datasets across three decades, three
+         continents and over 95,000 respondents” (p. 1490).
+         Claim 4 (Attitudes): “Overconfident individuals also hold the most negative
+         attitudes towards science” (p. 1490). In the main text, the paper demonstrates
+         this using three Eurobarometer attitude items displayed in Figure 4, with the
+         remaining seven items in Extended Data.
+
+
+We investigate whether the analytical results of LFMMG are computationally
+reproducible and further test their robustness to alternative analytical specifications. We
+obtained the authors’ replication package from Zenodo (containing the Lackner survey
+data and simulation code) and the original survey datasets from their respective archives
+(GESIS ZA4669, NORC GSS cumulative file, Pew ATP Wave 42, OSF for Fernbach).
+All analyses were conducted using a single self-contained R script.
+In terms of reproducibility, we re-implemented the full analytical pipeline, from raw data
+loading and scoring through simulation calibration to DIOC computation and figure
+generation, rather than re-running the authors’ code directly. We successfully reproduced
+all main results across all five datasets. In terms of robustness, we conduct thirty-one
+checks covering all four claims. The decision to conduct these checks was taken after
+reading the paper and examining the code structure. Specifically, we test the sensitivity of
+the results to:
+•   Alternative exclusion criteria (three scenarios varying the 31% exclusion rate in
+    Lackner)
+•   Country-level and demographic heterogeneity (sex, age, education, 3 countries in
+    Lackner)
+•   Formal model comparison: quadratic vs. linear vs. constant DIOC, both unweighted
+    and sample-size-weighted (all datasets)
+•   Bootstrap 99% confidence intervals on DIOC (1,000 resamples per dataset, all five
+    datasets)
+•   Simulation parameter sensitivity: varying agent count (10K–100K) and guesser
+    percentage (10%–90%) (Lackner, EB)
+•   Multi-guesser DIOC comparison at 25%, 50%, and 75% (all datasets)
+•   Simulation envelope analysis: full parameter-grid sweep to establish whether any
+    simulation parameterization can account for observed overconfidence (all datasets)
+•   Binning granularity: full range, deciles, quintiles, quartiles, and tertiles (all datasets)
+•   Straightliner removal and full DIOC recomputation (Lackner, EB, Fernbach)
+
+[[page 4]]
+•     Survey weighting (Pew WEIGHT_W42) and “Refused” coding sensitivity (Pew)
+•     EB round-level analysis (5 rounds spanning 1989–2005) with per-round quadratic fits
+•     EB territory-level analysis (34 European territories with independent quadratic
+      models)
+•     Direct vs. indirect confidence comparison (Lackner Q49_1, EB “How Informed,”
+      Fernbach SK)
+•     Attitude analysis: bin-level quadratic models and individual-level logistic regressions
+      for all 10 EB attitude items, with special attention to the items featured in the original
+      paper’s Figure 4
+•     Knowledge item correlations (Lackner, EB)
+
+2. Computational Reproducibility
+We re-implemented the full pipeline from raw data to final figures rather than running the
+authors’ code directly. This independent re-implementation verifies that the analytical
+procedures are fully specified and not dependent on undocumented coding decisions.
+The replication package deposited by LFMMG on Zenodo contains the Lackner survey
+data (Lackner2023.xlsx), simulation code (simulator.R, auxfunctions.R), and
+documentation. The Eurobarometer, GSS, Pew, and Fernbach datasets are publicly
+available from their respective archives but were not included in the package. We
+independently loaded, scored, and verified each dataset against the hardcoded frequency
+distributions and INCDKprop vectors in the authors’ simulator.R.
+
+
+                             Fully                Partial                 No
+
+    Raw data provided                                       x
+
+    Cleaning code provided           x
+
+    Analysis data provided           x
+
+    Analysis code provided           x
+
+    Reproducible from                x
+    raw data
+    Reproducible from                x
+    analysis data
+
+
+
+For each dataset, we independently classified every response as correct, incorrect, or
+“don’t know” using the published answer keys, computed per-respondent K (knowledge
+score), DK (don’t-know count), and INC (incorrect count), and then aggregated to per-
+knowledge-bin frequency distributions and INCDKprop values. We compared these
+
+[[page 5]]
+against the hardcoded vectors in the authors’ simulator.R. Table 1 summarizes the
+verification results.
+
+
+Table 1: Verification of reproduced values against original
+ Dataset           N (orig.)          N (repro.)             Max freq diff.       Max
+                                                                                  INCDKprop diff.
+ Lackner           994                994                    0.000                4.44×10⁻⁹
+ EB                84,469             84,469                 0.000                4.90×10⁻⁹
+ GSS               7,106              7,036                  0.003                0.032
+ Pew               4,464              4,464                  0.000                4.88×10⁻⁸
+ Fernbach          1,559              1,559                  0.000                4.84×10⁻⁹
+
+
+
+Lackner, EB, and Fernbach match to machine precision. For Pew, despite its 4-choice
+MC format requiring independent coding decisions (DK = response codes 5 “Not sure”
+and 99 “Refused”; INC = wrong MC answers), we reproduce the authors’ hardcoded
+values to near-equal precision. GSS shows a minor N discrepancy of 70 respondents
+(<1%), likely due to ambiguity in how biennial year filtering or “not asked” items are
+handled in the Stata tagged-NA coding. The resulting INCDKprop patterns are
+substantively identical; this discrepancy does not affect any conclusion.
+We reproduced the agent-based simulation using N = 100,000 agents, set.seed(123) (from
+the original paper), and a parameter grid of 11 mean values × 7 standard deviation values
+per dataset, matching the original code’s structure. Best-fit parameters are consistent with
+the values reported in the paper for all datasets (Table 2).
+Table 2: Best-fit simulation parameters (25% guessers)
+ Dataset                 M                         SD                         MSE
+ Lackner                 7.60                      2.36                       3.28×10⁻⁵
+ EB                      6.65                      2.71                       3.67×10⁻⁵
+ GSS                     5.07                      2.14                       3.73×10⁻⁵
+ Fernbach                4.91                      2.40                       1.32×10⁻⁴
+ Pew (normal)            6.87                      3.81                       4.61×10⁻⁴
+ Pew (linear)            b0=0.05                   b1=0.01                    8.69×10⁻⁵
+
+
+
+We reproduced Figures 2 and 3 of the paper and the Fernbach supplementary figure
+(Extended Data Figure 8). All reproduced figures are consistent with the published
+
+[[page 6]]
+versions. Individual DIOC plots for each dataset are presented in Figures 1–6 (see
+Figures section).
+Our classification: (ii) Computationally Reproducible from Analysis Data - the
+authors' analysis code, together with the analysis data, produces results consistent with
+the paper. Without reference to the original analysis code, full computational
+reproduction would be quite challenging as several data-cleaning and scoring decisions
+are not documented outside of the code itself.
+
+
+3. Robustness Reproduction
+Having established computational reproducibility, we now ask a more demanding
+question: are the conclusions robust to plausible alternative analytical decisions? We test
+this by exploring alternative exclusion criteria, statistical specifications, binning choices,
+simulation parameters, and sample restrictions that the original authors could reasonably
+have adopted. The goal is not to invalidate the original findings, but to map the “garden
+of forking paths” (Gelman and Loken, 2013) and determine whether the conclusions
+depend on specific analytical choices or hold across a wide range of reasonable
+alternatives.
+We conduct thirty-one sensitivity checks, organized by claim. Claims 1–3 (new metric,
+nonlinear overconfidence, cross-dataset robustness) are addressed together in Section 3.1,
+as they share a common evidentiary base. Claim 4 (attitudes) is addressed separately in
+Section 3.2.
+
+3.1 Formal model comparison
+The paper’s central empirical claim is that DIOC follows a quadratic (inverted-U) pattern
+peaking at intermediate knowledge. While LFMMG demonstrate this visually, the
+original publication does not report formal statistical tests comparing the quadratic
+specification against simpler alternatives. We address this gap by fitting three nested OLS
+models to the DIOC values at each knowledge bin: (i) a constant model (DIOC = β₀),
+predicting no relationship with knowledge; (ii) a linear model (DIOC = β₀ + β₁K),
+predicting monotonic increase or decrease; and (iii) a quadratic model (DIOC = β₀ + β₁K
++ β₂K²), predicting the inverted-U. We compare models using incremental F-tests
+(quadratic vs. linear) and AIC. We report both unweighted regressions, treating each
+knowledge bin equally, and sample-size-weighted regressions, giving more influence to
+bins with more respondents. A caveat is warranted: these regressions have low degrees of
+freedom (n = 9–12 bins per dataset), so standard asymptotic F-test p-values should be
+interpreted with appropriate caution.
+Table 3: Model comparison—unweighted
+
+[[page 7]]
+ Dataset    n bins     AIC          AIC (lin)   AIC          F (quad     p             R² (quad)
+                       (const)                  (quad)       vs. lin)
+ Lackner    12         -10.66       -9.44       -35.18       81.85       <0.001        0.907
+ EB         12         -8.98        -8.18       -45.01       219.86      <0.001        0.964
+ GSS        9          -6.48        -4.96       -37.61       275.92      <0.001        0.980
+ Fernbach   10         -9.46        -9.08       -28.61       53.27       <0.001        0.901
+ Pew        11         -25.13       -27.45      -30.12       4.24        0.074         0.558
+
+
+
+Table 4: Model comparison—weighted by bin N
+ Dataset               F (quad vs. lin)         p                        R² (quad)
+ Lackner               115.43                   <0.001                   0.970
+ EB                    133.51                   <0.001                   0.941
+ GSS                   140.76                   <0.001                   0.979
+ Fernbach              40.24                    <0.001                   0.904
+ Pew                   1.62                     0.238                    0.393
+
+
+
+Table 5: Quadratic model coefficients (unweighted)
+ Dataset               Intercept (SE) [p]       K (SE) [p]               K² (SE) [p]
+ Lackner               0.007 (0.034) [0.840]    0.116 (0.014) [<0.001]   -0.011 (0.001) [<0.001]
+ EB                    0.021 (0.023) [0.374]    0.150 (0.010) [<0.001]   -0.012 (0.001) [<0.001]
+ GSS                   0.224 (0.019) [<0.001]   0.166 (0.011) [<0.001]   -0.022 (0.001) [<0.001]
+ Fernbach              0.035 (0.036) [0.374]    0.116 (0.019) [<0.001]   -0.015 (0.002) [<0.001]
+ Pew                   0.268 (0.038) [<0.001]   0.047 (0.018) [0.030]    -0.004 (0.002) [0.074]
+
+
+
+The quadratic model is overwhelmingly preferred for Lackner, EB, GSS, and Fernbach
+(all F > 40, all p < 0.001, all R² > 0.90) in both weighted and unweighted specifications.
+The negative K² coefficient in every dataset confirms the concave (inverted-U) shape. For
+Pew, the quadratic improvement over linear is not statistically significant (unweighted: F
+= 4.24, p = 0.074; weighted: F = 1.62, p = 0.238), and R² = 0.393–0.558. The Pew DIOC
+pattern is better described as monotonically increasing and plateauing.
+The DIOC values reported by LFMMG are point estimates computed from the full
+samples. Without confidence intervals, it is unclear whether the apparent inverted-U
+shape is statistically reliable or could plausibly arise from sampling variability. We
+quantify this uncertainty using a nonparametric bootstrap: for each dataset, we resample
+
+[[page 8]]
+respondents with replacement (B = 1,000 resamples), recompute the observed
+INCDKprop at each knowledge bin using the resampled data, and subtract the (fixed)
+best-fit simulation baseline to obtain a bootstrap distribution of DIOC at each knowledge
+level. We report 99% confidence intervals (0.5th to 99.5th percentiles), matching the
+paper’s conservative reporting convention. Simulation parameters are held fixed at their
+best-fit values throughout, so the bootstrap captures only sampling uncertainty in the
+observed data, not simulation parameter uncertainty. Distinct seeds are used for each
+dataset (Lackner: 123, EB: 456, GSS: 101, Pew: 202, Fernbach: 303) to ensure
+independence of the bootstrap distributions.
+Table 6: Bootstrap 99% CIs on DIOC (EB, N = 84469)
+ K                 Mean DIOC         99% CI lower      99% CI upper      Sig.?
+ 0                 0.040             0.034             0.047             Yes
+ 1                 0.156             0.145             0.167             Yes
+ 2                 0.241             0.229             0.252             Yes
+ 3                 0.334             0.324             0.344             Yes
+ 4                 0.419             0.411             0.429             Yes
+ 5                 0.485             0.477             0.494             Yes
+ 6                 0.505             0.497             0.512             Yes
+ 7                 0.483             0.476             0.490             Yes
+ 8                 0.405             0.399             0.413             Yes
+ 9                 0.317             0.309             0.325             Yes
+ 10                0.244             0.234             0.253             Yes
+ 11                0.196             0.183             0.210             Yes
+
+
+
+For EB—the largest and most precisely estimated dataset, DIOC is significantly positive
+at every knowledge level from K = 0 to K = 11, with very tight confidence intervals,
+likely owing to the large sample (N = 84469). The peak at K = 6 (DIOC = 0.505 [0.497,
+0.512]) is unambiguous. For Lackner (N = 994), DIOC is significantly positive for K = 2
+through K = 9, peaking at K = 6 (DIOC = 0.355 [0.292, 0.430]). Notably, Lackner’s
+DIOC is negative but with a 99% CI that includes zero at K = 11 (-0.130 [-0.249, 0.002]),
+indicating that the most knowledgeable respondents tend to under-guess, they use “don’t
+know” more than the simulation predicts. GSS and Fernbach both confirm the inverted-U
+with 99% CIs excluding zero at intermediate knowledge levels. Pew shows broadly
+positive DIOC across most bins without a clear inverted-U, consistent with the model
+comparison results in Section 3.1.1. Complete bootstrap plots for all five datasets are
+presented in Figures 7–11.
+
+[[page 9]]
+3.1.2 Simulation sensitivity
+The agent-based simulation involves two key structural choices: the number of simulated
+agents (N) and the assumed proportion of respondents who are “guessers.” We tested
+convergence by running the Lackner simulation at N = 10,000, 50,000, and 100,000
+agents (all with set.seed(123)). The best-fit parameters are identical across all three sizes
+(M = 7.60, SD = 2.36), confirming that the simulation’s stochastic component introduces
+negligible noise and that the paper’s N = 100,000 is more than adequate. We further
+varied the assumed guesser percentage from 10% to 90% in 10-point increments. The 20–
+30% range yields the lowest MSE (MSE = 4.96×10⁻⁵ at 20%, 5.30×10⁻⁵ at 30%),
+consistent with the paper’s 25% estimate. As the guesser proportion increases, the fitted
+M decreases (from 8.10 at 10% to 4.60 at 90%) because more guessing shifts the
+observed distribution rightward, requiring a lower true-knowledge mean to compensate.
+MSE degrades progressively above 50% guessers, confirming that a model in which most
+respondents guess is inconsistent with the observed knowledge distributions. EB shows
+identical convergence behaviour.
+
+3.1.3 Multi-guesser DIOC comparison
+Because the guesser proportion is unobservable, we examine how the DIOC curve
+changes at the three proportions tested in the paper (25%, 50%, 75%). At 25% guessers
+(the best-fit value), the inverted-U DIOC pattern is clearly present for Lackner, EB, GSS,
+and Fernbach. At 50%, the peak shifts leftward and the DIOC amplitude decreases, with
+DIOC becoming negative at higher K values. At 75%, DIOC is near zero or negative
+across most of the knowledge range because the simulation baseline is already high—
+when the model assumes that 75% of respondents guess, the expected INCDKprop is
+close to the observed values, leaving little room for excess overconfidence. The
+qualitative inverted-U is preserved at 25–50% guessers for most datasets, but at 75% the
+pattern largely disappears. Critically, the paper’s 25% estimate is well-supported
+empirically: it yields MSE = 3.28×10⁻⁵ for Lackner versus 1.04×10⁻⁴ at 50% (see Figure
+18).
+
+3.1.4 Simulation envelope analysis
+A natural concern is whether a different simulation parameterization might eliminate the
+apparent excess overconfidence at intermediate knowledge levels. The simulation
+envelope addresses this comprehensively. Rather than using only the best-fit parameters,
+we compute the simulated INCDKprop for every combination in the full parameter grid
+(11 M values × 7 SD values, at 25% guessers) and take the pointwise minimum and
+maximum across all of them. If the observed INCDKprop at intermediate knowledge
+levels exceeds even the maximum of this envelope, then no simulation parameter choice,
+regardless of how well or poorly it fits the knowledge distribution, can account for the
+observed overconfidence.
+
+[[page 10]]
+For EB, Lackner, GSS, and Fernbach, the observed INCDKprop at intermediate
+knowledge levels falls above the maximum of the simulation envelope. This rules out the
+possibility that the inverted-U in DIOC is an artifact of the specific simulation
+calibration. The excess overconfidence at intermediate K is a feature of the data itself, not
+of the modelling choices (see Figures 12–13).
+
+3.1.5 Binning sensitivity
+A central methodological claim of the paper is that previous Dunning-Kruger studies
+failed to detect the intermediate-knowledge peak because they used coarse knowledge
+binning (typically quartiles). We test this by computing INCDKprop at five levels of
+granularity: full-range, deciles, quintiles, quartiles, and tertiles. Full-range analysis
+reveals clear nonlinear INCDKprop structure across all datasets. Quartile binning
+substantially masks the intermediate peak, and tertile binning obscures the nonlinearity
+entirely. This finding is consistent across all five datasets and directly confirms the
+paper’s methodological claim (see Figure 17).
+
+3.1.6 Alternative exclusion criteria (Lackner)
+LFMMG excluded 442 of 1,436 Lackner respondents (31%) based on attention check
+failures and data quality criteria. We test three scenarios: (a) no exclusions (N = 1,374,
+retaining all respondents with valid country data); (b) attention checks only (N = 879,
+excluding respondents who failed the explicit attention check items Q22, Q123, and
+Q124 but not those excluded for other data quality reasons); and (c) the original criteria
+(N = 994). The INCDKprop curve retains its shape across all three scenarios (see Figure
+14).
+
+3.1.7 Demographic and geographic robustness
+We disaggregate the Lackner dataset by sex, age group, education level, and country
+(Portugal, Germany, Norway), computing INCDKprop per knowledge bin within each
+subgroup. The INCDKprop pattern holds within each subgroup. For the Eurobarometer,
+we extend the geographic analysis to the full scale of the dataset. The pattern is consistent
+across all five survey rounds (1989–2005). We fit quadratic models separately for each
+round; the K² coefficient is statistically significant (p < 0.05) in every round (p ranges
+from <0.001 to <0.001), confirming that the nonlinear pattern is not a pooling artifact.
+Across 34 European territories, the rising INCDKprop pattern is strikingly consistent (see
+Figure 15).
+
+3.1.8 Straightliner removal
+Straightliners, respondents who give the same answer to every knowledge question,
+likely reflect disengagement rather than genuine knowledge. We identify and remove
+them using a same-response criterion. Straightliners are rare: 1 of 994 in Lackner (0.1%),
+
+[[page 11]]
+1,093 of 84,469 in EB (1.3%), and 45 of 1,559 in Fernbach (2.9%). Removing
+straightliners has no meaningful effect on the INCDKprop pattern in any dataset.
+
+3.1.9 Pew-specific checks
+Applying Pew survey weights (WEIGHT_W42) produces nearly identical INCDKprop
+values (max absolute difference = 0.020). Excluding respondents who “Refused” any
+item (rather than coding “Refused” as DK) does not change the pattern. The Pew DIOC
+remains essentially flat and positive, confirming that the 4-choice format, rather than any
+analytical choice, drives the weaker quadratic finding.
+
+3.1.10 Direct vs. indirect confidence comparison
+Three of our five datasets include direct self-assessment items. In the Lackner dataset, the
+correlation between INCDKprop and the direct metric is modest (r = 0.219), confirming
+they are partially distinct constructs. The direct calibration error peaks at K = 2 (low
+knowledge), consistent with the classical Dunning-Kruger pattern, while the indirect
+DIOC peaks at K = 6 (intermediate knowledge). This divergence is replicated in EB and
+Fernbach. The replication of this direct/indirect divergence across three independent
+datasets provides strong evidence that the paper’s indirect metric captures a genuinely
+different phenomenon from traditional self-assessment bias (see Figures 19–20).
+
+
+3.2 Claim 4: Negative attitudes towards science
+LFMMG’s Claim 4 states that “overconfident individuals also hold the most negative
+attitudes towards science” (p. 1490). This claim extends the paper’s findings from the
+cognitive domain to the attitudinal domain. The Eurobarometer dataset (N = 84469)
+contains ten attitude items about science. The original paper analyses all ten and reports
+that “all relationships are quadratic or asymptotic” (p. 1495). However, the main-text
+Figure 4 highlights three specific items as exemplars of the phenomenon:
+         “We depend too much on science and not enough on faith” (att_faith) —
+         negative-framing
+         “Because of their knowledge, scientific researchers have a power that makes
+         them dangerous” (att_res_dangerous) — negative-framing
+         “Scientific and technological research cannot play an important role in
+         protecting the environment and repairing it” (att_environ) — positive-framing,
+         where disagreement indicates a positive attitude
+The remaining seven items appear in Extended Data Figure 6. The paper claims that the
+nonlinear pattern appears in all items, with “what can be argued to be the most negative
+attitudes appearing at intermediate levels of knowledge” (p. 1495). Our replication tests
+this claim for all ten items.
+
+[[page 12]]
+3.2.1 Extended attitude analysis: all ten EB items
+We classify each item by framing direction: negative-framing items (agreement =
+negative attitude: att_res_dangerous, att_faith, att_fast, att_research_animal) and positive-
+framing items (disagreement = negative attitude: att_environ, att_daily_life, att_comfort,
+att_natural_resources, att_oppor, att_interest). For each item, we compute the proportion
+of negative-attitude responses per knowledge bin and fit a quadratic model.
+Table 7: Quadratic model fit for attitude variables (EB)
+ Variable                Framing          R²             F (quad vs.   p        Direction
+                                                         lin)
+ att_faith†              Negative         0.917          16.63         0.002    Inverted-U
+ att_res_dangerous†      Negative         0.962          137.58        <0.001   Inverted-U
+ att_environ†            Positive         0.729          24.78         <0.001   U-shaped
+ att_daily_life          Positive         0.972          5.32          0.044    U-shaped
+ att_natural_resources   Positive         0.807          15.30         0.003    U-shaped
+ att_fast                Negative         0.666          10.79         0.008    Inverted-U
+ att_interest            Positive         0.476          7.84          0.019    U-shaped
+ att_comfort             Positive         0.634          1.83          0.206    Not sig.
+ att_oppor               Positive         0.426          3.82          0.079    Marginal
+ att_research_animal     Negative         0.039          0.01          0.906    Not sig.
+†Items featured in the original paper’s main Figure 4.
+
+
+
+The two negative-framing items from Figure 4 show strong inverted-U patterns:
+att_res_dangerous (R² = 0.962, F = 137.58, p = <0.001) and att_faith (R² = 0.917, F =
+16.63, p = 0.002). The positive-framing item att_environ also shows a significant
+quadratic pattern (R² = 0.729, p = <0.001), with a U-shaped disagreement pattern
+consistent with the claim. A third negative-framing item not in Figure 4, att_fast, is also
+significant (R² = 0.666, p = 0.008). However, two items show no significant quadratic
+pattern: att_research_animal (p = 0.906) and att_comfort (p = 0.206).
+However, the bin-level regressions have very low degrees of freedom (n = 13 knowledge
+bins). We run individual-level logistic regressions modelling the probability of a negative
+attitude response for each respondent as a function of K and K², leveraging the full
+sample size (N ≈ 80,000+ per item). Items showing significant K² terms at the bin level
+remain significant at the individual level, with the same sign and direction, confirming
+the bin-level patterns are not an artifact of aggregation.
+
+[[page 13]]
+The original paper analyses all ten EB attitude items and claims all show nonlinear
+patterns. Our replication confirms this for the items featured in Figure 4 and for most
+others, but not universally. The att_research_animal item shows essentially no
+relationship with knowledge level, which is interpretable: attitudes towards animal
+research are primarily driven by ethical considerations that cut across knowledge levels.
+The att_comfort item is also non-significant.
+On balance, Claim 4 is partially supported. The core result, that negative attitudes
+towards science peak at intermediate knowledge, is clearly demonstrated for the items on
+which the original claim rests, and is confirmed by individual-level logistic regressions.
+However, the relationship is not uniform across all attitude dimensions.
+4. Conclusion
+LFMMG (2023) presents a computationally reproducible and largely robust finding. We
+re-implemented the full analytical pipeline and conducted thirty-one robustness checks
+with those results summarized in Table 8. There is much kudos to be given to the original
+authours for making the process of replicating their work clear and worthwhile.
+Table 8: Summary of all checks
+ #                     Check                       Supports original?   Notes
+ 1                     Data verification (5        Yes                  Exact for 4/5; GSS N
+                       datasets)                                        differs <1%
+ 2                     Simulation                  Yes                  Parameters match all
+                       reproduction                                     datasets
+ 3                     Figure reproduction         Yes                  All key figures
+                                                                        reproduced
+ 4                     Alt. exclusion criteria     Yes                  Shape robust to 3
+                       (Lackner)                                        scenarios
+ 5                     Country-level               Partial              All increase; functional
+                       (Lackner)                                        form varies
+ 6                     Demographic                 Yes                  Holds across sex, age,
+                       subgroups (Lackner)                              education
+ 7                     Quadratic model (all        Mostly               Strong 4/5; marginal for
+                       datasets)                                        Pew
+ 8–12                  Bootstrap 99% CIs (all      Mostly               4/5 inverted-U; Pew
+                       5)                                               monotonic
+ 13–14                 Simulation sensitivity      Yes                  Stable across 10K–
+                       (Lackner, EB)                                    100K agents
+ 15                    Binning sensitivity (all)   Yes                  Confirms
+                                                                        methodological critique
+
+[[page 14]]
+ 16–18                 Straightliner removal     Yes                 Negligible impact
+                       (all)
+ 19                    Direct vs. indirect       Informative         Different peaks: K≈2
+                       confidence                                    vs. K≈6
+ 20                    Pew survey weights        Yes                 Max |diff| = 0.020
+ 21                    Pew “Refused” coding      Yes                 Robust to exclusion
+ 22–23                 EB round-level (5         Yes                 Sig. K² in all rounds
+                       rounds)
+ 24                    EB territory (34 terr.)   Yes                 Pan-European
+                                                                     consistency
+ 25–26                 Multi-guesser (all        Partial             Present at 25%; fades at
+                       datasets)                                     75%
+ 27–28                 Simulation envelope       Yes                 Exceeds envelope at
+                       (all)                                         mid-K
+ 29                    EB “How Informed”         Informative         Classic DK pattern
+                                                                     (low-K peak)
+ 30                    Attitude bin-level (EB,   Partial             Figure 4 items strong;
+                       10 items)                                     not universal
+ 31                    Attitude individual-      Partial             Confirms bin-level with
+                       level (EB)                                    power
+
+
+
+Claim 1 (new metric) is fully supported. The INCDKprop metric and simulation pipeline
+are computationally reproducible and yield consistent results across all five datasets.
+Claim 2 (nonlinear overconfidence) is strongly supported for the four True/False/DK
+datasets: Lackner (R² = 0.907, F = 81.85, p < 0.001), EB (R² = 0.964, F = 219.86, p <
+0.001), GSS (R² = 0.980, F = 275.92, p < 0.001), and Fernbach (R² = 0.901, F = 53.27, p
+< 0.001). For Pew, the quadratic improvement is not statistically significant (p = 0.074
+unweighted; p = 0.238 weighted).
+Claim 3 (cross-dataset robustness) is supported with the caveat that Pew represents a
+consistent partial exception.
+Claim 4 (attitudes) is partially supported. The items featured in the original paper’s
+Figure 4, att_res_dangerous (R² = 0.962, p = <0.001), att_faith (R² = 0.917, p = 0.002),
+and att_environ (R² = 0.729, p = <0.001), all show significant quadratic patterns. The
+pattern does not extend uniformly to all ten EB attitude items.
+Of thirty-one checks, twenty fully support the original findings, four partially support
+them, four are informative, and three show mostly supportive results. Overall, LFMMG
+
+[[page 15]]
+(2023) presents a well-constructed, reproducible, and largely robust contribution to the
+literature on overconfidence and science knowledge.
+
+[[page 16]]
+References
+Fernbach, P. M., N. Light, S. E. Scott, Y. Inbar, and P. Rozin. (2019). Extreme opponents
+       of genetically modified foods know the least but think they know the most.
+       Nature Human Behaviour, 3.
+Gelman, A., and E. Loken. 2013. “The garden of forking paths.” Working paper,
+      Columbia University.
+Gignac, G. E., & Zajenkowski, M. (2020). The Dunning-Kruger effect is (mostly) a
+      statistical artefact: Valid approaches to testing the hypothesis with individual
+      differences data. Intelligence, 80. https://doi.org/10.1016/j.intell.2020.101449
+Krueger, J., & Mueller, R. A. (2002). Unskilled, unaware, or both? The better-than-
+      average heuristic and statistical regression predict errors in estimates of own
+      performance. Journal of Personality and Social Psychology, 82(2), 180–188.
+      https://doi.org/10.1037/0022-3514.82.2.180
+Kruger, J., & Dunning, D. (1999). Unskilled and unaware of it: How difficulties in
+       recognizing one's own incompetence lead to inflated self-assessments. Journal of
+       Personality and Social Psychology, 77(6), 1121–1134.
+       https://doi.org/10.1037/0022-3514.77.6.1121
+Lackner, S., Francisco, F., Mendonça, C., Mata, A., & Gonçalves-Sá, J. (2023).
+      Intermediate levels of scientific knowledge are associated with overconfidence
+      and negative attitudes towards science. Nature Human Behaviour, 7(9), 1490–
+      1501. https://doi.org/10.1038/s41562-023-01677-8
+
+[[page 17]]
+Reproduced / New Figures
+
+
+
+
+   Figure 1: Reproduction of Figure 2 from LFMMG. Left: stacked proportions. Middle: per-K-bin
+              INCDKprop distributions. Right: DIOC. Rows: EB, GSS, Pew, Lackner.
+
+[[page 18]]
+Figure 2: Reproduction of Figure 3 from LFMMG. Knowledge distributions, quartile masking, and direct
+                                           confidence.
+
+
+
+
+     Figure 3: Fernbach validation dataset. Left: proportions. Middle: INCDKprop. Right: DIOC.
+
+[[page 19]]
+Figure 4: EB DIOC. Inverted-U peaking at K = 6.
+
+
+
+
+Figure 5: GSS DIOC. Inverted-U peaking at K = 4.
+
+[[page 20]]
+      Figure 6: Pew DIOC. Monotonically increasing.
+
+
+
+
+Figure 7: EB DIOC with 99% bootstrap CIs (1,000 resamples).
+
+[[page 21]]
+Figure 8: Lackner DIOC with 99% bootstrap CIs.
+
+
+
+
+ Figure 9: GSS DIOC with 99% bootstrap CIs.
+
+[[page 22]]
+  Figure 10: Pew DIOC with 99% bootstrap CIs.
+
+
+
+
+Figure 11: Fernbach DIOC with 99% bootstrap CIs.
+
+[[page 23]]
+Figure 12: EB—observed INCDKprop (red) vs. simulation envelope (grey).
+
+
+
+
+   Figure 13: Lackner—observed INCDKprop vs. simulation envelope.
+
+[[page 24]]
+    Figure 14: INCDKprop under three exclusion scenarios (Lackner).
+
+
+
+
+Figure 15: INCDKprop across 34 EB territories (grey) with pooled EB (red).
+
+[[page 25]]
+Figure 16: Negative attitude proportions by knowledge level for all 10 EB attitude items.
+
+[[page 26]]
+ Figure 17: INCDKprop at different binning granularities (Lackner).
+
+
+
+
+Figure 18: Lackner DIOC at 25%, 50%, and 75% guesser proportions.
+
+[[page 27]]
+Figure 19: Direct vs. indirect confidence metrics (Lackner). r = 0.219.
+
+
+
+
+    Figure 20: Direct calibration error (Lackner). Peak at K = 2.
+

@@ -1,0 +1,396 @@
+[[page 1]]
+1
+
+
+
+
+      A comment on “Deconfounding Sex and Sex of Partner in Mate-
+                        Preference Research”
+
+
+           Kimberly Drinkell, Audrey-Anne Forget, Joséphine C.P. Levy, Ben Thomas
+                                     (McGill University)
+
+
+
+
+                                              Abstract
+
+Coventry and colleagues (2025) conducted a study aimed at unveiling whether human mate
+preferences are driven by one’s own sex or by their mate’s sex. To this end, they examined ideal
+mate preferences for male and female partners in a study using a large sample of bisexual
+participants (n = 442). They replicated and extended their findings in a second study using both
+bisexual and heterosexual participants (n = 380). The authors found that preferences for classically
+differentiated traits (e.g., physical attractiveness, age) were largely driven by one’s own sex.
+However, overall standards were found to be mostly driven by partner sex, with higher standards
+expressed for ideal male partners relative to ideal female partners. First, we successfully replicated
+all the findings reported in the paper. We uncovered one inconsistency between the coding script
+and reported analysis which had no effect on the studies’ main results. Secondly, we successfully
+reproduced the sensitivity analyses in both studies. Thirdly, we tested to what extent the results in
+the original study are robust to alternative plausible analytical decision by removing the variable
+of age from the trait dimensions variable to satisfy the assumption of homogeneity of variance.
+Importantly, significant results held.
+
+[[page 2]]
+2
+
+
+
+
+                                                   Table of Contents
+
+
+     1. Introduction..........................................................................................................3
+
+     2. Data cleaning........................................................................................................4
+
+     3. Discrepancies between pre-analysis plan and article...........................................4
+
+     4.1. Replication of findings........................................................................................4
+
+            Study 1................................................................................................................5
+
+            Study 2................................................................................................................6
+
+    4.2. Discrepancies between manuscript and code provided.......................................7
+
+           Plots and figures..................................................................................................8
+
+    4.3. Sensitivity analyses.............................................................................................11
+
+           Study 1................................................................................................................11
+
+           Study 2................................................................................................................12
+
+    5. Conclusion..............................................................................................................12
+
+[[page 3]]
+3
+
+
+
+
+    1. Introduction
+    Coventry, Gelbart, Walter, Conroy-Beam and German (2025) investigated the effect of
+participant sex and partner sex on ideal mate preference across six traits: physical attractiveness,
+kindness, financial resources, intelligence, health and age. Participants were recruited as part of a
+large U.S. sample and the study was conducted through Prolific and Qualtrics. In Study 1, the
+sample included bisexual adults and in Study 2, the sample included both bisexual and
+heterosexual adults. Study 1 focused on disentangling participant vs. partner sex effects on trait
+preferences, while Study 2 was conducted with the aims of replicating the findings from Study 1
+and examining whether the results generalize to heterosexual individuals.
+    The authors used linear mixed-effects modelling to evaluate both male and female preferences
+for each bisexual participant, and to assess preferences for opposite-sex partners specifically for
+heterosexual participants. In Study 1, each participant evaluated hypothetical partners in long-term
+and short-term contexts, while only questions pertaining to long-term contexts were included in
+Study 2. Additionally, the authors conducted trait-specific modelling to examine each trait
+individually (e.g., physical attractiveness, intelligence, kindness). In Study 1, the authors found
+that sex differences in preferences were primarily driven by participant sex relative to the sex of
+the target partner. However, both males and females set higher overall standards for the traits of
+male partners. In terms of individual attributes, results from Study 1 revealed that compared to
+their female counterparts, male participants preferred ideal partners who were more physically
+attractive, younger and less kind. When considering the subsample of bisexual participants in
+Study 2, all results from Study 1 replicated, with the exception that male and female preferences
+for kindness did not significantly differ in this second sample. When both bisexual and
+heterosexual participants were pooled together, results showed that ideal preference values for
+individual traits were consistent across both sexual orientations. However, the authors found that
+sex differences were larger for heterosexual participants relative to bisexual participants in
+preferences for target kindness. Additionally, sensitivity analyses were conducted to determine the
+effect size (R2) that could be detected with 80% power in each study.
+    In the present report prepared in collaboration with the Institute for Replication and
+Psychological Science (Hardwicke and Vazire, 2023), we examined whether Coventry, Gelbart,
+Walter, Conroy-Beam and German’s (2025) processing code and analytical results were
+computationally reproducible. We successfully replicated the data cleaning process (see section
+2), all reported findings and sensitivity analyses (see sections 4.1 and 4.3) using their R scripts and
+noted only one inconsistency (see section 4.2).
+    We also found additional significant results that were not reported, including the effect of
+partner sex on preferences for partner age and kindness.
+
+[[page 4]]
+4
+
+
+
+
+We used the replication packages found on the Open Science Framework Registries platform:
+https://doi.org/10.17605/OSF.IO/AMX5V
+
+
+                                                Fully             Partial           No
+ Raw data provided                              x
+ Cleaning code provided                         x
+ Analysis data provided                         x
+ Analysis code provided                         x
+ Reproducible from raw data                     x
+ Reproducible from analysis data                x
+
+
+
+
+2. Data Cleaning
+       We replicated the cleaning code in both Study 1 and Study 2, resulting in the same samples
+sizes of n = 442 (Study 1) and n = 380 (Study 2).
+
+
+
+3. Discrepancies Between Pre-analysis Plan and Article
+The authors did not register a pre-analysis plan.
+
+
+
+
+4.1 Replication of Findings
+       For both studies, we first fit a linear mixed model predicting ideal preference value as the
+outcome variable and trait dimensions, participant sex and target sex (also referred to as partner
+sex) as predictor variables, with a random intercept for participant ID to account for between-
+subject variability. We then reproduced the authors’ backward elimination process, first fitting a
+model with the three-way interaction between trait, target sex and participant sex and then
+eliminating all higher-order interactions that were non-significant. While the authors did not
+include the exact code, we were able to replicate the same process by referring to the analyses'
+descriptions in the report. Specifically, we found that the three-way interaction Trait * Participant
+Sex * Target Sex and the two-way interactions Target Sex * Participant Sex and Trait * Target
+
+[[page 5]]
+5
+
+
+Sex were not significant. Hence, in both Study 1 and Study 2, we retained the model with
+preference value as the outcome, Target Sex and the interaction term Participant Sex * Trait as
+predictors. To account for clustering in data, a random intercept for participant ID was included in
+the models to measure between-subject variability.
+
+
+
+Study 1
+First, we successfully replicated all descriptive statistics. After completing the backward
+elimination strategy, we simplified the model and replicated the significant main effect of target
+sex, F (1, 3446.2) = 14.768, p < .001 and the significant interaction between participant sex and
+trait, F (5, 3037) =15.589, p < .001 on ideal preference values. In line with the authors’ reports,
+the main effect of target sex was such that preference values were higher across dimensions for
+male targets than for female targets (b = 0.200), indicating that, across traits, both male and female
+participants held higher ideal standards for male partners.
+       Next, we probed the interaction between participant sex and trait by fitting models
+predicting preference values from participant sex and target sex, separately for each trait. We
+successfully replicated results demonstrating that male participants preferred ideal partners who
+were more physically attractive (b = .279, p = .004) and younger (b = -.665, p < .001) relative to
+female participants. We also successfully replicated results demonstrating that male participants
+preferred ideal partners who were significantly less kind relative to female participants (b = -.256,
+p = .007). We also found an additional significant result that was not reported. Namely, participants
+reported a preference for male targets that were older (b = .283, p = .001). Finally, we found a
+significant effect that was not reported, whereby participants reported a preference for greater
+kindness for male targets (b =.136, p = .002). Notably, although these results were not reported in
+the published manuscript, they were acknowledged in the original coding script.
+
+
+Like the authors, we did not find a significant effect of participant sex on preferences for resources
+(b = -.082, p = .389). We then replicated the results demonstrating that female participants (M =
+6.23) reported greater desire for resources in a partner than did male participants (M = 5.82), and
+that this pattern reversed when considering same sex targets, with male participants (M = 6.13)
+reporting greater on-average preferences for resources than female participants (M = 5.91). Taken
+together, we successfully replicated all findings from Study 1.
+
+[[page 6]]
+6
+
+
+Study 2
+       Study 2 consisted of a replication and extension of Study 1. All descriptive statistics were
+successfully replicated. However, the manuscript appears to have the means for male and female
+participants reversed.
+       Then, we successfully replicated the model showing a significant main effect of target sex,
+F(1, 1976.1) = 11.70, p < .001, and a significant interaction between participant sex and trait, F(5,
+1974.2) = 21.54, p < .001. By examining the coefficient depicting the main effect of target sex, we
+arrived at the same conclusion that preference values were higher for male targets than for female
+targets (b = 0.15). The authors report having fit an additional linear mixed model including a three-
+way interaction between participant sex, partner sex and trait predicting ideal preference value.
+We replicated the non-significant effect of the interaction F(5, 1963.2) = 0.52, p = .765.
+       Next, the authors explored the sex-by-trait interaction by refitting linear mixed models
+predicting each trait individually from target sex and participant sex. We successfully replicated
+the finding revealing that, as in Study 1, male participants (relative to female participants) preferred
+ideal partners that were more physically attractive (b = 0.35, p = 0.120) and younger (b = -0.95, p
+< .001). The authors found that in contrast to the results obtained in Study 1, male and female
+participants’ overall preference for kindness (b = -0.25, p = .085) did not differ. When re-running
+the model, we also found this non-significant main effect of participant sex in predicting preference
+value of kindness in an ideal partner. Like the authors, we found a non-significant effect of
+participant sex (b = -0.20, p = .170) on preference for resources. Subsequently, the authors
+predicted ideal value of resources from an interaction between participant sex and target sex, after
+recoding target sex as opposite or same as participant sex. Replicating the authors’ findings, we
+found a significant interaction between participant sex and whether the target was same as or
+opposite of participant sex (b = -0.54, p < .001). Further describing this finding, the authors report
+that when considering opposite-sex targets, female participants (M = 6.53) reported greater desire
+for resources in a partner than did male participants (M = 5.89), which is consistent with what we
+observed. The authors make the following observation: “However, when considering same-sex
+targets, this pattern reversed: Male participants (M = 6.19) reported greater on-average preferences
+for resources (M = 6.29) than did female participants.” We believe that the authors made a writing
+error and inversed the means for male and female participants. The sentence should read:
+“However, when considering same-sex targets, this pattern reversed: Male participants (M = 6.29)
+
+[[page 7]]
+7
+
+
+reported greater on-average preferences for resources than did female participants (M = 6.19).”
+       To address the possibility that bisexual participants’ mate preferences differ significantly
+from those of heterosexual participants, the authors re-ran all analyses pooling both bisexual and
+heterosexual participants, examining exclusively opposite-sex preferences. Further, the
+researchers also included sexual orientation as a potential predictor in the models. They predicted
+ideal preference values from an interaction of trait, participant sex and sexual orientation, and
+found this three-way interaction to be non-significant (F(5,1775) = 1.90, p = .091). We
+successfully replicated this result. Given the marginal significance of the result, the authors opted
+to decompose the three-way interaction by exploring two-way interactions between participant sex
+and sexual orientation for each individual trait. The authors found that sexual orientation interacted
+with participant sex in predicting preferences for kindness (F(3, 355) = 9.62, p = .021), a result
+which we replicated. Like the authors, we found that no other participant sex by sexual orientation
+interaction was significant in predicting preferences for health, intelligence, physical attractiveness
+and age.
+
+
+
+
+4.2 Discrepancies Between Manuscript and Code Provided
+       In both Study 1 and Study 2, the outcome variable was described as “the participants’ rating
+for each of the five measured traits.” However, upon re-running the analyses using the R code
+provided, we observed that the outcome variable in both studies contained ratings for six
+preferences, rather than five (health, intelligence, kindness, physical attractiveness, resources, age
+difference). It is unclear whether the authors intended to include all six variables and made a
+reporting error in the manuscript, or if one of the traits was mistakenly included and should not
+have been part of the outcome variable. Therefore, we cannot conclude with confidence that this
+represents a coding error or if there was a misreporting of the number of traits in the manuscript.
+As mentioned by the authors, age was measured on a different scale than the five other traits. This
+difference in scale may have contributed to differences in residual variance for age compared to
+other traits, potentially contributing to the observed heteroscedasticity.
+       To address this possibility, we examined the residuals plot for the initial omnibus models
+for Study 1 and Study 2. Specifically, we observed that the assumption of equal variance appeared
+to be violated (Figure 1; Figure 4) in both studies. We separated the residuals plot by each of the
+
+[[page 8]]
+8
+
+
+six trait dimensions to examine whether age might be the source of this issue. These plots indicated
+that the age preference seemed to be driving the unequal variance (Figure 2; Figure 5). Given this,
+we removed age from the trait dimension variable and re-examined the residuals plots, which then
+seemed to meet the assumption of equal variance (Figure 3; Figure 6). Importantly, significant
+results for the main effect of Target Sex and the Trait * Participant Sex interaction held after
+removing age from the model.
+
+
+
+Figure 1.
+Residuals Plot for Study 1 Linear Mixed Model Predicting Ideal Preference Value from Target
+Sex and Trait * Participant Sex.
+
+
+
+
+Figure 2.
+Residuals Plot for Study 1 Separated by Trait Dimension.
+
+[[page 9]]
+9
+
+
+
+
+Figure 3.
+Residuals Plot for Study 1 Linear Mixed Model Predicting Ideal Preference Value from Target
+Sex and Trait *Participant Sex with Age Difference Removed.
+
+[[page 10]]
+10
+
+
+Figure 4. Residuals Plot for Study 2 Linear Mixed Model Predicting Ideal Preference Value from
+Target Sex and Trait * Participant Sex
+
+
+
+
+Figure 5.
+Residuals Plot for Study 2 Separated by Trait Dimension.
+
+[[page 11]]
+11
+
+
+
+
+Figure 6. Residuals Plot for Study 2 Linear Mixed Model Predicting Ideal Preference Value from
+Target Sex and Trait * Participant Sex with Age Difference Removed
+
+
+
+
+4.3 Sensitivity Analyses
+We then turn to sensitivity analyses (robustness reproduction).
+
+
+
+Study 1
+In Study 1, we successfully replicated all three sensitivity analyses. Our results also suggested we
+would detect an effect size (R2) of approximately .0023 with 80% power for a potential three-way
+interaction between participant sex, partner sex and trait. We further determined the effect size for
+lower order effects (i.e. the main effect of partner sex). Here, we replicated the analysis to detect
+an effect size (R2) of approximately .0022 with 80% power, which was slightly different from the
+initial sensitivity analysis of .0021 with 80% power. We also conducted a sensitivity analysis for
+
+[[page 12]]
+12
+
+
+a two-way interaction between participant sex and target sex on resource preference and found that
+with 80% power, we would be able to detect an effect size (R2) of approximately .0072.
+
+
+
+
+Study 2
+As for Study 1, we successfully replicated all five sensitivity analyses conducted by the authors.
+First, we found that with a sample size of n = 182 bisexual participants and 80% power, we would
+be able to detect an effect size (R2) of approximately .0037 for a three-way interaction between
+participant sex, partner sex and trait. Then, we found that we would be able to detect a main effect
+size (R2) of partner sex of approximately .022 with 80% of power. Next, we conducted a sensitivity
+analysis based on the three-way interaction of participant sex, trait, and sexual orientation. This
+analysis demonstrated that with a sample of n = 380 heterosexual and bisexual participants, and
+with 80% power, we were able to detect an effect size (R2) of .0038, which was marginally different
+from what the authors found (.0037). Further, we found that we were able to detect an effect size
+(R2) of .0037 for the two-way interaction between participant sexual orientation and trait with 80%
+power. Finally, we replicated the fifth sensitivity analysis demonstrating an ability to detect an
+effect size (R2) of .0050 for the two-way interaction between participant sex and target sex at 80%
+power.
+
+
+
+
+5. Conclusion
+We successfully reproduced the main results that were reported in Coventry and colleagues’ (2025)
+study that sought to disentangle the relationships between human mate preferences, one’s own sex
+and partner sex. Across two studies, the authors found that preferences for classically differentiated
+traits were largely driven by one’s own sex and that overall standards were mostly driven by
+partner sex, with higher standards reported for ideal male partners relative to female partners. We
+first successfully computationally reproduced all findings across both studies. We uncovered some
+small inconsistencies in reporting, but these had no significant effect on the studies’ results.
+Additionally, we tested robustness reproducibility by removing age from the ideal trait value and
+found that the results still held true. Finally, we successfully replicated the sensitivity analyses that
+were performed in both studies. Future replicators could further explore different analytical
+
+[[page 13]]
+13
+
+
+decisions, such as removing other specific traits in the ideal trait value as well as include covariates
+that were available in the initial data set (e.g. political orientation, religiosity).
+
+
+
+
+                                              References
+
+Coventry, A. J., Mixner, S., Gelbart, B., Walter, K. V., Conroy-Beam, D., & German, T. C.
+   (2025). *Deconfounding Sex and Sex of Partner in Mate-Preference Research. Psychological
+   Science, 36(2), 116-129. https://doi.org/10.1177/09567976251319038 (Original work
+   published 2025)
+
+Hardwicke, T. E., & Vazire, S. (2023). Transparency Is Now the Default at Psychological Science.
+   Psychological Science, 0(0). https://doi.org/10.1177/09567976231221573
+

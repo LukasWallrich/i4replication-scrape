@@ -1,0 +1,277 @@
+[[page 1]]
+      Replication of “DO MOTIVATED CLASSMATES
+       MATTER FOR EDUCATIONAL SUCCESS?”∗
+         Catherine Michaud-Leclerc†, Andrei Munteanu‡, Gabrielle Vasey§
+                                               May 2025
+
+
+                                                Abstract
+      We found that this study was perfectly replicable. The replication package is well-
+      commented, structured and the code executes without any issues. There are what
+      appeared to us small redundancies in the code when standardizing variables, but these
+      redundancies only very minimally affect the results. We also spent time making sure
+      that the data cleaning process made sense and found no major issues. We also ran
+      several robustness checks by recoding the motivation variable. These checks confirmed
+      the main results.
+
+
+
+
+    ∗ Bietenbeck, Jan. ”Do motivated classmates matter for educational success?.” The Economic Journal
+
+135.665 (2025): 36-58.
+    † Département des sciences économiques, Université Laval (Québec, Canada). Email: catherine.michaud-
+
+leclerc.1@ulaval.ca
+    ‡ Département   des sciences économiques,        ESG UQAM (Montréal,          Canada).         Email:
+munteanu.andrei@uqam.ca
+    § Department     of    Economics,     Concordia      University    (Montréal,  Canada).          Email:
+gabrielle.vasey@concordia.ca
+
+[[page 2]]
+      1     Introduction
+      We reproduced and replicated the findings of Bietenbeck (2025). This report presents
+      our findings. Overall, every step of the replication, from raw data, to the cleaned
+      data, to the figures and tables in the paper replicated quasi-perfectly. The codes were
+      also well-commented, structured and easy to follow. We conducted several robustness
+      checks by using different versions of the main explanatory variable (peer motivation).
+      The findings are robust to these changes.
+
+
+
+      2     Running the Replication Package
+      The first step was to actually run the replication package. First, we double-checked
+      that the raw data files are identical to the original data files. We did not do an in-depth
+      analysis, but only made sure that the original files from the Harvard Dataverse have
+      the same number of lines as the files included in the archive.
+          Then, we made sure that we could run the replication package on our machines.
+      The code is well-written, writes quickly, and all the figures and tables from the main
+      body of the paper can be replicated.
+
+
+
+      3     Additional Notes on Data
+      Data files are public STAR data. One data file is obtained from another researcher.1
+      We could, of course, not verify that these data are the original ones provided by that re-
+      searcher.This dataset (data file “public followtest.csv”) contains score data for students
+      who were held back.
+          Moreover, one should note that the questions underlying the student motivation
+      scores are not part of the public dataset. Instead, the motivation scores are provided
+      directly in the dataset.
+
+
+
+      4     Additional Tests and Notes
+      We conducted several other checks regarding the validity of the results.
+
+
+      4.1     Switchers and Leavers
+      We were surprised at the large number of switchers in the data. There are initially
+      6,325 students in STAR schools. There are also 5,276 new students joining STAR
+      schools, and 2,962 new students join STAR schools in second and third grade. This
+      seemed like a large number to us, so we double checked that this is the actual number
+   1 Quote from the data appendix (page 3): “Diane Schanzenbach generously provided me with a different
+
+version of the Project STAR data, which contains CTBS scores for students who attended grades 5-8 in
+Tennessee in any year between 1990 and 1997.”
+
+
+
+                                                  1
+
+[[page 3]]
+of switchers and found it to be so. Another important issue is the number of leavers
+and other students joining (we found that up to 21 students join a school-cohort per
+year).
+
+
+4.2      Variable Labels
+A very minor issue is that some variables do not have labels (e.g. “g4ptnon”), so it
+can be difficult for a potential replicator to navigate the codes and understand what
+each variable does.
+
+
+4.3      Data Cleaning
+First, we carefully read through the data cleaning file line by line to make sure that
+there are no errors in the data cleaning process.
+
+
+4.4      Missing Values
+One concern about the project STAR data is that there are many missing variables.
+The authors address these issues in the paper. We spent a lot of time and effort to
+tabulate different variables, looking at missingness (e.g. missing test scores, missing
+ACT/SAT taking status, etc.). We did not find any major issues, but, as the author
+suggests, missingness is an important issue with the STAR data, given the time frame
+and the number of leavers and switchers in the data.
+
+
+4.5      Grades 5 to 8 Scores
+We also looked at how the grades 5 to 8 test scores are coded. One very small concern
+we have is that students in 1991 to 1994 are assumed to be in grades 5 to 8. However,
+in the data, it appears that approximately 17% of students repeat grades and are not
+yet in grade 5 by those years.
+
+
+
+5        Robustness Checks
+5.1      Coding the Motivation Variable
+We conducted four robustness exercises. We replicated Table 5. First, we commented
+out the standardization code (lines 20 to 30 in the “1c construct peers data.do” file)
+because we felt it was redundant (it standardized a previously standardized variable).
+The results are presented in Table 1.
+    Our second robustness check was to not standardize classroom-level motivation.
+However, we build this variable based on the non-standardized student-level motivation
+variables. The results are in Table 2:
+
+
+
+
+                                           2
+
+[[page 4]]
+                        Table 1: Table 5: Replication Exercise 1
+                                       Reading                         Maths
+                              (1)        (2)        (3)        (4)       (5)       (6)
+Peer motivation             0.082∗∗∗   0.074∗∗∗   0.071∗∗∗    0.037     0.033     0.028
+                             (0.023)    (0.023)    (0.024)   (0.032)   (0.032)   (0.033)
+Peer reading achievement               0.154∗∗    0.153∗∗              0.150∗∗   0.134∗∗
+                                        (0.064)    (0.066)             (0.067)   (0.067)
+Peer math achievement                    0.037      0.041               0.051     0.062
+                                        (0.058)    (0.059)             (0.057)   (0.058)
+KG repeater peer in class               –0.069     –0.076               0.005    –0.003
+                                        (0.073)    (0.073)             (0.086)   (0.088)
+Peer share male                                    –0.195                        –0.421∗
+                                                   (0.271)                       (0.233)
+Peer share free lunch                               0.146                         0.006
+                                                   (0.252)                       (0.282)
+Peer share Black                                    0.160                         0.036
+                                                   (0.307)                       (0.333)
+Observations                  2185      2185        2185      2196      2196      2196
+
+
+
+
+                        Table 2: Table 5: Replication Exercise 2
+                                       Reading                         Maths
+                              (1)        (2)        (3)        (4)       (5)       (6)
+Peer motivation             0.061∗∗∗   0.056∗∗∗   0.053∗∗∗    0.028     0.025     0.021
+                             (0.018)    (0.017)    (0.018)   (0.024)   (0.024)   (0.025)
+Peer reading achievement               0.154∗∗    0.152∗∗              0.150∗∗   0.134∗∗
+                                        (0.064)    (0.066)             (0.067)   (0.067)
+Peer math achievement                    0.037      0.041               0.051     0.062
+                                        (0.058)    (0.059)             (0.057)   (0.058)
+KG repeater peer in class               –0.069     –0.076               0.005    –0.003
+                                        (0.073)    (0.073)             (0.086)   (0.088)
+Peer share male                                    –0.196                        –0.421∗
+                                                   (0.271)                       (0.233)
+Peer share free lunch                               0.145                         0.006
+                                                   (0.252)                       (0.282)
+Peer share Black                                    0.161                         0.035
+                                                   (0.307)                       (0.332)
+Observations                  2185      2185        2185      2196      2196      2196
+
+
+
+
+                                           3
+
+[[page 5]]
+                          Table 3: Table 5: Replication Exercise 3
+                                         Reading                                 Maths
+                                  (1)          (2)          (3)        (4)         (5)        (6)
+                                     ∗∗∗          ∗∗∗         ∗∗∗
+Peer motivation                0.233        0.213       0.203         0.106      0.093       0.080
+                                (0.067)      (0.066)     (0.069)     (0.091)    (0.090)     (0.093)
+Peer reading achievement                    0.154∗∗     0.153∗∗                 0.150∗∗     0.134∗∗
+                                             (0.064)     (0.066)                (0.067)     (0.067)
+Peer math achievement                         0.037       0.041                  0.051       0.062
+                                             (0.058)     (0.059)                (0.057)     (0.058)
+KG repeater peer in class                    –0.069      –0.076                  0.005      –0.003
+                                             (0.073)     (0.073)                (0.086)     (0.088)
+Peer share male                                          –0.195                             –0.421∗
+                                                         (0.271)                            (0.233)
+Peer share free lunch                                     0.146                              0.006
+                                                         (0.252)                            (0.282)
+Peer share Black                                          0.160                              0.036
+                                                         (0.307)                            (0.333)
+Observations                     2185         2185        2185        2196        2196       2196
+
+
+       Our third robustness check was to not standardize classroom-level motivation.
+    Again, we build this variable based on the standardized student-level motivation vari-
+    ables. The results are in Table 3. Here, the point estimates change significantly because
+    the scale of the variable is very different from the standardized variable. However, the
+    sign of the coefficients is consistent with the main results.
+       Lastly, we replicated Table 5 and drop all observations with missing controls (gen-
+    der, race, free such status, age, old for grade, and class-level controls). There are 92
+    observations with missing variables. The results are very similar once we do this:
+
+
+    5.2     Heterogeneity Analysis
+    In the code, we noticed that that regressions were ran separately by sub-group, which
+    explains why some of the heterogeneity estimates can both be above or below the effect
+    for the entire population. In Figure 2, we were puzzled by the fact that in the hetero-
+    geneity analysis by teacher experience, both estimates were above the average effect
+    for the entire population. We reran some of the heterogeneity regressions by using the
+    entire sample and interactions. The results using this methodology are quantitatively
+    different, but their interpretation remains the same.
+
+
+    5.2.1    Other Minor Issues
+    As a small note, Figure B1 in the appendix is not referenced in the main body of the
+    paper. Also, in Figure 2, the old-for-grade control is missing in one of the specifications.
+    This has a very small effect on the results but, for consistency, it would have been
+
+
+                                                 4
+
+[[page 6]]
+                         Table 4: Table 5: Replication Exercise 4
+                                        Reading                           Maths
+                                 (1)        (2)        (3)        (4)       (5)       (6)
+                                    ∗∗∗        ∗∗∗        ∗∗∗
+Peer motivation               0.079       0.072      0.069       0.034     0.030     0.025
+                               (0.024)     (0.024)    (0.025)   (0.030)   (0.030)   (0.030)
+Peer reading achievement                  0.132∗∗     0.127∗              0.127∗     0.105
+                                           (0.066)    (0.067)             (0.067)   (0.066)
+Peer math achievement                       0.066      0.071               0.078     0.091
+                                           (0.058)    (0.060)             (0.057)   (0.057)
+KG repeater peer in class                  –0.083     –0.089              –0.003    –0.008
+                                           (0.075)    (0.076)             (0.088)   (0.090)
+Peer share male                                       –0.219                        –0.455∗
+                                                      (0.277)                       (0.234)
+Peer share free lunch                                  0.092                        –0.096
+                                                      (0.259)                       (0.284)
+Peer share Black                                       0.116                         0.062
+                                                      (0.314)                       (0.329)
+Observations                    2106       2106        2106      2104      2104      2104
+
+
+    preferable to keep that variable.
+
+
+
+
+                                              5
+
+[[page 7]]
+6     Conclusion
+In summary, the results of the study are replicable, from raw data to final figures. The
+code is also well-commented and well-structured. We essentially found no issues with
+respect to replicability worth mentioning.
+
+
+
+
+                                             6
+
+[[page 8]]
+References
+Bietenbeck, J. (2025). Do motivated classmates matter for educational success? The
+  Economic Journal, 135(665):36–58.
+
+
+
+
+                                        7
+

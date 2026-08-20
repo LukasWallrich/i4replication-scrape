@@ -1,0 +1,248 @@
+[[page 1]]
+  A comment on “Risky-choice framing effects result partly from
+      mismatched option descriptions in gains and losses”
+
+
+Amélie Gourdon-Kanhukamwe (King’s College London)*, Mahmoud Elsherif (University of
+Leicester, University of Birmingham), Zlatomira Ilchvoska (University of York, University of
+Birmingham)
+
+*Corresponding author: amelie.gourdon-kanhukamwe@kcl.ac.uk
+
+There is no conflict of interest
+
+
+
+
+                                             Abstract
+
+DeKay and Dou (2024) examined the effect of the researchers explored whether the framing
+effect would be reduced or eliminated when the descriptions of the choice options were matched
+across the gain and loss frames (e.g., using both positive and negative information in each
+description, or consistently using only positive or only negative information). In their preferred
+analytical specification, the authors find that while the matched description focused on good or
+bad outcomes explained a substantial amount of variation in risk preferences, a considerable
+framing effect still remained even in their balanced design where option descriptions were more
+carefully matched. The framing effect remains. Their point estimates are statistical significant at
+the 5% levels. First, we computationally reproduced the main claims of the paper. Second, we did
+test the robustness of the results by adding age, gender or race to the sample. We find that adding
+age, race or gender to the sample did not affect the point estimate.
+
+
+
+
+1. Introduction
+
+[[page 2]]
+DeKay and Dou (2024), henceforth, (DD), investigated the risky-choice framing effect.
+Specifically, the researchers aimed to test the hypothesis that this effect is partly due to
+mismatched option descriptions across gain and loss frames. The study used data from
+two convenient groups of participants: 1,010 participants recruited via Amazon
+Mechanical Turk (CloudResearch) in Fall 2019. After exclusions, 906 participants
+remained. Student Sample: 651 undergraduates from the Department of Psychology at
+The Ohio State University in Spring 2020. After exclusions, 521 participants remained.
+Each participant was assigned to one of 18 experimental cells, representing different
+combinations of good and bad aspects in the descriptions of certain and risky options
+within either a gain or loss frame in four randomly ordered scenarios (e.g., infectious
+disease, financial investment, wildfire, drought), each presented in either a gain or loss
+frame. For each scenario, participants made a binary choice between a certain option
+and an all-or-none risky option with the same expected value. They also indicated their
+strength of preference on a 7-point scale. DD describe their findings on p.7 “a positive
+coefficient would indicate a traditional framing effect. The framing effect was significant in
+the CloudResearch sample, b = 2.18, 95% confidence interval (CI) = [1.15, 3.21], odds
+ratio (OR) = 8.82, d = 1.20, z = 4.15, p < .001, and in the student sample, b = 0.96, 95%
+CI = [0.24,1.68], OR = 2.61, d = 0.53, z = 2.60, p = .009.” Our point of estimates are
+statistically significant at 5% of the level.
+
+       In the present report prepared as part of a collaboration between the Institute for
+Replication and Psychological Science (Hardwicke & Vazire, 2023), we investigate
+whether their analytical results are computationally reproducible and further test their
+replicability and robustness to: (1) adding gender and race to the model and (2) adding
+age to the model. In their original analysis, they investigated the framing effect within the
+group but did not separate it into gender or race, despite evidence showing gender, age
+and race affect the framing effect (e.g. Best & Charness, 2015; Piñon & Gambara, 2005;
+Xu, 2024, 2025). We are grateful to the original authors for providing everything in the
+replication package.
+       We also successfully reproduced DD’s main findings, with no coding errors. In
+terms of testing the sensitivity of the results, we add gender, race and age to the model.
+
+[[page 3]]
+We find that adding gender, race and age increases the size of the framing effect but
+takes variance away. The point estimate for framing remains significant.
+
+
+2. Computational Reproducibility
+
+
+We used the replication package here: https://osf.io/92jt3/files/osfstorage. The cleaning
+codes, data and analysis data were provided in the replication package. We successfully
+computationally reproduced all the main results from the raw data.
+
+
+Table 1.
+Replication package.
+                                   Fully       Partial      No
+ Raw data provided                 X
+ Cleaning code provided            X
+ Analysis data provided            x
+ Analysis code provided            x
+ Reproducible from raw data        X
+ Reproducible from analysis data   X
+
+
+The structure of the table is the same as in the original study. We find that the point
+estimates are strikingly similar, with the sign, magnitude and statistical significance being
+remarkably similar. We observed framing effect (b = 1.64, SE = 0.332, t = 4.94).
+
+
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+
+
+The authors did pre-register their study https://aspredicted.org/sq22k.pdf. The paper
+states that the "hypotheses, methods, and analyses were preregistered." This strongly
+suggests that the preregistered analysis plan specify the design, data collection, and
+analysis plan. For example, in the "Design" section (page 6), the authors mention: "In our
+preregistrations, our primary model also included domain codes and their interactions
+with ValenceDiff and Frame. We consider those effects shortly." The authors did report
+
+[[page 4]]
+minor deviations "(All preregistered analyses are reported in the article or the
+Supplemental Material; very minor deviations and additional analyses are listed in Table
+S1 of the Supplemental Material.)" This implies that the core analyses were carried out
+as specified but do report the simplified version in the main manuscript. Our
+codes/programs are available on the OSF (https://osf.io/cajfh/files/osfstorage; from line
+1164 in the BOTH_analyses.R script). The original authors’ updated codes are available
+at https://osf.io/92jt3/files/osfstorage.
+
+
+3. Robustness Reproduction
+
+
+We now turn our attention to our robustness reproduction. We conduct robustness checks
+by adding race, gender and age to the model. We are adding age, race and gender to the
+model to improve generality of the model and also as previous research has shown these
+are found to affect the framing effect (e.g. Best & Charness, 2015; Piñon & Gambara,
+2005; Xu, 2024). The decision to conduct these robustness checks was taken after
+reading the paper and observing the data and the code. That is, this reproduction and
+robustness analysis was not pre-registered. In particular, after reviewing the code from
+the original paper, we observed that demographic variables had already been considered
+by the original authors, as well as alternative models (i.e., a linear model using a
+continuous outcome instead of a binomial one). However, demographic variables had
+been added one at a time, rather than all together, so we focus on applying these
+robustness checks considering only the control variables supported by the literature, and
+including them at once. This is done for both the primary – binomial – model, and the
+alternative – linear – models. Note finally that while the authors reported analyses
+separately for both samples, the experiment was exactly the same for both samples, and
+the authors also provided a script where both samples were analysed together. This is
+the sample and script we focus on for the robustness checks, largely because this offers
+a larger sample size, critical for some of the demographics considered here (e.g., the ratio
+of minority racial groups participants to white participants was approximately 1:10). As
+such, another control variable was included in our robustness checks, namely the sample
+the participant was from (Mturk or student sample). Finally, it should be noted that while
+
+[[page 5]]
+we wrote code for – and ran – robustness checks on the matched and mismatched
+comparisons, we will not report these here as the issue of small subsamples is stronger
+with these analyses1.
+
+
+
+
+3.1 Regression model
+For our analysis, we rely on the same specifications and models as that of the regression
+models conducted by the authors. The analysis was conducted on framing effects and
+valence effects. See the original study for more details. However, we added three
+demographic predictors to the model.
+
+
+3.2 Results
+We investigate whether age has an impact on the sign, magnitude and statistical
+significance of the framing effect. For this analysis, age, gender and race of participants
+were included, as well as their respective interactions with frame and valence difference.
+The age of participants ranged from 18 to 74. The dependent variable, framing effect, is
+the response to gains and losses across all 81 scenarios. Our findings are reported in
+Table 2.
+
+
+
+
+1 Some of these analyses reveal interactions with demographic variables, but which demographic variable
+
+interacts with frame changes depending on the pair. Thus, considering the smaller subset of data these
+analyses involve, we deemed these interactions spurious.
+
+[[page 6]]
+Table 2.
+Linear mixed model estimates for valence difference, frame, sample and selected demographic variables.
+ Predictor                             Estimate    Standard error    z-value   p-value   Original estimate (standard error)
+ (Intercept)                           -1.879      0.295             -6.360              -0.954 (0.058)
+ Valence Difference                    0.829       0.145             5.713     < .001    0.862 (0.044)
+ Frame                                 1.286       0.393             3.277     .001      0.943 (0.111)
+ Age                                   0.012       0.010             1.229     .219      -
+ Female                                -0.126      0.166             -0.756    .450      -
+ Asian Dummy                           0.632       0.258             2.453     .014      -
+ Black Dummy                           0.010       0.318             0.032     .974      -
+ Sample                                -0.299      0.238             -1.259    .208      -0.018 (0.110)
+ Valence Difference * Age              0.002       0.005             0.354     .724      -
+ Frame * Age                           -0.009      0.013             -0.697    .486      -
+ Valence Difference * Female Dummy     0.134       0.084             1.594     .111      -
+ Frame * Female Dummy                  0.157       0.227             0.692     .489      -
+ Valence Difference * Asian Dummy      0.002       0.134             0.017     .987      -
+ Frame * Asian Dummy                   -0.653      0.373             -1.748    .080      -
+ Valence Difference * Black Dummy      0.308       0.182             1.692     .091      -
+ Frame * Black Dummy                   0.476       0.475             1.003     0.316     -
+ Valence Difference * Sample           0.170       0.121             1.398     0.162     0.213 (0.081)
+ Frame * Sample                        0.392       0.326             1.203     0.229     0.365 (0.219)
+Note. The original estimate and standard error are from the model including only sample as a control variable (`mlrMTurkSamp` in the
+BOTH_analyses.R script). The robustness check model presented here is `mlr1_all` in that same script.
+
+[[page 7]]
+The frame and valence difference remain significant predictors at the 5% level. The
+estimate for valence difference remains similar in magnitude (having slightly increased),
+as well as for frame (having marginally reduced). Compared to the original, the standard
+error for valence difference increased by .100, while for framing, it increased by 0.282
+points. Additionally, the estimate for sample, although already not significant in the
+original model, also reduced to near null, suggesting that sample was previously
+confounded with differences in the demographic composition of the two samples (which
+the authors also believe, as we understand from their scripts).
+
+
+4. Conclusion
+
+
+As set, we tested the findings for their reproducibility, that is, whether we could simply
+reproduce the scripts shared with the paper, using the data also shared with the paper.
+We confirm that the analysis was fully reproducible. The second part of our task was to
+test the robustness of the reported effects. First, we noted that the authors had already
+quite comprehensively tested these. Thus, we conducted a few robustness checks that
+the authors may not have envisioned for their original analyses, focusing on demographic
+variables that the literature suggested as relevant, as well as the participant group, and
+incorporating them all at once in the models. Within these models, the framing effect and
+valence effect survived demographic variables and did not interact with them. Thus, we
+are satisfied that the findings of this paper are not only reproducible, but that the effects
+are robust.
+
+
+References
+
+
+
+
+Best, R., & Charness, N. (2015). Age differences in the effect of framing on risky choice:
+       A      meta-analysis.      Psychology       and      Aging,     30(3),      688–698.
+       https://doi.org/10.1037/a0039447
+
+[[page 8]]
+DeKay, M. L., & Dou, S. (2024). Risky-Choice Framing Effects Result Partly From
+       Mismatched Option Descriptions in Gains and Losses. Psychological Science,
+       35(8), 918–932. https://doi.org/10.1177/09567976241249183
+DeKay, M. L., & Dou, S. (2025, January 7). Are risky-choice framing effects artifacts of
+       mismatched comparisons? https://osf.io/92jt3/
+Piñon, A., & Gambara, H. (2005). A meta-analytic review of framing effect: Risky, attribute
+       and goal framing. Psicothema, 17(2), 325–331.
+Xu, L. (2024). Advanced age predicts increased susceptibility to attribute, goal, and risky-
+       choice framing in negative frame valences. Humanities and Social Sciences
+       Communications, 11(1), 217. https://doi.org/10.1057/s41599-024-02658-6
+

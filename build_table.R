@@ -17,6 +17,10 @@
 #' version as the top hit when the journal filter is set; we then fetch
 #' an APA string from the Crossref `transform` endpoint.
 #'
+#' Writes i4replication_pairs_base.csv — the bibliographic base table, one row
+#' per scraped report in scrape order. The outcome columns are added later by
+#' apply_recode.R, which writes i4replication_pairs.csv.
+#'
 #' Both lookups are cached. Reruns are cheap.
 
 suppressPackageStartupMessages({
@@ -57,7 +61,7 @@ script_dir <- function() {
 
 root      <- script_dir()
 csv_in    <- file.path(root, "i4replication_reports_checked.csv")
-csv_out   <- file.path(root, "i4replication_pairs.csv")
+csv_out   <- file.path(root, "i4replication_pairs_base.csv")
 cache_dir <- file.path(root, "cache")
 crossref_cache_path <- file.path(cache_dir, "crossref_originals.rds")
 apa_cache_path      <- file.path(cache_dir, "crossref_apa.rds")
@@ -282,6 +286,34 @@ if (length(retry_idx) > 0) {
   }
   save_cache(cr_cache,  crossref_cache_path)
   save_cache(apa_cache, apa_cache_path)
+}
+
+# ---- Hand-supplied DOIs ---------------------------------------------------
+
+# Crossref's bibliographic search misses a few originals whose DOI is not in
+# doubt (typographic apostrophes in the title are one cause).
+# recode_outcomes/doi_o_overrides.csv carries those, keyed on the report URL.
+ovr_path <- file.path(root, "recode_outcomes", "doi_o_overrides.csv")
+if (file.exists(ovr_path)) {
+  ovr <- read_csv(ovr_path, show_col_types = FALSE)
+  hit <- 0L
+  for (k in seq_len(nrow(ovr))) {
+    idx <- which(d$url == ovr$url_r[k])
+    # Exactly one target, so a typo in the URL fails here rather than silently
+    # doing nothing or rewriting several rows at once.
+    stopifnot(length(idx) == 1)
+    if (is.null(apa_cache[[ovr$doi_o[k]]])) {
+      apa_cache[[ovr$doi_o[k]]] <- apa_from_doi(ovr$doi_o[k])
+      Sys.sleep(0.2)
+    }
+    d$doi_o[idx]         <- ovr$doi_o[k]
+    d$ref_o[idx]         <- apa_cache[[ovr$doi_o[k]]] %||% NA_character_
+    d$cr_item_title[idx] <- NA_character_
+    d$cr_score[idx]      <- NA_real_
+    hit <- hit + length(idx)
+  }
+  save_cache(apa_cache, apa_cache_path)
+  cat(sprintf("hand-supplied DOIs applied: %d rows\n", hit))
 }
 
 # ---- Build output table ---------------------------------------------------

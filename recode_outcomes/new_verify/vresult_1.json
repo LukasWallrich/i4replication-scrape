@@ -1,0 +1,92 @@
+[
+  {
+    "row": 192,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Reproduction only 'largely successful'; minor to moderate errors found, though not requiring correction.",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "No robustness quote provided."
+  },
+  {
+    "row": 197,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "No difference between output and published results; code ran without modification; Romano-Wolf p-values matched.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Key findings stable without baseline controls; placebo assignment null; checks support original analysis."
+  },
+  {
+    "row": 202,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "low",
+    "computational_reason": "Called perfectly replicable, but code redundancies in standardizing variables 'very minimally affect the results', so not full agreement.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Findings stated robust to alternative versions of the main explanatory variable."
+  },
+  {
+    "row": 207,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Small numerical differences across R versions; paper's zero-fixation exclusion not implemented in the analysis code.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Robustness reproductions confirm substantive conclusions stable to reasonable analytic variations."
+  },
+  {
+    "row": 212,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Only 'most' of the analysis reproduced; minor discrepancies of about 0.01 across coefficients and test statistics.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Results only 'largely consistent'; alternative simpler model fits equally well and questions the original model."
+  },
+  {
+    "row": 217,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Results 'largely reproducible' with occasional very minor discrepancies against the manuscript.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Conditioning on language family dramatically reduces IV estimates for trust motifs and renders them non-significant."
+  },
+  {
+    "row": 222,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Coding error found: two differing data frames, analysis based on the overwritten one, though main results unaffected.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Conclusions robust to ANOVA and post-hoc pairwise comparisons."
+  },
+  {
+    "row": 227,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Three studies matched apart from rounding, but 1A2, 1B2 and 2B could not be reproduced for lack of code.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Asinh transformation check did not substantially change the authors' conclusions; no failure reported."
+  },
+  {
+    "row": 232,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "One exception in SPSS and minor discrepancies in some standard error estimates.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Regression with log-transformed variable did not produce a significant interaction effect."
+  },
+  {
+    "row": 237,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "All reported test statistics accurately reproducible; graphs identical; only speed and one-click inconveniences noted.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Main result robust to three pre-registered alternative specifications; conclusions further strengthened."
+  }
+]

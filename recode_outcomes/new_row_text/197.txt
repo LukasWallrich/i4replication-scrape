@@ -1,0 +1,366 @@
+[[page 1]]
+      A comment on “Cumulative Impacts of
+       Conditional Cash Transfer Programs:
+      Experimental Evidence from Indonesia”∗
+                       Tobias Auer                   Didier Ruedin
+                                   January 19, 2026
+
+
+                                          Abstract
+          Cahyadi et al. (2020) examine the cumulative effects of conditional cash
+      transfer programs in Indonesia after 2 and 6 years. They find beneficial ef-
+      fects for several of the indicators targeted by the cash transfer programme.
+      They find a substantial increase in childcare using trained professionals, the
+      number of under-15 out of school fell by half, and stunting fell by 23 per
+      cent. By contrast, they found no transformative economic change for the
+      households that received crash transfers. We successfully computationally
+      reproduced the main results of the paper. Additionally, we successfully used
+      a fake treatment as a placebo and showed that the results are robust against
+      the omission of control variables. Moreover, we could verify the coding of two
+      variables, which we tested and confirmed to correspond to the WHO defini-
+      tion.
+
+          Keywords: replication, experiment, economics, cash transfer, health
+
+          JEL codes: I21, I38, J13, J24, O15
+
+
+
+
+  ∗
+    Authors: Auer: University of Basel. Corresponding author, e-mail: tobias.auer@unibas.ch.
+Ruedin:    University of Neuchâtel and University of the Witwatersrand, e-mail:           di-
+dier.ruedin@unine.ch. Funding from the NCCR on the move (funded by the Swiss National Science
+Foundation, grant number 51NF40 205605). Acknowledgements: Lenka Fiala
+
+
+                                              1
+
+[[page 2]]
+1   Introduction
+
+Cahyadi et al. (2020) examine the cumulative effects of conditional cash transfer
+programmes in Indonesia 2 and 6 years after the intervention in 2007. Conditional
+cash transfers have been implemented in over 70 countries since their introduction
+in 1997 in Mexico (Oportunidades programme, later known as Prospera). They
+consist of cash transfers to households or individuals intending to reduce poverty,
+while the transfers are conditional on specific actions like sending children to school
+or having regular medical check-ups.
+    Cahyadi et al. (2020) evaluate the Indonesian conditional cash transfer pro-
+gramme Program Keluarga Hatapan (PKH), which was introduced in 438 randomly
+selected sub-districts among 736 eligible sub-districts. The programme covers re-
+gions with a population of over 36 million people. In 360 randomly selected districts,
+a follow-up survey was carried out after 2 years, and again after 6 years (with 95%
+households successfully re-surveyed). They find beneficial effects for several of the
+indicators targeted by the cash transfer programme. In particular, they find a sub-
+stantial increase in childcare using trained professionals, the number of under-15
+out of school fell by half, and stunting fell by 23 per cent. By contrast, they found
+no transformative economic change for the households that received crash transfers,
+even though human capital accumulation increased. The analysis accounts for mul-
+tiple hypothesis testing using state-of-the-art Romano and Wolf family-wise error
+rates (Clarke et al. 2020).
+    In the present report prepared for the Institute for Replication (Brodeur et al.
+2024), we investigate whether their analytical results are computationally repro-
+ducible and further test their replicability and robustness to: (1) considering fake
+treatment controls, (2) running the models without control variables. We can com-
+putationally reproduce the results in the article (Table 1 to Table 7). We have
+furthermore computationally reproduced the Romano and Wolf family-wise error
+rates for Table 5, and retraced the recoding and definitions used for two of the
+variables (‘number of prenatal visits’, ‘times weighted in the last 3 months (0-60
+months)’).
+    In terms of reproducibility, the original study was successfully reproduced using
+the prepared data made available in the replication package. Additionally, we con-
+
+                                          2
+
+[[page 3]]
+ducted a series of plausibility and robustness checks, none of which alter or challenge
+the conclusions of the original study.
+
+
+
+2   Computational Reproducibility
+
+We used the replication package available at the journal website, hosted on Open
+ICPR. The replication package includes both raw and analysis data, alongside the
+full set of do-files required to reproduce the tables and figures from the paper. A
+codebook was not included, although most variables are labelled. Since variable
+names and labels are largely in Indonesian, we translated a subset of variable labels
+to better navigate and interpret the code provided.
+    The replication package is organised around a master script that executes the
+full workflow. When running the master file, the analysis datasets are re-generated
+from the raw data and saved, before the analysis scripts produce all reported results.
+We note that the authors de-identified one dataset before making it available, as it
+contained personally identifiable information, which does not affect our ability to
+reproduce the results. Finally, the replication package also includes the output for
+the computationally intensive Romano and Wolf family-wise error rates, which can
+be replicated with the code provided. See Table 1 for details.
+
+             Table 1: Replication Package Contents and Reproducibility
+
+
+                Replication Package Item              Fully      Partial     No
+
+                Raw data provided                       ✓
+                Analysis data provided                  ✓
+                Cleaning code provided                  ✓
+                Analysis code provided                  ✓
+                Reproducible from raw data              ✓
+                Reproducible from analysis data         ✓
+
+Notes: This table summarizes the replication package contents contained in Cahyadi et al. (2020).
+The master do-file successfully rebuilds the intermediate datasets from the raw data sets and
+reproduces the analysis outputs. Given the large number of datasets and construction scripts, we
+did not manually check every do-file in the data preparation pipeline. Random sampling of raw
+datasets and scripts used to construct data sets showed no inconsistencies with the documentation
+and final analysis.
+
+
+
+    The results reported in the article are fully replicable with the code provided
+
+
+                                               3
+
+[[page 4]]
+by the authors (Table 1, Table 2, Table 3, Table 4, Table 5, Table 6, Table 7).
+We observe no difference between our output and the published results, and all
+do-files, as well as the master do-file run without requiring any further corrections
+or modifications. We also computationally verified the Romano Wolf p-values for
+one of the tables (Table 5) and found no discrepancies.
+
+
+
+2.1    Pre-analysis Plan
+
+As far as we could tell, the authors did not register a pre-analysis plan. While this
+does not affect the internal validity of the design, it limits our ability to bench-
+mark the published outcomes and specifications against a pre-committed analysis.
+Therefore, we focus on computational reproducibility using the provided replication
+package, and complement this with the following robustness and plausibility checks.
+
+
+
+3     Robustness Reproduction
+
+The original study is based on a randomised controlled trial (RCT) design, and
+the main estimates are obtained using an instrumental variable (IV) approach,
+where assignment to a treated sub-district serves as an instrument for programme
+receipt (Cahyadi et al. 2020). Since the empirical strategy and identification are
+identical across outcomes, we focus the robustness checks on Tables 2 and 4, which
+contain the paper‘s central results (Cahyadi et al. 2020). Given the experimental
+setting and the convincing identification strategy, we expect the main results to
+be relatively insensitive to specification changes (Ariel et al. 2022, Dunning 2012).
+Nonetheless, robustness checks remain useful to verify that the reported effects are
+not mechanically driven by modelling choices (Angrist and Pischke 2009).
+      First, we re-run the regression models without baseline control variables. We
+do this to test the sensitivity of the main estimates to the inclusion of the chosen
+covariates and to see whether specifically chosen controls drive the estimates. Over-
+all, the results remain stable in magnitude and statistical significance, and we do
+not observe changes that would alter the substantive conclusions. This is consistent
+with the experimental design, where treatment assignment should be orthogonal to
+
+
+                                          4
+
+[[page 5]]
+baseline characteristics in expectation (Angrist and Pischke 2009).
+      Second, we implement a placebo test by randomly reassigning treatment at the
+Kecamatan (district) level and using this placebo indicator as an instrument in
+the IV specification. Under this diagnostic check, placebo assignment should not
+predict program receipt and should generate no systematic effects on the outcomes.
+Consistent with this expectation, we find no meaningful relationships between the
+placebo treatment assignment and outcomes in Tables 2 and 4, supporting the
+interpretation that the main findings do not appear due to random correlations or
+sample size.
+
+
+
+3.1    Verifying plausibility
+
+In addition to robustness checks, we conducted a set of plausibility checks to validate
+implementation details and verify that variables are constructed as described. First,
+we considered alternative ways to cluster the data, but could not identify other
+obvious approaches given the study design and level of randomisation.
+      Second, we traced the coding and construction of some randomly chosen outcome
+variables. The number of prenatal visits is constructed by combining the number of
+visits to 8 different locations (hospital, midwives, etc.). We verified that all relevant
+locations in the raw data are included in the final combined variable. For the
+variables on being stunted or malnourished, the coding follows the WHO definitions.
+The variable measuring the number of weighings in the past 3 months was also
+successfully verified in the code.
+      Third, we checked the extent of missing data in the main outcomes and controls.
+Missingness is generally limited and does not appear to influence results through
+sample selection. Finally, we checked whether the number of observations in Ta-
+ble 4 is sufficient for reliable inference. We naively assumed that the observations
+in the extreme categories could be small, leading to disproportionate influence on
+the results. However, for both ‘severely stunted children’ (N=5002) and ‘severely
+malnourished children’ (N=1503), the number of observations in each category is
+large enough to support robust statistical analysis. They are greatly above con-
+servative rules of thumb, thresholds of 150 observations per category. Moreover,
+
+
+
+                                           5
+
+[[page 6]]
+a simple multi-regression power calculation (assuming 100 covariates, α = 0.001,
+power = 0.95, and an effect size of f 2 = 0.089) implies a required sample size of
+roughly 945 people, which is far below the available sample sizes.
+
+
+
+4   Conclusion
+
+We successfully replicated the main empirical results of Cahyadi et al. (2020) using
+the replication package provided by the authors. All do-files run without requiring
+manual corrections, and our reproduced coefficients match the published results
+across Tables 1-7. In addition, we replicated the computationally intensive Romano-
+Wolf adjusted p-values for the multiple testing corrections reported in Table 5.
+    Beyond computational reproducibility, we successfully implemented robustness
+checks focusing on the main outcome tables. The key findings remain stable when
+omitting baseline controls, and as expected, placebo treatment assignment produces
+no significant treatment effects. Taken together, these checks support the credibility
+of the original analysis.
+
+
+
+
+                                          6
+
+[[page 7]]
+References
+
+Angrist, J. D. and Pischke, J.-S.: 2009, Mostly Harmless Econometrics: An Em-
+ piricist’s Companion, Princeton University Press.
+ URL: http://www.jstor.org/stable/j.ctvcm4j72
+
+Ariel, B., Bland, M. P. and Sutherland, A.: 2022, Experimental Designs, SAGE
+  Publications, London.
+
+Brodeur et al.: 2024, Mass Reproducibility and Replicability: A New Hope, I4R
+  Discussion Paper Series .
+
+Cahyadi, N., Hanna, R., Olken, B. A., Prima, R. A., Satriawan, E. and Syamsul-
+  hakim, E.: 2020, Cumulative Impacts of Conditional Cash Transfer Programs:
+  Experimental Evidence from Indonesia, American Economic Journal: Economic
+  Policy 12(4), 88–110.
+  URL: https://www.aeaweb.org/articles?id=10.1257/pol.20190245
+
+Clarke, D., Romano, J. P. and Wolf, M.: 2020, The Romano–Wolf multiple-
+  hypothesis correction in Stata, The Stata Journal 20(4), 812–843.
+  URL: https://doi.org/10.1177/1536867X20976314
+
+Dunning, T.: 2012, Natural Experiments in the Social Sciences, Cambridge Univer-
+ sity Press, Cambridge.
+
+
+5   Appendix
+
+In the appendix, we provide the tables from our robustness checks and replication
+of Tables 2 and 4.
+
+
+
+
+                                       7
+
+[[page 8]]
+                                                     Table 2: Replication Table 2 (Main vs No Controls)
+
+      Outcome                                            Main: 2Y              Main: 6Y           p-val (2Y=6Y)          No controls: 2Y          No controls: 6Y
+      Number of pre-natal visits                       1.048 (0.473)         0.560 (0.582)              0.485              0.955 (0.477)           0.501 (0.597)
+                                                          [0.140]               [0.706]                                       [0.140]                 [0.706]
+                                                           6.493                 7.147                                         6.493                   7.147
+      Delivery assisted by skilled midwife             0.115 (0.056)         0.233 (0.059)              0.079              0.124 (0.059)           0.224 (0.064)
+                                                          [0.166]               [<0.001]                                      [0.166]                 [<0.001]
+                                                           0.640                  0.770                                        0.640                    0.770
+      Delivery at health facility                      0.112 (0.062)         0.171 (0.066)              0.430              0.127 (0.069)           0.161 (0.070)
+                                                          [0.230]               [0.058]                                       [0.230]                 [0.058]
+                                                           0.457                 0.725                                         0.457                   0.725
+      Number of post-natal visits                      0.842 (0.272)         0.403 (0.317)              0.275              0.841 (0.279)           0.408 (0.337)
+8
+                                                          [0.023]               [0.663]                                       [0.023]                 [0.663]
+                                                           1.234                 1.778                                         1.234                   1.778
+      90+ iron pills during pregnancy                  0.025 (0.049)        -0.035 (0.044)              0.356              0.008 (0.049)           -0.038 (0.048)
+                                                          [0.831]               [0.706]                                       [0.831]                  [0.706]
+                                                           0.179                 0.131                                         0.179                    0.131
+      % of immunizations received for age              0.038 (0.029)         0.048 (0.029)              0.788              0.031 (0.031)           0.044 (0.029)
+                                                          [0.444]               [0.427]                                       [0.444]                 [0.427]
+                                                           0.754                 0.786                                         0.754                   0.786
+      Times received Vitamin A                        -0.022 (0.208)        -0.095 (0.205)              0.799             -0.032 (0.205)           -0.127 (0.221)
+                                                          [0.903]               [0.706]                                       [0.903]                  [0.706]
+                                                           1.639                 1.817                                         1.639                    1.817
+      Times weighed in last 3 months                   0.919 (0.130)         0.250 (0.192)              0.001              0.891 (0.132)           0.272 (0.194)
+                                                          [<0.001]              [0.663]                                       [<0.001]                [0.663]
+                                                            1.791                1.954                                         1.791                   1.954
+     Notes: Each cell reports the IV estimate of PKH exposure on the outcome. Robust standard errors are in parentheses. p-values are in square brackets. The third
+    line for each outcome reports the control mean. “p-val (2Y=6Y)” reports the p-value from a test of equality between the 2-year and 6-year estimates. ‘ “No controls”
+    excludes additional covariates relative to the main specification. The baseline results perfectly correspond to those reported by the authors, and removing controls
+    does not significantly alter the results.
+
+[[page 9]]
+                     Table 3: Placebo tests for Table 2 (cluster random assignment at kecamatan)
+
+      Outcome                                                         Years         IV: coef         IV: SE        IV: p-value
+      Number of pre-natal visits                                      2 years        -24.295        107.891               0.822
+      Number of pre-natal visits                                      6 years          0.543          7.623               0.943
+      Delivery assisted by skilled midwife or doctor                  2 years         77.593       5548.888               0.989
+      Delivery assisted by skilled midwife or doctor                  6 years         -0.699          1.243               0.574
+      Delivery at health facility                                     2 years         51.632       3685.137               0.989
+      Delivery at health facility                                     6 years          0.864          1.287               0.502
+      Number of post-natal visits                                     2 years         84.921       6061.956               0.989
+      Number of post-natal visits                                     6 years         -7.512         10.156               0.459
+      90+ iron pills during pregnancy                                 2 years         -4.961         68.633               0.942
+      90+ iron pills during pregnancy                                 6 years         -0.574          0.620               0.354
+      % of immunizations received for age                             2 years          0.147          0.388               0.705
+9     % of immunizations received for age                             6 years          0.222          0.463               0.631
+      Times received Vitamin A (6 months – 2 years)                   2 years         -1.292         10.190               0.899
+      Times received Vitamin A (6 months – 2 years)                   6 years         -2.295          3.001               0.444
+      Times weighed in last 3 months (0–60 months)                    2 years         -1.043          3.089               0.736
+      Times weighed in last 3 months (0–60 months)                    6 years         -2.401          4.172               0.565
+     Notes: This table reports placebo IV estimates obtained by randomly assigning the program at the kecamatan (subdistrict)
+    level. Standard errors are reported in the “IV: SE” column. The placebo test should yield statistically insignificant estimates.
+
+[[page 10]]
+                                    Table 4: Replication Table 4 (Main vs No Controls)
+
+       Outcome                         Main: 2Y              Main: 6Y             No controls: 2Y          No controls: 6Y
+       Stunted                         -0.028 (0.035)        -0.089 (0.039)       -0.020 (0.036)           -0.096 (0.041)
+                                       [0.822]               [0.061]              [0.822]                  [0.061]
+                                       0.513                 0.390                0.513                    0.390
+       Severely stunted                -0.023 (0.034)        -0.100 (0.029)       -0.018 (0.035)           -0.103 (0.030)
+                                       [0.855]               [<0.001]             [0.855]                  [<0.001]
+                                       0.306                 0.180                0.306                    0.180
+       Malnourished                    -0.008 (0.028)        -0.009 (0.033)       -0.007 (0.034)           -0.017 (0.038)
+                                       [0.946]               [0.943]              [0.946]                  [0.943]
+                                       0.332                 0.274                0.332                    0.274
+       Severely malnourished           0.004 (0.018)         -0.003 (0.020)       0.005 (0.021)            -0.007 (0.022)
+10
+                                       [0.946]               [0.943]              [0.946]                  [0.943]
+                                       0.097                 0.068                0.097                    0.068
+      Notes: Each cell reports the IV estimate of PKH exposure on child anthropometric outcomes. Robust standard errors are
+     in parentheses. p-values are in square brackets. The third line for each outcome reports the control mean. “2Y” and “6Y”
+     refer to survey rounds approximately two and six years after program rollout. “No controls” excludes additional covariates
+     relative to the main specification. The baseline results perfectly correspond to those reported by the authors, and removing
+     controls does not significantly alter the results.
+
+[[page 11]]
+Table 5: Placebo tests for Table 4 (cluster random assignment at kecamatan)
+
+       Outcome                          IV: coef       IV: SE        IV: p-value
+       Stunted                             0.168         0.556              0.763
+       Severely stunted                    0.085         0.401              0.833
+       Malnourished                        0.194         0.485              0.689
+       Severely malnourished               0.375         0.455              0.409
+      Notes: This table reports placebo IV estimates obtained by randomly assigning
+     the program at the kecamatan (subdistrict) level. Standard errors are reported
+     in the “IV: SE” column. The absence of statistically significant effects supports
+     the interpretation that the main IV results are not driven by spurious correla-
+     tion.
+
+
+
+
+                                            11
+

@@ -1,0 +1,105 @@
+[[page 1]]
+   A comment on “Valence-dependent mutation in lexical evolution”
+
+
+  Kristijan D. Jovanoski (Nuffield Department of Clinical Neurosciences, University of Oxford,
+                                    Oxford, United Kingdom)
+
+Tai Ren (Ministry of Education - Shanghai Key Laboratory of Children’s Environmental Health &
+    Department of Developmental and Behavioural Paediatric & Child Primary Care, Xinhua
+                                  Hospital, Shanghai, China)
+
+
+                                              Abstract
+
+Jackson et al. (2022) examine the relationship between the valence (positivity-negativity) of words
+and their lexical evolution. In their analysis, the authors find that the negative valence of adjectives
+is associated with faster cognate replacement and that individuals are more likely to replace words
+describing negative concepts rather than positive concepts. We can successfully reproduce all
+main claims of the paper computationally, with and without access to the processed dataset or
+analysis code. The comprehensive set of sensitivity analyses in the paper also suggest that the
+results are robust to plausible alternative analytical decisions. We uncover minor coding errors
+that affect the executability of the codes but not the computational reproducibility of the analysis.
+
+1. Introduction
+
+Jackson et al. (2022) estimate the cognate replacement rates for 200 concepts across four Indo-
+European languages (English, Spanish, Polish, and Dutch) and find that the negative valence of
+adjectives is associated with faster cognate replacement. The association persists after adjusting
+for other common characteristics known to influence cognate replacement, such as frequency of
+use, and is robust for adjectives but not verbs or nouns. The authors also conduct experiments in
+which human participants select words to replace as part of a scenario establishing a new
+language modelled after English on a foreign planet. The experiments suggest that participants
+are more likely to replace words related to negative versus positive concepts.
+
+In the present report prepared as part of a collaboration between the Institute for Replication and
+Nature Human Behaviour (Brodeur et al., 2024), we investigate whether the analytical results of
+Jackson et al. (2022) are computationally reproducible and test their replicability and robustness
+with and without access to the processed dataset and analysis code. We are grateful to the
+original authors for providing both the raw and processed data in their replication package. This
+report was done during the UKRN community project's replication games on December 5th, 2024.
+
+2. Computational Reproducibility
+We used the replication package available at https://osf.io/f86wt/. The package contained raw
+data (complete), analysis data (complete), and R code files for data cleaning and analysis. We
+successfully reproduced all the main results (Tables 1 to 3) computationally from the raw data.
+
+[[page 2]]
+                                      Fully         Partial        No
+ Raw data provided                    x
+ Cleaning code provided               x
+ Analysis data provided               x
+ Analysis code provided               x
+ Reproducible from raw data           x
+ Reproducible from analysis data      x
+
+
+We now describe some coding issues that only affect code executability but not computational
+replicability. First, the manuscript describes only which version of RStudio (a commonly used
+integrated development environment for R) is used for the analysis but not the version of R itself,
+which would be needed for exact computational reproducibility. However, we successfully used
+R versions 4.4.1 and 4.2.3 to reproduce the analyses with generally similar results. Second, the
+data cleaning script provided in the replication package calls but does not import the package
+“robumeta”. Third, the data analysis script imports a package “jkr” that is not available from the
+standard Comprehensive R Archive Network (R’s central software repository) but instead from
+https://rdrr.io/github/jkeirstead/jkr/. The authors use the “jkr” package for multilevel modelling with
+functions from package “lme4” and for calculating confidence intervals with a self-made function
+(described at https://rdrr.io/github/josiahpjking/jkr/src/R/lm.beta.lmer.R). Fourth, there are some
+typos in the data analysis script between lines 535 and 558 in which references to “polish” and
+“dutch” should be replaced with “polishfit” and “dutchfit”, respectively. We reran the codes after
+correcting these issues and could reproduce the results for the outcomes described in Tables 1
+to 3. All statistics calculated were the same sign, magnitude, and statistical significance as those
+reported in the paper. Minor differences in decimal values observed at the .01 level did not affect
+any of the conclusions stated in the paper.
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+The population-level study was not pre-registered whereas the individual-level study was pre-
+registered with a pre-analysis plan (PAP) at https://aspredicted.org/. The PAP prespecified the
+design, data collection, and data analysis. The authors generally adhered to the plan, with some
+alterations including additionally adjusting for a variable (borrowing), which did not affect any of
+the conclusions in the paper.
+
+
+3. Robustness Reproduction and Replication with New Data
+We did not conduct additional analyses because the sensitivity analyses for the population-level
+study were quite comprehensive and addressed most of our concerns, given our non-specialist
+knowledge. The limited covariates in the study suggested that we would not expect different
+results from additional analyses to address potential confounders.
+
+[[page 3]]
+4. Conclusion
+We can reproduce all of the main analyses by Jackson et al. (2022) computationally, with and
+without access to the processed dataset or analysis code. All statistics calculated were the same
+sign, magnitude, and statistical significance as those reported in the paper. We detected minor
+coding issues that affected code executability rather than computational replicability. The code
+from the paper has since been updated to correct the issues that we identified.
+
+
+References
+Brodeur et al. (2024). Reproduction and replication at scale. Nat Hum Behav 8, 2–3.
+      https://doi.org/10.1038/s41562-023-01807-2
+
+Jackson et al. (2022). Valence-dependent mutation in lexical evolution. Nat Hum Behav 7, 2.
+      https://doi.org/10.1038/s41562-022-01483-8
+

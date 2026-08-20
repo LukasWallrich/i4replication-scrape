@@ -1,0 +1,262 @@
+[[page 1]]
+     A comment on “Devaluation by Omission: Limited Identity
+         Options Elicit Anger and Increase Identification”
+
+                         Nathan Digby (University of Illinois, Chicago)
+                          David P. Nichols (Northwestern University)
+                            Brady Roberts (University of Chicago)
+                         Sinem Yilmaz (University of Illinois Chicago)
+
+
+                                              Abstract
+       In six pre-registered studies, Fath & Proudfoot (2024) examined the effect of identity threat
+through omission on affect and feelings of identity centrality with the omitted identity. According
+to their analyses, there is evidence of omission as a form of identity threat, both for gender identity
+and for minority political groups. We attempted a strict computational reproduction but were
+unable to obtain all the reported results with the code provided. Accordingly, a few lines of
+additional code were added to complete the reproduction. Based on the guidelines provided by
+the Institute for Replication, this was a successful ‘recreate reproduction’, since we could not
+reproduce the main results of the article with the authors’ original code, but could reproduce the
+results with some additional analysis code. Three minor statistical discrepancies were found across
+the main results of the studies that did not change the direction or significance of the effects. In
+Study 1a, the estimate of Cohen’s d for happiness in the identity-included vs. the control condition
+was trivially off in the hundredths place: The original authors reported an effect size of d = 0.30,
+but the effect size we calculated was d = 0.29. Also in Study 1a, the effect size comparing
+happiness between the control and identity omitted-conditions differed by 0.01 between our
+estimate d = 0.10, and the author’s d = 0.11. In Study 1b, the standard error reported by the original
+authors also differed from the standard error estimate calculated in our reproduction by 0.01: While
+Fath & Proudfoot (2024) calculated that SE = 0.23, we calculated that SE = 0.22. Finally, details
+for each power analysis were incomplete, and we had varying degrees of success replicating their
+results (especially in the case of study 3). Overall, the article put forth by Fath & Proudfoot (2024)
+was largely reproducible from the provided data set.
+
+[[page 2]]
+1. Introduction
+       Fath & Proudfoot (2024) investigated the impact of excluding individuals’ identity across
+six studies. All studies were conducted online with English-speaking samples on Prolific. Studies
+1a, 1b, 2a, and 4 were focused on gender minorities (specifically non-binary individuals), whereas
+studies 2b and 3 were focused on a political minority party (specifically the Liberal Democrat
+Party in the UK). The authors did not specify the timeframe over which data were collected.
+Primary analyses were conducted through ANOVAs, t-tests, linear regressions, and mediation
+analyses using Hayes’s PROCESS macro. In the present report prepared as part of a collaboration
+between the Institute for Replication and Psychological Science (Hardwicke & Vazire, 2023), we
+investigate whether their analytical results are computationally reproducible. In this pursuit, we
+used SPSS (v. 29.0.0.0 [build 241]) to match the original authors’ software and analyses.
+
+       In Study 1a, the authors tested whether there were mean differences in the sadness, anger,
+and happiness ratings from participants between the three conditions: A control in which
+participants were not asked about their gender identity, the identity-omitted condition in which
+participants were asked about their gender but their gender was not a response option, and the
+identity-included condition in which there was an open-ended item asking their gender identity.
+These results were successfully reproduced by our replication team, with two small discrepancies
+regarding the effect size for happiness between conditions. The value of Cohen’s d for happiness
+in the identity-included vs. the control condition was reported as d = 0.30, but the effect size we
+calculated was d = 0.29. Secondly, the effect size comparing happiness between the control and
+identity omitted-conditions differed by 0.01 between our estimate d = 0.10, and the authors d =
+0.11. It was necessary to add additional code to that provided by the authors in order to reproduce
+the coefficient alpha values reported in the paper.
+
+       In Study 1b, the authors tested if there was a mean difference in anger between identity
+omitted vs. identity included groups (there was no control condition in this study). One result was
+slightly different between our analysis and the authors: The standard error reported originally was
+SE = 0.23, while our calculated standard error was SE = 0.22. All other results in Study 1b were
+successfully reproduced. Participants in the identity-omitted condition reported higher gender-
+identity centrality than participants in the identity-included condition, and the reported statistics
+were consistent between our reproduction and the original study. It was necessary to add additional
+
+[[page 3]]
+code to that provided by the authors in order to filter out rejected participants, to reproduce
+confidence intervals for the dependent variables for each group, and the coefficient alpha values
+reported in the paper.
+       Study 2a also examined the effects of identity centrality between the identity-omitted and
+identity-included conditions. Here, the dependent variable shifted to identity centrality rather than
+ratings of anger. In Study 2a, participants whose gender identity was omitted reported higher
+gender identity centrality than participants whose gender identity was included, and the relevant
+statistics were reproduced by our team. It was necessary to add additional code to that provided by
+the authors in order to reproduce confidence intervals for the dependent variable for each group
+and the coefficient alpha values reported in the paper.
+       Study 2b examined the generalizability of Study 2a’s results with a political minority group
+instead of a gender minority group: the Liberal Democrats in the United Kingdom. They again
+assigned participants to an identity-included or identity-omitted condition. As the original authors’
+predicted, participants in the identity-omitted condition reported higher identity centrality
+compared to participants in the identity-included condition. It was necessary to add additional code
+to that provided by the authors in order to reproduce confidence intervals for the dependent
+variable for each group and the coefficient alpha values reported in the paper.
+
+       Study 3 also examined political minorities, specifically again the Liberal Democrats party
+in the UK. In this study, they aimed to address the possibility that higher identification in the
+omission condition could be explained by increased identity salience due to self-entry. Thus, they
+added a third condition where the only option was given to the participants to type their affiliation
+into a text box. As the authors predicted, participants in the identity-omitted condition reported
+higher political party-identity centrality than participants in the identity-induced condition. There
+was not a statistically significant difference in political party-identity centrality between
+participants in the identity-omitted condition and the open-response condition (p = 0.067, d =
+0.15). It was necessary to add additional code to that provided by the authors in order to reproduce
+the coefficient alpha values reported in the paper.
+
+       Study 4 tested whether participants perceptions’ of their group’s legitimacy moderated the
+effect of identity omission on identity-centrality using linear regression. The author’s predicted
+that participants with lower perceptions of their group’s sociocultural position would be more
+
+[[page 4]]
+threatened by identity-omission, and would subsequently report higher identity-centrality. The
+authors observed a statistically significant interaction between perceived group legitimacy struggle
+and condition (identity omitted vs. identity included) on gender identity centrality. Furthermore,
+In the identity-omitted condition, greater perceived group legitimacy struggle predicted higher
+identity centrality, whereas greater perceived group legitimacy struggle was not significantly
+related to higher identity centrality in the identity-included condition. Our team was able to
+successfully reproduce all of the findings in Study 4. It was necessary to add additional code to
+that provided by the authors in order to filter out rejected participants. We also added code to
+calculate coefficient alpha for the two-item scale used as the dependent variable (alpha = .62),
+whereas the authors had reported only the correlation between the two variables in the article.
+
+       In terms of reproducibility, we would like to acknowledge that the original six studies were
+successfully reproduced with the addition of some commands to the analysis code. We uncovered
+three minor statistical inaccuracies in the hundredths place of some estimates: 1) the estimate of
+Cohen’s d comparing happiness in the identity-included condition with the control condition in
+Study 1a, 2) the estimate of Cohen’s d comparing happiness in the control and identity-omitted
+conditions in Study 1a, and 3) the standard error for the indirect effect of condition on anger in
+Study 1b. All of these errors were considered trivial, as they did not change the significance,
+direction, or interpretation of the original author’s findings. We go over these discrepancies in
+detail below.
+
+
+
+
+2. Computational Reproducibility
+       We used the data and analysis code for the original study provided here:
+https://osf.io/be6y9/. The cleaned datasets were provided, but the code for data analysis was
+missing some portions of the necessary code to fully reproduce the results presented in the article.
+Specifically, additional code was added to derive the reliability estimates for the dependent
+variables, specifically Cronbach's alphas. We also added code to calculate confidence intervals
+around the mean estimates for the primary analyses. Consequently, the original paper was not quite
+computationally reproducible, but meets the standards for ‘recreate reproducibility’. We
+successfully reproduced all the main results from the data provided unless otherwise noted,
+whereas we struggled to replicate some of the power analyses. Of the three a priori power analyses
+
+[[page 5]]
+reported in the original paper, our reproduction of the first produced results that were close but not
+exactly what was originally reported, the second lacked enough details to reproduce without
+making assumptions, and the third reproduction resulted in sample size estimates that differed from
+those reported in the original paper by a considerable margin.
+       In our examination of the studies, we detected only three minor statistical discrepancies.
+These discrepancies, while present, had negligible impact on the overall outcomes and significance
+levels. For instance, in Study 1a, the disparity in Cohen’s d for happiness between the identity-
+included and control conditions was marginal, with our calculated effect size of d = 0.29 compared
+to the original authors' reported value of d = 0.30. Similarly, the discrepancy between our
+calculated effect size (d = 0.10) and the authors' reported value (d = 0.11) for happiness between
+the control and identity-omitted conditions was minimal. Finally, in Study 1b, a slight deviation
+was observed in the standard error, where our calculation yielded SE = 0.22 compared to the
+original authors' SE = 0.23. These variations do not undermine the robustness or implications of
+the findings. All other findings in the Fath and Proudfoot (2024) were successfully reproduced.
+       The only other discrepancies that we noted pertained to the power analyses. Formal a priori
+power analyses were conducted in studies 2a, 2b, and 3, each based on separate pilot data (except
+study 2b which based its power analysis on the results of study 2a). It wasn’t mentioned in the
+article which power analysis software was used, but we attempted to replicate the authors’ power
+analyses using GPower (v. 3.1.9.7). In the article, the power analysis parameters were also omitted,
+such as the tails of the test (1- or 2-tailed), the alpha used, and the allocation ratio. Here, we
+assumed 2-tailed tests, alpha = .05, and group allocation ratio of 1.
+       For study 2a, our power analysis in GPower produced a target sample size (N = 774) that
+was highly similar to what the authors had produced with their own power analysis (N = 772). In
+this study, however, the authors did stop data collection after 2 weeks (matching their pre-
+registered stopping rule), ending up with N = 703, and therefore achieving slightly less than the
+95% power they had originally targeted.
+       For Study 2b, the authors did not indicate the power level they were targeting with the
+power analysis. The authors reported that their power analysis called for N = 506, and GPower
+says that N = 506 is needed for 80% power using the parameters they did mention, so we assume
+this power level is what the authors originally targeted as well.
+
+[[page 6]]
+       Study 3 had the largest discrepancy in power analysis. The authors reported a target sample
+size of N = 855 to achieve 80% power based on the effect size found in a pilot study (Cohen’s d =
+0.24). It was, however, unclear what type of power analysis was conducted by the authors since
+this study included three groups. An independent-samples t-test power analysis in GPower
+suggests a sample size of N = 822 overall (n = 274 per group, for 3 groups), falling short of what
+the authors had reported. If instead Cohen’s d is converted to Cohen’s f (by formula d = f ÷ 2) in
+order to conduct a power analysis for a one-way ANOVA, GPower suggests a target sample size
+of N = 675 to achieve 80% power, again falling short. Therefore, we failed to replicate the power
+analysis reported for this particular study, and the sample size used in the original analyses
+exceeded the targeted 80% power that was pre-registered.
+       Besides these numeric discrepancies, we also note that the target power level varied
+between studies without explanation. In study 2a, the authors targeted 95% power, whereas in
+Study 2b and Study 3 they chose to target 80% power. These changes in power are reasonably
+explainable by practical constraints, such as perhaps the cost to run studies with such large sample
+sizes as those used here. In studies 1a, 1b, and 4, no formal power analyses were reported, rather
+the authors opted to use a heuristic of n = 100 per cell to provide “sufficient power to detect a
+small-to medium effect size” (Fath & Proudfoot, 2024, p. 241).
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+       All six studies were pre-registered through AsPredicted.org, including pre-analysis plans,
+and then were posted as PDF files on the Open Science Framework. In the Study 1a pre-
+registration, the authors stated that they would conduct an ANOVA, but they did not report this
+ANOVA result in the paper; our analyses showed a significant main effect of group, F(1,298) =
+15.13, p < 0.001. The same was true for Study 3; our analyses showed a significant main effect of
+group, F(2,852) = 3.18, p = 0.042. All other analyses presented in the article matched what was
+pre-registered.
+
+
+3. Robustness Reproduction
+       The original Study 1a had three different dependent variables, each comprised of three
+items: anger (angry, mad, upset), happiness (joyful, happy, elated), and sadness (gloomy, sad,
+upset). To further test the robustness of Study 1a, factor analysis was conducted on these nine
+
+[[page 7]]
+items measuring affect. Exploratory factor analysis using maximum likelihood for extraction and
+promax with Kaiser normalization for rotation suggested that a two-factor model was comparable
+in fit to a three-factor model of emotion. The happiness items were still loading onto a happiness
+or positive affect factor, whereas the anger and sadness items loaded onto a single negative affect
+factor (see Table 1). When the analyses were re-run to examine differences in negative affect
+based on condition, they mirrored the results for anger in Study 1a. Participants in the identity-
+omission condition reported feeling more negative affect than those in the control condition, and
+those in the identity-included condition. These analyses suggest the basic robustness of the results
+regardless of how the two forms of negative affect are measured.
+
+[[page 8]]
+Table 1 – Replication Discrepancies in Main Results
+           Comparison                             Original Study                                         Reproduction
+                                      Happiness Ratings between conditions in Study 1a
+identity-included vs. control                             d = 0.30                                           d = 0.29
+identity-omitted vs. control                              d = 0.11                                           d = 0.10
+                                         Indirect effect of condition on anger, through perceived group devaluation
+identity-omitted vs. identity-included                  SE = 0.23                                      SE = 0.22
+                                         Study 1a Three-Factor Model of Emotion (original) vs. Two-Factor Model of Emotion
+                                         (robustness check) for the effects of Sadness and Anger separately (or Sadness and Anger
+                                         combined into Negative Affect in the reproduction) between conditions
+
+                                         Sadness: t(297) = -0.75, p = .454, d = 0.11
+identity-included vs. control                                                          Negative Affect: t(297) = 0.393, p = .695, d = 0.056
+                                         Anger: t(297) = -0.044, p = .965, d = 0.01
+                                         Sadness: t(297) = 2.56, p = .011, d = 0.36
+identity-omitted vs. control                                                           Negative Affect: t(297) = 3.487, p < .001, d = 0.493
+                                         Anger: t(297) = 3.92, p < .001, d = 0.5
+                                         Sadness: t(297) = 1.81, p = .071, d = 0.26
+identity-omitted vs. identity-included                                                 Negative Affect: t(297) = 3.094, p = .002, d = 0.438
+                                         Anger: t(297) = 3.87, p < .001, d = 0.55
+Note. Unless otherwise reported here, our reproduced analyses matched those reported in the paper exactly.
+
+[[page 9]]
+4. Conclusion
+      In conclusion, our recreated reproduction of Fath & Proudfoot's (2024) six pre-registered
+studies was successful. Despite encountering difficulties in fully reproducing their results using
+only the code provided, we ultimately reproduced all analyses with minor adjustments. Three
+minor statistical discrepancies were observed across the studies, which did not alter the overall
+findings. Specifically, in Study 1a, the reported effect sizes for happiness between conditions
+differed minimally, with our calculated Cohen’s d = 0.29 (relative to their d = 0.30) in one case,
+and our d = 0.10 (relative to their d = 0.11) in another case. Additionally, the standard error in
+Study 1b was 0.01 lower in our reproduction compared to the original authors' report, but remained
+consistent with the overall pattern of results. Finally, details of the power analyses conducted were
+scarce, and we failed to replicate the power analysis for Study 3. Taken together, our reproduction
+underscores the robustness of Fath & Proudfoot's findings regarding the impact of identity
+omission on affect and identity centrality.
+
+
+                                              References
+Fath, S., & Proudfoot, D. (2024). Devaluation by Omission: Limited Identity Options Elicit Anger
+        and      Increase    Identification.   Psychological    Science,     35(3),    239-249.
+        https://doi.org/10.1177/09567976231223416
+
+Hardwicke, T. E., & Vazire, S. (2023). Transparency Is Now the Default at
+      Psychological Science. Psychological Science, 0(0).
+      https://doi.org/10.1177/09567976231221573
+

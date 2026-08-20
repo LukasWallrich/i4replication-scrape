@@ -1,0 +1,258 @@
+[[page 1]]
+   A comment on “Racial Prejudice Affects Representations of Facial Trustworthiness”
+
+                       Vlada Trofimchuk (University of Illinois Chicago)
+                        Neharika Nair (University of Illinois Chicago)
+                          Jennifer Tackett (Northwestern University)
+
+                                             Abstract
+       Hutchings and colleagues (2024) examined how racial prejudice is associated with the
+extent to which individuals perceive trustworthiness from faces in four studies. In Studies 1 and
+3 (the objects of this robustness check), Hutchings et al. developed computational models of
+trustworthiness and Black-to-White prototypicality from participants’ judgments of White and
+synthetic Black-White morphed faces. In these studies, the authors of the original paper found
+that participants’ anti-Black prejudice positively predicted, and intergroup contact negatively
+predicted one’s tendency to judge prototypical White features as trustworthy, and Black features
+as untrustworthy. We successfully computationally reproduced both studies, with some minor
+discrepancies in Study 1 that did not affect the main findings. In addition, we checked the
+robustness of the studies in two ways: first, by examining the predictors within a composite as
+individual predictors, and second, by not using the difference scores computed for the predictors
+in the main analyses. These checks produced consistent conclusions for Study 3 as presented in
+the original paper. However, the results of these robustness checks for Study 1 point to a slightly
+more complex theoretical narrative of ingroup affinity driving the significant effect rather than
+prejudice towards the outgroup, something that gets passed over when using difference scores for
+feeling thermometer and trust towards the two groups. Overall, our robustness checks generally
+support the findings presented by Hutchings and colleagues (2024) in their paper “Racial
+Prejudice Affects Representations of Facial Trustworthiness.”
+
+
+1. Introduction
+       Hutchings et al. (2024) investigated how racial prejudice affects the perception of facial
+trustworthiness across four studies. Specifically, they examined how people employ racially
+prototypical cues to judge facial trustworthiness. Studies 1 and 3 were conducted with
+undergraduate students for course credit. These two studies were focused on the perception of
+synthetic ambiguous ungendered White and synthetic male Black-White faces, respectively.
+Studies 2 and 4 were conducted online with samples recruited from Amazon MTurk and
+
+[[page 2]]
+CloudReserch Connect platforms, respectively. These studies were focused on the perception of
+aggregate facial models developed from the ratings of participants with differing levels of racial
+prejudice. The authors did not specify the time frame over which data were collected.
+       Face stimuli were constructed using FaceGen software. Primary analyses were conducted
+through ANOVAs, linear regressions, and t-tests. In the present report prepared as part of a
+collaboration between the Institute for Replication Psychological Science (Hardwicke & Vazire,
+2023), we investigate whether their analytical results are computationally reproducible. In this
+pursuit, we used R (Version 4.3.2) to match the original authors’ software and analyses.
+       For the purposes of this commentary, our team focused on reproducing and replicating
+the main and supplementary results of Study 1 and Study 3. We did not examine Studies 2 and 4.
+Additionally, as members of our team are not familiar with FaceGen software, and were not
+provided the original stimuli (available upon request; Oosterhof & Todorov, 2008) used by the
+authors to construct facial models of trustworthiness, we did not try to replicate or apply
+robustness checks to the synthetic face models developed by the authors, focusing instead on the
+primary analyses in the paper.
+       In Study 1, the authors tested whether individual differences in racial prejudice predicted
+people’s association between face trustworthiness and White-to-Black prototypicality (expressed
+by the correlation coefficient between these two variables). The authors constructed facial
+models of trustworthiness and White-to-Black prototypicality from the judgments of Study 1
+participants, and these models were applied to a White synthetic face. After conducting an
+exploratory factor analysis (which was not pre-registered), the authors created two factors of
+individual differences called anti-Black prejudice and intergroup contact, which were further
+used in the analysis. We were able to reproduce the two-factor solution for EFA. The authors
+found that anti-Black prejudice predicted more negative associations between the perceptions of
+face trustworthiness and White-to-Black prototypicality, while this effect was not significant for
+intergroup contact. Our replication team successfully reproduced these results with a few minor
+discrepancies (reported in the next section). In Study 3, the authors conducted a conceptual
+replication of Study 1 with the facial models applied to a Black-White male synthetic face.
+Similar to Study 1, the authors conducted an exploratory factor analysis, and confirmed a two-
+factor solution (anti-Black prejudice and intergroup contact). As in Study 1, the authors found
+that anti-Black prejudice predicted greater negative association between the perceptions of face
+
+[[page 3]]
+trustworthiness and White-to-Black prototypicality. Additionally, intergroup contact predicted an
+increased positive association between face trustworthiness and White-to-Black prototypicality.
+Our team successfully reproduced the results of EFA and main analyses.
+2. Computation Reproducibility
+       We used the replication packages provided here. Except for the face-rating stimuli
+constructed by Oosterhof and Todorov (2008) used by the authors to construct facial models of
+trustworthiness, all raw data, cleaning code, and analysis code was provided. Upon our emailed
+request, authors also provided all additional appendices not yet available on the journal website.
+We successfully reproduced all main results computationally (barring a few minor discrepancies)
+except for the construction of the facial models from the raw data. Additionally, no code was
+provided for constructing the dependent variable, which was operationalized as a correlation
+coefficient between face prototypicality and trustworthiness. Only the final dependent variable
+data file was included in the replication package.
+
+
+                                                     Fully        Partial           No
+
+ Raw data provided                                                X
+
+ Cleaning code provided                              X
+
+ Analysis data provided                              X
+
+ Analysis code provided                              X
+
+ Reproducible from raw data                                       X
+
+ Reproducible from analysis data                     X
+
+
+
+       In Study 1, we observed some minor discrepancies from the stated results. First, the raw
+data file for this study only included 217 observations, while authors reported in the main text
+that they had recruited 218 undergraduates. Second, the authors reported that Mage= 18.69,
+SDage= 1.84. However, using the provided data and code, our replication team got Mage= 18.72,
+SDage= 1.83. Next, the authors stated in the main text that they excluded five participants who
+
+[[page 4]]
+self-reported that they did not take the study seriously, but upon running the provided code,
+seven participants were excluded.
+        In addition to the reported four outliers removed with average face-rating reaction times
+that were three standard deviations greater than the mean, the authors removed similarly-
+determined outliers for the main analyses. That is, the authors excluded participants (n = 4) from
+the main analyses that scored three standard deviations higher or lower than the mean on both of
+their predictor composites (i.e., anti-Black prejudice and intergroup contact). However, this
+exclusion criteria was not stated in the pre-registration or in the main text. As a robustness check,
+our team ran primary analyses on datasets both without outliers (as reported in the main text) as
+well as with outliers. The results remained consistent.
+        In Study 3, as in Study 1, the authors excluded participants (n = 4) from the main
+analyses that scored three standard deviations higher or lower than the mean on both of their
+predictor composites. This time, however, this exclusion criterion was pre-registered. All
+regression analyses were performed on a dataset with outliers removed as per this previous
+criteria. As with Study 1, our team ran primary analyses on the dataset, including the outliers.
+Again, the results remained consistent.
+2.1. Discrepancies between Pre-Analysis Plan and Article
+        The authors pre-registered both Study 1 and Study 3, but did not create pre-analysis
+plans. In addition, there is some theoretical vagueness regarding how their variables were
+constructed, and they did not provide theoretical justification for the creation of the composite
+predictor variable scores or why they decided to use difference scores for the prejudice measures.
+Further, the individual scales that make up the two main predictor composites (anti-Black
+prejudice and intergroup contact) are not consistent from Study 1 to Study 3. There is no
+justification provided by the authors in either the main text, the supplemental text, or the pre-
+registrations for the same. Finally, from the provided code, we see that the main analyses and
+results reported in the main text were run on a dataset where more outliers were excluded than
+stated in either the pre-registration or the main text.
+3. Robustness Reproduction
+Study 1
+        In Study 1, Hutchings and colleagues conducted an exploratory factor analysis on their
+predictor variables and found that explicit preference for Black people, White–Black feeling
+
+[[page 5]]
+thermometer difference scores, and White–Black trustworthiness stereotype difference scores
+loaded onto one factor, while intergroup contact quantity and importance loaded onto a second
+factor. As a result, the authors created two composite scores termed them anti-Black prejudice
+and intergroup contact, respectively. To check for robustness, we ran the same analyses looking
+at each of these variables as individual predictors. Explicit preference for Black people did not
+significantly predict perceivers’ tendency to conflate White prototypical features with
+trustworthiness and Black prototypical features with untrustworthiness, b = −0.04, SE = 0.02,
+95% CI [–0.09, 0.000005], p = 0.05. The effect of the anti-Black prejudice composite seems to
+be driven by the White-Black feeling thermometer difference scores, b = −0.02, SE = 0.01,
+95% CI [–0.05, 0.0003], p = 0.047, and the White-Black trustworthiness stereotype difference
+scores, b = –0.03, SE = 0.01, 95% CI [–0.06, –0.003], p = 0.028. Similarly, when examined on
+its own, intergroup contact quantity was not associated with the tendency to conflate White
+prototypical features with trustworthiness and Black prototypical features with
+untrustworthiness, b = 0.02, SE = 0.02, 95% CI [–0.02, 0.05], p = 0.392. The effect of the
+intergroup contact composite seems instead to be driven by the measurement of the importance
+of intergroup contact, b = 0.04, SE = 0.02, 95% CI [0.01, 0.07], p = 0.014. Additionally, the
+authors did not report the results for outcome variables that did not load strongly on one of the
+two factors. Explicit motivation to respond without prejudice was negatively related to the
+association between face prototypicality and trustworthiness (b = -0.06, SE = 0.02, 95% CI [-
+0.10, -0.02], p = .002. However, implicit motivation to respond without prejudice (b = -0.01, SE
+= 0.02, 95% CI [-0.06, 0.03], p = .536) and intergroup quality (b = 0.02, SE = 0.03, 95% CI [-
+0.04, 0.08], p = .541) were not significant predictors of the dependent variable.
+       Additionally, in Study 1, the authors computed difference scores of participants’ ratings
+on feeling thermometers towards White and Black individuals. As an additional robustness
+check, we examined how perceptions of White or Black individuals as warm or cold functioned
+as independent predictors of perceivers’ tendency to conflate prototypically White features as
+trustworthy and prototypically Black features as untrustworthy. While the White-Black feeling
+thermometer difference scores were found to significantly predict the tendency to find White
+features as trustworthy and Black features as untrustworthy, both the feeling thermometers
+toward Black (b = 0.02, SE = 0.01, 95% CI [-0.01, 0.04], p = 0.207) and White (b = −0.01, SE
+
+[[page 6]]
+= 0.01, 95% CI [–0.04, 0.01], p = 0.382) individuals were not significant predictors of the
+dependent variable.
+       As the authors also used difference scores of participants’ trust ratings of Black and
+White individuals, we conducted the same analyses using the participants' trust ratings of Black
+and White individuals as independent predictors. We found that the only significant model was
+with trust towards White individuals, that is, the more trust individuals have in White people, the
+the less they perceive Black faces to be trustworthy, b = -0.03, SE = 0.02, 95% CI [-0.06, -
+0.004], p = 0.029). Trust towards Black individuals was not a significant predictor (b = 0.001, SE
+= 0.02, 95% CI [-0.03, 0.03], p = .927). This suggests that the effect of the difference score
+might have been driven by trust towards White individuals rather than the mistrust towards Black
+individuals.
+Study 3
+       In Studies 1 and 3, Hutchings and colleagues created two factors related to racial attitude
+predictors following an exploratory factor analysis. As a first robustness check for Study 3, we
+replicated the analysis with two factors as created in Study 1 to see if patterns of results would
+replicate in Study 3. We followed the authors' original procedures, which included scaling
+predictors before creating composite scores and removing outliers (more than + 3 SDs and - 3
+SDs from the man). Our main motivation for this robustness check was the change in the
+composition of both the anti-Black prejudice composite, as well as the intergroup contact
+composite. In Study 3, Hutchings et al. added an additional measure to the Study 1 anti-Black
+prejudice composite ("White-Black liking difference scores). These results were consistent, b = -
+0.07, SE = 0.02, 95% CI [-0.11, -0.04], r = -.23, 95% CI [-0.32, -0.13], p < .001, with the original
+results in Study 3, b = -0.09, SE = 0.02, 95% CI [-0.13, -0.06], r = -.27, 95% CI [-0.37, -0.18], p
+< .001). We conducted a similar analysis after computing the intergroup contact composite as in
+Study 1 (i.e., removing internal motivation to respond without prejudice and intergroup contact
+quality, newly added in Study 3). These two new measures did not load as strongly on intergroup
+contact factor (ɑ = .33 for internal motivation to respond without prejudice and ɑ = .34 for
+intergroup contact quality). Additionally, on a theoretical level, the internal motivation to
+respond without prejudice does not seem to be a part of the intergroup contact factor. From this
+analysis, we find that the results stay consistent when using the intergroup contact Study 1
+composite (b = 0.06, SE = 0.01, 95% CI [0.03, 0.09], r = .21, 95% CI [0.11, 0.30], p < .001 as
+
+[[page 7]]
+compared to authors’ original Study 3 results: b = 0.11, SE = 0.02, 95% CI [0.07, 0.15], r = .29,
+95% CI [0.19, 0.38], p < .001).
+        Following the same robustness checks as in Study 1, we decided to look at individual
+predictors of racial attitudes instead of computing composite scores as our second robustness
+check. We did not scale or remove any outliers in our analysis. Most results for individual
+predictors were consistent with Study 1 individual predictors results, such as external motivation
+to respond without prejudice (b = -0.03, SE = 0.01, 95% CI [-0.05, -0.01], p = .010), trust
+difference scores (b = -0.04, SE = 0.01, 95% CI [-0.06, -0.03], p < .001), feeling thermometer
+difference scores (b = -0.003, SE = 0.001, 95% CI [-0.005, -0.002] p < .001), intergroup contact
+importance (b = .04, SE = .009, 95% CI [0.02, 0.06], p < .001), and intergroup contact quality (b
+= .07, SE = .02, 95% CI [0.04, 0.10], p < .001) all were significantly related to the association
+between face prototypicality and trustworthiness. Internal motivation to respond (b = 0.07, SE =
+0.02, 95% CI [0.04, 0.10], p < .001), intergroup contact quantity (b = 0.04, SE = 0.01, 95% CI
+[0.01, 0.06], p = .002) and explicit preference (b = -0.07, SE = 0.02, 95% CI [-0.10, -0.04], p <
+.001) significantly predicted the dependent variable in Study 3 but not in Study 1. The liking
+difference score was only measured in Study 3 and significantly predicted the association
+between prototypicality and trustworthiness (b = -0.05, SE = 0.01, 95% CI [-0.07, -0.02], p <
+.001). These results are also consistent with the composite score regression findings in the main
+text.
+        As in Study 1, we decided to explore how non-difference scores for trust towards White
+and Black individuals, feeling thermometer towards White and Black individuals, and liking
+toward Black and White individuals predicted the relationship between face prototypicality and
+trustworthiness. Trusting White (b = -0.02, SE = 0.01, 95% CI [-0.04, 0.003], p = .020) as well as
+Black (b = .02, SE = .008, 95% CI [0.01, 0.04], p = .002) individuals was significantly associated
+with the dependent variable in opposite directions. Only feeling thermometer towards Black
+individuals (b = 0.002, SE = 0.007, 95% CI [0.0004, 0.003], p = .009) significantly predicted the
+association between face trustworthiness and prototypicality (feeling thermometer towards White
+individuals: b = -0.001, SE = 0.001, 95% CI [-0.002, 0.0003], p = .169). Only liking toward
+Black individuals (b = 0.03, SE = 0.01, 95% CI [0.01, 0.06], p = .003) significantly predicted the
+association between face trustworthiness and prototypicality (liking towards White individuals: b
+= -0.02, SE = 0.01, 95% CI [-0.03, 0.004], p = .13). All these results suggest that both feeling
+
+[[page 8]]
+favorably towards the ingroup as well as feeling prejudiced towards the outgroup can impact the
+extent to which individuals employ racially prototypical cues to judge facial trustworthiness.
+This pattern is consistent with the Study 1’s robustness checks, as well as the original overall
+findings by Hutchings and colleagues (2024).
+4. Conclusion
+       In conclusion, we were mostly able to replicate Study 1 and Study 3 by Hutchings et al.
+(2024). While our computational replication was successful for Study 3, there were minor
+discrepancies in Study 1 that, nevertheless, did not impact the general findings reported in the
+original paper. Additionally, we conducted two robustness checks for both studies, which
+produced consistent conclusions with the main text for Study 3. However, in Study 1, individual
+feeling thermometers did not predict outcomes as expected. Additionally, only trust towards
+White individuals, and not towards Black individuals, predicted the tendency to find White
+features trustworthy and Black features untrustworthy. These findings may indicate a more
+theoretically complex narrative centered on favoring the ingroup rather than prejudice towards
+the outgroup. However, this still largely aligns with the trends observed in Study 3 and described
+in the original paper. Overall, we believe that our robustness checks generally support the main
+findings by Hutchings and colleagues (2024) on the importance of outgroup feelings in the
+perception of the association between face prototypicality and trustworthiness.
+

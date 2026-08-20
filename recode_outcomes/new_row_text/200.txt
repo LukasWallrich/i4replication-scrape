@@ -1,0 +1,637 @@
+[[page 1]]
+            A comment on “Disagreement Gets Mistaken for Bad Listening”
+       Lena Hahn [1, 2], Emily Kubin[3, 4], Finn Luebber[5, 6], David F. Urschler[7]*
+
+                        [1] Trier University, Department of Psychology
+                          [2] Leibniz Institute for Psychology (ZPID)
+           [3] University Kaiserslautern-Landau (RPTU), Department of Psychology
+[4] University of North Carolina at Chapel Hill, Department of Psychology & Neuroscience [5]
+              University of Lübeck, Department of Psychiatry and Psychotherapy
+                       [6] University of Lübeck, Open Science Initiative
+       [7] HSD Hochschule Döpfer University of Applied Sciences, Cologne, Germany
+
+      *All authors contributed equally to this work. Authors listed in alphabetical order.
+
+[[page 2]]
+                                            Abstract
+
+Ren and Schaumberg (2024) examined one reason why people do not feel heard: Disagreement
+between speakers and listeners. They proposed that when a listener disagrees (vs. agrees) with a
+speaker, the speaker believes the listener is a worse listener–even if their objective listening
+behaviors are the same. Across 11 experiments (six in the main text and 5 in the supplements),
+they consistently showed that speakers perceived better listening from a listener who agreed with
+them than a listener who did not, even when considering other positive impressions of the
+listener. Using the clean data provided by the authors, we successfully reproduced the main
+findings of the paper (i.e., the 6 studies presented in the main manuscript), using newly written
+analysis code based on their pre-registration, analysis code based on the information in the paper,
+and analysis code the author provided. However, we noticed several problems including:
+ambiguous description of exclusion criteria, discrepancies between the pre-registration and the
+analyses that were not reported in the manuscript, and some minor issues in some studies related
+to divergent naming of measures in the pre-registration as compared to the final paper/code and
+challenges in understanding explanations of measurement.
+
+[[page 3]]
+1. Introduction
+
+Ren and Schaumberg (2024), henceforth RS, find that listeners who agree with speakers are
+perceived as better listeners than those who disagree, even if their objective listening behaviors
+are the same. Across topics, media, and cues of objective listening quality, RS tested whether
+listeners who disagree with speakers were consistently perceived as worse listeners than listeners
+who agree.
+
+RS recruited undergraduate students from the US and online workers from two platforms (i.e.,
+Prolific Academic and CloudResearch) to test their predictions. RS assigned participants to the
+role of the listener (Study 1), randomly assigned them to role of listeners or speakers (whereby
+those in the listener condition had to act as confederates; Study 2, Study 3, Study 4), and
+provided a scripted feedback to manipulate whether listeners agreed with them or not (Study 5).
+In the present report, which is a part of the replication games workshop of the META-REP 2024
+conference in Munich, Germany, we investigate whether RSs’ results are computationally
+reproducible based on the code provided by RS, and by code developed based on the written
+descriptions in RSs’ pre-registrations, manuscript, and supplemental information.
+
+
+2. Computational Reproducibility
+RS (2024) provide a detailed replication package including data, pre-registrations, R code
+(complete), and additional materials (e.g., survey materials). All studies included cleaned data
+(complete) and raw data (complete) was also provided for Study 1 and 2. All materials were
+made available at the following link by the authors:
+https://researchbox.org/1150&PEER_REVIEW_passcode=MJUAAS. We would like to note that
+publishing and sharing data using research box can lead to issues as it does not have a
+preservation plan. Our replication focused on reproducing each study through reproducing based
+on the pre-registration, reproducing based on the manuscript/supplemental materials, and
+reproducing based on the provided data script. Overall, we found that findings were
+computationally reproducible from analysis data (with some exceptions). We ran into issues
+when reproducing the results from the raw data (Studies 1 and 2). This was mostly due to
+imprecise description of exclusion criteria. Our codes/programs are available on the Open
+Science Framework: https://osf.io/s6nxa/?view_only=7a467872e03747448844d24eb1fd45ff.
+
+3. Correspondence with Authors
+After writing an initial draft of this replication, we sent it to the original authors who then had the
+opportunity to provide clarification and responses to our points. In situations where the authors
+clarified open points or pointed to something we (the replicators) missed, we revised our review
+respectfully. In situations where the original authors made changes in-line with our comments
+(e.g., uploaded raw data to the data repository), we now note that at the end of the document. See
+“Updates To Report After Correspondence with Original Authors”.
+
+[[page 4]]
+Study 1
+
+RS provided the raw data, cleaned data, data for additional analyses (based on different inclusion
+criteria), and codebooks for all available datasets in the replication package. Additionally, they
+provided a Qualtrics file to recreate their experiment. However, RS only provided an R-
+Markdown-file for final analyses. Given that no cleaning codes were provided, we could not
+fully reproduce the cleaning process. Although RS provided codebooks for all data sets,
+sometimes it was unclear what the numerical coding indicated. For example, it was not clear
+whether “1” or “2” indicated whether participants faced technical issues. Nevertheless, our
+results are close to those in the original study.
+
+Table 1.
+
+                                       Fully         Partial          No
+ Raw data provided                       x
+ Cleaning code provided                                                x
+ Analysis data provided                  x
+ Analysis code provided                  x
+ Reproducible from raw data                             x
+ Reproducible from analysis                             x
+ data
+
+
+There were several issues that we detected while reproducing the study. First, RS’s final sample
+included 116 participants. Although RS transparently stated their exclusion criteria, we could not
+reproduce the cleaning process. Our reproduction indicated that the sample consisted of 142
+participants in the raw data and of 130 participants in the clean data set after applying RS’s
+exclusion criteria. Specifically, we excluded seven (RS six) participants with a progress rate
+smaller than 100%, five (RS seven) participants who indicated that they had faced technical
+issues (i.e., everyone who provided a response to the “techissue_2_text” question). All of us
+independently tried to clean the data based on the raw data and the provided instructions and
+were not able to reach the final data set of 116 participants, indicating that the exclusion criteria
+were not sufficiently documented in the manuscript, supplement and pre-registration, but also in
+the data set.
+After reading through an earlier draft of our report, the authors provided a response regarding
+how they excluded participants. However, the exact criteria remains unclear. To be clear, we
+highly endorse participants’ rights to remain anonymous, nevertheless it might have been helpful
+to add individual columns for each exclusion criterion to facilitate reproducibility.
+
+[[page 5]]
+Second, due to an error message, we could not reproduce the effect size estimate with the
+‘cohen.d()-function’ used in the provided analysis script. Nevertheless, we could reproduce RS’s
+effect size estimation by applying the cohens_d()-function’ of the ‘effectsize’ package1.
+
+Finally, RS report adjusting the degrees of freedom for all t-tests to account for unequal
+variances. However, we could not find a check for this statement. On the contrary, we applied
+Levene's tests and Brown–Forsythe tests to check whether the assumption of homogeneity of
+variances was violated. We applied the tests to RS’s clean data and our reproduced data. All tests
+revealed that the assumption of homogeneity of variances was not violated.
+
+Consequently, we re-ran the codes and conducted Student's t-tests instead of Welch’s t- tests for
+the manipulation check and for the main analysis. We find that the coefficients are strikingly
+similar, with the sign, magnitude and statistical significance similar to RS’s reported results.
+
+1.2.1 Discrepancies Between Pre-analysis Plan1 and Article
+
+RS registered the study and provided a pre-analysis plan (PAP). The PAP specifies the exact
+design of the study, the data collection process, and that the data will be analyzed with
+independent t-tests. The paper follows the pre-registered design, however it slightly deviates
+from the data collection procedure. RS openly and validly state that they deviate from the pre-
+registered data collection procedure because too few participants had signed up for the study
+during the pre-registered time period. This information is available in full details in the
+supplemental materials.
+
+Moreover, the authors pre-registered that they exclude only participants who will not complete
+the study in full. Again, the paper follows the PAP in principle. Additionally, RS added two
+exclusion criteria (i.e., technical issues and suspicion). They transparently describe the necessity
+for this small derivation in the supplemental materials.
+
+The authors carried out and reported all analyses in the paper as described in the PAP. One of the
+two main hypotheses (H2), which was not significant, did not end up in the main manuscript, but
+in the supplement, and it was not described in the main text that this was the case. Finally, the
+paper mentions several robustness tests that were not included in the PAP.
+
+We agree with the authors that robustness tests increase rigor and robustness, however the article
+does not clearly state whether these robustness tests were planned a priori. We completely
+understand that experiments do not go as expected, however, a brief statement in the paper about
+the second hypothesis would have further increased transparency. Note that we are aware of
+Psychological Science’s rather strict word limit.
+
+
+1
+  As of writing this article we did not know the nature of the error message which appeared in multiple scripts. Due
+to feedback of the original authors, we understood the problem and were able to solve it and ran the analyses
+successfully. We describe it in more detail in the “Updates To Report After Correspondence with Original Authors”
+section at the end of this report.
+
+[[page 6]]
+Study 2
+
+For Study 2 the raw data, the cleaned data, the codebooks for these data and the analysis script
+were available. Please note that we found identifying data in the raw data. Our reproduction is
+based on the original raw data. Since then the authors have removed this ID column and
+reuploaded the dataset under the name “csv”.
+
+Table 2.
+
+                                       Fully         Partial          No
+ Raw data provided                      x
+ Cleaning code provided                                 x
+ Analysis data provided                  x
+ Analysis code provided                  x
+ Reproducible from raw data                             x
+ Reproducible from analysis                             x
+ data
+ Reproducible from pre-                                 x
+ registration
+ Reproducible from Paper                 x
+ Reproducible with their                 x
+ analysis code
+
+
+When attempting to reproduce the analysis with the raw data and the pre-registration we found
+that we did not end up with the same number of exclusions as the original authors. However, the
+effects were still significant and in the same direction. When reproducing with the clean data and
+the information from the paper, we could fully replicate the results. Additionally, using the
+analysis code provided by the authors also reproduced the results reported in the paper for Study
+2 (See supplemental Table S1).
+
+2.2.1 Discrepancies Between Pre-analysis Plan and Article
+
+For this study the pre-registration states how all analyses will be conducted, but it does not
+clearly state that only the data of the speaker role will be used. Further, in the paper the authors
+report an additional test (i.e., perceived agreement) that is not noted in the PAP. Additionally, the
+authors do not report a pre-registered analysis in the main text (i.e., open mindedness), but
+instead report it in the supplement without interpretation. Even though the authors explain why
+they dropped this hypothesis in the supplemental material (Table S3). Discrepancies between
+pre-registrations and final studies), we believe that dropping a pre-registered hypothesis should
+always be mentioned in the main text. Finally, in the pre-registration it is stated that participants
+who failed the attention check will be excluded. In the supplement the authors note that they did
+not include an attention check in the survey and explain this deviation from the pre-registration.
+
+[[page 7]]
+Study 3
+
+We successfully computationally reproduced many of the main results (we did not test the
+correlations in the main text nor the demographic statistics due to time constraints). Importantly,
+no raw data was available for this study at the time of the original replication (though since then
+the authors have uploaded raw data to the research box) so all analyses are based on cleaned
+data. Results for each type of reproduction can be found below:
+
+
+Reproduction based on pre-registration. Based on the pre-registration, we were able to
+successfully complete all analyses, except those relating to H1 and H4 as the variable described
+in the pre-registration as the “impression of partner being a good listener”. For this variable it
+was unclear which variable in the Study 3 codebook/data file it was associated with.
+
+
+Reproduction based on manuscript. Based on what is said in the manuscript, and the
+supplemental materials, we were able to replicate nearly all results. However, there were some
+divergences for the mediation model.
+
+Reproduction based on R code. The R code was reproducible based on the code provided.
+Table 3.
+
+                                        Fully        Partial          No
+ Raw data provided                                                     x
+ Cleaning code provided                                  x
+ Analysis data provided                   x
+ Analysis code provided                   x
+ Reproducible from pre-                                  x
+ registration
+ Reproducible from                                       x
+ manuscript/supplementals
+ Reproducible from R Code                 x
+
+
+3.2.1 Study 3. Discrepancies Between Pre-analysis Plan and Article
+
+This study included a pre-registration with a PAP (pre-analysis plan). The following
+discrepancies were noted:
+
+   1. The researchers also reported studying the effect of condition on open-mindedness in
+      their pre-registration but only reported it in supplementals (and not the main text). This
+      deviation was noted by the researchers.
+
+[[page 8]]
+   2. The paper presents a mediation model with moral character and objective information
+      processing entered as mediators in parallel. However, the pre-registration only includes a
+      mediation analysis through objective information processing (known as “naive realism”
+      in the pre-registration).
+   3. The PAP shows exploratory analyses related to seeing the supervisor as being principled,
+      honest, and having integrity. This “moral character” measure, when reporting these
+      results in the manuscript, is not marked as exploratory.
+
+3.3. Robustness Reproduction and Replication with New Data. In Study 3, we assessed
+computational reproducibility and recreation replicability. Additionally we assessed whether we
+could reproduce results based on the pre-registration. We did not conduct any robustness checks
+for this Study nor replicate with new data.
+
+3.3.1 Data Cleaning
+
+For our analysis, we relied on the information provided for how to clean data (e.g., how to
+reverse code which items and which items belong to which measures). Overall, the pre-
+registration was quite clear about this point, but the manuscript/ supplemental materials were a
+bit less clear. Another issue was variables were named differently across manuscript, pre-
+registration, and R code–making it challenging to easily move between documents and clean the
+correct variables. One variable in particular was difficult to correctly clean based on information
+provided (the objective information processing variable). We did find a variable that seemed to
+be the composite score of the objective information processing variable but were not able to
+replicate results on our own with this. However, later, after looking at the original author’s code,
+we figured out how they recoded the objective information processing variable and implemented
+this into our own code. After doing this, we successfully replicated their results.
+
+3.3.2 Mean Difference Results by Condition
+We conducted one-way ANOVAs and were able to replicate all results.
+3.3.3 Mediation Model
+
+We also were able to replicate all mediation models with only minor deviations in rounding (or
+small differences in estimates of (in)direct effects). These differences were minimal and were in
+the same direction as results reported by the original authors. However, with careful examination
+we noticed discrepancies between results reported in the data script, and those in the manuscript.
+Specifically, we found that the results reported in the manuscript for the Control vs Agreement
+comparison were actually the results for the Control vs Disagreement (based both on our own
+analyses and those found in the original authors R Script). Similarly, the results reported in the
+manuscript comparing Disagreement vs Agreement were actually the results for the Control vs
+Agreement (again based both on our own analyses and those found in the original authors R
+Script). We were unable to find the results for the Disagreement vs Agreement analyses within
+
+[[page 9]]
+the script but based on our own results and the previous analyses, we anticipate the Control vs
+Disagreement analyses are actually the Disagreement vs Agreement comparison.
+
+After correspondence with the original authors, we learned that they were also aware of this error
+and that it was caused by an error during the production process by the journal. Specifically, the
+journal missed a line when producing the table in the original manuscript, leading to results
+being one line off.
+
+Study 4
+For Study 4, the cleaned data, analysis script, and the pre-registration (but not the raw data) were
+available online. Therefore we were not able to check whether the clean data can be reproduced
+from the raw data and the pre-registration or the main manuscript.
+
+Table 4.
+
+                                   Fully          Partial        No
+ Raw data provided                                               x
+ Cleaning code provided                                          x
+ Analysis data provided     x
+ Analysis code provided     x
+ Reproducible from raw data                                      x
+ Reproducible from analysis x
+ data
+
+
+Using the pre-analysis plan, the results in the paper could be exactly reproduced. The provided
+analysis code contained some errors, notably the library calls for packages needed for running
+the analyses were not present in the script. After searching which packages were needed,
+including the library calls to these packages let the script run successfully and the results could
+be reproduced. However, the effect size calculations at the bottom of the script using the cohen.d
+function still threw an error that we were not able to resolve.
+4.2.1 Discrepancies Between Pre-analysis Plan and Article
+
+The authors did register a pre-analysis plan in written form (i.e., they described their intended
+way of analyzing the data, but they did not provide [pseudo-] code in advance. The study was
+opened to 800 participants in the speaker role. Ultimately, 780 participated of which the authors
+excluded 241 for reasons defined in the preregistration and broken down in detail in the
+supplement, except for 47 excluded for ‘technical difficulties’ not mentioned in the
+preregistration. Due to the lack of raw data and cleaning script we were not able to verify the
+exclusions.
+
+[[page 10]]
+The planned analysis were well described and could be used to reproduce the results (as
+described earlier). There were some minor points to be noted: Model 5 in Table 4 (using the
+perceived likability at the end of the study) was exploratory as stated in the PAP but this was not
+mentioned in the article. Further, hypothesis 1c of the PAP was not in the manuscript or the
+supplement, even though it was highly significant.
+
+4.3. Robustness Reproduction and Replication with New Data
+We did not perform any robustness reproduction of replication for this study. Arguably, a
+robustness reproduction would be challenging as the clean data that was provided is quite
+focused on the analyses of interest.
+
+Study 5a
+
+RS only provided a cleaned data set and provided an R-Markdown-file for final analyses. The
+authors later told us the raw data could not be shared because the raw data included a large
+amount of personal information (e.g., Prolific IDs). This personal information was used for data
+cleaning purposes. Given that no cleaning codes were provided, we could not fully reproduce the
+cleaning process. We successfully computationally reproduced all the main results from the
+cleaned data. Therefore, we did not upload an additional R-Script to OSF.
+
+Table 5.
+
+                                       Fully         Partial         No
+ Raw data provided                                                    x
+ Cleaning code provided                                               x
+ Analysis data provided                  x
+ Analysis code provided                  x
+ Reproducible from raw data                                           x
+ Reproducible from analysis              x
+ data
+
+
+5a.2.1 Discrepancies Between Pre-analysis Plan and Article
+
+RS had registered the study and provided a pre-analysis plan (PAP). The PAP specifies the exact
+design of the study, the data collection process, and that the data will be analyzed with ANOVAs
+or linear regressions. The paper follows the pre-registered design. Moreover, the authors pre-
+registered that they exclude participants who do not submit a usable audio file, fail an attention
+check, duplicated responses, and those who do not complete Part 1 and Part 2. The paper follows
+the PAP regarding exclusion criteria.
+
+The authors carried out all linear regression in the paper as described in the PAP in principle.
+However, the paper does indeed deviate from the PAP in some ways. The PAP indicates a
+stepwise regression with three steps, however in the paper there are four separate models.
+
+[[page 11]]
+Precisely, model 2 from Table 6 was not included in the PAP. No ANOVAs are included in the
+paper nor in the Markdown file. Moreover, they did not report all tests that had been pre-
+registered. Precisely, there had been two main hypotheses pre-registered in the PAP, however
+only one (i.e., H1) is in the paper. Finally, the paper mentions several robustness tests that were
+not included in the PAP.
+
+We agree with the authors' response that robustness tests increase rigor and robustness, however
+the article does not make clear whether these robustness tests were planned a priori.
+
+Study 5b
+
+RS only provided a cleaned data set and provided an R-Markdown-file for final analyses. Which
+the authors later told us was due to this raw data including a large amount of personal
+information (e.g., Prolific IDs) which was needed to clean the data. Given that no cleaning codes
+were provided, we could not fully reproduce the cleaning process. We successfully
+computationally reproduced all the main results from the cleaned data. Additionally, we
+discovered a minor reporting error in Table 7. The standard error of the agreement manipulation
+for model 5 is reported as 2.22, however it should be 2.23 according to the model summary. We
+did not upload an additional R-Script to OSF.
+
+Table 6.
+
+                                                   Fully        Partial         No
+ Raw data provided                                                               x
+ Cleaning code provided                                                          x
+ Analysis data provided                              x
+ Analysis code provided                              x
+ Reproducible from raw data                                                      x
+ Reproducible from analysis data                     x
+
+
+
+5b.2.1 Discrepancies Between Pre-analysis Plan and Article
+
+RS had registered the study and provided a pre-analysis plan (PAP). The PAP specifies the exact
+design of the study, the data collection process, and that the data will be analyzed with ANOVAs
+or linear regressions. The paper follows the pre-registered design. Moreover, the authors pre-
+registered that they exclude participants who do not submit a usable audio file, fail an attention
+check, duplicated responses, and those who do not complete Part 1 and Part 2. The paper follows
+the PAP regarding exclusion criteria.
+
+The authors carried out all linear regression in the paper as described in the PAP in principle.
+However, the paper deviates from the PAP. The PAP indicates a stepwise regression with three
+steps, however in the paper there are four separate models. Precisely, model 2 from Table 6 was
+
+[[page 12]]
+not included in the PAP. No ANOVAs are included in the paper nor in the Markdown file.
+Moreover, they did not report all tests that had been pre-registered. Precisely, there had been two
+main hypotheses pre-registered in the PAP, however only one (i.e., H1) is in the paper. Finally,
+the paper mentions several robustness tests that were not included in the PAP.
+Again, we agree with the authors that robustness tests increase rigor and robustness, however the
+article does not clearly state whether these robustness tests were planned a priori. We are aware
+of the fact that linear regressions and ANOVAs belong to general linear models, however, it
+would have helped to further increase reproducibility, if the concrete model would have been
+specified in the PAP.
+
+4. Conclusion
+
+Overall, the main results of the paper “Disagreement Gets Mistaken for Bad Listening” by Ren
+and Schaumberg (2024) could be partly successfully reproduced using the provided analysis
+code and clean data, and also with newly developed code based on descriptions about the
+analysis in pre-registration, manuscript, and supplemental material. There were a few issues and
+inconsistencies that impaired some of the reproduction issues, however, most of them could be
+resolved due to the good documentation and overall clean presentation of the workflow. The
+most severe issue from our point of view is the lack of raw data for all studies except 1 and 2
+(which has since been fixed), the lack of cleaning scripts for all studies, and the naming
+inconsistencies in Study 3, which made it challenging to replicate results. This has two major
+implications: First, we were not able to reproduce the cleaning processes of the data. Second,
+efforts to perform robustness replications were impaired since some variables in some studies
+seem to have been filtered out, and since it becomes impossible to check the data of the excluded
+participants.
+
+Further, the provided analysis scripts did not run completely in most cases due to problems with
+the effect size function. This seems to be because a library call for the “effsize” package is
+missing, leading R to apply cohen.d from the loaded psych package which then shows an error
+due to wrong input structure. Thus, it does not appear as if a package is not loaded, but as if
+something is wrong with the function or the data. Overall, the authors followed good practices by
+indicating the package from which functions were used (using the package name::function
+syntax) to prevent errors like this but seem to have forgotten in the case of the ‘effsize’ function.
+In general, not working functions are an issue that can also happen when R package updates
+change package compatibility and/or input structure. So especially when some time has passed
+between original analysis and reproduction, the probability of scripts that do not run without
+additional debugging rises. To alleviate the issue, authors should at least indicate which package
+and R versions they used. A higher standard is to use tools which directly record the package
+versions within the projects and provide them to everyone who is working in the project (e.g., the
+‘renv’ package; Ushey & Wickham, 2024) since they also store information about package
+dependencies which can be non-obvious when authors only declare versions for the packages
+
+[[page 13]]
+they load with the “library” command. Even one step above are container solutions (such as
+Docker) since they do not only record package-level information but information about the
+whole operating system. However, this is far from being standard in psychological research yet.
+
+Besides the above-mentioned container solutions, we would suggest the following four steps to
+avoid issues encountered in this reproduction. First, sharing raw data, whenever possible,
+supports the transparency of research findings. However, it is essential to carefully check for any
+identifying information in the data to maintain participant confidentiality. By removing or
+anonymizing sensitive information, we can safely share data that others can use to reproduce the
+findings. Second, incorporating a filter variable for exclusions and how it is defined, together
+with a detailed rationale for the exclusions, ensures that the exclusions are documented and the
+data cleaning process from the raw data to the clean data can be reproduced. Even though the
+authors were transparent with exclusions of participants, we would have preferred if the number
+of excluded participants per study was also mentioned in the main manuscript. Third, consistent
+naming conventions across datasets, scripts, codebooks, pre-registrations, and the manuscript is a
+critical step to reduce confusion, minimize errors in data processing and analysis, and facilitate
+the reproduction of the analysis. Finally, we believe that some confusion could have been
+prevented if discrepancies (e.g., only reporting pre-registered hypotheses in the supplement)
+were also reported in the main text.
+
+A Thank You to Zhiying (Bella) Ren and Rebecca Schaumberg
+
+We would like to thank the original authors for their commitment to open science practices and
+their willingness to support this replication endeavor. They were highly responsive with their
+feedback and open to our ideas and comments regarding how to make their research even more
+transparent and open than it already was. Teams of scholars collaborating like this to enhance
+replicability and transparency elevates the quality and impact of psychological research.
+
+[[page 14]]
+              Updates To Report After Correspondence with Original Authors
+
+After reading our replication report, the original authors responded to a number of the points we
+raised. In situations where the authors clarified, or pointed to information the replicators had
+missed that was in the original manuscript, we updated our original report accordingly. However,
+in other situations, the original authors made changes in-line with our comments (e.g., uploaded
+raw data to the data repository). Because these changes were made after our original report was
+written (and were not included in the original manuscript), we decided to make note of those
+updates separately below. Since reading our replication report, the authors have done the
+following:
+
+Study 1
+
+The authors added a call to load the effsize package, which should let the analysis run without
+error.
+
+In their response, the authors argue that they used Welch’s t-tests, because for some of their
+studies the assumption of homogeneity of variances was not met. We agree with the authors that
+Welch’s t-test outperforms Student's t-test in these cases. However, when the assumption of
+homogeneity of variance is met, which was the case in Study 1, Student’s t-test is more robust
+than Welch’s t-test (Delacre et al., 2017). The authors argue that they applied Welch’s t-test
+because the assumption of homogeneity of variance was not met, which is incorrect.
+Additionally, we disagree with the authors’ argument that it is reasonable to assume that if the
+assumption of a test had not been met in one study, that they would not be met in another study,
+especially without testing the assumption. To be clear, we do not doubt the findings of this study,
+however, we believe a more transparent reporting in the paper would have been beneficial.
+
+Study 2
+
+For this study the pre-registration states how all analyses will be conducted, but it could be
+clearer regarding usage of participants as confederates and that only the data of the speakers is
+relevant for the hypotheses, as was done in section 2 of the PAP of Study 3.
+
+Study 3
+
+Raw Data. Since the correspondence with the original authors, they have uploaded the raw data
+and the cleaning code to ResearchBox for Study 3.
+
+Mediation Analyses: In the original report the replicators noted that “The paper presents a
+mediation model with moral character and objective information processing entered as mediators
+in parallel. However, the pre-registration only includes a mediation analysis through objective
+information processing (known as “naive realism” in the pre-registration).”
+
+In response, the original authors wrote “We included a more rigorous analysis of our mediation
+model based on issues related to mediation analysis, as discussed in this DataColada post. As the
+
+[[page 15]]
+replicators might have already checked, the results remained consistent with or without including
+moral characters.” The replicators wanted to note this response but have not changed the original
+report as it is still the case that this mediation model was not pre-registered.
+
+Study 4
+
+The authors added anonymized raw data (including a variable which participants to exclude)
+including more variables than available in the raw data, and also provided cleaning code.
+However, the raw data apparently do not include all 780 participants the authors stated to have
+collected data from.
+
+Additionally, as for Study 1, the authors indicated that they fixed the error with the ‘effsize’
+package.
+
+Study 5a and 5b
+
+We have no further points to add here in reference to these studies.
+
+[[page 16]]
+                                      References
+
+Delacre, M., Lakens, D., & Leys, C. (2017). Why Psychologists Should by Default Use
+
+       Welch’s t-test Instead of Student’s t-test. International Review of Social Psychology,
+
+       30(1), 92–101.
+
+Ren, Z., & Schaumberg, R. (2024). Disagreement Gets Mistaken for Bad Listening.
+
+       Psychological Science, 35(5), 455-470.
+
+Ushey K, & Wickham, H. (2024). renv: Project Environments. R package version 1.0.11,
+
+       https://github.com/rstudio/renv, https://rstudio.github.io/renv/
+
+[[page 17]]
+                                              Appendix
+    Table S1.
+    Discrepancies between original author and replication team results (Study 2).
+
+                     Agree           Disagree                                       Cohen’s d [95%
+                    Condition       Condition            t(df)            p              CI]
+                                          Listening Ability
+   Original             4.19        2.73 (1.37)      t(361.84) =        < .001      1.18 [0.97, 1.40]
+   Authors             (1.10)                           11.62
+
+Based on pre-       4.18(1.13)      2.76 (1.36)      t(311.01)=10       < .001      1.13 [0.89, 1.37]
+ registration                                             .22
+
+Based on paper          4.19        2.73 (1.37)    t(361.84) =          < .001      1.18 [0.97, 1.40]
+                       (1.10)                         11.62
+                                     Understood the Speaker
+   Original             4.47        3.05 (1.38)    t(321.85) =          < .001      1.22 [1.01, 1.44]
+   Authors             (0.89)                         11.96
+
+Based on pre-       4.47(0.89)       3.09(1.38)      t(271.93)=10       <.001       1.19 [0.96,1.43]
+ registration                                             .72
+
+Based on paper          4.47        3.05 (1.38)    t(321.85) =          < .001      1.22 [1.01, 1.44]
+                       (0.89)                         11.96
+                                     Engaged in Conversation
+   Original             3.47        2.22 (1.24)    t(386.00) =          < .001      0.99 [0.78, 1.20]
+   Authors             (1.29)                          9.72
+
+Based on pre-       3.45(1.28)       2.22(1.22)      t(325.97)=8.       <.001       0.98[0.75, 1.21]
+ registration                                             85
+
+Based on paper          3.47        2.22 (1.24)     t(386.00) =         < .001      0.99 [0.78, 1.20]
+                       (1.29)                           9.72
+                                       Perceived Agreement
+   Original            89.21           16.70        t(333.13) =         < .001      4.14 [3.79, 4.50]
+   Authors            (14.05)         (20.48)          40.51
+
+[[page 18]]
+Based on pre-            Not
+ registration        mentioned             -                 -                -                 -
+                       in pre-
+                     registratio
+                          n
+
+Based on paper          89.21            16.70          t(333.13) =        < .001       4.14 [3.79, 4.50]
+                       (14.05)          (20.48)            40.51
+
+
+    Note. Please note that the analysis based on the paper are with clean data and thus fully replicate
+    the results from the original authors. Deviations in the reproduction based on the pre-registration
+    are due to ambiguous exclusion criteria.
+

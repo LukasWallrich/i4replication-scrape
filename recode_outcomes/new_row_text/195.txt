@@ -1,0 +1,230 @@
+[[page 1]]
+A comment on “Caricaturing Shapes in Visual Memory” by Sun, Han, & Firestone (2024)
+
+
+      Joel S. Snyder*, Anika Bernales, & Lark Snyder (University of Nevada, Las Vegas)
+                        *corresponding author: joel.snyder@unlv.edu
+
+
+Acknowledgments: The authors have no financial support or conflicts of interest to report.
+
+[[page 2]]
+                                              Abstract
+Sun et al. (2024) performed five experiments investigating the impact of reproducing shapes from
+memory on the exaggeration of those shapes in adult participants from the online platform Prolific
+using several different variations on a slider-based reproduction task. This tested whether our
+memory for meaningless curved shapes shows evidence of exaggerated curves, a type of mental
+caricaturing that is evident in memory for faces and other meaningful objects. Their results using
+Excel software strongly and consistently supported such mental caricaturing, by showing that
+reproduced shapes had higher amounts of information density than the original shapes. The
+average t-value, p-value, and Cohen’s d effect sizes across seven statistical tests that reported these
+values were t=6.76, p=.0003, d=0.953. Here, we re-analyze their processed data to directly
+reproduce their t-values, p-values, and d-values, using JASP software, instead of Excel. We also
+used JASP to re-produce their findings using Bayesian t-tests, and report Bayes Factors (BF) in
+favor of the alternative hypothesis (BF10). Although we did not originally propose this, we decided
+for two of us (AB and LS) to independently reproduce the findings, as a means of catching mistakes
+and to test for ease of reproduction in two different analysts. All the experiments main results re-
+produced well (except for some rounding errors) by both analysts, with average t=6.76, p=.0003,
+d=0.945, BF10= 2.43E+11. However, some of the other data (e.g., confidence intervals) presented
+in the original paper did not reproduce. In one experiment the values we obtained were double the
+values in the original report. Two other values in the original report were likely typed erroneously
+in the manuscript. An additional set of analyses we performed that we did not initially propose to
+do were robustness checks on the Bayesian analysis: 1) testing different prior widths, and 2)
+sequentially adding data points (with three different prior widths). For all experiments, BF10 values
+were robust to different prior widths and appeared to be based on samples that led to appropriately
+powered statistical tests.
+
+
+1. Introduction
+
+Zekun Sun, Subin Han, and Chaz Firestone (2024), henceforth SHF, investigated the impact of
+remembering a meaningless shape on how exaggerated the curves of the shape were reproduced.
+The participants were recruited from the online platform Prolific and no information was provided
+about their testing dates, locations, or demographic information, other than that the participants
+were adults. In five experiments, participants reproduction of shapes was quantified in terms of
+how exaggerated the curves were and compared to the original shapes.
+
+The experiments performed by SHF included several different ways to test for differences between
+the reproductions and the originally presented shapes. In Experiment 1, participants were shown
+an original shape on each trial and after a brief delay were shown a new shape that was either more
+or less complex, along with a slider that allowed them to adjust the complexity of the shape until
+
+[[page 3]]
+it matched their memory of the original shape. Experiment 2 was identical to Experiment 1 except
+the slider allowed a wider variation of complexity in the reproduced shapes. In Experiment 3,
+instead of a slider adjustment, participants had to choose between two shapes (one simpler than
+the original, and one more complex) to decide which was a better match to the original shape.
+Experiment 4 was very similar to Experiment 2, except in half of the experiment participants relied
+on their memory to do the reproduction, whereas in the second half they could see the original
+shape at the same time as they were adjusting the reproduced shape. Experiment 5 did not include
+a shape reproduction task, but instead participants were simply asked whether they thought the
+results of the experiment would reveal reproduced shapes that were more complex or less complex.
+Experiment 6 used a serial reproduction task similar to a telephone game, in which participants’
+reproduced shapes served as original shapes on the next trial, with the expectation that the bias to
+reproduce more complex shapes would accumulate to accentuate the basic effect observed in the
+other experiments.
+
+The findings of seven statistical tests showed that participants’ reproduced shapes had higher
+amounts of complexity (measured as information density) than the original shapes. The average t-
+value, p-value, and Cohen’s d effect size across the five experiments that reported these values
+were t=6.76, p=.0003, d=0.953.
+
+In the present report prepared as part of a collaboration between the Institute for Replication and
+Psychological Science (Hardwicke and Vazire, 2023), we investigate whether SHF’s analytical
+results are computationally reproducible and further test their robustness to: (1) analyzing the data
+in JASP instead of Excel and (2) performing Bayesian t-tests in addition to the original t-tests. We
+are grateful to the original authors for providing the data and analysis formula’s in Excel.
+
+
+2. Computational Reproducibility and Robustness
+SHF reported six experiments. Five of these experiments had t-tests that we reproduced using
+already processed data: Experiments 1, 2, 3, 4, and 6. Experiment 5 tested participants assumptions
+about the expected results of the other experiments and quantified this in terms of simple
+proportions without any t-tests. Experiments 1, 2, 3, and 6 each performed one-test, and
+Experiment 4 performed 3 t-tests; therefore, we reproduced all seven of these t-tests using both
+frequentist and Bayesian paired t-tests. We also reporte bias values (difference between original
+
+[[page 4]]
+and target shapes), the standard error of these bias values, and a 95% confidence interval of these
+bias values, as did SHF. Table 1 shows all the original results reported by SHF. Table 2 and 3
+show results obtained by two different analysts, AB and LS. AB is an undergraduate psychology
+major, and LS is an undergraduate Communications. Both have taken introductory statistics. JS
+showed AB and LS how to input data into JASP and perform the analyses, but after this breif
+instruction AB and LS performed the analyses mostly on their own. AB and LS did not work
+together on the analyses, but each of them got guidance on a few issues from JS while conducting
+the analysis.
+
+
+We reproduced Experiment 1 without any major deviations, and found a large BF10 value.
+
+
+We also reproduced Experiment 2 without any major deviations, and found a large BF10 value,
+though not as large as Experiment 1.
+
+
+For Experiment 3, there was some confusion because the data file provided by SHF for Experiment
+3 was labeled as Experiment 4, and vice versa. Despite this, once we determined the appropriate
+data to analyze for Experiment 3 we found similar t, p, and d values as SHF, and a large BF10
+value. However, the bias values were not included in the spreadsheet, so we had to calculate them
+by subtracting original and reproduced values for each participant. When we did the analyses on
+these data, though, the values we obtained were all about twice as large as what was reported in
+the text of SHF’s paper. We are unsure why this is the case.
+
+
+For Experiment 4, SHF reported t-tests and analyses of the bias data for a memory condition, a
+perception condition, and a difference between these two conditions. However, they did not
+include in their data file a calculation of the difference in bias between the perception and memory
+conditions so we had to calculate these difference scores ourselves. Nevertheless, once we did that,
+we obtained very similar t, p, and d scores for all three sets of analyses, BF10 values that were
+scaled appropriately to the size of the effects seen with frequentist values, and very similar bias
+values. The only odd thing we discovered is that the bias value for the memory condition was
+reported as 0 in the original paper, but the actual value we calculated based on their data was 0.006.
+
+[[page 5]]
+For Experiment 6, we reproduced most of the findings, and found a very large BF10 value,
+consistent with the huge effect size in the frequentist analysis. The only discrepancy was that SHF
+reported the lower bound of the bias confidence interval as 1.64, even though the upper bound was
+0.21. Based on our reproduction, the actual value for the lower bound of this confidence interval
+was 0.163 and therefore we conclude that the 1.64 value was due to a misplaced decimal point.
+
+
+Table 1. Findings as reported by Sun et al.
+                   t        p           d        BF10      bias     SEbias    CIbias low   CIbias
+                                                                                           high
+ Exp 1             6.25    1.72E-07 0.95         --        0.072    0.011     0.049        0.095
+ Exp 2             4.60    4.36E-05 0.73         --        0.041    0.0088    0.024        0.058
+ Exp 3             8.35    6.26E-13 0.86         --        0.12*    0.015*    0.092*       0.15*
+ Exp 4 memory 5.57         2.39E-07 0.62         --        0.036    0*        0.024        0.048
+ Exp 4             3.15    .0022                 --
+ perception                             0.32               0.007    0.0023    0.0027       0.012
+ Exp 4             4.44    2.45E-05              --
+ difference                             0.46               0.029    0.0065    0.016        0.041
+ Exp 6             14.97 3.54E-15 2.73           --        0.19     0.013     1.64*        0.21
+*indicates values discrepant with reproduced values
+
+Table 2. Findings reproduced by Lark Snyder.
+                   t      p           d         BF10        bias     SEbias    CIbias      CIbias
+                                                                               low         high
+ Exp 1            6.25     1.72E-07     0.95    87,735      0.072    0.011     0.049       0.095
+ Exp 2            4.59     4.50E-05     0.73    504         0.041    0.009     0.023       0.058
+ Exp 3            8.34     6.53E-13     0.86    1.20E+10    0.243    0.029     0.186       0.301
+ Exp 4 memory     5.58     2.35E-07     0.57    55,204      0.036    0.006     0.023       0.049
+ Exp 4            3.12     .0024        0.32    10          0.007    0.002     0.003       0.012
+ perception
+ Exp 4            4.46     2.28E-05     0.46    740         0.029    0.006     0.016       0.042
+ difference
+ Exp 6            14.95    3.67E-15     2.73    1.70E+12    0.189    0.013     0.163       0.215
+
+Table 3. Findings reproduced by Anika Bernales.
+                   t      p          d        BF10          bias     SEbias    CIbias      CIbias
+                                                                               low         high
+ Exp 1            6.25     1.72E-07    0.95    87,735       0.072    0.0111    0.049       0.095
+ Exp 2            4.59     4.50E-05    0.73    504          0.041    0.009     0.023       0.058
+ Exp 3            8.35     6.26E-13    0.86    1.25E+10     0.243    0.029     0.185       0.301
+ Exp 4 memory     5.58     2.35E-07    0.57    55,204       0.036    0.006     0.023       0.049
+ Exp 4                                                      0.007    0.002
+ perception       3.12     .002        0.32    10                              0.003       0.012
+
+[[page 6]]
+2.1 Discrepancies Between Pre-analysis Plan and Article
+The original article did not pre-register their analyses.
+
+3. Robustness of Bayesian Analyses
+In JASP, we produced two kinds of robustness, shown in Figures 1-5. For all figures, the right
+panel shows robustness of BF10 value for different prior widths; the left panels show robustness of
+BF10 value as more data points are added, separately for three different prior widths. All the BF10
+values show good robustness, even for the smallest BF10 value that was observed in the Perception
+condition of Experiment 4.
+
+
+
+4. Conclusion
+In sum, we found most of the analyses to be reproducible and robust to re-analysis using JASP
+software instead of Excel, and to using Bayesian analyses in addition to frequentist analyses. Apart
+from a few apparent typos, some missing data that needed to be calculated before reproduction
+analyses, and some values that were twice as large as reported by SHF, the original findings of
+SHF appear to be mostly reproducible, robust, and well-powered. Therefore, we conclude that the
+findings are likely reliable and we have no reason to doubt that the theoretical conclusions made
+by SHF are based on strong data. Of course, there could be alternative theoretical conclusions that
+other experts in this area might make, but this is beyond our scope and expertise.
+
+
+References
+Hardwicke, T. E., & Vazire, S. (2023). Transparency Is Now the Default at Psychological
+       Science. Psychological Science, 0(0). https://doi.org/10.1177/09567976231221573
+Sun, Z., Han, S., & Firestone, C. (2024). Caricaturing Shapes in Visual Memory. Psychological
+       Science, 35(7), 722-735. https://doi.org/10.1177/09567976231225091
+
+[[page 7]]
+                                                                                       Figure 1.
+Experiment 1 Bayesian Robustness. On the right shows BF10 values for different values of the prior
+width. On the right shows changes in the BF10 values as more data points are added, and for three
+different prior widths.
+
+
+
+
+                                                                                       Figure 2.
+Experiment 2 Bayesian Robustness. On the right shows BF10 values for different values of the prior
+width. On the right shows changes in the BF10 values as more data points are added, and for three
+different prior widths.
+
+
+
+
+                                                                                       Figure 3.
+Experiment 3 Bayesian Robustness. On the right shows BF10 values for different values of the prior
+width. On the right shows changes in the BF10 values as more data points are added, and for three
+different prior widths.
+
+[[page 8]]
+Figure 4. Experiment 4 Bayesian Robustness. On the right shows BF10 values for different values of the
+prior width. On the right shows changes in the BF10 values as more data points are added, and for three
+different prior widths. The top panel is for the Memory condition, the middle for the Perception condition,
+and the bottom for the Memory vs. Perception difference.
+
+[[page 9]]
+Figure 5. Experiment 6 Bayesian Robustness. On the right shows BF10 values for different values of the
+prior width. On the right shows changes in the BF10 values as more data points are added, and for three
+different prior widths.
+

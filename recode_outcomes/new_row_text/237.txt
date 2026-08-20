@@ -1,0 +1,337 @@
+[[page 1]]
+   Report for the Psychological Science Mass
+    Reproduction Initiative: Computational
+  Reproducibility and Robustness of Guérette
+                  et al. 2024∗
+                                          Joris Frese
+                                     January 13, 2025
+
+
+                                             Abstract
+           As part of a large-scale reproduction initiative organized collaboratively
+       by the journal Psychological Science and the Institute for Replication, this
+       report investigates the computational reproducibility and robustness of the
+       paper “Verbal Aggressions Against Major League Baseball Umpires Affect
+       Their Decision Making” (Guérette et al. 2024). Guérette et al. find that
+       verbal aggressions against MLB umpires lead them to make more favorable
+       decisions toward the aggressing team following the altercation, suggesting
+       that verbal aggression can lead to unfair advantages for the aggressor in
+       high-stakes situations. I conduct a step-by-step reproduction of the original
+       replication materials behind these findings, followed by a pre-registered bat-
+       tery of robustness checks including an alternative estimation strategy and the
+       inclusion of an extended set of control variables. I find that all results re-
+       ported in the original paper are fully computationally reproducible and that
+       the main result is robust to all the pre-registered alternative specifications,
+       lending additional support to the conclusions of the paper.
+
+         Keywords: Computational Reproducibility; Robustness; I4R; Verbal
+       Aggression; Decision Making
+
+
+
+
+   ∗
+    Author: Joris Frese, Department of Political and Social Sciences, European University Insti-
+tute. E-mail: joris.frese@eui.eu. The author declares no financial support for this report and no
+conflict of interest. The replication files for the robustness reproduction documented in this report
+can be found at https://github.com/fresej/I4R-PsychSci-Reproduction.
+
+
+                                                 1
+
+[[page 2]]
+1   Introduction
+
+In December 2023, the Institute for Replication (I4R) announced a large-scale col-
+laboration with the academic journal Psychological Science, one of the leading jour-
+nals in the discipline of Psychology. As part of this initiative, collaborators are
+invited to reproduce or replicate papers published in Psychological Science from
+2024 onwards. In this reproduction report, I document the results of my reproduc-
+tion and robustness checks for the paper “Verbal Aggressions Against Major League
+Baseball Umpires Affect Their Decision Making” by Joël Guérette, Caroline Blain,
+and Daniel Fiset, which was published in Psychological Science in 2024.
+    In the original paper (Guérette et al. 2024), the authors ask whether verbal
+aggression can lead to unfair advantages for the aggressor in high-stakes situations.
+To study this question, they rely on a large dataset containing statistics from all
+Major League Baseball (MLB) games between 2010 and 2019. Among other vari-
+ables, this data also contains information about player and coach ejections due to
+verbal aggressions against the umpire (the referee) and about strikes called by the
+umpire. The simplest model of the authors investigates whether the number of
+strikes called against teams is reduced in the aftermath of their verbal aggression
+against the umpire.
+    To account for the possibility that pitchers from aggressing teams simply throw
+fewer strikes than pitchers from non-aggressing teams following altercations (or vice
+versa), the authors control for the “Baseline called-strike probability” that incorpo-
+rates information such as the pitch coordinates. This ensures that any differences
+in umpire decisions represent bias rather than legitimate adjustments.
+    The authors find full support for their hypothesis that teams benefit from verbal
+aggression against the umpire, who, in the aftermath of verbal aggression, is “less
+likely to call strikes to batters from the complaining team and more prone to call
+strikes to batters on the opposing team” (Guérette et al. 2024). Further analyses
+reject the mechanism that umpires behave like this to make up for disadvantages
+to the team that suffered an ejection due to their verbal aggresion. There, the
+authors find that the post-aggression advantage is not contingent on the aggressing
+players status (measured e.g., by their all-star status, their role in the team, their
+experience, or their performance), which should be the case if the umpire wanted
+
+                                          2
+
+[[page 3]]
+to level the playing field after an ejection.
+    The following reproduction report interacts with this research in two ways: first,
+I use the publicly available replication files to computationally reproduce all analy-
+ses reported in the original paper. I investigate whether these reproduction efforts
+lead to the same results and conclusions reported in the paper, and whether the
+replication data is complete, transparent, and allows for near one-click reproducibil-
+ity. Second, I conduct a series of pre-registered robustness checks to test whether
+the findings hold across a range of plausible alternative model specifications.
+
+
+
+2   Computational Reproducibility
+
+To assess the computational reproducibility of the original analyses, I work with
+the publicly available replication files from https://osf.io/eu6v9/. The replication
+folder contains three R scripts which interact with four datasets of various formats
+(RData, XLSX, CSV (x2)).
+    All results reported in the original paper are fully reproducible with these repli-
+cation files, with coefficients and test statistics being consistent and sign-congruent
+between the original paper and my reproduction results. All graphs are re-creatable
+from the provided code and have been evaluated as consistent between the original
+paper and my reproduction results to the best of my ability.
+    Some minor inconveniences and hurdles during the reproduction process are
+listed in this paragraph for completeness, but none of them influence the overall
+conclusion that the original findings are fully reproducible. First, the original scripts
+only contain library commands to load packages, but no install commands to install
+packages that are not already installed. This inhibits one-click-reproducibility (ide-
+ally, one would want to be able to run the entire script without having to manually
+adjust anything such as installing new packages) and could be solved by simply
+including a looped if condition to install missing packages and load available pack-
+ages. Second, the Hmisc package, which was needed for several lines of code using
+the somers2 function, was absent from the main script entirely, including its library
+command. Third, while all reported figures can be directly reproduced from the
+scripts, the tables containing the regression results are manually constructed. One-
+
+
+                                           3
+
+[[page 4]]
+click-reproduciblity could be achieved in this case by constructing the regression
+tables with packages such as stargazer or texreg. Lastly, throughout the analyses,
+various large objects are loaded into the R environment and in some cases dupli-
+cated there. The largest dataset is over 3.5 gb in size and contains almost 8 million
+observations but is barely used throughout the analyses. The packed R environment
+in combination with some computationally intensive procedures (such as GAMs and
+large-N multilevel regressions) causes the reproduction procedures to be quite slow.
+In fact, I was not able to reproduce everything in one day as the code had to run
+for several hours. In order to improve the speed of the reproduction procedure, the
+scripts could be organized in such a way where any objects (or at the very least their
+duplicates) are removed from the environment as soon as the respective analyses
+for which they were used have concluded.
+    In sum, apart from some minor hurdles to one-click-reproducibility and repro-
+duction speed, the findings reported in the paper are fully computationally repro-
+ducible. To the best of my ability, I conclude that the findings reported in the
+original paper accurately reflect the results of the analyses conducted by the au-
+thors.
+
+
+
+3   Robustness Checks
+
+To assess the robustness of the original results to alternative specifications, I analyze
+three original models. All three models have been shared with and approved by the
+I4R organizational team in the form of a pre-analysis plan before conducting them
+(see also: Appendix 6.1 of this report). The code for all three robustness checks
+can be found at https://github.com/fresej/I4R-PsychSci-Reproduction.
+    In all three robustness checks, I focus on the main result of the original pa-
+per, namely the interaction coefficient between the ejection-dummy and the team-
+dummy from the basic model 1, reported in table 3 on page 295 of the original paper,
+a random-effects logistic regression model predicting strike-calls at the pitch-level
+(i.e., each observation is “a pitch, thrown by a pitcher to a batter, which is caught
+by a catcher and judged by an umpire” (p.293)). A pitch in this sense is equiv-
+alent to a “bowl” in cricket. The interaction coefficient of interest represents the
+
+
+                                           4
+
+[[page 5]]
+differential odds of getting a strike-call after verbal aggressions toward the umpire
+between teams that exhibited this verbal aggression and teams that did not. Ac-
+cording to this coefficient in the original paper, when controlling for the “Baseline
+called-strike probability”, the odds of getting a strike-call after verbal aggressions
+are comparatively lower for the aggressing team than the non-aggressing team (OR:
+0.57 / Log-OR: -0.57, p < 0.001***). This is in line with the hypothesis that MLB
+teams can gain unfair advantages by being verbally aggressive toward the umpire.
+      To test the robustness of this finding, I first a) re-estimate the original random-
+effects logistic regression model with a fixed-effects linear probability model (LPM).
+Next, I b) include year fixed effects in the original random-effects logistic regres-
+sion model. Lastly, I c) add additional control variables to this model, including a
+numeric temperature indicator and a numeric attendance number indicator. I con-
+sider the original result to be robust to an alternative specification if the coefficient
+of interest in that specification has the same sign as the original coefficient and is
+statistically significant at the 5% level.
+
+
+3.1    Linear Probability Model
+
+The first robustness check is not primarily done to test whether the result holds in
+this alternative specification. Given that the original coefficient is significant not
+just at the 5% level, but at the 0.1% level, I had no ex-ante expectation that the
+switch from a random-effects logistic regression model to a fixed-effects LPM would
+substantially alter this result (given that these two models most-often converge
+toward the same conclusions). Rather, I test this alternative specification with
+the very slow run-time of the original analyses (which I discussed in section 2 in
+more detail) in mind. If the LPM produces qualitatively identical results, then
+the computational reproduction of all analyses can be substantially sped-up by re-
+analyzing all original models with LPMs instead.
+      Indeed, as expected, the fixed-effects LPM produces the same qualitative result
+as the random-effects logistic regression model. The coefficient of interest for this
+alternative specification is reported in row 2 of Table 1. Instead of the OR, I show
+the probability change for the interaction coefficient for this model (probability
+change: -0.038, p < 0.001***). The probability of receiving a strike call by the
+
+
+                                             5
+
+[[page 6]]
+umpire is reduced by almost four percentage points for verbally aggressive teams
+compared to non-aggressive teams after verbal aggressions.
+      Given that both models produce substantially identical results, this confirms
+that any researchers interested in reproducing other models from the original paper
+can speed up their process substantially by using fixed-effects LPM.
+
+
+3.2    Year Fixed Effects
+
+For the second robustness check, I revert back to the original random-effects logistic
+regression model. As an additional model parameter, I include year fixed effects to
+account for the possibility of confounding effects of changes (e.g., in aggressive
+behavior by players and/or in strike call preferences by umpires) between yearly
+MLB seasons. With this specification, estimating within-year log-odds to predict
+strike calls, the coefficient of interest is not substantially altered either (Log-OR:
+-0.568, p < 0.001***) and the original conclusion remains unaltered.
+
+
+3.3    Extended Set of Control Variables
+
+Lastly, I extend the model from the second robustness check and add two additional
+control variables: a numeric temperature indicator and a numeric attendance num-
+ber indicator. Both factors could potentially influence the behavior of players (e.g.,
+higher temperatures or higher attendance numbers might make players act more
+aggressive or vice versa) as well as the behavior of umpires (e.g., higher tempera-
+tures or higher attendance numbers might make umpires call strikes more frequently
+or vice versa). With this final specification, the coefficient of interest is again not
+substantially altered (Log-OR: -0.570, p < 0.001***). The original conclusion is
+robust to all three pre-registered alternative specifications.
+
+
+4     Conclusion
+
+In this robustness reproduction of the 2024 Psychological Science article “Verbal
+Aggressions Against Major League Baseball Umpires Affect Their Decision Mak-
+ing” by Guérette et al., I assessed two dimensions of reproducibility of that paper:
+its computational reproducibility and its robustness to plausible alternative speci-
+fications.
+
+                                           6
+
+[[page 7]]
+   Regarding computational reproducibility, I found that all results reported in the
+original paper are fully computationally reproducible. Despite some minor inconve-
+niences related to the speed and the one-click reproducibility of the original scripts,
+all test statistics reported in the tables and text of the main paper are accurately
+reproducible and all reproduced graphs are identical to those in the paper.
+   Regarding robustness, I found that the main result, which states that verbal ag-
+gressions against MLB umpires lead them to make more favorable decisions toward
+the aggressing team in their aftermath, is robust to three pre-registered alternative
+specifications. This suggests that the original finding is not an artifact of model
+choice or an idiosyncratic combination of control variables. Rather, the conclusions
+from the original paper have been further strengthened by this reproduction effort.
+
+
+
+
+                                          7
+
+[[page 8]]
+References
+
+Guérette, J., Blain, C. and Fiset, D.: 2024, Verbal Aggressions Against Major
+ League Baseball Umpires Affect Their Decision Making, Psychological Science
+ 35(3), 288–303.
+
+
+
+
+                                      8
+
+[[page 9]]
+5    Tables
+
+
+Table 1: Main result and robustness replications of:
+(Guérette et al. 2024), p.295, Table 3, Model 1, Ejection*Team Coefficient
+    Model                                                 Coefficient   Std. Error   P-Value
+    Original (Log Odds)                                   -0.570        0.049        < 0.001***
+    LPM (Probability Change)                              -0.038        0.003        < 0.001***
+    Original + Year FE (Log Odds)                         -0.568        0.049        < 0.001***
+    Original + Year FE + Additional Controls (Log Odds)   -0.570        0.049        < 0.001***
+                          Note: All values are rounded to 3 decimal places.
+
+
+
+
+                                                    9
+
+[[page 10]]
+6     APPENDIX
+
+6.1    Pre-Re-Analysis Plan (27.12.2024)
+
+
+
+              PRAP written by Joris Frese (European University Institute)
+
+
+                                                     Pre-Re-Analysis Plan
+                   For a robustness reproduction of “Verbal Aggressions Against Major League Baseball
+                         Umpires Affect Their Decision Making” (Guérette, Blais, and Fiset 2024)
+
+
+              In the framework of the large-scale collaboration between the Institute for Replication (I4R)
+              and the journal Psychological Science, I will conduct a robustness reproduction of the analyses
+              for the article “Verbal Aggressions Against Major League Baseball Umpires Affect Their
+              Decision Making” by Joël Guérette, Caroline Blain, and Daniel Fiset which was published in
+              Psychological Science in 2024.
+
+
+              This effort is structured along the following lines:
+                  1. Testing the computational reproducibility of all original code and data provided in the
+                     replication files. This part of the reproduction effort has already concluded ahead of the
+                     drafting of this plan. Given the large dataset and the complex pre-processing procedures,
+                     I saw it as necessary to familiarize myself with the data before being able to formulate
+                     appropriate robustness checks. The conclusion of this reproducibility check was that the
+                     analyses reported by the authors were all fully computationally reproducible.
+                     All the robustness checks listed under 2. have yet to be conducted, after sharing the
+                     PRAP with the I4R organizational team.
+
+                  2. Testing the robustness of the main result (Table 3: Coefficient, Confidence Interval, and
+                     P-Value for the “Ejection*Team” Predictor) to alternative specifications:
+
+                      -    Robustness Check 1: Re-analyzing the main model 1 with a fixed-effects linear
+                           probability model instead of a random effects logistic regression model.
+
+                      -    Robustness Check 2: Re-analyzing the main model 1 including year fixed effects.
+
+                      -    Robustness Check 3: Re-analyzing the main model 1 with an extended set of control
+                           variables, including year fixed effects, a numeric temperature indicator, and a
+                           numeric attendance number indicator.
+
+
+              Any deviations from this PRAP will be made transparent in the final reproduction report.
+
+
+
+
+                                                                   10
+

@@ -1,0 +1,67 @@
+[
+ {
+  "row": 192,
+  "outcome_computational": "computational issues",
+  "computational_confidence": "high",
+  "computational_reason": "quote reports reproduction only largely successful, with minor to moderate errors found that do not challenge the authors' core conclusions",
+  "computational_quote": "We are happy to report that the reproduction was largely\n\nsuccessful in that we only found minor to moderate errors that do not challenge the\n\nauthors’ core conclusions. Altogether, the scope and implications of these errors do not\n\nseem to necessitate a correction of the article.",
+  "computational_page": 11,
+  "outcome_robustness": "not checked",
+  "robustness_confidence": "high",
+  "robustness_reason": "report contains only a computational reproduction; no robustness or alternative-specification analysis",
+  "robustness_quote": null,
+  "robustness_page": null
+ },
+ {
+  "row": 202,
+  "outcome_computational": "computationally reproducible",
+  "computational_confidence": "medium",
+  "computational_reason": "report claims perfect replicability and names no discrepancy between reported and reproduced numbers",
+  "computational_quote": "We found that this study was perfectly replicable. The replication package is well-\n      commented, structured and the code executes without any issues. There are what\n      appeared to us small redundancies in the code when standardizing variables, but these\n      redundancies only very minimally affect the results. We also spent time making sure\n      that the data cleaning process made sense and found no major issues.",
+  "computational_page": 1,
+  "outcome_robustness": "robust",
+  "robustness_confidence": "high",
+  "robustness_reason": "authors state plainly that findings are robust to alternative codings of the peer motivation variable",
+  "robustness_quote": "We conducted several robustness\n      checks by using different versions of the main explanatory variable (peer motivation).\n      The findings are robust to these changes.",
+  "robustness_page": 2
+ },
+ {
+  "row": 212,
+  "outcome_computational": "computational issues",
+  "computational_confidence": "high",
+  "computational_reason": "only most results reproduced, with minor discrepancies of about 0.01 in all coefficients and test statistics",
+  "computational_quote": "In terms of reproducibility, we were able to reproduce most of original reported\nanalysis, specifically, we could reproduce Table 2, containing multiple serial-mediation\nmodel outputs. The statistical significance and substantive interpretation of all results\nremained identical between the original and replicated analyses, with only minor\ndiscrepancies of approximately 0.01 across all coefficients and test statistic estimates.",
+  "computational_page": 3,
+  "outcome_robustness": "robustness challenges",
+  "robustness_confidence": "high",
+  "robustness_reason": "results only largely consistent across checks, and an alternative model fits equally well, questioning the original",
+  "robustness_quote": "We further assessed the\nrobustness of their findings by (1) modeling risk behavior as a continuous rather than\nbinary variable, (2) applying Hayes' PROCESS mediation framework, and (3) isolating\nparticipants who were unvaccinated at T1 but vaccinated at T2 (n = 24). Across these\nchecks, results remained largely consistent with the original conclusions. However, we\nidentified a more parsimonious and theoretically coherent alternative model that fits the\ndata equally well and raises questions about the justification for the original model's\ncomplexity.",
+  "robustness_page": 1
+ },
+ {
+  "row": 222,
+  "outcome_computational": "computational issues",
+  "computational_confidence": "medium",
+  "computational_reason": "main results reproduced but a coding error in the original script produced two differing data frames",
+  "computational_quote": "results, we noticed one minor coding error in Experiment 1 that did not affect the main results in\n\nthe paper. The data frame “groupedData” is produced in codeline 48 and 61 of the originally\n\nprovided analytic script, however, those data frames, slightly differ and data analysis is based on\n\nthe data frame of code line 48 and not 61 (which overwrites the former data frame).",
+  "computational_page": 4,
+  "outcome_robustness": "robust",
+  "robustness_confidence": "high",
+  "robustness_reason": "report states conclusions were robust to ANOVA and post-hoc pairwise comparisons replacing the simple t-tests",
+  "robustness_quote": "The authors rely primarily on simple t-tests, and we find that the experiments’\n\nconclusions were robust to ANOVA and post-hoc pairwise comparison.",
+  "robustness_page": 2
+ },
+ {
+  "row": 232,
+  "outcome_computational": "computational issues",
+  "computational_confidence": "high",
+  "computational_reason": "one SPSS analysis not reproduced and minor discrepancies in standard errors and reported t-test signs",
+  "computational_quote": "In terms of reproducibility, we successfully reproduced YW’s descriptive data and\ncausal claims across Studies 1-3 (with one exception in SPSS only). There were minor\ndiscrepancies in some standard error estimates, which we believe are likely due to\nreporting errors.",
+  "computational_page": 3,
+  "outcome_robustness": "robustness challenges",
+  "robustness_confidence": "low",
+  "robustness_reason": "preregistered log-transformed specification loses the significant interaction; report ran no robustness checks of its own",
+  "robustness_quote": "Although the decomposed interaction with the log-\ntransformed variable produced similar results to the decomposed interaction with the raw\nscore variable, the regression with the log-transformed variable did not produce a\nsignificant interaction effect.",
+  "robustness_page": 14
+ }
+]

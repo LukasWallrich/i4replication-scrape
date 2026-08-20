@@ -1,0 +1,92 @@
+[
+  {
+    "row": 196,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "All tables reproduced, but one standard error differs (0.57 vs 0.55); not a rounding difference.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Excluding Sierra Leone changes results notably; interaction term becomes negative and significant."
+  },
+  {
+    "row": 201,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Seven reporting discrepancies between manuscript, supplement and reproduction, including a control-group mean of 2.38 versus 2.96.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Smaller contrasts become marginal under negative binomial models accommodating overdispersion; picture called more qualified."
+  },
+  {
+    "row": 206,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Many credible intervals do not match; report says differences exceed what rounding error could explain.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Frequentist re-analysis gives very similar results and does not change the authors' interpretation."
+  },
+  {
+    "row": 211,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "All findings reproduced from raw data; coefficients, standard errors and p-values matched to the reported digits.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Only 'largely robust', with noted issues over truncation choices and high proportions of zero values."
+  },
+  {
+    "row": 216,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Figure 12 code missing; after supplying it a small discrepancy remained in the likelihood-only model AIC.",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Under alternative belief-rigidity definition and MAE measure, model ordering changes and Bayesian model performs worse."
+  },
+  {
+    "row": 221,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "low",
+    "computational_reason": "Reproduced 'to a high degree'; only named deviations are rounding differences, which the codebook exempts.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states robustness checks did not qualitatively change any of the results."
+  },
+  {
+    "row": 226,
+    "outcome_computational": "technical failure",
+    "computational_confidence": "medium",
+    "computational_reason": "No cleaning code provided; analysis scripts could not be run with their own cleaned data, so no numbers generated.",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "Planned extension was impossible because mortality data was unavailable."
+  },
+  {
+    "row": 231,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "One descriptive statistic differs (SD 0.14 versus 1.14), a discrepancy beyond rounding, despite the report's success claim.",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Report concludes effects appear highly robust, though adding trial number changed one treatment effect's significance."
+  },
+  {
+    "row": 236,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "Codes needed correcting before rerunning, and minor decimal differences at the .01 level remained.",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states no additional analyses were conducted, relying on the original sensitivity analyses."
+  },
+  {
+    "row": 241,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "Key Study 3 results successfully reproduced from raw data with the unedited script; no differences named.",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "Report states no robustness checks were completed."
+  }
+]

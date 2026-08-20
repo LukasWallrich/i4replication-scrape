@@ -1,0 +1,67 @@
+[
+  {
+    "row": 198,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "quote reports one inconsistency between coding script and reported analysis alongside otherwise successful replication",
+    "computational_quote": "First, we successfully replicated\nall the findings reported in the paper. We uncovered one inconsistency between the coding script\nand reported analysis which had no effect on the studies’ main results.",
+    "computational_page": 1,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states significant results held after removing age to meet variance assumption",
+    "robustness_quote": "Thirdly, we tested to what extent the results in\nthe original study are robust to alternative plausible analytical decision by removing the variable\nof age from the trait dimensions variable to satisfy the assumption of homogeneity of variance.\nImportantly, significant results held.",
+    "robustness_page": 1
+  },
+  {
+    "row": 208,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "many findings and figures could not be reproduced because data were incomplete; only a subset reproduced",
+    "computational_quote": "The article included an extensive and well-structured replication package and readme file. However,\nwe could not replicate many of the findings and figures due to incomplete data—partly because of\ncopyright restrictions and partly due to premature deletion of the data. We could reproduce Figure 2,\nparts of Figure 3 and the Welch-test analysis of the section “Partisan and temporal dynamics of\nconceptions of honesty”.",
+    "computational_page": 1,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states all robustness checks without exception confirm stability of the original estimates",
+    "robustness_quote": "All robustness checks, without exception, confirm the stability of the original estimates.\nTogether, they suggest that the primary conclusions – that belief speaking and fact speaking\nsimultaneously increase – withstand variations in sampling, statistical power, and model specification,\nreinforcing confidence in the reliability of the replicated findings.",
+    "robustness_page": 18
+  },
+  {
+    "row": 218,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "tables only mostly reproducible, some code missing, unexplained minimal deviations",
+    "computational_quote": "Reproducibility Table 1. This table was mostly reproducible. The screenshot below\nhighlights that some parts of the code appear to be missing. If the code is present, it\nmostly reproduces the reported results. For the yellow markings, we can't explain the\nminimal deviations. Yet, they don't change the interpretation of the results.",
+    "computational_page": 3,
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "high",
+    "robustness_reason": "report contains no robustness analysis; preregistered analyses could not be run",
+    "robustness_quote": null,
+    "robustness_page": null
+  },
+  {
+    "row": 228,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "medium",
+    "computational_reason": "report confirms the analysis was fully reproducible from shared data and scripts, with no coding errors",
+    "computational_quote": "As set, we tested the findings for their reproducibility, that is, whether we could simply\nreproduce the scripts shared with the paper, using the data also shared with the paper.\nWe confirm that the analysis was fully reproducible.",
+    "computational_page": 7,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "framing and valence effects survived added demographic controls; report calls the effects robust",
+    "robustness_quote": "Within these models, the framing effect and\nvalence effect survived demographic variables and did not interact with them. Thus, we\nare satisfied that the findings of this paper are not only reproducible, but that the effects\nare robust.",
+    "robustness_page": 7
+  },
+  {
+    "row": 238,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "some analysis code missing and minor coding errors; reproducibility described as partial, results obtained only after amending code",
+    "computational_quote": "In summary, while the raw data, cleaning code, and analysis data were fully provided,\nsome analysis code was missing, and hence the computational reproducibility both from\nthe raw and analysis data was partial (see Table 6). Nevertheless, the original paper is\nbest described as computationally reproducible from raw data.",
+    "computational_page": 13,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states sensitivity and robustness checks supported the original conclusions",
+    "robustness_quote": "That being said, we successfully conceptually reproduced the main findings reported in\nthe paper and also run sensitivity and robustness checks that have supported the\nreported conclusions by Goupil et al. (2024).",
+    "robustness_page": 16
+  }
+]

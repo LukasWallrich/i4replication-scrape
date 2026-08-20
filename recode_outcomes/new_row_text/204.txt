@@ -1,0 +1,458 @@
+[[page 1]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                 1
+
+
+
+
+   Reproduction Report on Prowten et al. (2024) – ‘Does Physiological Arousal Increase
+
+         Social Transmission of Information? Two Replications of Berger (2011)’
+
+
+
+                                 Roy Eberle and Johannes Ullrich
+                          Department of Psychology, University of Zurich
+
+
+
+
+                                          Author Note
+
+       Roy Eberle    https://orcid.org/0009-0002-1692-7233
+
+       Johannes Ullrich      https://orcid.org/0000-0002-0471-7004
+
+       Correspondence concerning this article should be addressed to Johannes Ullrich,
+
+Department of Psychology, University of Zurich, Binzmuehlestrasse 14, Box 15, Zurich 8050,
+
+Email: j.ullrich@psychologie.uzh.ch
+
+[[page 2]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                       2
+
+
+
+                                            Abstract
+
+Prowten et al. (2024) conducted two studies aiming to replicate Berger’s (2011) finding that
+
+physiological arousal increases the likelihood that people share news with others. We assessed
+
+the computational reproducibility and robustness of Prowten et al.’s (2024) results. Based on
+
+their raw data, we fully reproduced their results. Robustness analyses involved pooling the data
+
+from both studies, accounting for item variance using generalized linear mixed-effects models,
+
+and calculating sceptical p-values. We confirm Prowten et al.’s conclusion that Berger’s (2011)
+
+findings could not be successfully replicated.
+
+[[page 3]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                         3
+
+
+
+                                          1. Introduction
+
+       Berger (2011) found that physiological arousal increases the likelihood that people share
+
+news with others. In two lab studies, Prowten et al. (2024) aimed to replicate this finding, using
+
+the same population (i.e., undergraduate students) and procedure of increasing arousal
+
+(i.e., jogging in place vs sitting quietly for 60 seconds). The main differences between the
+
+original study and the replications are that Prowten et al. (2024) used larger samples and
+
+measured news sharing on social media rather than via email.
+
+       Prowten et al. (2024) describe the main results on p. 1029 as follows: “In Study 1,
+
+participants in the high-arousal condition (M = 38.3%, SD = 24.7%) shared about the same
+
+number of articles as participants in the low-arousal condition (M = 36.5%, SD = 24.3%), t(109)
+
+= 0.40, p = .693, d = 0.08, 95% CI = [−0.30, 0.45]. Similarly, in Study 2, participants in the high-
+
+arousal condition (M = 33.3%, SD = 23.5%) shared about the same number of articles as
+
+participants in the low-arousal condition (M = 32.1%, SD = 23.6%), t(158) = 0.32, p = .750, d =
+
+0.05, 95% CI = [−0.26, 0.36].”
+
+       In this replication report, we check the computational reproducibility of these results and
+
+conduct several robustness checks. Computational reproducibility was maximal. In terms of
+
+robustness, we re-estimate the effect after pooling the data from both samples and account for
+
+item-level effects of experimental condition (Fiechter, 2024) in all samples separately and
+
+combined. Complementing Prowten et al.’s (2024) multiple comparison methods between their
+
+results and those of Berger (2011), we compute an additional index (sceptical p-value Held,
+
+2020) of replication success (or failure thereof).
+
+[[page 4]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                       4
+
+
+
+                               2. Computational reproducibility
+
+       We relied on complete raw data files Prowten et al. (2024) published on the Open
+
+Science Framework (Study 1: https://osf.io/azc87/; Study 2: https://osf.io/28gr7/). There were no
+
+specific code files. Refer to Table 1 for an overview of the completeness of information,
+
+provided in Prowten et al.’s (2024) materials and data.
+
+       We re-ran the analyses both using the software the original authors used (i.e., Jamovi
+
+v2.7.17 The jamovi project, 2025) and R version 4.5.2 (R Core Team, 2025). For data handling
+
+and to conduct our analyses in R, we used the readxl (v1.4.5 Wickham et al., 2025), tidyverse
+
+(v2.0.0 Wickham et al., 2019), effectsize (v1.0.1 Ben-Shachar et al., 2025), lme4 (v1.1-37 Bates
+
+et al., 2025), psych (v2.5.6 Revelle, 2025) and ReplicationSuccess (v1.3.3 Held et al., 2024)
+
+packages. To check the function specifications and assumptions natively used in Jamovi, we
+
+employed the jmv package (v2.7.7 Selker et al., 2025).
+
+       As can be seen in Table 2, the computational reproducibility was maximal for both
+
+studies.
+
+Table 1
+
+Completeness of the Replication Package
+
+
+                                    Fully     Partial      No
+Raw data provided                     x
+Cleaning code provided                                      x
+Analysis data provided                x
+Analysis code provided                                      x
+Reproducible from raw data            x
+Reproducible from analysis data       x
+
+[[page 5]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                         5
+
+
+
+2.1 Discrepancies between pre-analysis plan and article
+
+          Prowten et al. (2024) conducted their confirmatory analyses exactly as pre-registered;
+
+there were no discrepancies. All other analyses were clearly labeled as “exploratory”.
+
+Table 2
+
+Computational Reproduction Results
+
+
+                         Percentage Shared
+
+
+Study         N     Low Arousal    High Arousal    p value Effect size (d)   95% confidence interval
+
+
+                       36.5%          38.3%
+Study 1       111                                   .693         .080                [−.30, .45]
+                      (24.3%)         (24.7%)
+
+
+Study 1               36.491%        38.333%
+              111                                   .693         .075             [−.297, .447]
+(Rep.)               (24.311%)      (24.706%)
+
+
+                       32.1%          33.3%
+Study 2       160                                   .750         .050                [−.26, .36]
+                      (23.6%)         (23.5%)
+
+
+Study 2               32.099%        33.291%
+              160                                   .750         .051             [−.259, .360]
+(Rep.)               (23.649%)      (23.519%)
+
+
+Note. The reproduction yielded the opposite sign for the effect size measures and confidence
+
+intervals. This is due to differences in factor level handling and does not call into question the
+
+reproducibility of these results. Standard deviations are reported in parentheses.
+
+[[page 6]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                         6
+
+
+
+                                    3. Robustness reproduction
+
+        For each participant, Prowten et al. (2024) calculated the percentage of articles shared
+
+and compared the means of this variable across arousal conditions using an independent samples
+
+t-test. In order to provide a reference value for all robustness analyses, we reproduced their
+
+results using linear regression instead of a t-test (see first line of Table 3 for the estimated
+
+differences between conditions and associated p-values). The p-values for Study 1 and Study 2
+
+reproduce the p-values from Table 2 as expected.
+
+3.1 Pooled sample with original analyses
+
+        The first robustness check involved repeating the linear regression with the pooled
+
+sample, which should increase statistical power. This analysis yielded a non-significant result in
+
+line with the original findings (see Table 3).
+
+3.2 Generalized linear mixed-effects models
+
+        For the next set of robustness checks, we used generalized linear mixed-effects models
+
+(glmm) to model the dichotomous responses (1 = share, 0 = not share) to each of the 10
+
+individual news items.
+
+        The first glmm included only a random intercept for participants. We transformed the
+
+logits to the probability scale for better comparison with the linear model. As can be seen in
+
+Table 3, the estimates for all datasets were close to the estimates from the linear model.
+
+        The second glmm also included a random intercept for news items. Estimates stayed close
+
+to zero and and remained non-significant.
+
+        We also attempted to add a random slope of condition nested in news items (cf. Fiechter,
+
+2024), but this model failed to converge (probably because the variance of experimental
+
+condition was estimated to be very close to zero).
+
+[[page 7]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                            7
+
+
+
+Table 3
+
+Robustness of estimated differences in percentage of shared news across conditions.
+
+
+                                     Study 1                    Study 2                 Pooled
+
+
+ Robustness Analysis      Estimate %            p       Estimate %         p     Estimate %       p
+
+
+ Linear model
+                              1.84             .693         1.19          .750       1.43        .625
+ (Original)
+
+
+ GLMM with random
+
+ intercept for                2.60             .630         1.59          .704       1.67        .584
+
+ participants
+
+
+ GLMM with random
+
+ intercept for                2.81             .624         1.68          .701       1.79        .574
+
+ participants and items
+
+
+
+
+3.3 Sceptical p-Value
+
+        Prowten et al. (2024) used four different methods of comparing their results with the
+
+original results. They conclude: “All four methods of evaluating the replications lead to the same
+
+conclusion: Neither of our studies found that increasing arousal significantly increased sharing of
+
+information on social media.” (p. 1031)
+
+        We used an additional index to compare Prowten et al. (2024) results with the original
+
+results: the so-called sceptical p-value (Held et al., 2022). This index looks at a replication result
+
+from the perspective of a sceptic who doubts the validity of the original finding. More
+
+[[page 8]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                          8
+
+
+
+specifically, the index involves calculating a sufficiently sceptic prior which puts the original
+
+result inside a credible interval that also (just) includes zero. From this prior, replicators generate
+
+a predictive distribution to see whether the replication result is compatible with the sceptic prior.
+
+If the sceptical p-value is less than 0.025, this assumption would be refuted and the replication
+
+declared a success. Using the default method (golden calibration), we obtained sceptical p-values
+
+of 0.312, 0.346, and 0.281 for Study 1, Study 2, and the pooled data, respectively, uniformly
+
+suggesting that the replication was unsuccessful. Thus, this re-analysis agrees with Prowten et
+
+al.’s conclusion that Berger (2011) finding could not be replicated.
+
+                                            4. Conclusion
+
+       We find that using Prowten et al.’s (2024) materials and data, their findings are fully
+
+computationally reproducible, in both the Jamovi (v2.7.17 The jamovi project, 2025) and R
+
+(v4.5.2 R Core Team, 2025) software. Additional analyses employing alternative methods
+
+bolstered these findings, pointing to reproduction robustness of Prowten et al. (2024). We
+
+applaud their effort in making their research transparent and reproducible. Taking into
+
+consideration our reproduction, robustness checks and all replication metrics provided in
+
+Prowten et al. (2024) and this report, we conclude that Berger’s (2011) findings are not
+
+replicable using the same methods.
+
+[[page 9]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                         9
+
+
+
+                                            References
+
+Bates, D., Maechler, M., Bolker [aut, B., cre, Walker, S., Christensen, R. H. B., Singmann, H.,
+
+       Dai, B., Scheipl, F., Grothendieck, G., Green, P., Fox, J., Bauer, A., simulate. formula),
+
+       P. N. K. (shared. copyright on, Tanaka, E., Jagan, M., Boylan, R. D., & Ly, A. (2025).
+
+       Lme4: Linear mixed-effects models using ’eigen’ and S4 (Version 1.1-37) [Computer
+
+       software]. https://cran.r-project.org/web/packages/lme4/index.html
+
+Ben-Shachar, M. S., Makowski, D., Lüdecke, D., Patil, I., Wiernik, B. M., Thériault, R., Kelley,
+
+       K., Stanley, D., Caldwell, A., Burnett, J., Karreth, J., & Waggoner, P. (2025). Effectsize:
+
+       Indices of effect size (Version 1.0.1) [Computer software]. https://cran.r-
+
+       project.org/web/packages/effectsize/index.html
+
+Berger, J. (2011). Arousal increases social transmission of information. Psychological Science,
+
+       22(7), 891–893. https://doi.org/10.1177/0956797611413294
+
+Fiechter, J. L. (2024). Drawing generalizable conclusions from multilevel models: Commentary
+
+       on. Psychological Science, 35(6), 694–699. https://doi.org/10.1177/09567976241245411
+
+Held, L. (2020). A new standard for the analysis and design of replication studies. Journal of the
+
+       Royal Statistical Society Series A: Statistics in Society, 183(2), 431–448.
+
+       https://doi.org/10.1111/rssa.12493
+
+Held, L., Micheloud, C., & Pawel, S. (2022). The assessment of replication success based on
+
+       relative effect size. The Annals of Applied Statistics, 16(2). https://doi.org/10.1214/21-
+
+       AOAS1502
+
+Held, L., Pawel, S., Micheloud, C., Gerber, F., & Hofmann, F. (2024). ReplicationSuccess:
+
+       Design and analysis of replication studies (Version 1.3.3) [Computer software].
+
+       https://cran.r-project.org/package=ReplicationSuccess
+
+[[page 10]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                      10
+
+
+
+Prowten, S., Walker, E., London, B., Pearce, E., Napoli, A., Chenevert, B., Clevenger, C., &
+
+       Smith, A. R. (2024). Does physiological arousal increase social transmission of
+
+       information? Two replications of bBrger (2011). Psychological Science, 35(9), 1025–
+
+       1034. https://doi.org/10.1177/09567976241257255
+
+R Core Team. (2025). R: A language and environment for statistical computing (Version 4.5.2)
+
+       [Computer software]. R Foundation for Statistical Computing. https://www.R-
+
+       project.org/
+
+Revelle, W. (2025). Psych: Procedures for psychological, psychometric, and personality
+
+       research (Version 2.5.6) [Computer software]. https://cran.r-
+
+       project.org/web/packages/psych/index.html
+
+Selker, R., Love, J., Dropmann, D., Moreno, V., Agosti, M., & Jentschke, S. (2025). Jmv: The
+
+       ’jamovi’ analyses (Version 2.7.7) [Computer software]. https://cran.r-
+
+       project.org/web/packages/jmv/index.html
+
+The jamovi project. (2025). Jamovi (Version 2.7.17) [Computer software].
+
+       https://www.jamovi.org/
+
+Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L., François, R., Grolemund, G.,
+
+       Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T., Miller, E., Bache, S., Müller,
+
+       K., Ooms, J., Robinson, D., Seidel, D., Spinu, V., … Yutani, H. (2019). Welcome to the
+
+       tidyverse. Journal of Open Source Software, 4(43), 1686.
+
+       https://doi.org/10.21105/joss.01686
+
+Wickham, H., Bryan, J., Posit, attribution), P. (Copyright. holder of all R. code {and}. all C.
+
+       code without explicit copyright, code), M. K. (Author. of included R., code), K. V.
+
+       (Author. of included libxls, code), C. L. (Author. of included libxls, code), B. C. (Author.
+
+[[page 11]]
+REPRODUCTION REPORT ON PROWTEN ET AL. (2024)                                                      11
+
+
+
+       of included libxls, code), D. H. (Author. of included libxls, & code), E. M. (Author. of
+
+       included libxls. (2025). Readxl: Read excel files (Version 1.4.5) [Computer software].
+
+       https://cran.r-project.org/web/packages/readxl/index.html
+
+                                              Appendix
+
+                                    Code and data availability
+
+       We provide our full analysis code for R (v.4.5.2 R Core Team, 2025) on the OpenScience
+
+Framework (https://osf.io/2gx5y/). For data, please refer to the original authors’ directories
+
+(Study 1: https://osf.io/azc87/; Study 2: https://osf.io/28gr7/).
+

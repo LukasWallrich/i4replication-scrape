@@ -1,0 +1,67 @@
+[
+  {
+    "row": 199,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "three minor discrepancies in effect sizes and a standard error; extra code needed to reproduce",
+    "computational_quote": "Three\nminor statistical discrepancies were observed across the studies, which did not alter the overall\nfindings. Specifically, in Study 1a, the reported effect sizes for happiness between conditions\ndiffered minimally, with our calculated Cohen’s d = 0.29 (relative to their d = 0.30) in one case,\nand our d = 0.10 (relative to their d = 0.11) in another case.",
+    "computational_page": 9,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "two-factor re-analysis mirrored original anger results; report states basic robustness",
+    "robustness_quote": "When the analyses were re-run to examine differences in negative affect\nbased on condition, they mirrored the results for anger in Study 1a. Participants in the identity-\nomission condition reported feeling more negative affect than those in the control condition, and\nthose in the identity-included condition. These analyses suggest the basic robustness of the results\nregardless of how the two forms of negative affect are measured.",
+    "robustness_page": 7
+  },
+  {
+    "row": 209,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "raw-data pipeline could not be reproduced; only the shared final dataset allowed replication of analyses",
+    "computational_quote": "We were unable to computationally replicate the full sequence of raw data transformations leading\nto the final analyzed dataset, despite making multiple modifications to the provided data-\nprocessing code to address encountered issues. However, the authors also shared a fully processed\ndataset, which allowed us to independently re-analyze the data and replicate the reported analyses.",
+    "computational_page": 1,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states core conclusions robust to participant exclusion, deviations attributed to reduced power",
+    "robustness_quote": "Overall, both the time-resolved and aggregate analyses support the authors’ conclusion that\npotential for change provides a better account of systematic viewing differences than animacy or\nvisual saliency. The consistency of PfA effects across samples, coupled with the stability of\nANOVA outcomes, indicates that the core conclusions are robust to participant exclusion, with\nminor deviations attributable to reduced power rather than substantive differences in underlying\nviewing behavior.",
+    "robustness_page": 10
+  },
+  {
+    "row": 219,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "all main tables reproduced except a discrepancy in the number of observations in Table 8 column 4",
+    "computational_quote": "The raw data, alongside with cleaning and analysis code were provided in the repli-\ncation package. We were able to successfully reproduced all the main results com-\nputationally (i.e., P.Tables 6, 7, 8, P.A1–A4, and P.A6–A10), with only a minor\ndiscrepancy in the reported number of observations in P.Table 8, column 4.",
+    "computational_page": 3,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "report states all results robust across benchmarks, truncation, pair-level modelling, dummies and rank specifications",
+    "robustness_quote": "As shown in Tables 2 to 6, all of the results are robust to the following:\n\n      • use of group average vs. group median benchmarks,\n\n      • truncated measures of extreme values,\n\n      • modeling at the pair level instead of the group level,\n\n      • including or omitting treatment dummies,\n\n      • modeling differences vs. ranks vs. absolute differences.",
+    "robustness_page": 7
+  },
+  {
+    "row": 229,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all tables and figures reproduced; only a typing error in a table note, no numeric mismatch",
+    "computational_quote": "Using the data sets and Stata do-files contained in the replication package of At-\ntanasio et al. (2015), we are able to successfully reproduce all tables and figures\nreported in the original paper.1 See Table 1 for details. We only found one minor\ntyping error in Table 4.",
+    "computational_page": 2,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "Poisson estimate loses significance in saturated specification and effect vanishes for children under 12 months",
+    "robustness_quote": "In contrast to the original study, we do not observe a statistically significant\neffect of the After FRD indicator on the number of preventive care visits in the most\nsaturated specification reported in column (6). However, the estimated coefficients\nremain negative and similar in magnitude to the OLS estimates.",
+    "robustness_page": 3
+  },
+  {
+    "row": 239,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "main findings reproduced but with small discrepancies in point estimates and p-values; some code missing",
+    "computational_quote": "We successfully reproduced the authors’ main\nfindings using their codes, although there were very small discrepancies in the mag-\nnitudes of the main point estimates and p-values. Finally, some codes were missing,\nmaking it difficult to reproduce, particularly in the case of Study 4.",
+    "computational_page": 3,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "rerunning Study 2 post hoc comparisons as pairwise t-tests gave results similar to the original",
+    "robustness_quote": "We decided\nto rerun this analysis using a pairwise t-test to mitigate Type I errors. The results\nof the pairwise t-test were similar to the results of the initial t-test, see Table 1 for\nthe results.",
+    "robustness_page": 5
+  }
+]

@@ -1,5 +1,5 @@
-#' Append an `outcome` column to the pairs table from the i4replication
-#' "results" Google Sheet.
+#' Attach the i4replication "results" Google Sheet label to each row, as the
+#' `outcome` column of i4replication_pairs_diagnostics.csv.
 #'
 #' Source: https://docs.google.com/spreadsheets/d/1uBzLBu0sws4_uySV98O3-Ga50lYFMAu_DNR6r4g3Z4w/edit?gid=1253362503
 #' (Sheet is publicly readable; we use the CSV export endpoint.)
@@ -33,16 +33,23 @@ script_dir <- function() {
 }
 
 root      <- script_dir()
-pairs_in  <- file.path(root, "i4replication_pairs.csv")
+pairs_in  <- file.path(root, "i4replication_pairs_base.csv")
 diag_in   <- file.path(root, "i4replication_pairs_diagnostics.csv")
-pairs_out <- pairs_in
 sheet_csv <- file.path(root, "cache", "i4r_outcomes_sheet.csv")
 dir.create(dirname(sheet_csv), showWarnings = FALSE, recursive = TRUE)
 
-# ---- 1. Pull the sheet (cache the snapshot for reproducibility) -----------
+# ---- 1. The sheet snapshot -----------------------------------------------
 
-message("Downloading sheet snapshot...")
-download.file(SHEET_URL, sheet_csv, quiet = TRUE)
+# The snapshot in cache/ is the version of record: the labels it yields feed
+# `sheet_outcome` in the recode, so a live re-download would move labels on rows
+# that are already coded and adjudicated. Set I4R_REFRESH_SHEET=1 to pull a new
+# snapshot deliberately.
+if (!file.exists(sheet_csv) || identical(Sys.getenv("I4R_REFRESH_SHEET"), "1")) {
+  message("Downloading sheet snapshot...")
+  download.file(SHEET_URL, sheet_csv, quiet = TRUE)
+} else {
+  message("Using cached sheet snapshot: ", sheet_csv)
+}
 sheet <- read_csv(sheet_csv, show_col_types = FALSE)
 message(sprintf("  %d rows, %d cols", nrow(sheet), ncol(sheet)))
 
@@ -124,12 +131,10 @@ n_teams       <- vapply(hits, `[[`, integer(1),   "n_teams")
 
 # ---- 3. Write back --------------------------------------------------------
 
-# Re-add `outcome` to the pairs table (insert just before url_r so the
-# columns stay readable: ref_o, doi_o, url_o, study_o, ref_r, doi_r, outcome, url_r).
-out <- pairs |>
-  select(ref_o, doi_o, url_o, study_o, ref_r, doi_r, outcome, url_r)
-write_excel_csv(out, pairs_out)
-cat("Wrote", pairs_out, "\n")
+# The sheet label lands in the diagnostics only. build_table.R owns the base
+# table, so writing an extra column back into it would be silently undone the
+# next time that script runs.
+out <- pairs |> mutate(outcome = pairs$outcome)
 
 # Diagnostics
 diag2 <- diag |>

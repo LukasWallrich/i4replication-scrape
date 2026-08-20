@@ -1,0 +1,398 @@
+[[page 1]]
+  A comment on “Does Valuing Happiness Lead to Well-Being?”
+
+
+                  Ensar Acem* (Kadir Has University, Istanbul, Türkiye)
+                               ensar.acem@khas.edu.tr
+
+
+                                    * Corresponding Author
+
+
+
+                         Conflicts of Interest and Financial Support
+
+The authors received no financial support and report no conflicts of interest, as defined by the
+Institute for Replication’s policy.
+
+
+
+
+                                           Abstract
+
+This study reports a computational reproducibility and robustness analysis of “Does
+Valuing Happiness Lead to Well-Being?” (Huang, 2024). The original paper tested
+whether valuing happiness predicts well-being over time using data from 8,331 Dutch
+adults participating in the Longitudinal Internet Studies for the Social Sciences (LISS)
+panel across five waves (2019–2023). The author applied random-intercept cross-lagged
+panel models (RI-CLPMs) and fixed-effects models to distinguish between-person and
+within-person associations. All preregistered analyses were successfully reproduced
+using the raw LISS data and the original R scripts obtained from the Open Science
+Framework. The reproduced estimates were identical to those reported in the paper,
+confirming the computational reproducibility of the preregistered results. One minor issue
+was identified in the final exploratory fixed-effects model, which required a code correction
+to properly estimate within-person effects. After correction, the model produced results
+consistent in direction and significance with the published findings. Overall, this
+reproduction verifies the accuracy and robustness of the study’s main conclusions:
+valuing happiness is positively associated with well-being, though its effects may be
+primarily contemporaneous rather than longitudinal. The process highlights the
+importance of transparent data sharing, clear documentation, and careful verification of
+analysis code in ensuring reproducible psychological research.
+
+[[page 2]]
+1. Introduction
+
+         The paper “Does Valuing Happiness Lead to Well-Being?” (Huang, 2024)
+examined whether valuing happiness contributes to individuals’ well-being over time. The
+study tested the effect of valuing happiness (X) on multiple indicators of well-being (Y)—
+specifically life satisfaction, positive affect, and negative affect—for a population of Dutch
+adults (N = 8,331) drawn from the Longitudinal Internet Studies for the Social Sciences
+(LISS) panel. The analysis covered five annual survey waves from 2019 to 2023.
+
+         The authors employed random-intercept cross-lagged panel models (RI-CLPMs)
+and fixed-effects models estimated in R to separate between-person differences from
+within-person longitudinal effects. These models aimed to assess whether individuals
+who value happiness more tend to experience greater well-being, and whether changes
+in valuing happiness within an individual over time predict subsequent changes in well-
+being.
+
+         The main scientific claim, as stated in the abstract, is that “those who valued
+happiness generally exhibited higher well-being as manifested by life satisfaction, more
+positive affect, and less negative affect. However, increases in valuing happiness did not
+result in changes in life satisfaction 1 year later and had mixed emotional consequences
+(i.e., increasing both positive and negative affect).” The authors further concluded that
+“valuing happiness had contemporaneous positive effects on well-being” but that these
+effects “may not necessarily translate into long-term positive outcomes”.
+
+         Thus, the paper’s central empirical claim can be summarized as follows: The paper
+tested the effect of valuing happiness on well-being for a representative sample of Dutch
+adults using random-intercept cross-lagged panel models and fixed-effects models. The
+main results show that valuing happiness has positive contemporaneous effects on life
+satisfaction (β = 0.05, p < .001), positive affect (β = 0.09, p < .001), and negative effects
+on negative affect (β = −0.05, p < .001), but no significant lagged causal effect on well-
+being one year later.
+
+[[page 3]]
+       For this computational reproducibility study, I obtained the replication materials
+(i.e., the syntax for data cleaning and analyses) from the Open Science Framework (OSF)
+project page (https://osf.io/apnje/) and the raw data directly from the LISS Data Archive
+(https://www.lissdata.nl/).
+
+       Computational reproducibility was fully achieved for all preregistered analyses
+using the provided R syntax. The reproduced estimates closely matched the published
+coefficients, confirming the accuracy of the main RI-CLPM results. However, one issue
+arose in the exploratory fixed-effects models: the original syntax contained incorrect
+variable names and implemented between-person rather than within-person effects. After
+correcting the syntax and re-estimating the models using the plm package in R, the
+appropriate within-individual fixed-effects specification was recovered.
+
+       The robustness reproduction confirmed that correcting the model specification did
+not alter the direction or statistical significance of the main point estimates. Specifically,
+the within-person fixed-effects estimates remained positive and significant: valuing
+happiness predicted higher life satisfaction (b = 0.054, SE = 0.006, t = 9.235, p < .001),
+greater positive affect (b = 0.091, SE = 0.006, t = 14.695, p < .001), and lower negative
+affect (b = −0.056, SE = 0.007, t = −8.131, p < .001). Compared to the between-person
+models, which produced larger coefficients (e.g., β = 0.169 for life satisfaction), the
+corrected within-person results show smaller but consistent effects, suggesting that most
+of the observed association reflects stable individual differences rather than short-term
+within-person changes.
+
+       In summary, this replication report confirms the original paper’s key finding that
+valuing happiness is positively associated with well-being both between and within
+individuals. The correction of the fixed-effects specification increases the internal validity
+of the results but does not change the substantive interpretation of the study’s main
+claims: valuing happiness appears to yield immediate psychological benefits, although its
+effects may not persist longitudinally.
+
+[[page 4]]
+2. Computational Reproducibility
+
+       The replication package for this study was accessed through the OSF project page
+(https://osf.io/apnje/). The package included the full analysis syntax but did not provide
+the cleaned analysis data directly. The raw data were accessed independently through
+the LISS Data Archive (https://www.lissdata.nl/). Therefore, the replication materials can
+be described as including Raw Data (complete), Cleaning Code (complete), and Analysis
+Code (partial).
+
+
+                                   Fully      Partial      No
+ Raw data provided                 X
+ Cleaning code provided            X
+ Analysis data provided                                    X
+ Analysis code provided                       X
+ Reproducible from raw data                   X
+ Reproducible from analysis data                           X
+
+
+       All analyses that were preregistered in the pre-analysis plan (PAP) were
+successfully reproduced from the raw data using the provided syntax and cleaning
+procedures. These analyses executed without critical errors, and the reproduced
+estimates matched the original results closely.
+
+
+       One issue arose in the implementation of the final exploratory fixed-effects models,
+which were not preregistered. The original analysis syntax used incorrect variable names
+(e.g., ID and wb_19) that do not exist in the dataset. Even after updating the code with
+the correct variable names, the resulting models did not implement within-person fixed
+effects as intended; instead, they produced between-person estimates. Consequently,
+this last exploratory analysis could not be fully reproduced by the code given. Please see
+the correct within-person fixed-model in the “3. Robustness Reproduction” section.
+
+
+       Overall, the study is computationally reproducible for all preregistered analyses
+from raw data, but the last exploratory fixed-effects analysis was not reproducible.
+
+[[page 5]]
+Importantly, the coding issue in the exploratory model does not affect the main
+preregistered results, which replicate as reported. All replication codes, including both the
+original and corrected versions, are available in the Appendix.
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+       The study was preregistered with a detailed PAP on the OSF project page:
+https://osf.io/apnje/. The preregistration included the necessary details of the analytic
+strategies.
+
+
+       All analyses and tests were carried out as specified in the PAP. However, it is
+important to note that the preregistration did not include formal hypotheses. Therefore,
+while the analyses align with the preregistered plan, all results should technically be
+interpreted as exploratory rather than confirmatory.
+
+
+       The paper also reports some additional analyses not explicitly mentioned in the
+preregistration. For instance, the author conducted analyses using ipsatized scores (i.e.,
+scores that are standardized within each individual to reflect the relative importance of a
+value compared to the person’s other values), which were not part of the original PAP.
+These analyses were transparently described as supplementary and were reported only
+in the Supplementary Material, as the author ultimately deemed the ipsatization approach
+inefficient for the main purposes (“ipsatization may obscure true variations of valuing
+happiness and make the results less interpretable,” Huang, 2024). Furthermore, the
+author included other exploratory analyses in the paper. For example, fixed-effects model
+and negative and positive mood scores from the PANAS scale (Watson et al., 1988) were
+not preregistered in the measured variables section of the preregistration; however, they
+were analyzed and discussed in the main paper as additional findings.
+
+
+       Overall, there are no substantial deviations from the preregistered plan. The few
+additions were clearly labeled as supplementary analyses. However, given the absence
+of formal hypotheses in the preregistration, the findings would be better framed as
+exploratory.
+
+[[page 6]]
+3. Robustness Reproduction
+
+       I computationally replicated all data preparation steps and analytic procedures
+described in the syntax up to the final model. The original fixed-effects model code
+contained several errors and did not run as written (see Appendix I). Therefore, I wrote
+new code to reproduce the final model. After correcting variable names, the model
+executed successfully but produced between-subject effects rather than the within-
+subject (fixed-effects) estimates reported in the manuscript.
+
+
+       To verify the robustness of the findings, I therefore conducted two sets of analyses.
+The first reproduced the between-subject effects using the adjusted original code (see
+Appendix II). The second employed a within-subject fixed-effects model implemented with
+the plm package in R, which correctly isolates within-person variation over time by
+controlling for all stable individual differences (see Appendix III). The full R scripts for
+analytic approaches are provided in the Appendix.
+
+
+3.1 Fixed-effects Model
+       In the original report, the analyses were described as fixed-effects models;
+however, the accompanying syntax did not actually implement a within-individual fixed-
+effects specification due to two errors: (1) the code lacked required functions and included
+incorrect variable names, and (2) the code was structured for between-subject analyses,
+despite the paper reporting within-subject results. To address this discrepancy, I
+reanalyzed the data using both (a) between-person models—simple linear regressions
+that treated the respondent identifier as a numeric covariate—and (b) within-person fixed-
+effects models using the plm package in R, which appropriately accounts for individual-
+level intercepts. The R scripts used for these reanalyses are provided in the Appendix for
+full reproducibility. Table 1 presents the results comparing the originally reported
+estimates, the reproduced between-person models, and the corrected within-person
+fixed-effects models.
+
+[[page 7]]
+         Original reported results indicated that valuing happiness was associated with
+higher life satisfaction (β = 0.05, 95% CI [0.04, 0.06], p < .001), greater positive affect (β
+= 0.09, 95% CI [0.08, 0.10], p < .001), and lower negative affect (β = −0.05, 95% CI
+[−0.06, −0.04], p < .001).
+
+
+         Results from the between-person models indicated that valuing happiness was
+associated with higher life satisfaction (β = 0.169, 95% CI [0.156, 0.182], p < .001), greater
+positive affect (β = 0.224, 95% CI [0.212, 0.236], p < .001), and lower negative affect (β
+= −0.142, 95% CI [−0.155, −0.129], p < .001).
+
+
+         The within-person (fixed-effects) models, which estimate how changes in valuing
+happiness within the same individual over time relate to changes in well-being, revealed
+smaller but consistent effects: valuing happiness predicted higher life satisfaction (b =
+0.054, SE = 0.006, t = 9.235, p < .001), greater positive affect (b = 0.091, SE = 0.006, t =
+14.695, p < .001), and lower negative affect (b = −0.056, SE = 0.007, t = −8.131, p <
+.001).
+
+
+         These findings replicate the direction and approximate magnitude of the originally
+reported fixed-effects estimates, confirming that valuing happiness is positively
+associated with well-being both between and within individuals. The smaller within-person
+coefficients indicate that most of this association reflects stable, between-person
+differences rather than short-term within-person fluctuations in valuing happiness.
+
+
+4. Conclusion
+
+       This reproduction confirmed that almost all main findings of “Does Valuing
+Happiness Lead to Well-Being?” (Huang, 2024) are computationally reproducible. Using
+the raw LISS data and the original analysis scripts, all preregistered models were
+successfully replicated with identical results, except for the final fixed-effects model, which
+required a correction to the code. After this adjustment, the model produced results
+consistent in direction and significance with those reported in the paper.
+
+[[page 8]]
+       Through this process, I learned the importance of carefully reviewing analysis
+scripts and understanding model specifications. Even minor adjustments can help clarify
+analytic procedures and strengthen confidence in the reproducibility of research findings.
+
+References
+
+Huang, K.-J. (2024). Does Valuing Happiness Lead to Well-Being? Psychological
+       Science, 35(10), 1155-1163. https://doi.org/10.1177/09567976241263784
+Watson, D., Clark, L. A., & Tellegen, A. (1988). Development and validation of brief
+       measures of positive and negative affect: The PANAS scales. Journal of
+       Personality          and        Social         Psychology,          54(6),       1063–1070.
+       https://doi.org/10.1037/0022-3514.54.6.1063
+
+
+
+
+Figures
+
+N/A
+
+
+
+Tables
+
+Table 1 – Effects of Valuing Happiness on Well-being
+
+ Outcome           Model Type                             Estimate    SE       95% CI        p-value
+
+ Life Satisfaction Original Study (Reported Fixed-Effects) β = 0.05   —      [0.04, 0.06]    < .001
+
+                   Reproduced (Between-Person)            β = 0.169 0.007 [0.156, 0.182]     < .001
+
+                   Reproduced (Within-Person, Corrected) b = 0.054 0.006            —        < .001
+
+ Positive Affect   Original Study (Reported Fixed-Effects) β = 0.09   —      [0.08, 0.10]    < .001
+
+                   Reproduced (Between-Person)            β = 0.224 0.006 [0.212, 0.236]     < .001
+
+                   Reproduced (Within-Person, Corrected) b = 0.091 0.006            —        < .001
+
+ Negative Affect Original Study (Reported Fixed-Effects) β = −0.05    —     [−0.06, −0.04]   < .001
+
+                   Reproduced (Between-Person)            β = −0.142 0.007 [−0.155, −0.129] < .001
+
+[[page 9]]
+                     Reproduced (Within-Person, Corrected) b = −0.056 0.007           —          < .001
+
+Notes: All coefficients represent standardized (β) estimates for between-person models and
+unstandardized (b) coefficients for within-person fixed-effects models estimated with the plm package in
+R. Between-person models overestimate the effect size because they capture stable between-individual
+differences, whereas the within-person models isolate change over time within individuals. The
+corrected fixed-effects estimates replicate the originally reported findings closely in both magnitude and
+direction.
+
+
+
+
+                                                   Appendix
+
+
+
+Appendix I – The original code for the Fixed Effects Model that does not work.
+
+
+# Fixed effects model -----------------------------------------------------------
+
+names(dat)
+
+dat_long = dat %>% select(ID,
+                  v_hap_19,v_hap_20,v_hap_21,v_hap_22,v_hap_23,
+                  wb_19,wb_20,wb_21,wb_22,wb_23,
+                  p_19,p_20,p_21,p_22,p_23,
+                  n_19,n_20,n_21,n_22,n_23) %>%
+ pivot_longer(
+   cols = c(-ID),
+   names_to = c(".value", "year"),
+   names_pattern = "(.*)_(..)"
+ )
+
+library(lm.beta)
+
+m1 = lm(wb ~ v_hap + ID,dat_long)
+m2 = lm(p ~ v_hap + ID,dat_long)
+m3 = lm(n ~ v_hap + ID,dat_long)
+
+tidy(lm.beta(m1),x, conf.int = TRUE, conf.level = 0.95)
+tidy(lm.beta(m2),x, conf.int = TRUE, conf.level = 0.95)
+tidy(lm.beta(m3),x, conf.int = TRUE, conf.level = 0.95)
+
+
+Appendix II – The new code for the Fixed Effects Model (Between-Person).
+
+
+# Fixed effects model -----------------------------------------------------------
+
+dat_long = dat %>% select(nomem_encr,
+
+[[page 10]]
+                   v_hap_19,v_hap_20,v_hap_21,v_hap_22,v_hap_23,
+                   ls_19,ls_20,ls_21,ls_22,ls_23,
+                   p_19,p_20,p_21,p_22,p_23,
+                   n_19,n_20,n_21,n_22,n_23) %>%
+ pivot_longer(
+   cols = c(-nomem_encr),
+   names_to = c(".value", "year"),
+   names_pattern = "(.*)_(..)"
+ )
+
+library(lm.beta)
+library(broom)
+
+m1 = lm(ls ~ v_hap + nomem_encr,dat_long)
+m2 = lm(p ~ v_hap + nomem_encr,dat_long)
+m3 = lm(n ~ v_hap + nomem_encr,dat_long)
+
+tidy(lm.beta(m1),x, conf.int = TRUE, conf.level = 0.95)
+tidy(lm.beta(m2),x, conf.int = TRUE, conf.level = 0.95)
+tidy(lm.beta(m3),x, conf.int = TRUE, conf.level = 0.95)
+
+
+Appendix III – The new code for the Fixed Effects Model (Within-Person, Corrected).
+
+# Install and load plm if needed
+library(plm)
+
+# Define the data structure
+# 'index' identifies individuals (nomem_encr) and time (year)
+# 'model = "within"' specifies fixed effects (within-person effects)
+
+# Life satisfaction model
+m1_within <- plm(ls ~ v_hap, data = dat_long, index = c("nomem_encr", "year"), model =
+"within")
+
+# Positive affect model
+m2_within <- plm(p ~ v_hap, data = dat_long, index = c("nomem_encr", "year"), model =
+"within")
+
+# Negative affect model
+m3_within <- plm(n ~ v_hap, data = dat_long, index = c("nomem_encr", "year"), model =
+"within")
+
+# Get summary output
+summary(m1_within)
+summary(m2_within)
+summary(m3_within)
+

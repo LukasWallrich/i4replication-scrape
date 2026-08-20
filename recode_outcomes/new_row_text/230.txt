@@ -1,0 +1,479 @@
+[[page 1]]
+ A comment on “The Affect Misattribution Procedure Revisited:
+                An Informational Account”
+
+           Harry D. Coulson [1], Joanna M. Rutkowska [2], Nicole C. Engeler [1]*
+
+
+ [1] Department of Experimental Psychology, University College London, 26 Bedford Way,
+                                  London, WC1H 0AP
+[2] Jacobs Center for Productive Youth Development, Department of Psychology, University
+                                  of Zurich, Switzerland
+                    *HDC, JMR & NCE contributed equally to this work
+
+
+
+  harrydcoulson@gmail.com, joanna.m.rutkowska@gmail.com, engeler.nicole@gmail.com
+
+
+
+
+Abstract
+Pillaud and Ric (2024) examined an informational account of the Affect Misattribution
+Procedure (AMP), proposing that participants use the affective valence of primes to answer a
+simplified yes/no question about target stimuli. Across three preregistered experiments, they
+reported that modifying task instructions could cancel (Exp. 1) or even reverse (Exps. 2–3)
+the typical AMP effect. Using the original data and code, we computationally reproduced the
+main effects and interactions in all three experiments, despite minor issues such as
+overwritten models, missing language self-assessment data, and inconsistent coding. These
+did not meaningfully alter the conclusions, although some reported simple effects and t-values
+contained sign or degrees-of-freedom errors, which we corrected. Robustness checks -
+including alternative participant exclusions, median absolute deviation trimming, and robust
+or mixed-effects regression - generally preserved the main valence effects and the main
+interaction of interest. Overall, our reproduction and robustness analyses uphold the
+conclusions reached by Pillaud and Ric (2004), supporting the informational account:
+participants’ judgments are strongly influenced by prime valence, and task instructions
+reliably moderate this effect, consistent with the original findings.
+
+
+
+
+                                                                                            1
+
+[[page 2]]
+1. Introduction
+Pillaud and Ric (2024), henceforth PR, investigate the cognitive mechanisms underlying the
+Affect Misattribution Procedure (AMP; Payne et al., 2005), a widely used implicit attitude
+measure. PR tested the effect of response framing on AMP scores across three pre-registered
+experiments with online samples, using a mixed design with prime valence (positive vs.
+negative) as a within-subjects factor and instruction condition as a between-subjects factor.
+The dependent variable in all studies was the proportion of responses consistent with a
+"pleasant" evaluation of the ideograph. PR describe their main results as follows: "we
+observed in three pre-registered experiments that slightly modifying the response options
+proposed in the task moderates the effect, which can be cancelled (Exp. 1) and even reversed
+(Exp. 2 and 3)" (p. 1340).
+PR conducted three experiments. All used the same core logic: slightly modifying the AMP
+response options to emphasise unpleasantness rather than pleasantness should reverse the
+effect if the informational account is correct. Experiments 1 and 2 used a three-condition
+design (control, pleasant framing, unpleasant framing) administered in French and English,
+respectively. In Experiment 1, the effect was cancelled but not reversed in the unpleasant
+condition, which PR attributed to a translation/design issue: the French word déplaisant being
+unnatural enough to undermine the manipulation. Experiment 2 therefore ran the identical
+design in English, where the reversal did emerge. Experiment 3 returned to French
+participants but replaced pleasant/unpleasant with beautiful/ugly, avoiding the linguistic
+awkwardness while remaining conceptually valid, given prior evidence that affective priming
+extends to aesthetic judgments. Experiment 3 used only two conditions (beautiful and ugly),
+as Experiments 1 and 2 found no significant difference between the control and pleasant
+conditions.
+In the present report, prepared as part of the Replication Games Zurich, we assess the
+computational reproducibility of all three experiments using the original data and analysis
+code made available by PR.
+PR uploaded their materials, data, and pre-registration to the Open Science Framework (OSF)
+and linked to it within their article. We did find, however, that multiple copies of the data
+were uploaded to different OSF repositories (creating multiple Globally Unique Identifiers
+‘GUIDs’: see Appendix A); this was the case for each experiment and the project overviews.
+Importantly, all data were identical (as confirmed by an R script1). The OSF duplications,
+therefore, have no impact on the quality of the article or conclusions made. We advise against
+duplicating information within OSF, or when doing so, to provide a ReadMe showing the
+different GUIDs (e.g. Appendix A), and an explainer of any differences.
+In terms of computational reproducibility, we were able to reproduce the main results of all
+three experiments. However, we identified several minor reporting errors (e.g. missing
+negative signs) across the studies that do not affect the significance of any results or alter the
+studies' conclusions. More substantively, the effect sizes reported for simple effects appear to
+use the full sample N rather than the condition-specific N, which would lead to
+underestimated effect sizes for those comparisons. We additionally identified minor
+undisclosed deviations from the preregistered analysis plan across all three experiments.
+
+1
+ https://github.com/HarryDCoulson/Reproduction_Pillaud_Ric_2024/blob/main/GUIDVersionsDataVerification
+.html
+                                                                                                     2
+
+[[page 3]]
+Across all three experiments, the preregistered contrast weights were rescaled in the
+implementation; while algebraically equivalent and not affecting any inferential results, this
+was not disclosed. We note that the preregistered approach would itself have been statistically
+problematic, as it fails to account for the repeated-measures structure of the data; the authors’
+implemented solution partially addresses this, though a linear mixed model would have been
+more appropriate, as it does not necessitate averaging of the data. We verified that a linear
+mixed-model approach yields results mostly consistent with the reported findings, besides
+finding significant effects when PR originally did not
+To assess robustness, we conducted three robustness checks across all three experiments.
+First, we checked whether the assumptions of the linear model used in the original report were
+met; for Experiments 1 and 2, they were not. When applying heteroscedasticity-consistent
+(robust) standard errors (HC3), the significance and direction of the results remained
+consistent with the original findings. Second, we applied participant-level reaction time (RT)
+exclusion criteria, excluding RTs that fell outside ±2.5 median absolute deviations for each
+participant. For Experiments 1 and 2, this led to the interaction between instructions (C2) and
+stimulus valence (i.e., the difference between the control and pleasant conditions) reaching
+significance, where it had not in the original paper (α = .05). Third, we conducted a
+generalized linear mixed model on trial-level data to test the effects of interest. This analysis
+produced results consistent with the original findings; however, importantly, in Experiments 1
+and 2, the Instructions (C2) × Valence interaction, which was not significant in the original
+paper, became significant here (α = .05; see Sections 3.1 and 3.2 for further details).
+
+
+2. Computational Reproducibility
+Using the original data and analysis code, we were able to reproduce the main results of all
+three experiments. However, we identified several issues relevant to reproducibility and
+transparency, documented below.
+Overwriting of model objects: Across all three experiments, the analysis code repeatedly
+overwrites objects with the same name (e.g. all models are saved as “Model”). When the
+script is run in its entirety, intermediate object results are lost and cannot be inspected. This
+does not affect the final reported results, but it reduces the transparency and reproducibility of
+the code. We recommend saving each object under a unique name.
+Missing code for figures. None of the three experiments include code for reproducing the
+figures reported in the paper. Code for computing condition means and standard errors is
+present, suggesting these were used for plotting, but the plotting code itself was not made
+available. We recommend including the code used to make the figures in addition to the
+analysis code.
+Missing and inconsistent data documentation. The data keys contain several errors across
+experiments. For instance, in Experiment 1 the key indicates Chinese language ability was
+coded as 1 = Yes, 2 = No, whereas the actual values in the data are 0 and 1. In Experiment 2,
+the key incorrectly describes the gender columns as counts of women and men, when they are,
+in fact, binary indicators (1 = yes, 0 = no); similarly, the English language proficiency
+variable is mislabelled. These inconsistencies would hinder independent reproduction without
+careful inspection of the raw data.
+                                                                                                 3
+
+[[page 4]]
+Missing and partially reconstructed language proficiency data. The preregistration
+specified that participants would be excluded based on self-rated language proficiency.
+However, the raw language proficiency ratings are largely absent from the data files across all
+three experiments, making it impossible to verify whether this exclusion criterion was applied
+as specified. The exclusion code is present in the scripts but operates on largely empty
+columns, meaning exclusions cannot be meaningfully linked to participants' actual responses.
+Notably, the data files do contain an additional binary column that appears to indicate whether
+participants passed the language proficiency criterion, suggesting that the cleaning and coding
+of language proficiency may have been carried out elsewhere and only the derived variable
+was retained. However, this is not documented anywhere in the available materials, and
+without the original proficiency ratings or explanation of how this binary variable was
+constructed, it is not possible to verify whether the preregistered exclusion criterion was
+correctly applied.
+Unreported analysis code. Across all three experiments, the analysis scripts contain a section
+(labelled as “Part 4”) whose output does not appear in the published paper and whose purpose
+is unclear. It is possible this code was used to derive values reported in the text or figures but
+was not documented as such.
+Reporting errors: missing negative signs. We identified missing negative signs on several
+reported t-values across all three experiments. In Experiment 1, the simple effect of stimulus
+valence in the pleasant condition is reported as t(150) = 10.89, but should be t(150) = −10.89.
+In Experiment 2, the main effect of stimulus valence is reported as t(144) = 15.316 but should
+be t(144) = −15.316; the C2 × valence interaction as t(144) = 1.707 should be t(144) =
+−1.707; simple effects in the control condition t(145) = 9.074 should be t(145) = −9.074; and
+in the pleasant condition t(145) = 11.08 should be t(145) = −11.08. Additionally, the no-
+exclusion interaction for Experiment 2 is reported as t(145) = 14.075 with incorrect degrees of
+freedom; the correct value is t(144) = −14.795. In Experiment 3, the simple effect in the
+beautiful condition is reported as t(77) = 4.601 but should be t(77) = −4.601, and the lower
+bound of the reported confidence interval (.30) should be .29. None of these errors affect the
+direction or significance of any result, and the directionality of the results was interpreted
+correctly in-text, despite these inconsistencies.
+Effect size computation for simple effects. Across Experiments, the effect sizes reported for
+simple effects appear to use the full sample N rather than the condition-specific N. Since the
+instruction condition is manipulated between participants, simple effects are computed on
+approximately half the sample, and using the full N would result in underestimated effect
+sizes for those comparisons.
+
+
+                                    Fully Partial No
+ Raw data provided                          x
+ Cleaning code provided                     x
+ Analysis data provided             x
+ Analysis code provided             x
+
+
+                                                                                                4
+
+[[page 5]]
+    Reproducible from raw data                   x
+    Reproducible from analysis data              x
+
+
+
+2.1 Discrepancies Between Pre-analysis Plan and Article
+All three experiments were preregistered with a pre-analysis plan. The preregistered design,
+data collection, and exclusion criteria were largely followed. However, we identified several
+minor undisclosed deviations.
+For Experiments 1 and 2, the contrast weights used in the analyses differ from those specified
+in the preregistration. Additionally, the weights reported in the paper for Experiment 1 (C1:
+(−0.5, −0.5, 1) and C2: (−0.5, 0.5, 0)) do not match the weights actually used in the main
+analysis code. The preregistered contrasts for both Experiments 1 and 2 were C1: (−2, +1, +1)
+and C2: (−1, 0, +1). In the main analysis code, Experiment 1 used C1: (−1, −1, 2) and C2:
+(−1, 1, 0), while Experiment 2 used C1: (−0.5, −0.5, 1) and C2: (−0.5, 0.5, 0). These
+deviations involve only algebraic rescaling of the same contrasts and therefore do not affect
+any inferential results. For Experiment 3, the preregistered contrast (−0.5, +0.5) was
+implemented as specified.
+In all three experiments, the authors use a dependent variable different to the pre-registration,
+and a different way of obtaining the effect of interest. Instead of using the response as the
+predicted variable and analysing the effect of valence with a contrast, as pre-registered, the
+authors compute a new dependent variable that subtracts the mean positive rating from the
+mean negative rating. Consequently, the main effect of stimulus valence is calculated as the
+effect of the intercept and not a separate factor, as pre-registered. The authors do not disclose
+this deviation. However, we note that using the pre-registered analysis would result in a
+biased result, as it did not account for multiple within-participant trials. We acknowledge that
+the authors were right to switch the analytical approach in this case, although this should have
+been transparently reported.
+Additionally, the preregistration specified that participants would be excluded based on their
+raw language proficiency ratings. However, the language proficiency data are absent from the
+raw data files made available on the OSF repository, making it impossible to verify whether
+this exclusion criterion was applied as specified.
+No other major deviations from the preregistered design or analysis plan were identified. The
+authors stated there were no deviations from the preregistration.
+
+
+3. Robustness Reproduction and Replication with Original Data
+We conduct robustness reproduction checks for all three experiments using the original data.
+Robustness decisions were made after reading the paper or after examining the analysis code.
+All robustness code is available in a GitHub Repository2.
+
+
+
+2
+    https://github.com/HarryDCoulson/Reproduction_Pillaud_Ric_2024/
+                                                                                                5
+
+[[page 6]]
+As noted in Section 2.1, the reported analysis deviates from the preregistered approach by
+aggregating responses to the participant level prior to analysis. For all three experiments, we
+first tested whether the assumptions of the linear model used by the original authors were met
+(i.e., normality of residuals, homogeneity of variance, and absence of influential points or
+outliers). Where these assumptions were not met, robust alternatives were used3. Second, we
+examined whether a stricter exclusion criterion affected the results. Specifically, reaction
+times (RTs) falling outside ±2.5 median absolute deviations for each participant were
+removed, and participants with fewer than 10 remaining trials were excluded from the
+analysis. The comparisons between PR’s results and our own for these first two assumption
+checks are available in a GitHub repository4. Finally, we assessed whether generalized linear
+mixed models (GLMMs), which retain trial-level data while accounting for the repeated-
+measures structure through random intercepts for participants, yielded results consistent with
+the authors’ analytical approach. We found that the GLMMs produced results consistent with
+the reported findings (see Table 1). Comparisons between PR’s results and the GLMM
+robustness check are included in Appendix B.
+
+
+3.1 Experiment 1
+First, heteroscedasticity was present, as indicated by Levene’s Test F(2, 149) = 20.93, p <
+.001, and Bartlett's test (K²(2) = 15.66, p < .001). Heteroscedasticity-consistent (robust)
+standard errors (HC3) were therefore applied; the significance and direction of the results
+remained consistent with those from the original model. Second, we applied an alternative RT
+trimming procedure, excluding 1001 trials in which RTs fell outside ±2.5 median absolute
+deviations (MAD) from each participant's median. No participants were left with fewer than
+10 trials, and therefore no further exclusions were made. With these excluded trials, the
+pattern of most results remained unchanged; however, the instructions C2 x stimulus valence
+now reached significance (t(149) = -2.076, p = .04, d = 0.4, 95% CI = [−0.018, 0.79]). Finally,
+we re-ran the primary analysis with the GLMM on the trial-level data, using the following
+formula: Response ~ Instructions * Valence + (1 | Subject) and a binomial family. The main
+effect of stimulus valence, and the instructions C1 x stimulus valence interaction remained
+significant, consistent with the original findings (see Table 1). Importantly, as observed
+following MAD-based RT trimming, the Instructions (C2) × Valence interaction,
+corresponding to the pattern hypothesized by the original authors, was not statistically
+significant in the original analysis but reached significance here (original: p = .064; new: p <
+.001). This difference is possibly attributable to the greater statistical power afforded by using
+trial-level data rather than aggregated averages.
+
+
+3.2 Experiment 2
+First, heteroscedasticity was present, as indicated by Levene’s Test F(2, 144) = 4.42, p = .014,
+and Bartlett's test (K²(2) = 9.74, p < .001). Heteroscedasticity-consistent (robust) standard
+errors (HC3) were therefore applied; the significance and direction of the results remained
+
+3
+  The assumption of normality was violated for both Experiments 2 and 3, however due to a large enough
+sample size (147 and 79 respectively) no further actions were taken in this report.
+4
+  https://github.com/HarryDCoulson/Reproduction_Pillaud_Ric_2024/blob/main/I4R_Results_Reproduction_Of
+_Pillaud_Ric_2024.xlsx
+                                                                                                     6
+
+[[page 7]]
+consistent with those from the original model. Second, we applied an alternative RT trimming
+procedure, excluding 861 trials in which RTs fell outside ±2.5 median absolute deviations
+(MAD) from each participant's median. No participants were left with fewer than 10 trials,
+and therefore no further exclusions were made. With these excluded trials, the pattern of most
+results remained unchanged; however, the instructions C2 x stimulus valence now reached
+significance (t(144) = -2.184, p = .031, d = 0.45, 95% CI = [0.04, 0.85]). Finally, we again re-
+ran the primary analysis with the GLMM on the trial-level data, using the same formula as
+Experiment 1. The main effect of stimulus valence, and the instructions C1 x stimulus valence
+interaction remained significant, consistent with the original findings (see Table 1).
+Importantly, the instructions C2 x stimulus valence, which was not statistically significant in
+the original findings, was now again significant (original: p = .09, new: p < .001). Again, we
+suggest that this may be due to the higher statistical power of using trial-level data instead of
+averages. The direction of this effect and other effects remained unchanged.
+
+
+3.3 Experiment 3
+No assumptions were meaningfully violated. As with Experiments 1 and 2, MAD trimming
+removed 481 trials; however, no participants were removed, and the results remained
+consistent with the original findings. Finally, a GLMM was conducted on the trial-level data,
+using the same formula as in Experiments 1 and 2. In this instance, all main effects,
+interactions and simple effects were consistent between the robustness check and the original
+results.
+
+
+4. Conclusion
+Our computational reproduction of Pillaud and Ric (2024) confirms the main findings of all
+three experiments. Using the original data and code, we successfully reproduced the stimulus
+valence effects and the moderation of these effects by instructional framing. Minor coding
+issues were identified, such as overwritten models and inconsistent variable coding, but these
+did not meaningfully affect the substantive conclusions. However, the lack of raw data for one
+variable (‘language proficiency’), likely due to data wrangling elsewhere, limits the full scope
+of reproducibility. Preliminary robustness checks indicate that the main effects of valence and
+the instruction × valence interactions generally hold under alternative analytical choices.
+Moreover, where support for the preregistered pleasant versus control contrast was originally
+not found, significance was reached in two out of three robustness checks (in Experiments 1
+and 2, where this interaction was present), consistent with the original authors’ predictions.
+Overall, the results support the conclusions reached by the authors, and the informational
+account of the AMP: participants’ evaluations of ambiguous targets are influenced by prime
+valence, and how the evaluation question is framed can systematically moderate or even
+reverse this effect. These findings provide evidence that AMP effects do not purely reflect
+misattribution of affect but are sensitive to the cognitive interpretation of the task.
+
+
+
+
+                                                                                                7
+
+[[page 8]]
+References
+Pillaud, N., & Ric, F. (2024). The Affect Misattribution Procedure Revisited: An
+Informational Account. Psychological Science, 35(12), 1340-1349.
+https://doi.org/10.1177/09567976241287735
+
+
+
+
+                                                                                   8
+
+[[page 9]]
+Appendices
+
+
+Appendix A: Overview of the different OSF GUIDs:
+
+
+
+
+Appendix B: The comparison of the original results and the results from the GLMM
+robustness analysis.
+
+
+Experiment Effect / Comparison                   Type      Result
+
+
+
+Exp. 1        Main effect of Stimulus Valence    Original t(149) = 13.282, p < .001, dz
+                                                          = 1.08, 95% CI = [0.90,
+                                                          1.26]
+
+                                                 New       z = 30.716, p < .001, OR =
+                                                           5.739, 95% CI= [5.13, 6.42]
+
+              Instructions × Stimulus Valence    Original t(149) = 9.303, p < .001, d =
+              Interaction (Pleasant × Valence)            1.64, 95% CI = [1.25, 2.03]
+
+                                                 New       z = -22.131, p < .001, OR =
+                                                           0.413, 95% CI = [0.38, 0.45]
+
+                                                                                          9
+
+[[page 10]]
+         Instructions × Stimulus Valence    Original t(149) = 1.866, p = 0.064, d
+         Interaction (Unpleasant × Valence)          = 0.36, 95% CI = [-0.02;
+                                                     0.75]
+
+                                            New       z = 3.679, p < .001, OR =
+                                                      1.293, 95% CI = [1.13, 1.48]
+
+         Simple Effect: Control             Original t(150) = 8.865, p < .001, dz =
+                                                     0.72, 95% CI = [0.55, 0.88]
+
+                                            New       z = 25.235, p < .001, OR =
+                                                      10.759, 95% CI = [8.95,
+                                                      12.94]
+
+         Simple Effect: Pleasant            Original t(150) = 10.89, p < .001, dz =
+                                                     0.88, 95% CI = [0.71, 1.06]
+
+                                            New       z = 27.935, p < .001, OR =
+                                                      17.985, 95% CI [14.69,
+                                                      22.03]
+
+         Simple Effect: Unpleasant          Original t(150) = 0.096, p = .92, dz =
+                                                     0.008, 95% CI = [−0.15,
+                                                     0.17]
+
+                                            New       z = -0.243, p = .808, OR =
+                                                      0.977, 95% CI = [0.81, 1.18]
+
+Exp. 2   Main effect of Stimulus Valence    Original t(144) = -15.316, p < .001, dz
+                                                     = 1.26, 95% CI = [1.07,
+                                                     1.45]
+                                            New       z = 31.176, p < 0.001, OR =
+                                                      7.703, 95% CI = [6.78, 8.76]
+
+         Instructions × Stimulus Valence    Original t(144) = 14.593, p < .001, d
+         Interaction (Pleasant × Valence)            = 2.52, 95% CI = [2.07,
+                                                     2.96],
+
+                                            New       z = -32.683, p < 0.001, OR =
+                                                      0.066, 95% CI = [0.056,
+                                                      0.078]
+
+         Instructions × Stimulus Valence    Original t(144) = -1.707, p = .09, d =
+         Interaction (Unpleasant × Valence)          0.35, 95% CI = [−0.06, 0.76]
+
+                                            New       z = 3.503, p < 0.001, OR =
+                                                      1.84, 95% CI = [1.31, 2.60]
+
+         Simple Effect: Control             Original t(145) = 9.074, p < .001, dz =
+                                                     0.75, 95% CI = [0.58, 0.92]
+
+                                                                                     10
+
+[[page 11]]
+                                           New       z = 26.432, p < 0.001, OR =
+                                                     22.097, 95% CI = [17.56,
+                                                     27.80]
+
+         Simple Effect: Pleasant           Original t(145) = 11.08, p < .001, dz
+                                                    = 0.91, 95% CI = [0.74,
+                                                    1.09].
+
+                                           New       z = 28.387, p < 0.001, OR =
+                                                     40.767, 95% CI = [31.56,
+                                                     52.66]
+
+         Simple Effect: Unpleasant         Original t(145) = 2.964, p < .004, dz =
+                                                    0.24, 95% CI = [0.08, 0.41]
+
+                                           New       z = -7.696, p < 0.001, OR =
+                                                     0.507, 95% CI = [0.43, 0.60]
+
+Exp. 3   Main effect of Stimulus Valence   Original t(77) = 0.234, p = .82, dz =
+                                                    0.026, 95% CI = [−0.19,
+                                                    0.25].
+
+                                           New       z = -1.471, p = 0.1.41, OR =
+                                                     0.90, 95% CI = [0.78, 1.04]
+
+         Instructions × Stimulus Valence   Original t(77) = 7.101, p < .001, d =
+         Interaction                                1.61, 95% CI = [1.09, 2.12]
+
+                                           New       z = -20.795, p < .001, OR =
+                                                     0.05, 95% CI = [0.04, 0.07]
+
+         Simple Effect: Beautiful          Original t(77) = 4.601, p < .001, dz =
+                                                    0.52, 95% CI = [0.30, 0.74]
+
+                                           New       z = 13.439, p < .001, OR =
+                                                     4.03, 95% CI = [3.29, 4.94]
+
+         Simple Effect: Ugly               Original t(77) = 5.510, p < .001, dz =
+                                                    0.62, 95% CI = [0.39, 0.85]
+
+                                           New       z = -16.088, p < .001, OR =
+                                                     0.20, 95% CI = [0.17, 0.24]
+
+
+
+
+                                                                                    11
+

@@ -1,0 +1,92 @@
+[
+  {
+    "row": 195,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "confidence intervals did not reproduce; one experiment's values were double the reported ones",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states all BF10 values show good robustness across prior widths and sequential data"
+  },
+  {
+    "row": 200,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "reproducible with exceptions; issues reproducing from raw data due to imprecise exclusion criteria",
+    "outcome_robustness": "not checked",
+    "robustness_confidence": "medium",
+    "robustness_reason": "quote states no robustness checks were conducted for this study"
+  },
+  {
+    "row": 205,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "code produced between-person instead of within-person estimates; exploratory analysis not fully reproducible",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "corrected specification left direction and significance of main estimates unchanged"
+  },
+  {
+    "row": 210,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "all main and robustness results reproduced exactly with no discrepancies in coefficients or standard errors",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "evidence for gender-differentiated experience effect weakens and sometimes loses conventional significance"
+  },
+  {
+    "row": 215,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "every result regenerated; R values identical to published ones to three decimals",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "primary finding remains robust to alternative models, exclusion rules, and outcome definitions"
+  },
+  {
+    "row": 220,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "Bayesian posterior summaries differed slightly; exact numerical replication not achieved",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "low",
+    "robustness_reason": "authors state robustness checks confirm main conclusions, though detectable gambler's fallacy patterns appear"
+  },
+  {
+    "row": 225,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "observation count and reported age mean/SD differ from reproduced values",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "in Study 1 feeling thermometers did not predict outcomes as expected; only White-target trust predicted"
+  },
+  {
+    "row": 230,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "main results reproduced but reporting errors and effect sizes computed with wrong N",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "low",
+    "robustness_reason": "checks only 'generally hold'; hedged wording despite overall statement supporting authors' conclusions"
+  },
+  {
+    "row": 235,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "reproduced figure not identical to published one; no seed set so data match unconfirmed",
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "inconsistent evidence across studies; monetary reward effect present in 2A but absent in 2C"
+  },
+  {
+    "row": 240,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "code ran without errors; Tables 2-4 and Figures 1-3 matched perfectly",
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "consistency established across variable exclusions and model specification changes"
+  }
+]

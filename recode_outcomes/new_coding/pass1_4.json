@@ -1,0 +1,67 @@
+[
+  {
+    "row": 195,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "confidence intervals did not reproduce; one experiment's values came out double the reported ones; two reported values apparently mistyped",
+    "computational_quote": "However, some of the other data (e.g., confidence intervals) presented\nin the original paper did not reproduce. In one experiment the values we obtained were double the\nvalues in the original report. Two other values in the original report were likely typed erroneously\nin the manuscript.",
+    "computational_page": 2,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "all Bayes factors held across prior widths and sequential data addition, including the smallest observed BF10",
+    "robustness_quote": "In JASP, we produced two kinds of robustness, shown in Figures 1-5. For all figures, the right\npanel shows robustness of BF10 value for different prior widths; the left panels show robustness of\nBF10 value as more data points are added, separately for three different prior widths. All the BF10\nvalues show good robustness, even for the smallest BF10 value that was observed in the Perception\ncondition of Experiment 4.",
+    "robustness_page": 6
+  },
+  {
+    "row": 205,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "preregistered analyses reproduced, but the exploratory fixed-effects analysis could not be reproduced from the supplied code",
+    "computational_quote": "Even after updating the code with\nthe correct variable names, the resulting models did not implement within-person fixed\neffects as intended; instead, they produced between-person estimates. Consequently,\nthis last exploratory analysis could not be fully reproduced by the code given.",
+    "computational_page": 4,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "high",
+    "robustness_reason": "correcting the model specification left direction and statistical significance of all main estimates unchanged",
+    "robustness_quote": "The robustness reproduction confirmed that correcting the model specification did\nnot alter the direction or statistical significance of the main point estimates. Specifically,\nthe within-person fixed-effects estimates remained positive and significant:",
+    "robustness_page": 3
+  },
+  {
+    "row": 215,
+    "outcome_computational": "computationally reproducible",
+    "computational_confidence": "high",
+    "computational_reason": "every reported result regenerated without modification; R values identical to those published",
+    "computational_quote": "Using the original JASP file, we regenerated every result reported in the article without\nmodification. We then re-implemented the complete analysis pipeline in R (version 4.3.1)\nand reproduced every inferential statistic to three decimal places. Both the R code and a\ncomma-separated export of the original data are available on OSF (https://osf.io/2phm7).\nTable 1 in this report lists the main results. The values obtained with our R scripts are\nidentical to those published by Semin et al. (2024).",
+    "computational_page": 3,
+    "outcome_robustness": "robust",
+    "robustness_confidence": "medium",
+    "robustness_reason": "report states the primary finding remains robust to alternative models, exclusion rules and outcome definitions",
+    "robustness_quote": "The primary finding – that fear chemosignals raise the probability of noticing task-\nirrelevant stimuli – is fully reproducible from the shared materials and remains robust to\nalternative models, exclusion rules, and outcome definitions.",
+    "robustness_page": 6
+  },
+  {
+    "row": 225,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "high",
+    "computational_reason": "sample size, mean age and number of excluded participants differ from the reported values",
+    "computational_quote": "In Study 1, we observed some minor discrepancies from the stated results. First, the raw\ndata file for this study only included 217 observations, while authors reported in the main text\nthat they had recruited 218 undergraduates. Second, the authors reported that Mage= 18.69,\nSDage= 1.84. However, using the provided data and code, our replication team got Mage= 18.72,\nSDage= 1.83.",
+    "computational_page": 3,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "high",
+    "robustness_reason": "Study 1 individual predictors behaved unexpectedly; only trust toward White individuals predicted the outcome; report says checks 'generally support'",
+    "robustness_quote": "Additionally, we conducted two robustness checks for both studies, which\nproduced consistent conclusions with the main text for Study 3. However, in Study 1, individual\nfeeling thermometers did not predict outcomes as expected. Additionally, only trust towards\nWhite individuals, and not towards Black individuals, predicted the tendency to find White\nfeatures trustworthy and Black features untrustworthy.",
+    "robustness_page": 8
+  },
+  {
+    "row": 235,
+    "outcome_computational": "computational issues",
+    "computational_confidence": "medium",
+    "computational_reason": "reproduced figure not identical to the published one; without a set seed the bootstrapped data cannot be confirmed as the same",
+    "computational_quote": "however, there have been some edits to the display of the figure that have been made and\nnot included in the code as the figure we reproduced was not identical to that in the paper\n(see Appendix 1). For example, the y-axis title has been changed, the units for the y axis are\nincluded at each labelled point in the paper, and some points on the y axis have been\nremoved (i.e., 25, 75, 125). We cannot confirm that the data is exactly the same as that\npresented in the paper as a seed has not been set (see previous point), however, the\nnumber of iterations should make any variations in the data small.",
+    "computational_page": 4,
+    "outcome_robustness": "robustness challenges",
+    "robustness_confidence": "medium",
+    "robustness_reason": "with accuracy as the outcome, no evidence the monetary incentive effect differs between WEIRD and non-WEIRD countries",
+    "robustness_quote": "There was inconsistent evidence as to whether monetary reward improved accuracy overall,\nwith an effect being observed in Study 2A, but not in Study 2C. Further, across analyses,\nthere was no evidence that the effect of monetary incentives differed between WEIRD and\nnon-WEIRD countries.",
+    "robustness_page": 21
+  }
+]

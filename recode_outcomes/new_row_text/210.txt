@@ -1,0 +1,1589 @@
+[[page 1]]
+        A comment on “Gender Differences in
+      Climbing up the Ladder: Why Experience
+          Closes the Ambition Gender Gap”∗
+                          Shumi Akhtar and Raffaello Seri
+                                    February 14, 2026
+
+
+                                            Abstract
+          Wald et al. (2024) find that women are less likely than men to go after top
+      leadership roles mainly early in their careers, not because they lack ability, but
+      because they lack experience and confidence. Using nearly a century of U.S. politi-
+      cal data, the researchers showed that women with little experience were less likely
+      than men to run for high office, but this gender gap disappeared once women
+      gained enough experience. An experiment confirmed why this happens: experi-
+      ence boosts women’s self-confidence, which in turn makes them just as willing as
+      men to pursue high-level positions. Overall, the study claims that giving women
+      opportunities to gain experience is a key to close the gender gap in ambition and
+      leadership pursuit. We first assess computational reproducibility and successfully
+      reproduce all main results from Study 1 (Model 1 in Table 2 and robustness models
+      in Tables S2 and S3) and all preregistered results from Study 2 using the authors’
+      replication package, starting both from raw data and from analysis data, with no
+      discrepancies in sign, magnitude, or statistical significance. We then conduct a
+      robustness reproducibility analysis for Study 1 using a multiverse framework. A
+      joint Wald test of the experience–gender interaction terms confirms the original
+      claim, rejecting the null hypothesis of no differential effect of experience by gender
+      (χ2 (2) = 10.5313, p ≃ 0.0052). Across alternative specifications that vary the
+      functional form of experience (quadratic vs. dummy variables), the treatment of
+      calendar time (linear vs. dummy variables), and the subset of years included (all
+      vs. even years only), the main claim replicates in 15 out of the 16 tests performed.
+      The test for which the main claim was no longer significant was that for which
+      analyses were restricted to even election years (to address irregularities in the
+      temporal structure of U.S. elections) and both experience and calendar year were
+      entered as dummy variables. Study 2 was not subjected to robustness reproduc-
+      tion; its preregistered experimental results are computationally reproducible and
+      match the published findings precisely. Overall, the core claim that experience
+      closes the gender gap in political ambition is computationally reproducible and
+      robust across most plausible specifications, with the exception being that which
+      restricts the sample (to account for the uneven temporal distribution of elections,
+  ∗
+     Authors: Akhtar: The University of Sydney, Camperdown, NSW 2008, Australia. E-mail:
+shumi.akhtar@sydney.edu.au. Seri: InsIDE Lab, DiECO, University of Insubria, Varese, 21100,
+Italy. E-mail: raffaello.seri@uninsubria.it.
+
+
+                                                1
+
+[[page 2]]
+a critical attribute given their occurrence in uneven years) and inputs alternative
+specifications of both experience and calendar year. This underscores the need for
+more in-depth analysis in future research that extends the original study.
+    Keywords: gender, ambition, status
+
+
+
+
+                                        2
+
+[[page 3]]
+1   Introduction
+
+Wald et al. (2024) study gender differences in the pursuit of high-ranking lead-
+ership positions, focusing on whether professional experience moderates women’s
+lower propensity to seek top roles. The paper combines two data sources. Study 1
+uses administrative field data covering 96 years of U.S. statewide political elections
+(1920–2016), including all sitting members of the U.S. House, lieutenant gover-
+nors, state attorneys general, and secretaries of state who were eligible to run for
+U.S. senator or governor (6,439 individuals; 25,646 person-year opportunities) (pp.
+1289–1291). Study 2 is a preregistered online experiment conducted in 2022 on 413
+full-time employed U.S. adults, in which professional experience was experimentally
+manipulated (3 vs. 12 years) and participants chose whether to pursue a higher-
+level organizational role (pp. 1298–1300). In Study 1, the authors estimate gender
+differences in the likelihood of running for higher office using discrete-time event-
+history models with a complementary log-log link, including interactions between
+gender and experience (and experience squared), state fixed effects, and clustered
+standard errors (pp. 1291–1292).
+    The main scientific claim of the paper, emphasized in both the abstract and the
+Results section, is that experience closes the gender gap in ambition. As stated in
+the abstract, “among those with little political experience, women were less likely
+than men to run for higher office, but experience closed this gender gap” (p. 1287).
+In the main field specification (Model 1, Table 2), the interaction between gender
+and years of experience is positive and statistically significant (Female × Expe-
+rience = 0.2636, SE = 0.1054, p = 0.0123), indicating that additional experience
+increases women’s likelihood of running more than men’s (pp. 1294–1295). The
+authors further show that predicted probabilities of running converge for men and
+women after roughly 8–9 years of experience (Figure 3, p. 1295). Study 2 repli-
+cates this pattern experimentally and attributes it to changes in self-confidence,
+with mediation analyses showing that self-expectations of success, rather than per-
+ceived external expectations, account for women’s increased willingness to pursue
+leadership roles (pp. 1300–1301).
+    The original study includes a series of robustness checks, reported in the main
+text and Supplementary Material, testing alternative link functions (logit vs. com-
+
+                                          3
+
+[[page 4]]
+      Table 1: Replication package contents and reproducibility for Study 1.
+
+              Replication Package Item          Fully     Partial    No
+              Raw data provided                   ✓
+              Analysis data provided              ✓
+              Cleaning code provided              ✓
+              Analysis code provided              ✓
+              Reproducible from raw data          ✓
+              Reproducible from analysis data     ✓
+
+
+plementary log-log), alternative treatments of calendar time (linear year trends
+vs. year dummy variables), subsample restrictions (e.g., even election years only),
+and additional covariates (including candidate age and public attitudes toward fe-
+male candidates). According to the authors, these checks “remain substantively
+unchanged ” relative to the main results (Supplementary Material, pp. 11–13).
+   In the present report, we assess both computational reproducibility and robust-
+ness reproducibility of the main findings in Wald et al. (2024). We rely exclusively
+on the public replication package provided by the original authors via OSF, which
+includes raw data, cleaned analysis datasets, and complete analysis code. No ad-
+ditional data were requested from the authors. All programs and data used in our
+analyses are those contained in the original repository. We obtained the data and
+code from the authors’ publicly available OSF replication package; all scripts ran
+without errors, and the key tables and figures in both studies were successfully re-
+produced exactly. No coding errors affecting the main conclusions were identified
+which is presented in Table 1.
+   As stated earlier, we first evaluate computational reproducibility by re-running
+the authors’ code starting from both raw and analysis data. We successfully repro-
+duce all main results from Study 1 (Model 1 in Table 2 and corresponding models
+in Tables S2 and S3) and all preregistered results from Study 2, with no coding
+errors identified and no discrepancies in sign, magnitude, or statistical significance.
+   We then conduct a robustness reproduction of Study 1, following the analyt-
+ical framework and reporting standards set out by the Institute for Replication
+and focusing on the sensitivity of the paper’s central claim that experience mod-
+erates gender differences in political ambition. Our robustness analyses are based
+
+
+                                           4
+
+[[page 5]]
+entirely on the same data and estimation strategy as the original study—namely,
+discrete-time event-history models with a complementary log-log link—but imple-
+ment alternative, plausible analytical decisions that either extend or re-evaluate
+those already reported by Wald et al. (2024).
+   In the original article, the authors assess robustness through several specification
+checks, including (i) replacing the complementary log-log model with a logit model,
+(ii) modeling calendar time using year dummy variables rather than a linear trend,
+and (iii) restricting the sample to even-numbered election years only (Supplemen-
+tary Material, pp. 11–13). Across these specifications, the authors report that the
+key interaction between gender and experience remains positive and statistically
+significant, concluding that “results remain substantively unchanged” (Supplemen-
+tary Material, p. 12). For example, when restricting the analysis to even years only,
+the linear gender–experience interaction remains statistically significant at the 5%
+level (Female × Experience = 0.2026, SE = 0.1020, p = 0.0469; Supplementary
+Material, Table S3, p. 13).
+   Our reproduction first confirms these results exactly. Using the original replica-
+tion package, we computationally reproduce Model 1 in Table 2 of the main paper
+(p. 1294) as well as the corresponding robustness models in Tables S2 and S3 of
+the Supplementary Material (pp. 12–13), with identical coefficients, standard er-
+rors, and p-values. In particular, the reproduced estimate for the main interaction
+term in the preferred specification (Female × Experience = 0.2636, SE = 0.1054,
+p = 0.0123) matches the published result exactly (e.g., our Table 5 with Wald et al.
+2024, Table 2).
+   We then extend the robustness analysis by re-evaluating the statistical evidence
+using joint hypothesis tests and alternative functional forms for experience, as doc-
+umented in Sections 3.1 and 3.2. First, rather than relying on the sequential inspec-
+tion of individual interaction terms as in the original paper (p. 1294), we implement
+a joint Wald test of the null hypothesis that the coefficients on both Female × Ex-
+perience and Female × Experience squared are jointly equal to zero. This joint
+test strongly rejects the null hypothesis (χ2 (2) = 10.5313, p ≃ 0.0052), thereby con-
+firming the original inference that experience affects women’s candidacy decisions
+differently than men’s when the quadratic specification is retained.
+
+
+                                          5
+
+[[page 6]]
+    Second, we examine whether the original findings are robust to flexible, nonpara-
+metric specifications of experience, operationalized via experience dummy variables
+rather than a quadratic polynomial. When estimated on the full sample of years
+and using either linear or dummy-variables specifications for calendar time, the null
+hypothesis of no gender-differentiated experience effect is decisively rejected (e.g.,
+χ2 (13) = 1358.3100; Table 12), consistent with the substantive pattern documented
+in the original Kaplan–Meier plots and predicted probabilities (Wald et al. 2024,
+Figures 1–3, pp. 1293–1296).
+    However, a divergence from the authors’ conclusions emerges when these flexible
+experience specifications are combined with a restriction to even-numbered election
+years only, a restriction that the original authors also consider descriptively but
+do not pair with nonparametric experience modeling. Under this more restrictive
+specification, the joint test of gender–experience interactions no longer rejects the
+null hypothesis at the 5% level (χ2 (7) = 14.6764, critical value = 14.0671; Table 12).
+In substantive terms, implementing this robustness reduces the statistical support
+for the claim that experience closes the gender gap, even though the direction of
+the estimated effects remains consistent with the original study.
+    Taken together, the robustness reproduction confirms that the central finding
+of Wald et al. (2024)—that experience mitigates early-career gender differences in
+political ambition—is computationally reproducible and robust across a wide range
+of specifications, including all those reported in the original paper and Supplemen-
+tary Material. At the same time, our extended robustness analysis shows that the
+statistical strength of this conclusion is sensitive to the joint imposition of flexible
+experience modeling and restrictive temporal subsampling, highlighting an impor-
+tant boundary condition not explicitly discussed in the original article.
+    We use the original authors’ replication package, which can be found here, to
+conduct our computational and robustness reproduction.
+
+
+2   Computational Reproducibility
+
+We start from Study 1. The study has no preregistration and, therefore, no pre-
+analysis plan, but the rest of the replication package is complete (see Table 1). The
+raw data and the R cleaning code were provided in the replication package. The
+
+
+                                           6
+
+[[page 7]]
+cleaning code produced data compatible with the ones used in the analysis. No
+cleaning code was provided in Stata, for which only the analysis data were appar-
+ently provided. We successfully computationally reproduced all the main results
+(i.e., Model 1 in Table 2, models in Tables S2 and S3) both from the raw data and
+from the analysis data. See Table 1 for details, and Tables 5, 6 and 6 respectively
+for the replication of Model 1 in Table 2 and models in Tables S2 and S3 in Wald
+et al. (2024).
+   As for Study 2, it was preregistred on AsPredicted.org with title “Gender &
+Experience: Running for Higher Position” and number #89126 (hyperlink or hy-
+perlink) on 24 February 2022 by three of the final authors of the paper. The survey
+was programmed in Qualtrics and administered via MTurk from 25 February to
+2 March 2022 (the information can be retrieved from the timestamps in the raw
+data). In the survey, in particular in the “Consent for Participation in a Research
+Study,” the authors declared that “[w]e expect about 5,000 people will take part in
+this research study.” However, in the pre-registration they state that “[w]e will aim
+for 400 participants [...] in order to have 100 per condition and gender” and in the
+paper they declared that, “[t]o ensure adequate power for detecting interactions, we
+preregistered a recruitment goal of at least 400 participants.” These power calcu-
+lations do not appear in the paper or in the preregistration (where they are not
+explicitly required). The final sample included 413 participants, and the objective
+of 100 individuals per condition and gender was approximately respected, the real
+numbers ranging from 87 to 121. As for the questions in the survey, the text in
+the preregistration on AsPredicted.org (hyperlink) matches perfectly the one in the
+Qualtrics survey contained in the replication package on OSF and the one in the
+paper (p. 1299). The authors registered a pre-analysis plan that lists the techniques
+(ANOVA, logistic regression) they have indeed used in the published version of the
+paper and lays down a rather accurate plan that mirrors closely the one imple-
+mented in the paper. The minor deviations concern some further clarifications in
+the paper concerning the results. The code runs smoothly and the numbers seem
+to coincide with the ones in the paper, see Table 2 for details.
+
+
+
+
+                                          7
+
+[[page 8]]
+      Table 2: Replication package contents and reproducibility for Study 2.
+
+               Replication Package Item          Fully    Partial    No
+               Raw data provided                  ✓
+               Analysis data provided             ✓
+               Cleaning code provided             ✓
+               Analysis code provided             ✓
+               Reproducible from raw data         ✓
+               Reproducible from analysis data    ✓
+
+
+
+3   Robustness Reproducibility
+
+In the following, we conduct a robustness reproducibility exercise concerning Study
+1. Study 2 will not be subject to robustness reproducibility.
+    The technique for robustness checks we follow in this report is what is generally
+called a multiverse analysis (Steegen et al. 2016): we build a series of plausible
+alternative models with different specifications and we test (some of) the previous
+null hypotheses. This reflects and controls for the presence of multiple researcher
+degrees of freedom both in model specification and hypothesis formulation.
+    Before turning to the exercise, we discuss some specificities of the data that will
+be crucial in the multiverse analysis. The structure of American politics, in which
+most elections take place in even years, makes the effect of the year particularly
+difficult to model. First of all, Table 3 illustrates, for any year between 1920 and
+2016, the numbers of eligible politicians and of candidates. This shows the strong
+difference between odd and even years. In some years (1921, 1925, 1927, 1929, 1931,
+1933, 1939, 1943, 1949, 1951, 1959, 1963, 1979, 2007, 2015), there are no elections
+in which candidates can run. But the number of available politicians is also much
+lower in other odd years.
+    This peculiarity of the data has impacts on two features of the fitted models.
+First, the effect of calendar time is likely different in odd and even years, but it
+is unclear how much this affects the estimates of the coefficients of confounding
+variables and the tests of the relevant hypotheses. Second, the effect of experi-
+ence likely suffers from the same problem with a potentially non-negligible, and
+more direct, impact on the tests. We deal with calendar time in Section 3.1 and
+
+
+                                            8
+
+[[page 9]]
+Table 3: Year, number of eligible politicians per year and number of candidates per
+year over the whole period of the study.
+
+  Year    Pol.     Can.         Year     Pol.    Can.         Year     Pol.    Can.
+  1920     558       13         1953        29      1         1986     509       22
+  1921      20        0         1954     526       19         1987      29        1
+  1922     515        7         1955        18      1         1988     432       15
+  1923      58        4         1956     517       12         1989      30        2
+  1924     516       10         1957        65      1         1990     525       17
+  1925      41        0         1958     524       17         1991      64        2
+  1926     522       11         1959        21      0         1992     421       17
+  1927      25        0         1960     406       17         1993      65        1
+  1928     524       11         1961        57      1         1994     533       26
+  1929      13        0         1962     522       14         1995      27        3
+  1930     536        8         1963        13      0         1996     355       16
+  1931      45        0         1964     506       17         1997      30        2
+  1932     558       11         1965        29      1         1998     511       16
+  1933      12        0         1966     519       11         1999      28        2
+  1934     501       13         1967        16      1         2000     443       15
+  1935      22        1         1968     451       21         2001      31        1
+  1936     493       14         1969        32      1         2002     536       25
+  1937      38        2         1970     534       23         2003      81        4
+  1938     534        5         1971        19      1         2004     409       13
+  1939      21        0         1972     365       15         2005      31        2
+  1940     541       10         1973        30      2         2006     527       22
+  1941      55        6         1974     522       15         2007      26        0
+  1942     520       11         1975        30      1         2008     356        7
+  1943      37        0         1976     468       18         2009      29        1
+  1944     547       13         1977        32      1         2010     526       24
+  1945      16        1         1978     522       21         2011      30        1
+  1946     515        9         1979        29      0         2012     432       15
+  1947      22        4         1980     431       14         2013      43        2
+  1948     451        6         1981        32      3         2014     522       14
+  1949      77        0         1982     531       21         2015      25        0
+  1950     512       12         1983        41      3         2016     424       14
+  1951      22        0         1984     366       15
+  1952     517       16         1985        29      1
+
+
+
+
+                                        9
+
+[[page 10]]
+                      Table 4: Summary of tables of models.
+
+   table      experience    calendar year        years   dummy     model in paper
+  Table 5      quadratic        linear            all     no      Model 1 in Table 2
+  Table 6      quadratic      dummy v.            all     no      Model in Table S2
+  Table 7      quadratic        linear            all     yes
+  Table 8      quadratic        linear           even     no      Model in Table S3
+  Table 10    dummy v.        dummy v.            all     no
+  Table 11    dummy v.        dummy v.           even     no
+
+
+with experience in Section 3.2. Alternative specifications of the effect of these two
+variables will be used to build a set of models in which several forms of the null
+hypothesis (see Section 3.2.1) will be tested (see Section 3.2.4). A summary of the
+models reported in the tables is contained in Table 4 (more models have been es-
+timated and their conclusions are summarized in Table 12, but the full results are
+not reported here). The columns can be interpreted as follows: “experience” reports
+whether experience is modeled through a quadratic function or a series of dummy
+variables, “calendar year” whether year is modeled through a linear function or a
+series of dummy variables, “years” whether the model is estimated on all or even
+years, “dummy” whether a dummy for odd years is present or not, “model in paper”
+where the model is reported in Wald et al. (2024).
+   Our analyses will be based on the same estimation framework of the original
+paper. The model is the one introduced in Prentice and Gloeckler (1978), that is
+the go-to choice for modeling continuous survival data subject to grouping, and
+amounts to a series of discrete choices with an asymmetric complementary log-
+log link function. The estimation method is through pseudo-maximum likelihood,
+supposing that the discrete choices corresponding to different time intervals are
+independent conditionally on the covariates (see Levine 1983, Gourieroux et al.
+1985, Choirat et al. 2003, Section 2.5). The standard errors are computed through
+the Eicker–Huber–White sandwich form (Eicker 1967, Huber 1967, White 1980),
+with clustered standard errors at the level of the individual (Cameron et al. 2011).
+   Whenever mathematical derivations are involved, we use the following notation:
+β indicates the true value of the parameters, β̂ the estimators and b the estimates.
+Bold characters indicate vectors and matrices, with matrices written in capital let-
+
+
+                                            10
+
+[[page 11]]
+                        0
+
+
+
+
+          Coefficient
+                        −5
+
+
+                        −10
+
+
+
+
+                              1920   1940    1960           1980          2000
+
+                                                    Year
+
+
+Figure 1: Effect of calendar year in the model in Table S2, in black, and in Model
+1, Table 2, in red; odd years in grey, 95% confidence intervals on year coefficients
+in dashed black lines.
+
+
+ters. For a matrix A, [A]ij denotes its (i, j) element.
+
+
+3.1       Effect of year
+
+Before turning to alternative models, Table 5 replicates the estimates of Model 1 in
+Table 2 in Wald et al. (2024). This model supposes that year enters linearly.
+
+
+3.1.1             Estimation of year through dummy variables In Table 6 we replicate the
+model in Table S2, in which calendar year is modeled through a set of dummy
+variables or, as written in the Supplementary Material of Wald et al. (2024), as
+“year fixed effects.”1 As the year coefficients are difficult to report, in Figure 1 we
+display the values of the coefficients of the model in Table 6 as a black solid line, the
+95% confidence intervals around the estimates as black dashed lines, the calendar
+year effect from Model 1, Table 2 (see Table 5) as a red solid line, and the odd
+years as vertical grey stripes. This plot illustrates the effect of calendar year in the
+model in Table S2, in black, and in Model 1, Table 2, in red; odd years are marked
+in grey, and 95% confidence intervals on year coefficients are displayed as dashed
+black lines.
+      1
+     In this report, we prefer the denominations “year dummy variables” and “experience dummy
+variables” respectively to “year fixed effects” and “experience fixed effects,” but the expressions are
+essentially interchangeable.
+
+
+
+                                                  11
+
+[[page 12]]
+   Table 5: Replication of Model 1 in Table 2 in Wald et al. (2024).
+
+Variable                                                 Coefficient (Std. Err.) [p-value]
+(Intercept)                                               −30.0360 (2.7152) [0.0000]∗∗∗
+Female                                                     −1.4799 (0.4302) [0.0006]∗∗∗
+Experience                                                  0.1686 (0.0342) [0.0000]∗∗∗
+Female × Experience                                          0.2636 (0.1054) [0.0123]∗
+Experience squared                                         −0.0081 (0.0018) [0.0000]∗∗∗
+Female × Experience squared                                 −0.0102 (0.0056) [0.0709]·
+Is lieutenant governor                                      1.4856 (0.1105) [0.0000]∗∗∗
+Is attorney general                                         0.8240 (0.1195) [0.0000]∗∗∗
+Is secretary of state                                       −0.1216 (0.1631) [0.4561]
+Was U.S. House member                                        0.4398 (0.5000) [0.3791]
+Was lieutenant governor                                      0.8821 (0.3570) [0.0135]∗
+Was attorney general                                         0.6582 (0.3128) [0.0354]∗
+Was secretary of state                                       0.3366 (0.2697) [0.2120]
+Calendar year                                               0.0123 (0.0014) [0.0000]∗∗∗
+U.S. Senate event                                            0.0561 (0.1062) [0.5977]
+Number of incumbents                                       −0.7667 (0.0597) [0.0000]∗∗∗
+Number of opportunities                                     0.8798 (0.0738) [0.0000]∗∗∗
+State fixed effects                                                    Yes
+AIC                                                                 6207.6565
+BIC                                                                 6745.6979
+Log Likelihood                                                     −3037.8283
+Deviance                                                            6075.6565
+Num. obs.                                                             25646
+∗∗∗ p < 0.001; ∗∗ p < 0.01; ∗ p < 0.05; · p < 0.1
+
+
+
+
+                                                    12
+
+[[page 13]]
+Table 6: Replication of the model in the Supplementary Material, Table S2.
+
+  Variable                                                 Coefficient (Std. Err.) [p-value]
+  (Intercept)                                                −6.5605 (0.4919) [0.0000]∗∗∗
+  Female                                                     −1.4043 (0.4267) [0.0010]∗∗∗
+  Experience                                                  0.1679 (0.0346) [0.0000]∗∗∗
+  Female × Experience                                          0.2552 (0.1048) [0.0149]∗
+  Experience squared                                         −0.0081 (0.0018) [0.0000]∗∗∗
+  Female × Experience squared                                 −0.0096 (0.0056) [0.0844]·
+  Is lieutenant governor                                      1.4964 (0.1097) [0.0000]∗∗∗
+  Is attorney general                                         0.8199 (0.1190) [0.0000]∗∗∗
+  Is secretary of state                                       −0.1309 (0.1646) [0.4266]
+  Was U.S. House member                                        0.5094 (0.5303) [0.3368]
+  Was lieutenant governor                                     1.0062 (0.3155) [0.0014]∗∗
+  Was attorney general                                         0.5861 (0.3187) [0.0659]·
+  Was secretary of state                                       0.3641 (0.2647) [0.1690]
+  U.S. Senate event                                            0.1063 (0.1233) [0.3886]
+  Number of incumbents                                       −0.7815 (0.0626) [0.0000]∗∗∗
+  Number of opportunities                                     0.9423 (0.0834) [0.0000]∗∗∗
+  State fixed effects                                                    Yes
+  Year dummy variables                                                   Yes
+  AIC                                                                 6266.2165
+  BIC                                                                 7578.7115
+  Log Likelihood                                                     −2972.1082
+  Deviance                                                            5944.2165
+  Num. obs.                                                             25646
+  ∗∗∗ p < 0.001; ∗∗ p < 0.01; ∗ p < 0.05; · p < 0.1
+
+
+
+
+                                                      13
+
+[[page 14]]
+   The authors state that in the model with year dummy variables “results remain
+substantively unchanged,” a fact that can be confirmed upon inspection. As the
+effect of calendar year is not the aim of the analysis, the choice of the authors
+appears reasonable. In the following, however, we show that some tests of this
+hypothesis give conflicting results.
+
+
+3.1.2   Wald test of the linearity of calendar year Now, we test whether in the
+model of Table 6 the effect of calendar year can indeed be reduced to a linear one.
+Let βj be the coefficient of year j. The hypothesis that we want to test is the
+following one:                        
+                                      
+                                      
+                                      
+                                       β1922 = 2β1921 ,
+                                      
+                                      
+                                      
+                                      β1923 = 3β1921 ,
+                                      
+                               H0 :
+                                             ..
+                                              .
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      
+                                      β
+                                         2016 = 96β1921 .
+
+
+This can be written in the form Rβ = r as
+                                                               
+                   2 −1 0   0 ··· 0         β           0
+                                         1921   
+                  3 0 −1 0 · · · 0   β1922   0 
+                                                 
+                                                 
+                         0 −1 · · · 0              =  0 ,
+                                                 
+                  4 0                      β
+                                          1923   
+                                         
+                  .. .. .. .. . .    .  .   . 
+                 
+                  .   .  .  .     . ..   ..   .. 
+                                                 
+                   96 0  0  0 · · · −1      β2016       0
+
+where R is a 95 × 96 matrix and r a 95 vector. If asymptotic normality holds, i.e.
+
+                              √       
+                                         D
+                               n β̂ − β −→ N (0, Σ) ,
+
+
+the test statistic is
+
+                                ′                 
+                                         −1            D
+                        n Rβ̂ − r (RΣR′ )     Rβ̂ − r −→ χ2k
+
+
+where k is the number of rows of R. Using the values from the model in Table 6,
+the test statistic is 13739.7617 and a 95% acceptance region is [0, 118.7516], where
+118.7516 is the 95% quantile of a chi-square distribution with 95 degrees of freedom.
+
+
+                                             14
+
+[[page 15]]
+                       0
+
+
+
+
+         Coefficient
+                       −5
+
+
+                       −10
+
+
+
+
+                             1920   1940     1960          1980    2000
+
+                                                    Year
+
+
+Figure 2: Effect of calendar year in the model in Table S2, in black, and in a model
+with a dummy variable for odd years, in red; odd years in grey, 95% confidence
+intervals on year coefficients in dashed black lines.
+
+
+The test leads to the rejection of the null hypothesis of linearity of calendar year.
+
+
+3.1.3            Another test of the linearity of calendar year A further test is provided
+by the introduction of a dummy variable for odd years, see Table 7. However, this
+yields conflicting results. Indeed, the value of the coefficient of the dummy variable
+is positive, while we expected it to be negative. Moreover, it is highly significant
+and the hypothesis of no difference between odd and even years is rejected. The
+reason is clear in Figure 2: the positive coefficient of the dummy for odd years
+captures the jigsaw profile observed in recent years rather than the dips in earlier
+years.
+
+
+3.1.4            Durbin–Wu–Hausman test of the linearity of calendar year In Table 6,
+we replicate the model in Table S3 in Wald et al. (2024).
+   We can test the linearity of calendar year using a Durbin–Wu–Hausman (DWH)
+test. In the following we illustrate how the test can be built. The theory of DWH
+tests has been developed in Hausman (1978). Here we follow the presentation
+of Gourieroux and Monfort (1995, pp. 166-167). Let H0 be the null hypothesis
+that the calendar year enters linearly in the model and let H1 be the alternative
+hypothesis that the calendar year enters linearly in the model in even years and
+behaves differently in odd years. Here, T0n is a statistic converging to θ under H0 ,
+
+                                                15
+
+[[page 16]]
+            Table 7: Model with a dummy variable for odd years.
+
+Variable                                                 Coefficient (Std. Err.) [p-value]
+(Intercept)                                               −29.7914 (2.7119) [0.0000]∗∗∗
+Female                                                     −1.4703 (0.4292) [0.0006]∗∗∗
+Experience                                                  0.1693 (0.0341) [0.0000]∗∗∗
+Female × Experience                                          0.2613 (0.1050) [0.0129]∗
+Experience squared                                         −0.0081 (0.0018) [0.0000]∗∗∗
+Female × Experience squared                                 −0.0101 (0.0056) [0.0736]·
+Is lieutenant governor                                      1.4854 (0.1104) [0.0000]∗∗∗
+Is attorney general                                         0.8237 (0.1194) [0.0000]∗∗∗
+Is secretary of state                                       −0.1223 (0.1631) [0.4535]
+Was U.S. House member                                        0.4535 (0.4952) [0.3598]
+Was lieutenant governor                                      0.9005 (0.3544) [0.0110]∗
+Was attorney general                                         0.6573 (0.3135) [0.0360]∗
+Was secretary of state                                       0.3144 (0.2719) [0.2476]
+U.S. Senate event                                            0.1625 (0.1131) [0.1507]
+Number of incumbents                                       −0.7520 (0.0602) [0.0000]∗∗∗
+Number of opportunities                                     0.8560 (0.0730) [0.0000]∗∗∗
+Year                                                        0.0121 (0.0014) [0.0000]∗∗∗
+Dummy for odd years                                         0.5701 (0.1817) [0.0017]∗∗
+State fixed effects                                                    Yes
+AIC                                                                 6201.0373
+BIC                                                                 6747.2309
+Log Likelihood                                                     −3033.5187
+Deviance                                                            6067.0373
+Num. obs.                                                             25646
+∗∗∗ p < 0.001; ∗∗ p < 0.01; ∗ p < 0.05; · p < 0.1
+
+
+
+
+                                                    16
+
+[[page 17]]
+Table 8: Replication of the model in the Supplementary Material, Table S3.
+
+  Variable                                                 Coefficient (Std. Err.) [p-value]
+  (Intercept)                                               −30.3144 (2.8402) [0.0000]∗∗∗
+  Female                                                     −1.3064 (0.4311) [0.0024]∗∗
+  Experience                                                  0.2087 (0.0320) [0.0000]∗∗∗
+  Female × Experience                                          0.2026 (0.1020) [0.0469]∗
+  Experience squared                                         −0.0104 (0.0017) [0.0000]∗∗∗
+  Female × Experience squared                                 −0.0068 (0.0053) [0.2034]
+  Is lieutenant governor                                      1.4287 (0.1164) [0.0000]∗∗∗
+  Is attorney general                                         0.7220 (0.1269) [0.0000]∗∗∗
+  Is secretary of state                                       −0.1297 (0.1680) [0.4401]
+  Was U.S. House member                                        0.3706 (0.5712) [0.5165]
+  Was lieutenant governor                                     0.9238 (0.3395) [0.0065]∗∗
+  Was attorney general                                         0.6321 (0.3136) [0.0439]∗
+  Was secretary of state                                       0.4407 (0.2704) [0.1032]
+  U.S. Senate event                                            0.1924 (0.1225) [0.1161]
+  Number of incumbents                                       −0.7446 (0.0606) [0.0000]∗∗∗
+  Number of opportunities                                     0.8409 (0.0761) [0.0000]∗∗∗
+  Year                                                        0.0123 (0.0014) [0.0000]∗∗∗
+  State fixed effects                                                    Yes
+  AIC                                                                 5723.9649
+  BIC                                                                 6257.7135
+  Log Likelihood                                                     −2795.9825
+  Deviance                                                            5591.9649
+  Num. obs.                                                             24031
+  ∗∗∗ p < 0.001; ∗∗ p < 0.01; ∗ p < 0.05; · p < 0.1
+
+
+
+
+                                                      17
+
+[[page 18]]
+while Tn is a statistic converging to θ both under H0 and H1 . Moreover, T0n has
+the minimal asymptotic variance in the class of estimators of the form
+
+
+                                   λTn + (1 − λ) T0n
+
+
+for λ ∈ R. Suppose that
+                                                           
+             √     Tn       θ    D     0      Σ11 Σ21
+              n       −   −→ N   ,           .
+                   T0n      θ          0      Σ12 Σ22
+
+The statistic is
+                                   ′
+                         n Tn − T0n (Σ11 − Σ22 )− Tn − T0n
+                                                           
+
+
+where A− is the Moore–Penrose inverse of A, provided the rank of Σ11 − Σ22 is
+ultimately constant under H0 .
+   Let us see how this applies to our case.
+
+   • We estimate the model with linear calendar time on all n time periods. The
+      resulting estimator is β̂ all . We identify
+
+                               √          √           
+                                n T0n − θ = n β̂ all − β .
+
+
+      Under H0 , the hypothesis that the calendar year enters linearly in the model,
+      we have
+                        √   0
+                                  √           
+                                                  D
+                         n Tn − θ = n β̂ all − β −→ N (0, Σ22 ) .
+                                                                               √
+      Under H1 , when the calendar year doesn’t enter linearly in the model,       n (T0n − θ)
+      diverges.
+
+   • We then estimate a model with linear calendar time on even time periods, i.e.
+      n
+      2
+          observations. Let β̂ even be the estimator, converging to β both under H0
+      and H1 . We suppose that
+                              r 
+                               n             
+                                               D
+                                  β̂ even − β −→ N (0, Σ⋆11 )
+                               2
+
+
+
+
+                                            18
+
+[[page 19]]
+        or
+                                √            
+                                                D
+                                 n β̂ even − β −→ N (0, 2Σ⋆11 ) .
+
+        Therefore,
+                       √                        √            
+                                                                D
+                           n (Tn − θ) =          n β̂ even − β −→ N (0, Σ11 )
+
+        where Σ11 ≡ 2Σ⋆11 .
+
+At last,
+                                                                             
+             √     β̂ even     β     D     0      Σ11 Σ21
+              n          −    −→ N   ,           ,
+                    β̂ all     β           0      Σ12 Σ22
+
+and the statistic is
+
+                                         ′                                   
+                                                          −
+                     n β̂ even − β̂ all        (Σ11 − Σ22 )       β̂ even − β̂ all .
+
+
+   In the test, we take β̂ all from the model in Table 5 (Model 1 in Table 2 in
+Wald et al. 2024) and β̂ even from the model in Table 8 (model in Table S3 in the
+Supplementary Material of Wald et al. 2024). The value is 75.3856 and a 95%
+acceptance region is [0, 85.9649], where 85.9649 is the 95% quantile of a chi-square
+distribution with 66 degrees of freedom. However, one should notice that DWH
+tests often have low power against some parts of the alternative hypothesis (e.g.,
+Nakamura and Nakamura 1985, Thurman 1986, Guo et al. 2018).
+
+
+3.1.5    Summary and implications for the original findings Taken together, the
+analyses in Section 3.1 clarify how alternative treatments of calendar time affect the
+interpretation of the original results in Wald et al. (2024). The original study models
+calendar year as a linear trend and reports a positive and statistically significant
+interaction between gender and experience, concluding that experience closes the
+gender gap in political ambition. Our computational reproduction confirms this
+result exactly. When calendar time is instead modeled using year dummy variables,
+the substantive pattern of the gender–experience interaction remains unchanged,
+and the interaction terms retain their sign and statistical significance. This supports
+the authors’ claim that their main findings are not driven by the specific functional
+
+
+                                                   19
+
+[[page 20]]
+form imposed on calendar time.
+      At the same time, formal tests of the linearity assumption indicate that calendar
+year effects are not well approximated by a simple linear trend over the full sample
+period. These tests reflect the highly irregular temporal structure of U.S. elections,
+with sharp differences between odd and even years. Importantly, however, devia-
+tions from linearity in calendar time do not, by themselves, overturn the original
+substantive conclusion: across specifications that retain the full sample of years, the
+evidence continues to support a differential effect of experience by gender.
+      In sum, Section 3.1 shows that while the linear treatment of calendar time
+is statistically restrictive, relaxing this assumption does not materially alter the
+main inference drawn by Wald et al. (2024). The original result that experience
+mitigates early-career gender differences in political ambition is robust to alternative
+specifications of calendar time, provided that the full temporal structure of the data
+is retained.
+
+
+3.2     Tests of the hypothesis of no differential impact of experience
+
+The objective of the model is to test whether males and females have the same
+impact of experience on the probability of being candidates. This is done in Model
+1 in Table 2 of the paper, that we replicated in Table 5. In this model, the hypothesis
+can be translated in the nullity of the coefficients of Female × Experience and
+Female × Experience squared. In the following, we comment the way in which
+this test is performed in the paper. We will start from a technical point and we will
+expand it.
+
+
+3.2.1    Alternative specifications of the null hypothesis The main tenet of the pa-
+per is that women are less likely to be selected than men for low levels of experience,
+but this difference reduces for high levels of experience.
+      In a model in which experience enters linearly, this can be translated into a
+requirement that the coefficient β1 of Female × Experience is positive, i.e. the
+probability that women are selected increases with experience. The null hypothesis
+would therefore be that the coefficient of Female × Experience is null or negative,
+ (1)
+H0     : β1 ≤ 0, in order to keep under control the probability of a rejection when
+
+
+                                           20
+
+[[page 21]]
+the null hypothesis is true. Indeed, this means that the probability of “accepting”
+the coefficient of Female × Experience as positive while in reality it is null or
+negative is bounded by the significance level of the test.
+                                                                     (2)
+   A suboptimal choice would be to test the null hypothesis H0             : β1 = 0. A
+rejection would not point immediately to the positivity of β1 but could be indicative
+of a non-null, i.e. positive or negative, value of βlin . Especially if we have in mind
+                                (2)
+a specific direction, a test of H0 : β1 = 0 generally splits equally the significance
+level α in the two tails, thus increasing the quantile delimiting the rejection region,
+making it harder to reject the null hypothesis, and lowering the power with respect
+to the one-tailed test in the desired direction.
+   However, the evidence in the present case is hardly compatible with a linear
+effect of experience, whose impact seems to be subject to a saturation effect and
+more in line with a quadratic specification. For this reason, Wald et al. (2024)
+have chosen to insert both Female × Experience, with coefficient β1 , and Female
+× Experience squared, with coefficient β2 , in the models. Devising a directional
+test in this situation is rather difficult, and the simplest hypothesis to be tested is
+ (3)
+H0 : β1 = β2 = 0. This will be the object of Section 3.2.2.
+   If the researcher wants to adopt a more flexible specification of the effect of
+experience, it is customary to transform the covariate in a series of dummy variables,
+each one indicating that Experience takes a certain value i. If βi is the coefficient
+of Female times the dummy variable related to value i, a test in the spirit of the
+                                (4)
+previous ones would be that H0 : βi = 0, ∀i ≥ 1. We consider this case in Section
+3.2.3.
+   The previous three procedures test the tenet against the hypotheses that there
+is no variation in the difference between males and females. However, it would be
+possible to formulate versions of the previous null hypotheses in which the coeffi-
+cient of Female is required to be zero too, i.e. the tenet would be compared against
+the hypothesis that there is no difference between males and females. These ver-
+sions would imply, under the null hypothesis, an absolute equality between genders.
+While this does not seem to be in line with the tenet of the paper, according to
+which “experience closes the gender gap,” does not necessarily annihilate it, we will
+introduce two further hypotheses. Let us denote by β0 the coefficient of Female.
+
+
+                                          21
+
+[[page 22]]
+                  (5)                                   (6)
+Then, we write H0 : β0 = β1 = β2 = 0 and H0 : βi = 0, ∀i ≥ 0.
+   The results of these tests in different models are reported in Table 12 in Section
+3.2.4.
+
+
+3.2.2    Quadratic model The hypothesis that experience has no different impact
+between males and females is tested in Wald et al. (2024) using two separate tests
+that are sequentially performed in Model 1 in Table 2 (see our Table 5). These are
+                                                              (3)
+compatible with a test of the null hypothesis H0 , that involves nullity of the two
+coefficients.
+   However, the best way to test the hypothesis is a joint Wald test. In this case,
+the test statistic is 10.5313 and must be compared with an acceptance region based
+on a χ2 quantile with two degrees of freedom. At 95%, the acceptance region is
+                                                                         (3)
+[0, 5.9915]. The test thus leads to the rejection of the null hypothesis H0 , that the
+coefficients on both Female × Experience and Female × Experience squared
+are jointly equal to zero.
+   The difference between the joint test and the two single tests can be illustrated
+as in Figure 3. We will explain this in the following. We will suppose that the two
+parameters have the following asymptotic distribution:
+                                                  
+                        √          β̂1           β1       D
+                            n          −           −→ N (0, Σ) ,            (1)
+                                   β̂2           β2
+
+where 0 is a 2 × 1 vector.
+
+
+Univariate tests of the hypothesis H0 : βj = 0 for j ∈ {1, 2} Let us see how to
+build univariate tests based on this result. This means that
+
+                             √         
+                                          D
+                                                     
+                              n β̂j − βj −→ N 0, [Σ]jj ,
+
+
+for j ∈ {1, 2}. Suppose that a consistent estimator Σ̂ of Σ is available. Then,
+
+                                  √          
+                                   n β̂j − βj    D
+                             (1)
+                            tj :=   rh i        −→ N (0, 1) .
+                                       Σ̂
+                                                 jj
+
+
+
+
+                                                 22
+
+[[page 23]]
+A test of the null hypothesis H0 : βj = 0 can be performed using the test statistic
+ (1)                                      
+tj with an acceptance region zα/2 , z1−α/2 , where zα is the α-quantile of a stan-
+dard normal distribution. The values of β̂j leading to the acceptance of the null
+hypothesis are defined as
+                                            vh i               vh i 
+                                             u                  u
+                                             u Σ̂               u Σ̂
+                                                  jj                 jj 
+                                            t                  t
+                         β̂j ∈ Ij = 
+                                    zα/2              , z1−α/2         .
+                                                  n                n 
+
+
+In Figure 3, the interval is shown through the vertical dashed lines (for j = 1)
+and through the horizontal dashed lines (for j = 2). In the same figure, the red
+continuous lines represent the values of (b1 , b2 ). This shows that b1 lies inside the
+interval I1 , while b2 lies outside the interval I2 . The authors perform the two
+univariate tests sequentially. However, this procedure does not yield unambiguous
+results and does not allow to control for Type I error.
+
+   • First, rejection of one of the hypothesis and acceptance of the other do not
+      yield an unambiguous result. However, one could remark that the intersection
+      of the two red straight lines lies outside the rectangle I1 × I2 , and this seems
+                                                                  (3)
+      to confirm the rejection of the null hypothesis H0 : β1 = β2 = 0 (see Section
+      3.2.1).
+
+   • Second, the two procedures are performed with a Type I error equal to α
+      and, therefore, the Type I error of the total procedure, that is the probability
+      contained in the rectangle I1 ×I2 , is unknown but bounded from above by 2α,
+      i.e. 0.1 (e.g., when the two tests are independent it is equal to 1 − (1 − α)2 =
+      2α 1 − α2 , i.e. 0.0975).
+                 
+
+
+                                            (3)
+Bivariate test of the hypothesis H0 : β1 = β2 = 0 The result in (1) implies that
+                                      ′                          
+                       β̂1           β1                 β̂1           β1       D
+                n          −           Σ−1            −           −→ χ22 .
+                       β̂2           β2                 β̂2           β2
+
+
+
+
+                                                  23
+
+[[page 24]]
+The consistent estimator Σ̂ of Σ will be asymptotically nonsingular and, for n large
+enough,
+                                               ′                                   
+                          β̂1             β1                            β̂1             β1
+          t(2) := n           −                 Σ̂−1                  −                D
+                                                                                              −→ χ22 .
+                          β̂2             β2                            β̂2             β2
+
+                                                                              (3)
+Suppose that we want to test the null hypothesis H0 : β1 = β2 = 0. Then, under
+the null hypothesis,                          ′                  
+                                         β̂1                  β̂1
+                                    n          Σ̂−1                 D
+                                                                     −→ χ22 .
+                              β̂2           β̂2
+                                       
+The acceptance region will be 0, χ22,1−α , where χ22,1−α is a (1 − α)-quantile of a χ2
+distribution with two degrees of freedom. Replacing the finite sample distribution
+                                            
+with the asymptotic one, the values β̂1 , β̂2 leading to the acceptance of the null
+              (3)
+hypothesis H0 : β1 = β2 = 0 are defined by the ellipse
+                                   ′                  
+                                β̂1          β̂           
+                          E = n      Σ̂−1  1  ≤ χ22,1−α .
+                                β̂           β̂
+                                               2
+                                                           
+                                                                    2
+
+
+In Figure 3, the black dashed ellipse represents this area with α = 0.05.
+   It is apparent that E ̸= I1 × I2 , but something more can be said: there are areas
+that are in E but not in I1 × I2 and areas that are in I1 × I2 but not in E.
+   If (b1 , b2 ) are the estimates, the area
+                            ′                   ′         
+                         β̂1      −1   β̂1        b1      −1   b1 
+                      n        Σ̂         >n       Σ̂      
+                         β̂2           β̂         b2           b      2                2
+
+
+corresponds to the exterior of the red ellipse in Figure 3 and its probability content
+is the p-value of the test, that can be approximated as
+                 ′                 ′       
+              β̂1          β̂        b          b 
+        P n        Σ̂−1  1  > n  1  Σ̂−1  1 
+              β̂2          β̂2       b2         b2 
+                       ′        
+                     b1          b 
+       ≃ P χ22 > n       Σ̂−1  1  = P χ22 > 10.5313 = 0.005166.
+                                            
+                     b         2 b                2
+
+
+
+
+                                                         24
+
+[[page 25]]
+     0.4
+
+
+
+
+     0.2
+
+
+
+
+^
+β2   0.0
+
+
+
+
+     −0.2
+
+
+
+
+     −0.4
+
+
+             −0.02       −0.01        0.00        0.01        0.02
+                                         ^
+                                         β1
+
+
+
+            Figure 3: Joint Wald test and individual Wald tests.
+
+
+
+
+                                    25
+
+[[page 26]]
+        Candidates / politicians
+                                   0.06
+
+
+                                   0.04
+
+
+                                   0.02
+
+
+                                   0.00
+
+                                          0   10    20      30        40     50       60
+
+                                                         Experience
+
+
+Figure 4: Relation between experience and ratio of candidates to politicians per
+gender: males in black, females in red; even years in grey.
+
+
+As a final result, the use of two individual Wald tests does not yield results in-
+compatible with a joint Wald test, but is not the best possible choice, both for the
+control of Type I error and for the unambiguity of the results.
+
+
+3.2.3                     Experience dummy variables model The effect of experience is a non-linear
+one. For this reason, it may be interesting to estimate the dependence on experience
+in a flexible parametric way.
+   Table 9 shows how the number of male and female politicians and candidates
+vary per year of experience. The table also reports the ratios between candidates
+and available politicians for each gender. The values of the ratios are plotted in
+Figure 4. This shows that females are less likely than males to be selected at low
+levels of experience, while the pattern reverses for high levels of experience. This is
+confirmed by the Kaplan–Meier estimates of the cumulative distribution functions
+in Figure 5, that replicates Figure 1 in Wald et al. (2024).
+   The model with experience dummy variables (and fixed effects for states and
+dummy variables for calendar years) is in Table 10. We test that the interactions of
+the variable Female with the experience dummy variables are all null at the same
+                                              (4)
+time (null hypothesis H0 ). The value is 1358.3100 and a 95% acceptance region
+is [0, 22.3620], where 22.3620 is the 95% quantile of a chi-square distribution with
+13 degrees of freedom. If the calendar year is inserted linearly (i.e. not through
+
+
+                                                          26
+
+[[page 27]]
+Table 9: Number of male and female politicians and candidates for each year of
+experience.
+
+                                          Nmc /                           Nfc /
+            Exp      Nmp       Nmc                    Nfp      Nfc
+                                           Nmp                             Nfp
+              1       529          2       0.004       68        0        0.000
+              2      4392         90       0.020      390        2        0.005
+              3       345          8       0.023       43        1        0.023
+              4      3878        216       0.056      368       16        0.043
+              5       237          8       0.034       14        0        0.000
+              6      2694         92       0.034      222        8        0.036
+              7       195          6       0.031       21        1        0.048
+              8      2306        116       0.050      179       13        0.073
+              9       147          6       0.041        8        0        0.000
+             10      1732         49       0.028      104        6        0.058
+             11       131          3       0.023        7        0        0.000
+             12      1484         50       0.034       90        1        0.011
+             13       100          5       0.050        5        0        0.000
+             14      1138         25       0.022       63        4        0.063
+             15         84         1       0.012        3        0        0.000
+             16       966         20       0.021       50        3        0.060
+             17         69         0       0.000        2        0        0.000
+             18       754         12       0.016       41        0        0.000
+             19         53         0       0.000        1        0        0.000
+             20       614          7       0.011       34        2        0.059
+             21         40         1       0.025        1        0        0.000
+             22       469          8       0.017       22        0        0.000
+             23         35         0       0.000        0        0          —
+             24       366          0       0.000       22        0        0.000
+             25         25         0       0.000        1        0        0.000
+             26       269          2       0.007       10        0        0.000
+             27         18         2       0.111        0        0          —
+             28       216          0       0.000        8        0        0.000
+             29         18         0       0.000        0        0          —
+             30       147          0       0.000        5        0        0.000
+            Exp: experience; Nmp: number of male politicians; Nmc: number
+            of male candidates; Nfp: number of female politicians; Nfc:
+            number of female candidates
+
+
+
+
+                                           27
+
+[[page 28]]
+                              Nmc /                           Nfc /
+Exp      Nmp       Nmc                    Nfp      Nfc
+                               Nmp                             Nfp
+ 31         14         1       0.071        0        0          —
+ 32       115          1       0.009        2        0        0.000
+ 33          6         0       0.000        0        0          —
+ 34         78         0       0.000        2        0        0.000
+ 35          7         0       0.000        0        0          —
+ 36         54         0       0.000        1        0        0.000
+ 37          1         0       0.000        0        0          —
+ 38         36         0       0.000        0        0          —
+ 39          3         1       0.333        0        0          —
+ 40         24         0       0.000        0        0          —
+ 41          1         0       0.000        0        0          —
+ 42         21         0       0.000        0        0          —
+ 43          1         0       0.000        0        0          —
+ 44         15         0       0.000        0        0          —
+ 45          1         0       0.000        0        0          —
+ 46          8         0       0.000        0        0          —
+ 47          1         0       0.000        0        0          —
+ 48          8         0       0.000        0        0          —
+ 49          1         0       0.000        0        0          —
+ 50          5         0       0.000        0        0          —
+ 51          1         0       0.000        0        0          —
+ 52          2         0       0.000        0        0          —
+ 53          0         0            —       0        0          —
+ 54          2         0       0.000        0        0          —
+ 55          0         0            —       0        0          —
+ 56          1         0       0.000        0        0          —
+ 57          0         0            —       0        0          —
+ 58          1         0       0.000        0        0          —
+ 59          0         0            —       0        0          —
+ 60          1         0       0.000        0        0          —
+Exp: experience; Nmp: number of male politicians; Nmc: number
+of male candidates; Nfp: number of female politicians; Nfc:
+number of female candidates
+
+
+
+
+                               28
+
+[[page 29]]
+                               0.12
+
+
+
+
+      Probability of running
+                               0.08
+
+
+
+                               0.04
+
+
+                               0.00
+
+                                      0       10       20        30       40        50        60
+
+                                                            Experience
+
+
+Figure 5: Kaplan–Meier estimates of the cumulative probabilities of running per
+gender: males in black, females in red; even years in grey.
+
+
+
+
+                               −5
+
+
+
+
+                               −6
+
+
+
+
+                               −7
+
+
+      Coefficients
+                               −8
+
+
+
+
+                               −9
+
+
+
+
+                               −10
+
+                                          2        4        6         8        10        12
+
+                                                            Experience
+
+
+Figure 6: Dependence on experience for males (black) and (females), as modelled
+through a quadratic equation (thick lines) and a set of dummy variables (thin lines).
+
+
+                                                                29
+
+[[page 30]]
+Table 10: Model with experience dummy variables.
+
+  Variable                           Coefficient (Std. Err.) [p-value]
+  (Intercept)                          −8.5884 (0.8500) [0.0000]∗∗∗
+  Female                               −11.5468 (0.7533) [0.0000]∗∗∗
+  Exp02                                 2.1138 (0.7236) [0.0035]∗∗
+  Exp03                                  1.9478 (0.7879) [0.0134]∗
+  Exp04                                 2.9774 (0.7185) [0.0000]∗∗∗
+  Exp05                                 2.4220 (0.7880) [0.0021]∗∗
+  Exp06                                 2.8899 (0.7246) [0.0001]∗∗∗
+  Exp07                                 2.1790 (0.8273) [0.0084]∗∗
+  Exp08                                 3.1335 (0.7223) [0.0000]∗∗∗
+  Exp09                                 2.5291 (0.8126) [0.0019]∗∗
+  Exp10                                 2.8155 (0.7298) [0.0001]∗∗∗
+  Exp11                                  1.9724 (0.9098) [0.0302]∗
+  Exp12                                 2.9157 (0.7297) [0.0001]∗∗∗
+  Exp13                                 2.9533 (0.8139) [0.0003]∗∗∗
+  Exp14                                 2.1238 (0.7204) [0.0032]∗∗
+  Female × Exp02                        9.9790 (1.0455) [0.0000]∗∗∗
+  Female × Exp03                       11.9425 (1.3185) [0.0000]∗∗∗
+  Female × Exp04                       11.0161 (0.7888) [0.0000]∗∗∗
+  Female × Exp05                        −2.1487 (0.8841) [0.0151]∗
+  Female × Exp06                       11.3683 (0.8468) [0.0000]∗∗∗
+  Female × Exp07                       12.2237 (1.3940) [0.0000]∗∗∗
+  Female × Exp08                       11.4169 (0.8149) [0.0000]∗∗∗
+  Female × Exp09                        −2.3318 (0.9733) [0.0166]∗
+  Female × Exp10                       12.1981 (0.8825) [0.0000]∗∗∗
+  Female × Exp11                         −1.7367 (1.0821) [0.1085]
+  Female × Exp12                       10.1016 (1.2523) [0.0000]∗∗∗
+  Female × Exp13                        −2.6713 (1.0692) [0.0125]∗
+  Female × Exp14                       12.2098 (0.8374) [0.0000]∗∗∗
+  Is lieutenant governor                1.4324 (0.1102) [0.0000]∗∗∗
+  Is attorney general                   0.7805 (0.1189) [0.0000]∗∗∗
+  Is secretary of state                  −0.1540 (0.1663) [0.3545]
+  Was U.S. House member                   0.5055 (0.4959) [0.3080]
+  Was lieutenant governor               1.0589 (0.3435) [0.0021]∗∗
+  Was attorney general                   0.6275 (0.3322) [0.0589]·
+  Was secretary of state                 0.4425 (0.2622) [0.0914]·
+  U.S. Senate event                      0.2570 (0.1269) [0.0429]∗
+  Number of incumbents                 −0.7854 (0.0633) [0.0000]∗∗∗
+  Number of opportunities               0.8445 (0.0890) [0.0000]∗∗∗
+  State fixed effects                                 Yes
+  Year dummy variables                                Yes
+  AIC                                            6231.7348
+  BIC                                            7723.5770
+  Log Likelihood                                −2932.8674
+  Deviance                                       5865.7348
+  Num. obs.                                           25646
+  ∗∗∗ p < 0.001; ∗∗ p < 0.01; ∗ p < 0.05; · p < 0.1
+
+
+
+
+                                  30
+
+[[page 31]]
+dummy variables), the test statistic for the same null hypothesis yields 1419.3332,
+that is in the rejection region. However, Figure 6 shows that even the dependence
+on experience has the same problem shown by time dummy variables.
+   Therefore, we estimate a model with experience dummy variables on even years
+only. The result is displayed in Table 11. We test that the interactions of the variable
+Female with the experience dummy variables are all null at the same time (null
+             (4)
+hypothesis H0 ). The value is 14.6764 and a 95% acceptance region is [0, 14.0671],
+where 14.0671 is the 95% quantile of a chi-square distribution with 7 degrees of
+freedom. If the calendar year is inserted linearly, the test statistic yields 15.3011,
+that is in the rejection region.
+
+
+3.2.4   Summary of the results In Table 12 we report the results of tests of the
+              (3)   (4)         (5)         (6)
+hypotheses H0 , H0 , H0 and H0 .
+   Each model can differ from the others in three aspects: experience can be mod-
+eled through a quadratic function or through dummy variables; calendar year can
+be modeled through a linear function or through dummy variables; estimation can
+be conducted on all years or on even years only. We thus consider eight different
+models, corresponding to a full factorial design. The models are denoted, in the
+column “code” of Table 12, as Mijk, when i, j, and k take the values 0 or 1. Ex-
+perience (column “experience”) is represented by i (0 for quadratic, 1 for dummy
+variables), calendar year (column “calendar year”) by j (0 for linear, 1 for dummy
+variables), year selection (column “years”) by k (0 for all years, 1 for even years).
+When applicable, column “model in table” reports the table of the present paper
+and/or of Wald et al. (2024) where results are reported.
+   Half of these models, where experience is modelled through a quadratic function,
+                          (3)         (5)
+are intended to test H0 and H0 , while the other half, where experience is modelled
+                                                        (4)   (6)
+through a series of dummy variables, to test H0 and H0 . For each model, Female
+                                        (3)       (4)               (5)     (6)
+can be either excluded from (H0 and H0 ) or included in (H0 and H0 ) the hy-
+pothesis (see column “gender”), thus yielding 16 tests. The hypothesis is reported
+in column “H0 .”
+   It is apparent that 15 tests out of 16 reject the corresponding null hypotheses, the
+                            (6)
+only exception being H0 in model M111 (experience in dummy variables, calendar
+
+
+
+                                                  31
+
+[[page 32]]
+Table 11: Model with experience dummy variables on even years only.
+
+       Variable                                  Coefficient (Std. Err.) [p-value]
+       (Intercept)                                  −6.6730 (0.5465) [0.0000]∗∗∗
+       Female                                          0.2040 (0.7922) [0.7968]
+       Exp02                                           0.2302 (0.2966) [0.4378]
+       Exp04                                         1.0340 (0.2861) [0.0003]∗∗∗
+       Exp06                                         1.0039 (0.3003) [0.0008]∗∗∗
+       Exp08                                         1.2748 (0.2949) [0.0000]∗∗∗
+       Exp10                                         0.9494 (0.3166) [0.0027]∗∗
+       Exp12                                         1.0273 (0.3163) [0.0012]∗∗
+       Exp14                                           0.2745 (0.3066) [0.3707]
+       Female × Exp02                                −1.7720 (1.0733) [0.0987]·
+       Female × Exp04                                −0.6420 (0.8326) [0.4407]
+       Female × Exp06                                −0.3916 (0.8834) [0.6575]
+       Female × Exp08                                −0.5099 (0.8538) [0.5504]
+       Female × Exp10                                  0.4135 (0.9156) [0.6515]
+       Female × Exp12                                −1.6738 (1.2801) [0.1910]
+       Female × Exp14                                  0.4223 (0.8786) [0.6308]
+       Is lieutenant governor                        1.3999 (0.1159) [0.0000]∗∗∗
+       Is attorney general                           0.7181 (0.1269) [0.0000]∗∗∗
+       Is secretary of state                         −0.1368 (0.1708) [0.4231]
+       Was U.S. House member                           0.3798 (0.5703) [0.5055]
+       Was lieutenant governor                       1.0743 (0.3316) [0.0012]∗∗
+       Was attorney general                           0.5846 (0.3399) [0.0855]·
+       Was secretary of state                         0.5966 (0.2623) [0.0229]∗
+       U.S. Senate event                              0.2616 (0.1339) [0.0507]·
+       Number of incumbents                         −0.7818 (0.0634) [0.0000]∗∗∗
+       Number of opportunities                       0.8407 (0.0909) [0.0000]∗∗∗
+       State fixed effects                                       Yes
+       Year dummy variables                                      Yes
+       AIC                                                   5762.6138
+       BIC                                                   6757.3271
+       Log Likelihood                                        −2758.3069
+       Deviance                                              5516.6138
+       Num. obs.                                                24031
+       ∗∗∗ p < 0.001; ∗∗ p < 0.01; ∗ p < 0.05; · p < 0.1
+
+
+
+
+                                               32
+
+[[page 33]]
+                                         Table 12: Summary of tests of the hypothesis under scrutiny.
+
+     H0     experience   calendar year       gender    years    test stat.   acceptance reg.   dof            model in table          code
+            quadratic       linear            no        all      10.5313       [0, 5.9915]      2       Table 5; Model 1 in Table 2   M000
+
+      (3)
+            quadratic     dummy v.            no        all      10.3016       [0, 5.9915]      2       Table 6; Model in Table S2    M010
+     H0
+            quadratic       linear            no       even      8.2746        [0, 5.9915]      2                                     M001
+            quadratic     dummy v.            no       even      7.7823        [0, 5.9915]      2                                     M011
+            dummy v.        linear            no        all     1419.3332      [0, 22.3620]    13                                     M100
+
+      (4)
+            dummy v.      dummy v.            no        all     1358.3100      [0, 22.3620]    13                Table 10             M110
+     H0
+            dummy v.        linear            no       even      15.3011       [0, 14.0671]     7                                     M101
+33
+            dummy v.      dummy v.            no       even     14.67639       [0, 14.0671]     7                Table 11             M111
+            quadratic       linear            yes       all     13.27898       [0, 7.8147]      3       Table 5; Model 1 in Table 2   M000
+
+      (5)
+            quadratic     dummy v.            yes       all     12.17048       [0, 7.8147]      3       Table 6; Model in Table S2    M010
+     H0
+            quadratic       linear            yes      even     11.25825       [0, 7.8147]      3                                     M001
+            quadratic     dummy v.            yes      even      9.6871        [0, 7.8147]      3                                     M011
+            dummy v.        linear            yes       all     1715.7145      [0, 23.6848]    14                                     M100
+
+      (6)
+            dummy v.      dummy v.            yes       all     1561.6418      [0, 23.6848]    14                Table 10             M110
+     H0
+            dummy v.        linear            yes      even      16.5707       [0, 15.5073]     8                                     M101
+            dummy v.      dummy v.            yes      even      15.2887       [0, 15.5073]     8                Table 11             M111
+
+[[page 34]]
+year in dummy variables, even years).
+
+
+4   Conclusion
+
+This reproduction study set out to evaluate the reliability of the central empirical
+claim advanced by Wald et al. (2024): that political experience moderates gender
+differences in the decision to run for higher office, such that women are less likely
+than men to run early in their careers, but that this gap closes as experience ac-
+cumulates. Using the original authors’ publicly available replication package, we
+find that this claim is fully computationally reproducible. All main results from
+Study 1—including the preferred specification reported in Table 2 of the original
+article and the robustness specifications reported in Tables S2 and S3 of the Sup-
+plementary Material—are reproduced exactly, with no discrepancies in coefficients,
+standard errors, test statistics, or statistical significance. Likewise, all preregistered
+results from Study 2 are reproduced without deviation. No coding errors were
+identified, and the analytical workflow from raw data to published tables runs as
+documented.
+    Our robustness reproduction further shows that the core conclusion of the origi-
+nal paper is largely robust to a wide range of plausible analytical choices. When the
+gender–experience interaction is evaluated using joint hypothesis tests rather than
+sequential inspection of individual coefficients, the null hypothesis of no differential
+impact of experience by gender is decisively rejected. Similarly, when experience is
+modeled flexibly using nonparametric dummy-variable specifications and estimated
+on the full sample of election years, the qualitative pattern documented by Wald
+et al. (2024)—that women are less likely to run at low levels of experience but
+converge toward men as experience increases—continues to receive strong statisti-
+cal support. These findings reinforce the substantive interpretation offered in the
+original article and Supplementary Material.
+    At the same time, our analysis highlights an important qualification. When
+flexible experience specifications are combined with a restriction to even-numbered
+election years only, the statistical evidence in favor of a gender-differentiated expe-
+rience effect weakens and, in some cases, no longer reaches conventional significance
+thresholds. Although the direction of the estimated effects remains consistent with
+
+
+                                           34
+
+[[page 35]]
+the original narrative, this result indicates that the strength of the statistical sup-
+port for the headline claim depends on how temporal structure and experience are
+jointly modeled. This sensitivity does not contradict the original findings, but it
+does identify a boundary condition that was not explicitly emphasized in the pub-
+lished article.
+   Taken together, the results of this reproduction exercise yield three main lessons.
+First, Wald et al. (2024) provide a transparent and well-documented empirical anal-
+ysis whose main results are computationally reproducible. Second, the substantive
+claim that experience closes the ambition gender gap is robust across most specifi-
+cations considered in both the original study and our extended robustness checks.
+Third, careful attention to the interaction between temporal sampling decisions and
+functional form assumptions is warranted when interpreting the statistical strength
+of moderation effects in long-run political datasets.
+   Future replication efforts could build on this work in several directions. One nat-
+ural extension would be a direct replication using newly collected data from more
+recent election cycles to assess whether the documented patterns persist in the post-
+2016 political environment. Another avenue would involve conceptual replications
+that examine whether similar experience-based moderation effects arise in other
+institutional contexts, such as local politics or non-U.S. political systems. Finally,
+additional robustness exercises could explore alternative treatments of electoral op-
+portunity structures or explicitly model the institutional features that generate
+differences between odd- and even-year election dynamics. Such extensions would
+further clarify the generality and scope of the mechanisms identified in the original
+study.
+
+
+
+References
+
+Cameron, A. C., Gelbach, J. B. and Miller, D. L.: 2011, Robust Inference With
+  Multiway Clustering, Journal of Business & Economic Statistics 29(2), 238–249.
+
+Choirat, C., Hess, C. and Seri, R.: 2003, A Functional Version of the Birkhoff
+  Ergodic Theorem for a Normal Integrand: A Variational Approach, Annals of
+  Probability 31(1), 63–92.
+
+Eicker, F.: 1967, Limit Theorems for Regressions with Unequal and Dependent
+
+
+                                          35
+
+[[page 36]]
+  Errors, Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics
+  and Probability, Vol. 1, University of California Press, Berkeley, pp. 59–82.
+
+Gourieroux, C. and Monfort, A.: 1995, Statistics and Econometric Models. Vol-
+ ume 2: Testing, Confidence Regions, Model Selection and Asymptotic Theory,
+ Cambridge University Press.
+
+Gourieroux, C., Monfort, A. and Trognon, A.: 1985, A General Approach to Serial
+ Correlation, Econometric Theory 1(3), 315–340.
+
+Guo, Z., Kang, H., Cai, T. T. and Small, D. S.: 2018, Testing endogeneity with
+ high dimensional covariates, Journal of Econometrics 207(1), 175–187.
+
+Hausman, J. A.: 1978, Specification Tests in Econometrics, Econometrica
+  46(6), 1251–1271.
+
+Huber, P. J.: 1967, The Behavior of Maximum Likelihood Estimates Under Non-
+ standard Conditions, Proceedings of the Fifth Berkeley Symposium on Mathemat-
+ ical Statistics and Probability, Vol. 1, University of California Press, pp. 221–233.
+
+Levine, D.: 1983, A remark on serial correlation in maximum likelihood, Journal of
+  Econometrics 23(3), 337–342.
+
+Nakamura, A. and Nakamura, M.: 1985, On the performance of tests by Wu and
+  by Hausman for detecting the ordinary least squares bias problem, Journal of
+  Econometrics 29(3), 213–227.
+
+Prentice, R. L. and Gloeckler, L. A.: 1978, Regression Analysis of Grouped Survival
+  Data with Application to Breast Cancer Data, Biometrics 34(1), 57–67.
+
+Steegen, S., Tuerlinckx, F., Gelman, A. and Vanpaemel, W.: 2016, Increasing Trans-
+  parency Through a Multiverse Analysis, Perspectives on Psychological Science
+  11(5), 702–712.
+
+Thurman, W. N.: 1986, Endogeneity Testing in a Supply and Demand Framework,
+  The Review of Economics and Statistics 68(4), 638–646.
+
+Wald, K. A., Abraham, M., Pike, B. and Galinsky, A. D.: 2024, Gender Differences
+ in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap,
+ Psychological Science 35(11), 1287–1307.
+
+White, H.: 1980, A Heteroskedasticity-Consistent Covariance Matrix Estimator and
+ a Direct Test for Heteroskedasticity, Econometrica 48(4), 817–838.
+
+
+
+
+                                         36
+

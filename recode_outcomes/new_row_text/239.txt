@@ -1,0 +1,616 @@
+[[page 1]]
+A comment on “When and Why People
+     Conceal Infectious Disease”
+
+
+                              May 27, 2024
+
+
+                                  Abstract
+    We conduct a direct Reproduction of Merrell et al.’s paper (2024) by us-
+ing the same procedures (i.e., method and analysis) and the same data. All
+studies were coherent. No major problem was identified. Although there were
+minor quirks within the Reproduction process, this study is overall easily re-
+producible and reliable in its results. We would like to commend the authors
+for allowing access to their Reproduction package and submitting their data
+to this process.
+
+    Keywords: Reproduction, infectious disease concealment, statistical re-
+liability
+
+
+
+
+                                      1
+
+[[page 2]]
+1   Introduction
+
+Merrell et al. (2024) conducted four studies examining the prevalence and factors
+that predict individuals’ tendency to conceal infectious diseases in the United States
+across two settings in which spread is important, namely universities and health-
+care institutions. The participants of this study were university students as well as
+workers in the health-care system.
+    The first study (N=989) aimed to quantify the overall prevalence of infectious
+disease concealment across three types of strategies. The results are described
+on page 218 of the original article as follows: ”Seven hundred and sixteen (72.3
+percent) participants reported hiding an infectious disease by commission (actively
+concealing signs of illness), omission (not revealing illness to others) or ignoring a
+mandatory app-based symptom check. The included 85 percent (428 out of 505) of
+students and 61 percent (243 out of 399) of healthcare employees.” This first study
+was mainly descriptive.
+    The second study (n=947) and the third study (n=603) aimed to test which
+illness-related factors, respectively illness harm (symptom severity and transmission
+risk) and illness duration, contribute to infectious disease concealment in partici-
+pants. The authors first explored the role of both illness harm factors (Study 2).
+ANOVA results showed a small main effect for symptom severity, a null main effect
+for transmission risk and a small interaction effect (symptom severity x transmission
+risk). Thereafter, the effect of illness duration was explored using t-tests (Study 3).
+The results support that concealment did not differ according to disease duration.
+The results are described as follows : ”Consistent with predictions, a 3 × 3 analysis
+of variance revealed a main effect of symptom severity, F(2, 937) = 8.10, p < .001, f
+= 0.13, 95 % confidence interval (CI) = [0.06, 0.19]: Participants were significantly
+more likely to report concealing illness when symptom severity was low (M = 3.69,
+SD = 1.95) than when severity was mod- erate (M = 3.24, SD = 1.89), t(631) =
+2.96, p = .006, f = 0.12, 95% CI = [0.15, 0.75] or high (M = 3.09, SD = 2.03),
+t(623) = 3.77, p < .001, f = 0.15, 95% CI = [0.29, 0.91]. There was no main effect
+of transmission risk, F(2, 937) = 1.62, p = .199, f = 0.06, 95% CI = [0.00, 0.12],
+counter to predictions (but see Studies S2 and S3 in the Supple- mental Material).
+However, an interaction between symptom severity and transmission risk, F(4, 937)
+
+                                          2
+
+[[page 3]]
+= 2.89, p = .021, f = 0.11, 95% CI = [0.01, 0.16], indicated that low (vs. high)
+symptom severity caused higher concealment likelihoods at low levels of transmis-
+sion risk, t(204) = 2.66, p = .025, f = 0.19, 95% CI = [0.19,1.27], and medium levels
+of transmission risk, t(206) = 4.23, p < .001, f = 0.29, 95% CI = [0.62, 1.69], but
+not at high levels of transmission risk, t(207) = 0.26, p = .79, f = 0.02, 95% CI =
+[0.61, 0.47].” (p.219) ”Contrary to our competing preregistered hypotheses (longer
+illness duration makes concealment more likely vs. longer illness duration makes
+concealment less likely), people did not differ in their concealment of short-duration
+illnesses (M = 3.36, SD = 2.10) versus long-duration illnesses (M = 3.40, SD =
+2.12), t(495) = 0.19, p = .85, f = 0.01, 95% CI = [0.33, 0.40].” (p.220)
+   Finally, the fourth study tested (1) the effect of participants’ health status and
+(2) the effect of stigmatized identities on their concealment intentions. The results
+of linear regressions suggested significant contributions of both factors on partic-
+ipants concealment intentions. The results are described as follows : ”Regressing
+concealment intentions on illness status and illness harm indicated that sick par-
+ticipants were more likely to conceal than healthy participants, b = 0.50, t(832)
+= 3.62, p < .001, an effect qualified by a significant illness-status and illness-harm
+interaction, b = 0.61, t(832) = 3.64, p < .001 (see Fig. 1). ” (p.221) ”People also
+reported being more likely to conceal illness if they felt stigmatization would result
+from their illness, b = 0.39, t(829) = 5.19, p < .001, and if they felt their illness
+was central to their identity, b = 0.25, t(829) = 3.37, p < .001.” (p.222)
+   In the present report prepared as part of a collaboration between the Institute for
+Replication (Brodeur et al., 2024) and Psychological Science (Hardwicke & Vazire,
+2024), we investigate whether the authors’ analytical results are computationally
+reproducible for all four studies.
+   In their original analysis, the authors relied on data from December 2021 to
+August 2023 across all four studies. We successfully reproduced the authors’ main
+findings using their codes, although there were very small discrepancies in the mag-
+nitudes of the main point estimates and p-values. Finally, some codes were missing,
+making it difficult to reproduce, particularly in the case of Study 4.
+
+
+
+
+                                          3
+
+[[page 4]]
+2     Computational Reproducibility
+
+2.1    Study 1
+
+We began by downloading the dataset and R scripts. When uploading the dataset
+to R, we received a warning message indicating that R could not translate the infor-
+mation to UTF-8, although this was not a barrier to analyses. When starting the
+analyses, one of the issues we observed was that 85 participants, who were not part
+of the sample criteria (i.e., students or healthcare progessionals), were not excluded
+in the beginning of the study. Indeed, when analyzing the data these individuals
+were categorized as N/A (neither student nor health-care professional). While these
+individuals were described in Study 1 (descriptives), they were not within the re-
+ported results of the remaining analyses. Therefore, the reported results may not
+have been representative of the sample described and this could be misleading in
+terms of effect size. Otherwise, the code was functional, the dataset was provided
+and when the analyses were repeated, the results were replicated as the reported
+results.
+
+
+      We would like to point out that there would have been additional value in provid-
+ing more information regarding the sample. That is, the demographic information
+of the sample was included in supplemental material however, we would have liked
+to see this within the article itself.
+
+
+      In addition, we are wondering whether there is a difference between males and
+females on conceal avg (concealment). We ran a two-way ANOVA between gender
+and role clean (students vs healthcare professionals) on conceal avg. There is only
+a significant main effect of role clean on conceal avg. Males and females didn’t
+differ on conceal avg. Please check Appendix Codes for Study 1.
+Meanwhile, there are NAs on variables conceal avg in the data set ”test”; which
+might influence the descriptive results of Study1.
+
+
+
+
+                                            4
+
+[[page 5]]
+2.2    Study 2
+
+The second study also had all of the necessary codes and datasets within the files.
+The results of the ANOVA were aligned with the replicated results. However, after
+the ANOVA, researchers decided to use a t-test instead of a post hoc or pairwise
+t-test. Consequently, it is possible that the results were overestimated. In addition,
+the chances of a Type I error may have been increased unnecessarily. We decided
+to rerun this analysis using a pairwise t-test to mitigate Type I errors. The results
+of the pairwise t-test were similar to the results of the initial t-test, see Table 1 for
+the results.
+
+
+Table 1: Impact of symptom severity and transmission risk on concealment: Re-
+running the t-test
+
+            Study 2                                    Results        Results
+                                                       Original       Pairwise-t-
+                                                                      test
+            Low vs mod severity                        p = .006       p = .007
+                                                       f = 0.12       d = 0.235
+                                                       [0.15, 0.75]   [0.06, 0.39]
+
+            Low vs high severity                       p < .001       p < .001
+                                                       f = 0.15       d = 0.301
+                                                       [0.29, 0.91]   [0.14, 0.48]
+
+            For low trans, low vs high severity        p = .025       p = .027
+                                                       f = 0.19       d = 0.37
+                                                       [0.19, 1.27]   [0.10, 0.67]
+
+            For mod trans, low vs high severity        p < .001       p < .001
+                                                       f = 0.29       d = 0.587
+                                                       [0.62, 1.69]   [0.28, 0.92]
+
+            For high trans, low vs high severity       p = .79        p = 1.00
+                                                       f = -.02       d = -0.036
+                                                       [-.61, 0.47]   [-.3, 0.23]
+
+             Notes:
+
+
+
+      Similarly, the researchers reported Cohen’s F for the t-test results. However,
+the 95%CI doesn’t contain the Cohens’f value which made it hard to understand
+where the Cohen’s F value came from. In addition, only codes for Cohen’s D were
+provided. Both of these decisions were unexpected and unclear. We believe that
+Cohen’s D would have indeed been more appropriate within this study since Cohen’s
+
+
+                                                   5
+
+[[page 6]]
+D is most commonly used to accompany t-tests while Cohen’s F are appropriate
+for ANOVAs (Lakens, 2013). To address this, we reran the analyses to report the
+appropriate Cohen’s D statistic. See Table 1
+
+
+
+
+2.3    Study 3
+
+The third study had all the necessary codes and datasets within the files. The re-
+sults were also the same and were non-significant. Of note, researchers decided to
+keep participants who failed the attention check after controlling for it as a covari-
+ate. Nonetheless, this was clearly stated in the article along with their reasoning.
+On another note, there was an additional variable named ”duration check” which
+they did not report or define before using in their analyses. For clarity, it would
+have been advisable to provide more information about this particular variable.
+
+
+
+
+2.4    Study 4
+
+Study 4 was unclear and its methods particularly nebulous. We were not provided
+with the adequate data and the code appeared to be missing several crucial steps.
+To be precise, we were provided with two datasets; one for a first time point (Study
+4a) and one for a second time point (Study 4b) however the reported results were
+calculated using a combined dataset composed of study 4 a and b. In addition,
+the variables used for the regression were recoded but the code was not provided.
+Due to this situation, we had to combine the data ourselves. Since the demographic
+information for the combined dataset was also missing, we were not able to compare
+our combined dataset with the original one to make sure we were using the same
+dataset. Finally, Study 4 used a regression to compare concealment between groups
+(sick vs healthy). Considering that healthy and sick are categorical variables, an
+ANOVA with post-hoc analyses would have been more appropriate.
+
+
+      Regarding the original document, their results indicated ”Regressing concealment
+intentions on illness status and illness harm indicated that sick participants were
+more likely to conceal than healthy participants, b = 0.50, t(832) = 3.62, p < .001,
+
+
+                                           6
+
+[[page 7]]
+an effect qualified by a significant illness-status and illness-harm interaction, b =
+0.61, t(832) = 3.64, p < .001.” The result based on our new R script is composed of
+a regression of concealment intentions on illness status and illness harm which indi-
+cated that sick participants were more likely to conceal than healthy participants, b
+= 0.492, t(833) = 3.562, p < .001, an effect qualified by a significant illness-status
+and illness-harm interaction, b = 0.493, t(833) = 3.526, p < .001. These results are
+highlighted in Table 2.
+
+
+Table 2: Impact of illness status and illness harm on concealment: Replicating
+results
+
+         Study4                                    Results         Results
+                                                   Original        Replicated
+         Illness status and harm on concealment    p < .001        p < .001
+                                                   b = 0.50        b = 0.49
+                                                   t(832) = 3.62   t(833) = 3.56
+
+         Illness status and harm interaction       p < .001        p < .001
+                                                   b = 0.49        b = 0.49
+                                                   t(833) = 3.56   t(833) = 3.53
+
+
+
+
+2.5   Conclusion
+Finally, all studies were coherent. No major problem was identified. Although
+there were minor quirks within the Reproduction process, this study is overall easily
+reproducible and reliable in its results. We would like to commend the authors for
+allowing access to their Reproduction package and submitting their data to this
+process.
+
+
+
+
+                                               7
+
+[[page 8]]
+3     Pre-anlaysis Plan (PAP)
+
+3.1    Study 1
+There were no issues here. Everything is excellent.
+
+3.2    Study 2
+      • Preregistration with a PAP (note: two pre-registration plans for the primary
+        and supplemental studies)
+           •   The PAP specifies the exact design of the study (between-subjects design
+               with 9 conditions) and how the analyses and tests will be conducted
+               (descriptive data and 3X3 ANOVA).
+                 ◦ However, it was not clear how data will be collected (i.e., what data
+                   collection platform will be used) in the PAP.
+                 ◦ The paper mentions that data was collected via Prolific
+
+
+           •   The paper follows most of the pre-registered design, but nevertheless the
+               paper slightly deviates from it. The following two changes are noteworthy
+                 ◦ One of the independent variables changed
+                    ∗ The PAP initially labelled their IV as “potential harm they could
+                      cause to others”
+                    ∗ The paper eventually measured the “severity of their own symp-
+                      toms”. Not clear why this change happened.
+                 ◦ A priori power analysis was not respected
+
+
+                    ∗ The PAP mentions: “In order to have 80% power to detect this
+                      effect size, we will recruit a minimum of 950 participants”
+                      However, they recruited 947 and the final sample was 946 (after
+                      exclusion criteria)
+                    ∗ Furthermore, the power analyses were performed, and data was
+                      collected for a medium effect size (i.e., an effect larger than.15),
+                      yet authors found a small main effect size for symptom severity
+                      (f = 0.13)
+                      Raising questions about Type 1 error (see post-hoc comment
+                      below)
+           •   The paper does carry out most of the analyses and test as specified in
+               the PAP (i.e., descriptive statistics for all 9 conditions and the ANOVA),
+               however, the following changes are noteworthy
+                 ◦   Outliers:
+                       ∗ The PAP details the following exclusion criteria:
+                         Time to complete study
+                       ∗ Nonsensical response to hypothesis-check question
+                         Failures to quality check questions
+                       ∗ It is unclear whether the exclusion criterion was carried out given
+                         that only a single participant was excluded.
+                     Interaction
+
+
+                                               8
+
+[[page 9]]
+                     ∗ The PAP has no mention that the authors will perform an inter-
+                       action. It is also likely that interaction was not included in their
+                       power analyses calculations
+                       Note: a higher sample is required to measure an interaction and
+                       authors already do not meet the required sample size specified
+                       by their power analysis.
+                     ∗ Nevertheless, the authors carried out an interaction between
+                       their two independent variables in their paper.
+           •   The paper does report most of the analyses and tests as specified in the
+               PAP (i.e., ), however the following changes are noteworthy
+                 ◦ Post-hocs
+                   The PAP mentions that post-hocs will be performed following the
+                   ANOVA
+                 ◦ However, the paper does not specify the nature of the post-hocs.
+
+                   Based on their codetests is likely that a t-test, uncorrected for Type
+                   1 error was performed rather than a more appropriate post hoc.
+           •   The paper does not report the following additional analyses and test that
+               they proposed in the PAP
+                 ◦ PAP specifics that authors may ask “how easy/difficult it would be
+                   for participants to conceal illness” and would correlate variable with
+                   illness harm (Note: this variable was technically not measured) and
+                   concealment likelihood
+                   No signs that this was not mentioned in the results of Study 2
+                 ◦ PAP specified asking the following: “how acceptable it is to interact
+
+                   with others while sick, conceal illness from others, and prescriptive
+                   levels of punishment” and to include each variable as a covariate
+                   No evidence of this in Study 2.
+      • Conclusion: Concerns of a type 1 error for the main effect of symptom severity
+
+3.3    Study 3
+      • Preregistration with a PAP (note: two pre-registration plans for the primary
+        and supplemental studies)
+           •   The PAP specifies the exact design of the study (two between-subjects
+               designs) and how the analyses and tests will be conducted (descriptive
+               data and t-test).
+                 ◦ However, PAP does not mention how data will be collected (i.e.,
+                   what data collection platform will be used).
+                 ◦ The paper mentions that data was collected via Prolific
+
+
+
+      • The paper follows the pre-registered design (i.e., the likelihood of concealing
+        disease when illness lasts a single interaction vs when illness lasts multiple
+        interactions)
+
+      • The paper does carry out the analyses and test as specified in the PAP (i.e.,
+        descriptive statistics and t-test, respect a priori power analysis )
+
+                                              9
+
+[[page 10]]
+      • The paper does report most of the analyses and tests as specified in the PAP
+        (i.e., descriptives, t-test etc.)
+
+      • The paper does not report the following additional analyses
+           •   PAP specifies that authors may ask “how easy/difficult it would be for
+               participants to conceal illness” and would correlate variables with illness
+               durations and concealment likelihood
+                 ◦   No signs that these analyses were reported (or done) in the paper
+           •   PAP specifies that the author may ask the following: “How threatened
+               others would feel about their illness” and that this measure would be
+               correlated with illness duration and concealment likelihood.
+                 ◦   No signs that these analyses were reported (or done) in the paper
+           •   PAP specifies that authors may ask about the following: “how accept-
+               able it is to interact with others while sick, conceal illness from others,
+               and prescriptive levels of punishment” and to include each variable as a
+               covariate
+                 ◦   No signs that these analyses were reported (or done) in the paper
+
+3.4    Study 4a and 4b
+      • Methods are not very clear. 2x5 design is mentioned in the beginning but
+        those 5 variables are not clearly stated.
+
+      • In the provided data set they don’t have the merged dataset.
+
+      • They compare the correlations between sick people and non-sick people. The
+        correlation between severity and the non-conceal but it not mentioned in the
+        paper.
+
+      • We can recalculate the harm variable using times instead of mean.
+
+      • Discrepancies Between Pre-analysis Plan and Article
+           •   Preregistration with PAP
+               The PAP specifies the exact design of the study (2X5 between-subjects
+               design) and how the analyses and tests will be conducted (descriptive
+               data, correlations, and comparison between correlations with Fisher’s Z
+               and multiple regression).
+           •   The paper follows most of the pre-registered design, but nevertheless
+               does deviate from it
+                 ◦   Study 4a and Study 4b were originally designed as separate studies,
+                     with each study having a separate PAP. However, the study com-
+                     bines data from both studies into one.
+                     Nevertheless, this deviation from the original design is clearly re-
+                     ported in the final paper
+
+
+
+
+                                              10
+
+[[page 11]]
+    ◦   The PAP from Study 4a sought to investigate if factors like “symp-
+        tom severity of the illness”, “concern that others around you think
+        you have COVID” and etc. predicted whether people who are actu-
+        ally sick will conceal their illness.
+          ∗ However, in the final paper, there is no indication that “concern
+             that others around you think you have COVID” was measured
+             and if data was collected, it was not reported.
+             Upon further reading in the supplementary material, “concerned
+             that people around them thought they have COVID-19” was
+             treated as an exclusion criterion in the pilot (or as a covariate).
+             This exclusion criterion was abandoned since it left researchers
+             with an insufficiently powered sample size.
+          ∗ The published paper seems to have adopted the goals of study
+             4b over the goals of study 4a. In particular, how the harm of an
+             illness influences an individual’s decision to conceal the illness,
+             whereby the harm of an illness is a composite score between
+             symptom severity and transmission risk. The design of study 4a
+             does not propose creating this composite and focuses on symp-
+             tom severity.
+          ∗ Unclear why authors abandoned the first goal (i.e., the research
+             question from study 4a) and pursued the second goal (i.e., the
+             research question from study 4b).
+          ∗ Possible that authors made this choice because the design of
+             study 4b study yielded a significant interaction effect while the
+             design of study 4a did not yield a significant interaction effect.
+     ◦ Exclusion criteria
+
+        The PAP from Study 4a mentions that participants who complete
+        the survey in less than 2 minutes will be excluded. However, in the
+        main paper, the authors excluded participants who completed the
+        survey in less than 1 minute.
+        This was probably due to data from Study 4a and Study 4b being
+        combined. The PAP from study 4b mentions excluding participants
+        who spent less than 1 minute.
+        Still, it may be noteworthy that authors decided to exclude at the
+        1-minute mark rather than at the 2-minute mark.
+• The paper does carry out the analyses and tests as specified in the PAP
+
+  (i.e., the correlation between symptom severity and concealment likeli-
+  hood for healthy vs sick participants)
+        ◦ Study 4a
+          calculating correlations between symptom severity and concealment
+          and comparing correlations among healthy vs sick participants using
+          Fisher’s Z test
+          Determining with a multiple regression the main effect of illness
+          status and symptom severity on concealment and the interaction
+          between both IVs.
+        ◦ Study 4b
+
+          Using a multiple regression to determine an interaction effect be-
+
+                                  11
+
+[[page 12]]
+           tween illness harm (i.e., the composite score between symptom
+           severity and transmission risk) and illness status on concealment
+           likelihood
+       ◦   The study does carry analyses that were not pre-registered.
+           How central and salient participants’ illness is to their identity
+•   The paper does report most of the analyses and tests as specified in the
+    PAP, however there are a few deviations.
+       ◦   Descriptive statistics
+           descriptive statistics were not explicitly reported. Instead, they
+           reported through infographics. simple effect tests of harm (study
+           4b)
+           PAP specified that authors would conduct simple effects tests of
+           harm within each of the sick and non-sick conditions.
+           Not clear whether this was performed.
+•   The paper does not report on the additional following analyses that were
+    mentioned in the PAP
+       ◦   Study 4a
+           using a second vignette that measures concealment behaviour with
+           a stranger (rather than with a co-worker, as reported in the paper)
+           computing correlations between all relevant predictor variables among
+           sick and not sick participants
+       ◦   Study 4b
+             ∗ using (healthy) participants’ reported manipulation check of
+               illness severity as a robustness check
+             ∗ conducting a factor analysis on the three predictors related to
+               concealable stigmatized identity: salience, identity centrality,
+               and stigma
+               authors specify that the number of multiple regressions per-
+               formed will depend on the number of factor solutions yielded.
+               However, there was no mention of any factor analysis calcula-
+               tion in the paper.
+             ∗ authors specify that the number of multiple regressions per-
+               formed will depend on the number of factor solutions yielded.
+               However, there was no mention on the number of factor solu-
+               tions.
+             ∗ comparing predictors across illness status, using independent
+               t-test
+             ∗ computing correlations between all relevant predictor variables
+               among sick and not sick participants
+
+
+
+
+                                    12
+
+[[page 13]]
+References
+
+Brodeur et al. (2024). Mass Reproducibility and Replicability: A New Hope. I4R
+       Discussion Paper Series.
+Hardwicke, T. E., & Vazire, S. (2024). Transparency is now the default at psychologi-
+       cal science [PMID: 38150599]. Psychological Science, 0 (0), 09567976231221573.
+       https://doi.org/10.1177/09567976231221573
+Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative
+       science: A practical primer for t-tests and anovas. Frontiers in psychology,
+       4, 62627.
+Merrell, W. N., Choi, S., & Ackerman, J. M. (2024). When and why people conceal
+       infectious disease. Psychological Science, 09567976231221990.
+
+
+
+
+                                        13
+
+[[page 14]]
+4     APPENDIX
+
+4.1    Codes for Study 1
+> ### 4. GENDER
+> library(rstatix)
+> #Descriptive
+> test2 <- test %>%
++   filter(gender == 'man'|gender == 'woman') %>%
++   filter(role_clean == 'michmed'|role_clean == 'student') %>%
++   filter(!is.na(conceal_avg))
+> test2 %>%
++   group_by(gender, role_clean) %>%
++   get_summary_stats(conceal_avg)
+# A tibble: 4 × 15
+  gender role_clean variable         n   min    max median    q1   q3  iqr   mad m
+  <fct> <chr>       <fct>        <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <d
+1 man    michmed    conceal_avg    281      1     7   1.33 1     2.33 1.33 0.494 1
+2 man    student    conceal_avg    302      1     7   2.33 1.33 3.33 2     1.48   2
+3 woman michmed     conceal_avg     66      1     5   1.67 1     2.92 1.92 0.988 1
+4 woman student     conceal_avg    181      1     7   2.33 1.33 3.33 2     1.48   2
+> #ANOVA between gender and role_clean
+> ano <- test2 %>%
++   anova_test(conceal_avg ~ gender*role_clean)
+> get_anova_table(ano)
+ANOVA Table (type II tests)
+
+             Effect DFn DFd      F        p p<.05      ges
+1            gender   1 826 0.015 9.04e-01        1.77e-05
+2        role_clean   1 826 51.267 1.78e-12     * 5.80e-02
+3 gender:role_clean   1 826 0.454 5.01e-01        5.50e-04
+> #post hoc
+> ano2 <- test2 %>%
++   pairwise_t_test(conceal_avg ~ role_clean, detailed = TRUE)
+> ano2
+# A tibble: 1 × 10
+  .y.         group1 group2      n1    n2        p method    p.adj p.signif p.adj.s
+* <chr>       <chr>   <chr>   <int> <int>    <dbl> <chr>     <dbl> <chr>    <chr>
+1 conceal_avg michmed student   347   483 5.19e-13 T-test 5.19e-13 ****     ****
+
+4.2    Codes for Study 2
+library(rstatix)
+> # Anova
+> harm_aov2 <- cleaned %>%
++   anova_test(concealment_dv ~ trans_risk * symp_severity, effect.size = 'pes')
+> harm_aov2
+> # pair-wise t-test
+> cleaned %>%
+
+
+                                 14
+
+[[page 15]]
++     group_by(trans_risk) %>%
++     pairwise_t_test(concealment_dv ~ symp_severity, detailed = TRUE) %>%
++     as.data.frame()
+
+> # for cohens'd and CI
+> cleaned %>%
++   group_by(trans_risk) %>%
++   cohens_d(concealment_dv ~ symp_severity, ci = TRUE)
+
+4.3   Codes for Study 4
+Please check the R script.
+
+
+
+
+                                   15
+

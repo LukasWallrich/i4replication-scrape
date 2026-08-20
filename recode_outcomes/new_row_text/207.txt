@@ -1,0 +1,424 @@
+[[page 1]]
+ A comment on «Exploring the Semantic-Inconsistency Effect in
+  Scenes Using a Continuous Measure of Linguistic-Semantic
+                         Similarity»
+
+
+   Arne Hansen[1, 2], Bruno Hebling Vieira[1], Camille Elleaume[1, 2], Marius Tröndle[1]
+      [1] Methods of Plasticity, Department of Psychology, University of Zurich
+                          [2] Center for Neuroscience Zurich
+
+
+
+                                         Abstract
+
+Damiano et al. (2024) propose a continuous operationalization of semantic inconsistency
+in scenes using linguistic–semantic similarity, moving beyond the traditional binary
+consistent/inconsistent distinction. They report three main findings from an eye-tracking
+free-viewing experiment: a robust binary semantic-inconsistency effect, negative
+associations between continuous semantic similarity and visual attention to target objects,
+and a U-shaped relationship between similarity and attention across all objects.
+
+Here, we assess the computational reproducibility and robustness of these claims. Using
+the data and code shared on the open science framework (OSF), we show that all main
+numerical results reported in the paper can be reproduced from the provided analysis-
+level data. However, full reproducibility from raw data is not possible due to missing
+stimulus images, incomplete metadata, and a corrupted file required to recompute
+semantic embeddings. We document several issues affecting transparency and best
+practice, including undocumented exclusions, normalization choices, and missing
+analysis code for some reported results.
+
+Despite these limitations, additional robustness reproductions (varying fixation inclusion
+criteria, test sidedness, and regression estimators) confirm that the substantive
+conclusions of the paper are stable. Overall, the study’s central claims are
+computationally reproducible from analysis of data and robust to reasonable analytic
+variations, while shortcomings in data and code sharing prevent full end-to-end
+reproducibility.
+
+[[page 2]]
+1. Introduction
+
+Damiano et al. (2024) examine how scene context guides visual attention during free
+viewing of real-world scenes, with a focus on the classic semantic-inconsistency effect
+(Hwang et al., 2011) which states that inconsistent objects attract more gaze. The study
+uses an adult sample (N = 21) viewing indoor scenes for 3 s per trial while eye movements
+were recorded with an eye-tracker (EyeLink 1000) at 1000 Hz. The stimulus set is from
+the SCEGRAM database, containing 44 indoor scenes presented in pairs that differ only
+in the target object (semantically consistent vs inconsistent with the scene category). The
+authors additionally annotate objects (hand-traced segmentation masks and English
+labels) and compute continuous linguistic-semantic similarity between object labels and
+(i) the scene-category label (object-category similarity) and (ii) other object labels in the
+same scene (object-object similarity), embeddings and cosine similarity, yielding similarity
+scores approximately ranging from 0 (low similarity) to 1 (high similarity).
+
+Main method and outcome measures
+
+The paper estimates how visual attention to objects varies with (a) binary semantic
+consistency (consistent vs inconsistent targets) and (b) continuous semantic similarity
+(latent semantic analysis (LSA) style similarity scores). Eye-movements are computed as
+number/proportion of fixations and total fixation duration within object areas of interest
+(AOIs) at the object level adjusted to their respective size. For target objects, AOIs are
+rectangular boxes, whereas for the full-object analysis, AOIs are segmentation masks.
+Analyses        include   paired   t-tests   for   the     binary    inconsistency     effect,
+correlations/regressions linking similarity to attention for the target objects, and linear vs
+quadratic model comparisons across all labelled objects to test for a U-shaped
+relationship.
+
+Claim 1: Binary semantic-inconsistency effect
+
+The effect of semantic inconsistency on visual attention to target objects (fixation
+frequency and fixation duration) for adult viewers of indoor scenes was tested using
+within-scene paired comparisons with eye tracking. The main results show that
+inconsistent objects receive more and longer fixations than consistent objects (both p <
+
+[[page 3]]
+.001), consistent with the authors’ statement that «viewers fixated more [...] and for longer
+durations […] on semantically inconsistent objects than on semantically consistent
+objects»
+
+Claim 2: Continuous similarity predicts attention for target objects
+
+The relationship between linguistic-semantic similarity (object–category and object–
+object LSA scores) and visual attention to targets for target objects in SCEGRAM scenes
+using correlations/regressions was estimated. The main results show negative
+correlations between similarity and attention (fixation proportion and duration), with
+reported magnitudes around r = −.35 to −.40 and p < .01, in line with the authors’
+description that «object–category LSA score correlated negatively with fixation proportion
+[…] and fixation duration».
+
+Claim 3: U-shaped relationship across all objects
+
+It was tested whether semantic similarity predicts attention to all labelled objects for
+objects in SCEGRAM scenes that were fixated at least once, comparing linear vs
+quadratic models. The main result is that quadratic models fit better, consistent with a U-
+shaped relationship where both highly similar and highly dissimilar objects attract more
+viewing, as summarized by the authors’ claim that «semantic similarity guides visual
+attention in a parabolic way, forming a U-shape».
+
+Using the materials shared by Damiano et al. (2024) on OSF, we assessed the
+computational reproducibility and robustness of the paper’s three central claims. All main
+numerical results reported in the article can be reproduced from the provided analysis-
+level data with only minor adaptations (path corrections). This includes the binary
+semantic-inconsistency effects, the negative associations between continuous linguistic–
+semantic similarity and attention to target objects, and the superiority of quadratic over
+linear models in explaining attention across all objects.
+
+However, full end-to-end reproducibility from raw data is not possible. Critical components
+required to rerun the complete pipeline are missing or unusable, including the original
+stimulus images, complete metadata, cleaning scripts, and a corrupted file required to
+recompute semantic embeddings. As a result, semantic similarity scores and several
+
+[[page 4]]
+intermediate processing steps cannot be regenerated independently. In addition, a data
+exclusion step required to reproduce the reported numerical results was not implemented
+in the released code and was not described in the Methods section of the manuscript.
+Only after applying this exclusion do the numerical results match those reported.
+
+Despite these limitations, additional robustness reproductions indicate that the study’s
+substantive conclusions are stable. Varying fixation inclusion criteria, using two-sided
+instead of one-sided tests, and applying robust regression estimators yield the same
+qualitative pattern of results. In sum, while shortcomings in data and code sharing prevent
+full reproducibility from raw data, the paper’s main claims are computationally
+reproducible from analysis data and robust to reasonable analytic variations.
+
+2. Computational Reproducibility
+
+We do not conduct a direct or conceptual replication with new data. Our contribution is
+limited to computational reproducibility and robustness reproduction using the original
+data.   We     used   the   data      and   code   provided   by   the   authors   on   OSF:
+https://osf.io/rhbn7/overview . The raw data was only partially provided, as only the masks
+are in the OSF folder, but the images themselves were missing. No cleaning code was
+provided. Analysis data and code were both provided, but we were unable to replicate the
+embeddings and obtain the similarity scores because the allwords.mat file was corrupted.
+Therefore, we could not rerun the necessary scripts, because we do not have metadata
+for the images, nor the images themselves.
+
+Despite these limitations, we were able to execute the main analysis scripts using the
+provided analysis-level data after minor adaptations (replacing absolute paths). Our
+reproduction                scripts                are             available              at:
+https://github.com/bhvieira/SemanticInconsistency_ReplicationGames/.           Using     the
+analysis data, we computationally reproduced all main numerical results reported in the
+paper, including the binary semantic-inconsistency effects (Table 1), the correlations
+between continuous semantic similarity and attention measures for target objects (Table
+2), and the exploratory linear versus quadratic model comparisons across all objects
+(Table 3). Thus, the study is computationally reproducible from analysis data, but not from
+raw data.
+
+[[page 5]]
+During reproduction, we identified several issues affecting transparency and best practice
+but not the substantive conclusions. First, fixation proportion and fixation duration
+measures are normalized by object pixel size, which is not always made explicit in the
+paper and leads to unusually small absolute values. Second, small numerical differences
+in test statistics can arise from differences between R versions, although significance and
+direction are unaffected. Third, objects with zero fixation duration were excluded in the
+paper (resulting in 461 instead of 502 observations), but this exclusion is not implemented
+in the analysis code. Finally, some analyses reported in the paper (e.g., time-window–
+specific analyses) are not reproducible because no corresponding code was provided.
+
+2.1 Discrepancies Between Pre-analysis Plan (PAP) and Article
+
+The authors did not preregister the study, and no pre-analysis plan was available.
+Consequently, no deviations between a PAP and the published analyses can be
+assessed. However, the OSF package contains a script for a power analysis.
+Unfortunately, this was not reported in the paper.
+
+
+
+                                      Fully     Partial        No
+ Raw data provided                                 x
+ Cleaning code provided                                         x
+ Analysis data provided                x
+ Analysis code provided                x
+ Reproducible from raw data                                     x
+ Reproducible from analysis data                   x
+
+[[page 6]]
+Table 1 – Main Findings: Inconsistent vs. Consistent
+
+
+T-tests                                               Original               Replication
+                                                      Analyses                Analyses
+
+
+Fixation Proportion                                    -6.010                   -6.010
+                                                       < .001                   < .001
+
+Fixation Duration                                      -5.336                   -5.336
+                                                       < .001                   < .001
+
+LSA Score: Object-Category                             -4.277                   -4.277
+                                                       < .001                   < .001
+
+LSA Score: Object-Object                               -4.938                   -4.938
+                                                       < .001                   < .001
+
+Note: Main findings of inconsistent vs. consistent conditions. Results of t-tests are reported as
+t- and p-values.
+
+
+
+Table 2 – Main Findings: Continuous Similarity Measures
+
+
+Correlations                                          Original               Replication
+                                                      Analyses                Analyses
+
+
+Fixation Proportion – Object-Category                    -.373                    -.373
+                                                   [< -0.99, -0.13]         [< -0.99, -0.13]
+                                                        -2.607                   -2.607
+                                                         .006                     .006
+
+Fixation Proportion – Object-Object                      -.402                    -.402
+                                                   [< -0.99, -0.17]         [< -0.99, -0.17]
+                                                        -2.843                   -2.843
+                                                         .003                     .003
+
+Fixation Duration – Object-Category                      -.353                    -.353
+                                                   [< -0.99, -0.11]         [< -0.99, -0.11]
+                                                        -2.443                   -2.443
+                                                         .009                     .009
+
+[[page 7]]
+Fixation Duration – Object-Object                         -.362                       -.362
+                                                    [< -0.99, -0.12]            [< -0.99, -0.12]
+                                                         -2.517                      -2.517
+                                                          .008                        .008
+
+Note: Main findings of the correlation analysis of the continuous similarity measures are reported
+as r, confidence interval (CI), t- and p-values.
+
+
+
+
+Table 3 – Exploratory Findings: Linear and Quadratic Model
+Comparisons
+
+Correlations                                     Original        Replication           Replication
+                                                 Analyses         Analyses              Analyses
+                                                                                         Fixed
+
+Fixation Proportion – Object-Category –            63.509              57.405             63.509
+Linear                                             < .001              < .001             < .001
+                                                    .119                .101               .119
+                                                    .001                .001               .001
+
+Fixation Proportion – Object-Category –            36.039              32.983            36.039
+Quadratic                                          < .001              < .001            < .001
+                                                    .132                .113              .132
+                                                    .001                .001              .001
+
+Fixation Proportion – Object-Category –            7.652            7.786                 7.652
+Comparison                                          .006             .005                  .006
+                                                 -5059.149        -5411.801             -5059.149
+                                                 -5064.788        -5417.574             -5064.788
+
+Fixation Proportion – Object-Object –              13.935              9.173              13.935
+Linear                                              .001               .003                .001
+                                                    .027               .016                .027
+                                                    .001               .001                .001
+
+Fixation Proportion – Object-Object –              14.539              13.017            14.539
+Quadratic                                          < .001              < .001            < .001
+                                                    .055                .046              .055
+                                                    .001                .001              .001
+
+Fixation Proportion – Object-Object –              14.727              16.576            14.727
+Comparison                                         < .001              < .001            < .001
+
+[[page 8]]
+                                                 −5013.180       -5366.358          −5013.180
+                                                 −5025.771       -5380.764          −5025.771
+
+Fixation Duration – Object-Category –             61.797           57.515             61.797
+Linear                                             .004            < .001              .004
+                                                   .116             .101               .116
+                                                   .056             .060               .056
+
+Fixation Duration – Object-Category –             35.593           33.523             35.593
+Quadratic                                         < .001           < .001             < .001
+                                                   .130             .115               .130
+                                                   .055             .059               .055
+
+Fixation Duration – Object-Category –              8.397           8.655              8.397
+Comparison                                          .004            .003               .004
+                                                 −1353.939       -1399.726          −1353.939
+                                                 −1360.314       -1406.358          −1360.314
+
+Fixation Duration – Object-Object –               17.429           12.309             17.429
+Linear                                            < .001           < .001             < .001
+                                                   .034             .022               .034
+                                                   .058             .063               .058
+
+Fixation Duration – Object-Object –               18.043           16.384             18.043
+Quadratic                                         < .001           < .001             < .001
+                                                   .069             .058               .069
+                                                   .057             .061               .057
+
+Fixation Duration – Object-Object –
+Comparison                                        18.013                             18.013
+                                                   < .001          19.995             < .001
+                                                 −1312.878         < .001           −1312.878
+                                                 −1328.662       -1357.265          −1328.662
+                                                                 -1374.989
+
+
+
+Note: Exploratory findings of the model comparisons of linear and quadratic models reported as
+F, p-value, R2adj, and root mean square error (RMSE). Fixed analyses are done on data in which
+objects which were never fixated have been excluded, as in the paper. For the model
+comparisons, linear and quadratic Akaike Information Criterion (AIC) are reported instead of R2adj,
+and RMSE.
+
+[[page 9]]
+
+[[page 10]]
+3. Robustness Reproduction
+
+After correcting these issues where necessary (without altering the analytical logic), we
+conducted additional robustness reproductions. All robustness analyses were conceived
+after inspecting the original analysis scripts and were motivated by transparency and
+best-practice considerations rather than discrepancies in results.
+
+Keeping zero-fixation objects in the dataset changes parameter estimates numerically but
+does not alter the sign, relative magnitude, or statistical interpretation of any main effect
+(Table 3). Re-analyzing the binary inconsistency effects using two-sided instead of one-
+sided t-tests yields identical substantive conclusions, reflecting the strength of the effects
+(Table 4). Finally, re-estimating the linear and quadratic relationships using robust linear
+regression using R package ‘robustbase’ (Maechler et al., 2025) produces the same
+pattern of results, with quadratic models continuing to outperform linear models (Table
+5).
+
+Overall, while the replication package does not allow full reproducibility from raw data and
+contains several avoidable shortcomings, all main claims of the paper are computationally
+reproducible from the provided analysis data, and our robustness reproductions confirm
+that the substantive conclusions are stable to reasonable analytic variations.
+
+
+
+
+ Table 4 – Robustness Analysis for main result: Inconsistent vs. Consistent
+
+
+ T-tests                                        Original Analysis    Robustness Analysis
+                                                One-sided t-test       Two-sided t-test
+
+
+ Fixation Proportion                                  -6.01                   -6.01
+                                                      < .001                  < .001
+
+ Fixation Duration                                    -5.34                   -5.34
+                                                      < .001                  < .001
+
+ LSA Score: Object-Category                           -4.28                   -4.28
+                                                      < .001                  < .001
+
+[[page 11]]
+ LSA Score: Object-Object                               -4.94                    -4.94
+                                                        < .001                   < .001
+
+Note: Original analysis used one-sided t-test. We compared results with two-sided t-test, results
+are reported as t- and p-values.
+
+
+
+
+Table 5 – Robustness Analysis for Exploratory Findings: Linear and Quadratic
+Model Comparisons
+
+ Correlations                                 Original          Robustness Analysis
+                                              Analyses        Robust Linear Regression
+
+
+ Fixation Proportion – Object-Category –        .006                      .019
+ Comparison Quadratic vs Linear                  .12                       .11
+                                                 .13                       .12
+
+ Fixation Proportion –                         < .001                     .021
+ Object-Object –                                 .03                       .02
+ Comparison Quadratic vs Linear                  .06                       .04
+ models
+
+ Fixation Duration                             < .001                     .020
+ Object-Category –                               .12                       .10
+ Comparison Quadratic vs Linear                 .13                        .12
+ models
+
+ Fixation Duration                             < .001                     .021
+ Object-Object –                                 .03                       .02
+ Comparison Quadratic vs Linear                  .07                       .04
+ models
+
+Note: Robust linear regression was used to compare the fit of linear and quadratic models.
+We report the p-values from the original test, together with the R² values for both the
+linear and quadratic regressions.
+
+[[page 12]]
+References
+
+Damiano, C., Leemans, M., & Wagemans, J. (2024). Exploring the Semantic-
+
+      Inconsistency Effect in Scenes Using a Continuous Measure of Linguistic-
+
+      Semantic Similarity. Psychological Science, 35(6), 623–634.
+
+      https://doi.org/10.1177/09567976241238217
+
+Hwang, A. D., Wang, H.-C., & Pomplun, M. (2011). Semantic guidance of eye
+
+      movements in real-world scenes. Vision Research, 51(10), 1192–1205.
+
+      https://doi.org/10.1016/j.visres.2011.03.010
+
+Maechler, M., Sn), P. R. (Qn and, Sn), C. C. (Qn and, Cov), V. T. (most robust,
+
+      Ruckstuhl (nlrob, A., anova, glmrob), orig.), M. S.-B. (lmrob, Verbeke (mc, T.,
+
+      adjbox), Koller (mc, M., lmrob, psi-func.), Conceicao (MM-, E. L. T., tau-, CM-,
+
+      nlrob), and M.-, & Comedian), M. A. di P. (initial version of. (2025). robustbase:
+
+      Basic Robust Statistics (Version 0.99-6) [Computer software]. https://cran.r-
+
+      project.org/web/packages/robustbase/index.html
+

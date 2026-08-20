@@ -1,0 +1,530 @@
+[[page 1]]
+              A comment on
+  “Borrowing Constraints and Demand for
+Remedial Education: Evidence from Tanzania”
+    Michelle Bronsard1                Thuy Le1       Aleksandr Lutsenko1
+   Alvise Scarabosio1,∗              Linxi (Cindy) Zeng1     Amy Zhang2
+                                 September 15, 2025
+
+
+                                          Abstract
+          Burchardi et al. (2024) examine the effect of a lottery-based unconditional
+      cash transfer on girls’ willingness to pay (WTP) for remedial education in
+      Tanzania. They find that, on average, households exhibit substantial WTP
+      for the program. In their preferred specification, they show that winning
+      the lottery increases WTP by only 3% among girls identified as able to bor-
+      row, but by 27% among those who cannot borrow, highlighting the role of
+      borrowing constraints in educational investment decisions. First, we success-
+      fully reproduce the main results of the paper using the authors’ replication
+      package. Second, we explore the robustness of these results through a series
+      of re-analyses. We modify the definition of the borrowing constraint to ac-
+      count for respondents uncertain about their borrowing status, evaluate the
+      borrowing constraint index and its robustness to excluding individuals with
+      any missing credit access responses, and re-estimate the main specification
+      with additional control variables. Across these checks, we find the results to
+      be broadly robust.
+
+
+          JEL codes:
+      C93 - Field Experiments
+      O15 - Human Resources; Human Development; Income Distribution; Migra-
+      tion
+      O16 - Financial Markets; Saving and Capital Investment; Corporate Finance
+      and Governance
+
+
+
+
+  ∗
+    Corresponding author: alvise@stanford.edu. Affiliations: 1 Stanford Institute for Economic
+Policy Research; 2 Northwestern University, Department of Economics.
+
+
+                                              1
+
+[[page 2]]
+1   Introduction
+
+Burchardi et al. (2024) examine the impact of a lottery-based unconditional cash
+transfer on WTP for and participation in remedial education among adolescent
+girls in Tanzania. The intervention was implemented in the context of an NGO-
+led education program aimed at improving learning outcomes and increasing school
+enrollment among girls at risk of dropping out or who had recently left school. The
+lottery was offered to eligible girls who responded to the baseline survey. Eligibility
+required meeting at least one of the following criteria: having dropped out of school
+in the past two years, scoring below 50% in mathematics, science, or English, living
+in poverty, being orphaned, or having a physical or mental disability.
+    Burchardi et al. (2024) test the effect of a lottery-based cash transfer on WTP for
+remedial education through study clubs offering subject-based tutoring in mathe-
+matics and English. The program targeted 5,048 eligible girls in Tanzania, of whom
+1,717 were successfully surveyed at baseline. Study villages were randomized to
+receive either a free club or a club with a one-time membership fee of 3,000 Tanza-
+nian shillings (TSh). At the end of the baseline survey, girls received a lottery ticket
+for a 3,200 TSh prize, conditional on attending an information session about the
+study clubs, and were told that half of baseline-surveyed attendees would win. A
+total of 880 girls attended a WTP meeting. At baseline, girls and their households
+were surveyed about their borrowing abilities to identify those who faced liquidity
+constraints. As the authors summarize on p.7: “For those identified at baseline as
+able to borrow, willingness to pay increases by 3% upon winning a lottery prize of
+3,200 Tanzanian Shillings. For those unable to borrow, willingness to pay increases
+by 27% upon winning the lottery.”
+    In the present report prepared for the Institute for Replication (Brodeur et al.
+2024), we investigate whether their analytical results are computationally repro-
+ducible and further test their replicability and robustness. In terms of reproducibil-
+ity, we successfully reproduced Burchardi et al. (2024)’s main tables using their
+code, acknowledging that the original study was also successfully reproduced by
+the data editor’s team at The Economic Journal. We found slight discrepancies in
+Table B8, which the authors acknowledge in their README file as due to changes
+in newer versions of Stata, though these do not affect the interpretation of results.
+
+                                           2
+
+[[page 3]]
+    Our sensitivity analyses assess robustness through several approaches: (1) re-
+fining the household borrowing constraint variable by including a category for re-
+spondents with uncertain borrowing status, (2) evaluating the construction of the
+borrowing constraint index and testing robustness to excluding individuals with
+missing survey responses, and (3) incorporating additional control variables into
+the main regressions. We are grateful to the original authors for providing the raw
+data.
+
+
+
+2   Computational Reproducibility
+
+The replication package, publicly available via the Economic Journal ’s Zenodo dig-
+ital archive, provides all raw survey response data, codebooks, survey instruments
+(documenting precise question wording and order), and full cleaning, variable con-
+struction, and analysis code in Stata. Using these materials, we successfully re-
+produced all main result tables and 9 out of 10 appendix exhibits, from both raw
+data and analysis data. Table 1 provides a summary of the reproducibility of the
+replication package contents. Variables of interest and analytical samples are all
+constructed correctly according to how they are described in the paper. An ex-
+amination of the raw data and summary statistics of key control variables further
+corroborate the study design as described, including the validity of the randomiza-
+tion process, assignment of lottery treatment, and implementation challenges. Our
+codes/programs are available here.
+
+
+
+
+                                        3
+
+[[page 4]]
+             Table 1: Replication Package Contents and Reproducibility
+
+
+               Replication Package Item            Fully     Partial    No
+
+               Raw data provided                    ✓
+               Analysis data provided               ✓
+
+               Cleaning code provided               ✓
+               Analysis code provided               ✓
+
+               Reproducible from raw data           ✓
+               Reproducible from analysis data      ✓
+
+Notes: This table summarizes the replication package contents contained in Burchardi et al.
+(2024).
+
+
+
+      Reproducing Appendix Table B8, which relies on the partialling-out LASSO
+estimator of Chernozhukov et al. (2018), we found that estimates in columns 3
+and 5 differ slightly from those in the original manuscript. The authors note in
+their README file that such differences result from updates in Stata (we used
+version 18; the original was version 14). Although differences in output caused by
+software versioning are uncommon and noteworthy, Table 2 demonstrates that the
+magnitude and statistical significance of the original estimates are robust to the
+changes in the Stata command. Therefore, the original interpretation of this table
+remains unchanged.
+
+
+
+2.1    Discrepancies Between Pre-analysis Plan and Article
+
+The authors did not register a pre-analysis plan. We note that their study is regis-
+tered at the AEA RCT registry.
+
+
+
+3     Robustness Reproduction
+
+We now turn our attention to our replication. We test the robustness of the results to
+a direct replication by adjusting the definition of the household borrowing constraint
+to account for respondents who were uncertain about their borrowing status. We
+assess the borrowing constraint index by analyzing consistency in responses across
+its four components within households and by verifying whether the results are
+
+                                            4
+
+[[page 5]]
+robust to restricting the sample to households with non-missing responses to all
+four questions. Subsequently, we introduce two additional control variables to the
+main specification.
+      The decision to conduct these three robustness checks was taken after reading
+the paper but prior to observing the codes/programs. We did not pre-register our
+sensitivity analysis. Our analysis generally follows the published paper’s choices,
+with some changes to variable definitions and some exploration of variables collected
+in the surveys but not used in the paper.
+
+
+3.1    Reclassifying Ambiguous Responses about Borrowing Constraints
+
+First, when asking whether it would be possible to borrow money, the authors drop
+the 163 girls whose household heads responded“Don’t know.”When compared to the
+definitively unconstrained (422 girls) and constrained (220 girls) groups, this rep-
+resents a significant portion of their 805-girl sample. Further, it is unclear whether
+the social planner should think of these households as somewhat-constrained (truly
+uncertain about their ability to borrow) or as fully unconstrained—in other words,
+in possession of sufficient liquid assets as to never have considered the possibility
+of borrowing. Thus, we add this ambiguous and substantial group back into their
+main specification under its own dummy.
+      Compared to Panel A of Table 1 of Burchardi et al. (2024), where the sample
+is originally partitioned by the constrained/unconstrained binary in Columns 3, 4,
+and 5, our newly-added third category in Table 3 behaves reasonably. That is, the
+initial WTP of families who “didn’t know” their own ease of borrowing falls between
+that of the unconstrained (baseline) and constrained respondents. Moreover, the
+impact of winning the lottery on these families’ WTP is comparatively small (75
+TSh compared to 692 TSh), such that the estimate on credit-constrained households
+remains the largest and only significant treatment effect.
+      Similarly, girls from these intermediate “don’t know” families displayed lower
+binary participation and discrete attendance, also in line with the authors’ hypoth-
+esis, and winning the lottery did not change these outcomes. For a sense of the
+response distribution, note that the smaller samples in Columns 3 and 4, which
+Footnote 15 of Burchardi et al. (2024) attributes “to programme and survey delays,
+
+
+                                          5
+
+[[page 6]]
+and difficulty matching respondents across surveys,” include 88 who cannot borrow,
+75 who don’t know, and 181 who are relatively unconstrained.
+      We also split the 422-girl “unconstrained” group more finely into the 309 house-
+holds who responded that it would be “not easy, but possible” to borrow and the 113
+remaining for whom it would presumably be both possible and relatively easy (the
+baseline group). In addition to the “Don’t know” category, this brings the mutually
+exclusive and collectively exhaustive labels in Table 4 to four; as in the previous
+table, 220 cannot borrow and 163 don’t know.
+      Reassuringly, the only significant result among the interaction terms in Column
+2 appears for the constrained group. Again, the families who did not know their
+own ease of borrowing had slightly greater initial WTP and slightly lesser responses
+to winning the lottery. Families who could borrow, but with difficulty, were one
+step farther along this spectrum, in the qualitative direction of the baseline, truly-
+unconstrained group. Turning to the fewer subjects for whom the authors were
+able to measure program participation, we now separate the 131 families who can
+borrow with difficulty from the 50 who are truly unconstrained. The 88 families
+who cannot borrow and the 75 who responded “Don’t know” are the same as in
+Table 3.
+      We find that benefits accrue to the baseline lottery winners, who are 21 percent-
+age points more likely to attend at least one meeting per week (from a baseline of
+26 percent) rather than their credit-constrained counterparts, who only see a 3-4
+percentage points increase. In fact, girls from families for whom it is difficult, but
+possible, to borrow, are on average 8 percentage points less likely to participate in
+any given week after winning the lottery.
+
+
+3.2    Robustness to Dropping Missing Observations in Borrowing Constraint In-
+       dex Construction
+
+We turn to Panel B of Table 1 of Burchardi et al. (2024), which replicates the
+analysis of lottery effects and borrowing constraints on WTP for remedial education
+from Panel A, using an alternative definition of borrowing constraints. In Panel A,
+the authors leverage a “borrowing constraints dummy,” which is defined using the
+household heads’ perception of access to credit. In Panel B, the dummy is replaced
+
+
+                                            6
+
+[[page 7]]
+with a “borrowing constraints index,” which combines the household heads’ and the
+girls’ perception of credit constraints.
+   The code from the replication package, as well as Section 1.5 of Burchardi et al.
+(2024), reveal the following algorithm for constructing the “borrowing constraints
+index”:
+
+   1. Four binary variables are selected for aggregation: two are based on the girls’
+       response and indicate if a household “cannot borrow” or “cannot easily borrow”
+       money; two other variables are identical, but based on the household heads’
+       responses.1
+
+   2. Missing values of each variable are substituted with sample means. Of the
+       sample of 805 girls who took part in the WTP elicitation, 69% of those who an-
+       swered the question on credit constraints believed that their household could
+       not borrow at all, and 94% believed that it could not easily borrow; 28%
+       responded “I don’t know.” At the same time, for household heads, the corre-
+       sponding numbers were 34% and 82% respectively, with a lower non-response
+       rate of 20%.
+
+   3. A simple mean of four (potentially imputed) variables is computed if at least
+       one respondent (a girl or a household head) provided a response – otherwise,
+       the index variable is deemed missing.
+
+   4. The four variables are normalized to have a mean of zero and a standard
+       deviation of one.
+
+   The borrowing constraints index uses imputation for missing values. Nearly
+half of the individuals surveyed for their WTP were missing a value for one of the
+4 variables used to construct the index. We first ensure that the implementation of
+the code for constructing the index reflects the description detailed by the authors.
+We find this to be the case. As a robustness check, we only retain individuals with
+a valid value for all 4 credit access questions. This reduces the sample size to 484
+girls. Table 5 shows that the results are robust to this change in sample: a one
+   1
+     These variables come from a response to the following survey question: “If you needed to
+borrow money for an important expenditure (e.g., health or school related expenditure), how easy
+would it be for you to borrow the money?”
+
+
+                                               7
+
+[[page 8]]
+standard deviation increase in borrowing constraints is associated with 345 TSh
+lower WTP among lottery losers, while the effect of winning the lottery increases
+by 410 TSh (as opposed to 387 and 432 respectively in Panel B of Table 1 in the
+original paper). Both are statistically significant at the 5% level.
+
+
+3.3    Robustness to Controlling for Household Occupation and Education
+
+The paper estimates regression (2) below to examine the interaction between lottery
+treatment and borrowing constraints. Table 2 in Burchardi et al. (2024) reports the
+robustness of the coefficient estimates to covariates that capture girls’ or households’
+characteristics.
+
+                                                                       65
+                                                                       X
+Yihv = β · Lotteryi + λ · Constrainti + δ · Lotteryi · Constrainti +         γj 1(v = j) + εihv
+                                                                       j=1
+
+
+      We include household head occupation and highest education attained by house-
+hold members to check the robustness of liquidity constraint effects to broader
+household socioeconomic differences, given these two factors may shape willingness
+to invest in tutoring, baseline demand for remedial services, and ability to navigate
+the enrollment process.
+      By adding those two proxies for socioeconomic status, Table 6 shows that neither
+education nor education’s interaction with the lottery dilute the magnitude and
+precision of β, γ and δ. For occupation, although the p-value on γ rises from 0.002
+(for other controls) to 0.042 (still significant at 5%) and the p-value on δ from 0.008
+to 0.061 (still significant at 10%), these shifts reflect reduced precision partly from
+a smaller sample (N = 580), not a substantive weakening of the effects of interest.
+The coefficients of occupation and education are statistically insignificant. These
+results confirm that neither the household head’s occupation nor the household’s
+maximum education level drives the finding that a cash transfer raises constrained
+households’ willingness to pay for remedial education.
+
+
+4     Conclusion
+
+Our reproduction and robustness analysis of Burchardi et al. (2024) confirms that
+the main findings are computationally reproducible (except for Table B8) and gen-
+
+
+                                            8
+
+[[page 9]]
+erally robust to alternative specifications.
+   Our robustness tests, including alternative definitions of borrowing constraints,
+a constraint index without missing values, and additional control variables, corrob-
+orate the authors’ central claim about the importance of liquidity constraints in
+educational investment decisions.
+
+
+
+
+                                           9
+
+[[page 10]]
+References
+
+Brodeur et al.: 2024, Mass Reproducibility and Replicability: A New Hope, I4R
+  Discussion Paper Series .
+
+Burchardi, K., de Quidt, J., Gulesci, S. and Sulaiman, M.: 2024, Borrowing con-
+  straints and demand for remedial education: Evidence from Tanzania, The Eco-
+  nomic Journal 134(662), 2621–2637.
+  URL: https://doi.org/10.1093/ej/ueae024
+
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey,
+  W. and Robins, J.: 2018, Double/debiased machine learning for treatment and
+  structural parameters, The Econometrics Journal 21(1), C1–C68.
+  URL: https://doi.org/10.1111/ectj.12097
+
+
+
+
+                                      10
+
+[[page 11]]
+     5   Tables
+
+
+                                     Table 2: Original vs. Reproduced Estimates for Table B8 (Columns 3 and 5)
+
+                                                                             Column 3                      Column 5
+                                                                     Original     Reproduced       Original     Reproduced
+                                    Panel A: Credit Constraints Dummy
+                                    Lottery Win                         70             69             106           102
+                                                                      (253)          (256)           (204)         (205)
+                                    Cannot Borrow                       −713          −716           −531          −548
+                                                                        (322)         (321)          (269)         (270)
+                                    Cannot Borrow × Lottery Win          972           978            731           740
+                                                                        (468)         (467)          (357)         (360)
+                                    N                                   485            485           642            642
+11
+                                    Panel B: Credit Constraints Index
+                                    Lottery Win                          257           259            295           298
+                                                                        (209)         (209)          (156)         (156)
+                                    Borrowing Const. Index              −527          −535           −372          −392
+                                                                        (142)         (145)          (125)         (126)
+                                    Index × Lottery Win                  513           521            377           412
+                                                                        (193)         (197)          (164)         (165)
+                                    N                                   530            530           736            736
+     Notes: Original (published) and reproduced estimates for Appendix Table B8, Columns 3 (partialling-out LASSO) and 5 (LASSO after mean imputation), for
+     both panels. Standard errors in parentheses.
+
+[[page 12]]
+     Table 3: Replication of Table 1 from Burchardi et al. (2024). Separating Out Households With Unknown Borrowing Ease
+
+                                                   (1)         (2)                 (3)                    (4)
+                                                 WTP (TSh)   WTP (TSh)     Participation (0/1)   Attendance (per week)
+          Lottery win                              310.7        111.2           -0.0044                 0.062
+                                                  (151.8)      (208.9)           (0.062)                (0.19)
+                                                  [0.041]       [0.59]            [0.94]                [0.75]
+          Cannot borrow                                         -518.8             -0.16                 -0.32
+                                                               (275.4)          (0.060)                 (0.23)
+                                                               [0.060]          [0.0079]                [0.16]
+          Lottery win x Cannot borrow                            691.9            0.034                 0.028
+12                                                             (372.6)          (0.094)                 (0.34)
+                                                               [0.064]            [0.72]                [0.94]
+          Borrowing ease unknown                                -184.1             -0.13                 -0.38
+                                                               (279.6)          (0.073)                 (0.23)
+                                                                [0.51]           [0.080]                [0.10]
+          Lottery win x Borrowing ease unknown                   75.1             -0.042                 -0.31
+                                                               (394.8)            (0.10)                (0.34)
+                                                                [0.85]            [0.69]                [0.37]
+          Village FE                                Yes         Yes               Yes                     Yes
+          Mean control outcome                     3509.3      3633.3            0.262                   0.550
+          Observations                              805         805               344                     347
+          R2                                       0.474       0.477             0.364                   0.261
+
+[[page 13]]
+     Table 4: Replication of Table 1 from Burchardi et al. (2024). Separating Out Households With Unknown Borrowing Ease and Households
+     Who Can Borrow With Difficulty
+
+                                                              (1)         (2)               (3)                    (4)
+                                                            WTP (TSh)   WTP (TSh)   Participation (0/1)   Attendance (per week)
+                 Lottery win                                  310.7        -69.5             0.21                   0.39
+                                                             (151.8)     (443.8)           (0.10)                (0.26)
+                                                             [0.041]      [0.88]          [0.044]                 [0.13]
+                 Cannot borrow                                            -626.0          0.0028                 -0.074
+                                                                         (382.3)          (0.080)                 (0.16)
+                                                                          [0.10]           [0.97]                 [0.65]
+                 Lottery win x Cannot borrow                               870.9            -0.17                  -0.29
+                                                                         (550.0)           (0.12)                 (0.40)
+                                                                          [0.11]           [0.18]                 [0.47]
+13               Can borrow with difficulty                               -146.5            0.23                    0.34
+                                                                         (367.8)          (0.097)                 (0.19)
+                                                                          [0.69]          [0.020]                [0.077]
+                 Lottery win x Can borrow with difficulty                 246.4             -0.30                  -0.46
+                                                                         (499.1)           (0.13)                 (0.33)
+                                                                          [0.62]          [0.019]                 [0.17]
+                 Borrowing ease unknown                                   -293.8           0.043                   -0.12
+                                                                         (393.0)          (0.098)                 (0.19)
+                                                                          [0.45]           [0.66]                 [0.51]
+                 Lottery win x Borrowing ease unknown                     257.0             -0.26                  -0.64
+                                                                         (561.5)           (0.13)                 (0.36)
+                                                                          [0.65]          [0.051]                [0.074]
+                 Village FE                                    Yes         Yes             Yes                     Yes
+                 Mean control outcome                         3509.3      3633.3          0.262                   0.550
+                 Observations                                  805         805             344                     347
+                 R2                                           0.474       0.478           0.380                   0.265
+
+[[page 14]]
+     Table 5: Replication of Table 1 (Panel B) from Burchardi et al. (2024). Dropping individuals missing one or more components of the
+     “borrowing constraints index”
+
+                                             (1)               (2)                    (3)                      (4)
+                                           WTP (TSh)         WTP (TSh)        Participation (0/1)     Attendance (per week)
+
+       Lottery win                              247              248                 -0.006                   -0.032
+                                               (203)            (202)               (0.056)                  (0.175)
+                                              [0.219]          [0.221]              [0.891]                  [0.840]
+       Borrowing Constraints Index                               -345                -0.022                   -0.249
+                                                                (152)               (0.044)                  (0.179)
+14                                                             [0.023]              [0.619]                  [0.167]
+       Lottery win × Borrowing Index                             410                 -0.024                    0.037
+                                                                (192)               (0.054)                  (0.172)
+                                                               [0.033]              [0.599]                  [0.844]
+       Village FE                               Yes              Yes                  Yes                       Yes
+
+       Mean Outcome (C)                        3659             3659                 0.180                    0.375
+       Observations                             484              484                  201                      204
+       R2                                      0.544            0.551                0.418                    0.429
+
+     Notes: Unlike the original paper which presented five columns with Column 2 showing results from Column 1’s specification but using Column 3’s sample, this
+     replication study uses a reduced sample size from the outset as a robustness test. Consequently, our Column 1 corresponds to both Columns 1 and 2 of the
+     original paper, as we apply the reduced sample size across all specifications.
+
+[[page 15]]
+     Table 6: Replication of Table 2 from Burchardi et al. (2024). Adding Household Head Occupation and Highest Education in Household
+
+              Variable                       Lottery    Constraint   Lottery × Constraint   Covariate   Lottery × Covariate     N
+              Tutoring                         297        -399               421              -68               42            726
+                                               (161)       (126)             (168)             (127)            (167)
+                                              [0.076]     [0.002]           [0.011]           [0.592]          [0.876]
+
+              Cognitive Skills                316          -389              428              125              -164           736
+                                               (159)       (125)             (168)             (110)            (162)
+                                              [0.048]     [0.002]           [0.010]           [0.254]          [0.343]
+
+              Distance to School              312          -387              435               63                -8           736
+                                               (159)       (126)             (169)              (96)            (156)
+                                              [0.050]     [0.002]           [0.008]           [0.514]          [0.814]
+
+              Returns Second. E.              310          -445              492              281              -350           664
+                                               (174)       (128)             (177)             (129)            (175)
+                                              [0.067]     [0.001]           [0.005]           [0.030]          [0.040]
+
+              Gender Attitude                 284          -380              447               73               80            716
+                                               (162)       (127)             (169)             (114)            (161)
+                                              [0.083]     [0.003]           [0.005]           [0.518]          [0.479]
+
+              Risk Aversion                   307          -383              463              -205             235            703
+                                               (165)       (130)             (172)             (132)            (168)
+                                              [0.070]     [0.003]           [0.009]           [0.122]          [0.104]
+15
+              Patience                        281          -386              409              162              -164           684
+                                               (171)       (133)             (181)             (135)            (174)
+                                              [0.101]     [0.004]           [0.020]           [0.231]          [0.506]
+
+              Illness                         310          -384              417               31               72            727
+                                               (162)       (128)             (171)             (126)            (163)
+                                              [0.062]     [0.003]           [0.012]           [0.807]          [0.507]
+
+              HH kids (no.)                   316          -399              455              -109              80            726
+                                               (162)       (126)             (168)             (127)            (164)
+                                              [0.052]     [0.002]           [0.007]           [0.390]          [0.645]
+
+              HH kids (f share)               388          -418              512               68               -34           689
+                                               (167)       (129)             (172)             (125)            (168)
+                                              [0.023]     [0.001]           [0.004]           [0.588]          [0.841]
+
+              Per Capita Expenditure (TSh)    352          -412              439              -192             277            665
+                                               (175)       (133)             (178)             (175)            (196)
+                                              [0.043]     [0.002]           [0.013]           [0.275]          [0.302]
+
+              Poverty (<2 USD/day)            352          -418              442              106              -114           665
+                                               (175)       (135)             (178)             (135)            (176)
+                                              [0.044]     [0.002]           [0.013]           [0.435]          [0.541]
+
+              Occupation                      303          -300              361              -128             217            580
+                                               (184)       (147)             (201)             (155)            (205)
+                                              [0.109]     [0.042]           [0.061]           [0.410]          [0.330]
+
+              Education                       325          -405              458               -33              -93           715
+                                               (164)       (132)             (171)             (126)            (180)
+                                              [0.051]     [0.002]           [0.008]           [0.796]          [0.639]
+

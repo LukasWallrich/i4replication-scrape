@@ -1,0 +1,1239 @@
+[[page 1]]
+                     A comment on “Learning from Aggregated Opinion”*
+
+                                                Federico D’Atri1
+
+
+
+                                                     Abstract
+Oktar, Lombrozo, and Griffiths (2024) conducted a series of three online experiments to
+
+investigate how people form and update their beliefs when informed by aggregated
+
+opinions. They compared the performance of three computational models—a Bayesian
+
+model and two heuristic models (UPCO: Updating on the Credence’s of Others, and
+
+Competence)—in predicting participants' observed belief updates. Their findings
+
+revealed that the Bayesian model was the best predictor of belief updates overall,
+
+though the behavior of a substantial percentage of participants was better captured by
+
+one of the two other models. In this work, I first assess the computational reproducibility
+
+of their study, finding that their reported results and figures reproduce almost perfectly.
+
+Their analyses closely follow the preregistration, with one exception in Experiment 1
+
+that did not affect the results. Further testing employed non-linear mixed models to
+
+address analytical limitations of Study 3. Results revealed that performance measure
+
+selection influences which model appears superior: Bayesian models were the best in
+
+terms of RMSE and AIC , while UPCO models were the best in terms of MAE.
+
+Moreover, substantial variation is observed in how subjects’ weight prior judgments.
+
+Finally, I discuss a Bayesian model that exponentially increases the weight of prior
+
+
+
+
+*This report was prepared as part of a collaboration between the Institute for Replication and Psychological Science
+
+(Brodeur et al., 2024)
+1 University of Trieste (Department of Life Sciences), Italy, e-mail: FEDERICO.D'ATRI@phd.units.it
+
+
+
+
+                                                          1
+
+[[page 2]]
+judgment as it becomes more polarized, and the individual becomes more confident in
+
+it.
+
+1. Introduction
+
+How people update their opinions based on new information is a central problem in
+
+cognitive science. However, there are conflicting findings on how this process occurs
+
+when the information comes from the aggregated opinions of unknown individuals. Oktar,
+
+Lombrozo, and Griffiths (OLG) conducted a series of three experiments to systematically
+
+sample the space of aggregated opinion distributions in order to differentiate between
+
+three computational models: Bayesian, UPCO and Competence.
+
+      In Experiment 1, participants were presented with a set of aggregated distributions
+
+where the three models made maximally divergent predictions. The statements were
+
+entirely unknown to the participants and were not specified. Instead, participants were
+
+told, for example, "For this question, Nx members of the audience were chosen as
+
+members of ‘the jury. X1 of them thought that the statement was ‘true,’ and X0 thought
+
+that the statement was ‘false.’ How likely do you think it is that the correct answer was
+
+‘true’?". This setup ensured that prior knowledge could not influence their judgments.
+
+In Experiment 2, the statements remained unknown to participants, but the aggregated
+
+opinions were more uniformly sampled to obtain a more precise estimate of the predictive
+
+accuracy of the three models.
+
+      Experiment 3 employed a set of 18 real trivia statements. Participants were asked
+
+to provide both confidence (Jconf) and judgement (Jprior) ratings for each statement before
+
+being exposed to the aggregated opinions and then to provide belief ratings again
+
+afterward. The statements were chosen from various domains and covered the full range
+
+
+
+                                            2
+
+[[page 3]]
+of confidence and belief levels. This experiment was designed to compare the models in
+
+a more ecologically valid context and examine how subjects update their prior knowledge
+
+based on new evidence from aggregated opinion.
+
+
+1.1 Models of belief update from aggregate opinions
+The Bayesian model implemented by the authors used a binomial likelihood (with X1 as
+
+the number of successes and X0 as the number of failures). When incorporating prior
+
+evidence, the prior distribution used by OLG was a Beta distribution (the conjugate prior
+
+for a binomial likelihood), expressed in terms of prior judgment, confidence, and a free
+
+parameter k (Equation 1). In this setting, as stated by OLG, the prior judgment represents
+
+the mean of the prior, confidence reflects the degree of dispersion of the prior, and k
+
+serves as an additional weight for the prior conviction, further modulating its dispersion.
+
+he expected value of the posterior judgement is expressed in Equation 2.
+
+Beta(α, β) = Beta(𝑘 ⋅ 𝐽prior ⋅ 𝐽confidence + 1, 𝑘 ⋅ (1 − 𝐽prior ) ⋅ 𝐽confidence + 1)   Equation 1
+
+                       (𝐽prior ⋅𝐽confidence ⋅𝑘)+𝑋1 +1
+𝐽post = (𝐽                                                                             Equation 2
+          prior ⋅𝐽confidence ⋅𝑘)+𝑋1 +(1−𝐽prior )⋅𝐽confidence ⋅𝑘+𝑋0 +2
+
+
+        UPCO, instead, is a multiplicative combination of the opinions xi of every individual
+
+in the group (Equation 3). This model, when opinions are binary (this is the case of the
+
+three experiments conducted by OLG), includes a free parameter p that determines the
+
+remapping of each opinion. Specifically, a binary opinion is mapped to p when the
+
+individual believes the statement to be true and to 1−p when it is believed to be false
+
+(Equation 4). The parameter p can range within the open interval (0,1). This parameter
+
+was determined by OLG through a grid search by finding the value that minimized the
+
+mean absolute error (MAE). Prior knowledge is incorporated by also combining the
+
+
+
+                                                                3
+
+[[page 4]]
+individual's own opinion before learning from the aggregated opinions (Jprior). Unlike the
+
+Bayesian model, UPCO is sensitive to the absolute margin of support for the statement
+
+rather than the proportion.
+
+                          (∏𝑁
+                            𝑖=1 𝑥𝑖 )⋅J𝑝𝑟𝑖𝑜𝑟
+𝐽𝑝𝑜𝑠𝑡 = (∏𝑁 𝑥 )⋅J               𝑁                                              Equation 3
+            𝑖=1 𝑖      𝑝𝑟𝑖𝑜𝑟 +(∏𝑖=1(1−𝑥𝑖 ))⋅(1−J𝑝𝑟𝑖𝑜𝑟 )
+
+
+                           𝑝𝑋1−𝑋0 ⋅ J𝑝𝑟𝑖𝑜𝑟
+𝐽𝑝𝑜𝑠𝑡 = 𝑝𝑋1−𝑋0 ⋅ J                   𝑋1−𝑋0 ⋅(1−J
+                                                                               Equation 4
+                       𝑝𝑟𝑖𝑜𝑟 + (1−𝑝 )            𝑝𝑟𝑖𝑜𝑟 )
+
+
+Competence, as described by OLG, is a model that interpolate UPCO and Bayesian
+
+models (Equation 5).
+
+          (𝑋1 +𝑋0 +1)!     0.5
+𝐽𝑝𝑜𝑠𝑡 =     𝑋0 !𝑋1 !
+                         ∫0 𝑟 𝑋1 (1 − 𝑟) 𝑋0 𝑑𝑟                                 Equation 5
+
+
+
+2. Computational Reproducibility
+To perform the computational reproduction, I used the replication package provided by
+
+OLG: https://osf.io/dexuy/. The replication package included analysis data (aggregated
+
+anonymized raw data) and the different tests codes for the results obtained and discussed
+
+within the paper. It was possible to reproduce almost perfectly all the results from OLG.
+
+Some scripts required minor code fixes before they could run. In the few cases where
+
+code was missing, the results were similar the original ones, as well as the figures.
+
+Figures are referred to using an underlined notation when citing figures from the original
+
+paper (e.g., Figure X). When results are reported in-text, values originally reported by
+
+OLG are underlined, whereas those from reproduction or robustness checks are
+
+presented without underlining. All the code necessary to reproduce the results presented
+
+in this work, along with the original OLG code (including some minor fixes), can be found
+
+at https://osf.io/uyrq8/.
+
+
+
+                                                           4
+
+[[page 5]]
+All pre-registered analyses were reported by the authors in the main paper. However, I
+
+found one unreported deviation from the preregistration in Experiment 1 (see Section 4:
+
+Adherence to the Preregistration), which does not affect the original authors’
+
+conclusions and is likely to be a minor oversight.
+
+
+2.1 Experiment 1
+The analysis script for Experiment 1 required some small fixes to run without errors (e.g.,
+
+renaming some variables and making minor syntax adjustments). After these fixes, all
+
+results were identical at two decimal points approximation (see Table 1 and Table 2), and
+
+all figures were fully reproducible. The total time required to run the modified code was
+
+43.81 seconds.
+
+
+
+
+Table 1
+Experiment 1: correlation between observed and model predicted belief
+
+
+ Model                                  Original              Reproduction
+
+Bayes                                    r = 0.92                          r = 0.916
+
+                                                                    (95% CI: 0.785, 0.969)
+
+                                        p <0.001                           p <0.001
+
+                                                                         t(16) = 9.130
+
+UPCO                                    r = - 0.08                        r = - 0.082
+
+                                                                    (95% CI: - 0.529, 0.400)
+
+                                        p <0.001                           p <0.001
+
+                                                                          t = - 0.330
+
+Competence                              r = - 0.79                         r = 0.789
+
+                                                                    (95% CI: 0.511, 0.918)
+
+                                        p <0.001                           p <0.001
+
+
+
+
+                                                     5
+
+[[page 6]]
+Table 2
+Experiment 1: correlation difference between models
+
+
+ Model                                  Original        Reproduction
+
+Bayes vs. UPCO                           t = 4.51                  z = 4.51
+
+                                        p < 0.001                  p < 0.001
+
+Bayes vs Competence                      t = 1.35                  z = 1.35
+
+                                        p = 0.18                   p = 0.18
+
+
+2.2 Experiment 2
+
+The analysis script for Experiment 2 closely reproduced all the figures and results
+
+present in both the main paper and supplementary materials, except for panel A of
+
+Figure 4, representing a scatterplot with the regression of model predicted vs observed
+
+value. However, the reconstructed code to reproduce this figure, produced a plot almost
+
+identical to Figure 4A of the original paper (see Figure 1), and the correlation values
+
+between observed and model predictions matched those originally reported. The
+
+original code required 18.53 seconds to execute.
+
+
+
+Figure 1
+
+
+
+
+                                                    6
+
+[[page 7]]
+2.3 Experiment 3
+The analysis script for Experiment 3 closely reproduced all the figures and results
+
+present in both the main paper and the supplementary material, except for Figure 12.
+
+This figure, which contained a table with the AIC values for the mixed-effects model
+
+analysis of the Bayes, UPCO, and Competence models, as well as the ensemble
+
+models (i.e., the linear combination of these models), was not included in the provided
+
+code. After adding the code to calculate these AIC values, the results matched those
+
+reported by the original authors, except for a small discrepancy in the AIC of the
+
+likelihood-only model (see Table 3). The original code required 58.13s seconds to
+
+execute.
+
+
+3. Robustness Tests
+I performed robustness tests for Experiment 3 to address some of the limitations
+
+present in the original analysis. Since prior judgments were involved in this experiment,
+
+each of the three computational models fitted by OLG used one free parameter: the
+
+weight assigned to prior judgments in the Competence and Bayesian models, and the p
+
+parameter for the UPCO model. To determine these parameters OLG performed a grid
+
+search to find the value of each parameter that minimized MAE. Afterwards, to compare
+
+the performance of each model, they fitted a linear regression between observed and
+
+predicted values for each of the three computational models and calculated the AIC
+
+from these regressions (using both fixed-effects only and mixed models, with similar
+
+conclusions). Other than these, they compared models using their original metrics by
+
+analyzing the percentage of subjects best described in terms of MAE and correlation.
+
+
+
+
+                                            7
+
+[[page 8]]
+Table 3
+Experiment 3: performance measures from the different models and ensembles.
+
+
+Model                                  Original             Reproduction
+
+Bayes + Competence                        AIC = 254.6                      AIC = 254.592
+
+                                                                              MAE = 0.177
+
+                                                                           RMSE = 0.242
+
+Bayes + UPCO + Competence                 AIC = 254.8                      AIC = 254.769
+
+                                                                              MAE = 0.177
+
+                                                                           RMSE = 0.242
+
+Bayes + UPCO                               AIC =377.5                      AIC = 377.447
+
+                                                                              MAE = 0.178
+
+                                                                           RMSE = 0.247
+
+UPCO + Competence                         AIC = 399.3                      AIC = 399.298
+
+                                                                              MAE = 0.184
+
+                                                                           RMSE = 0.247
+
+Bayes                                     AIC = 410.1                      AIC = 410.086
+
+                                                                              MAE = 0.179
+
+                                                                           RMSE = 0.248
+
+UPCO                                      AIC = 497.3                      AIC = 497.267
+
+                                                                              MAE = 0.184
+
+                                                                           RMSE = 0.250
+
+Competence                                AIC = 506.9                      AIC = 506.928
+
+                                                                              MAE = 0.193
+
+                                                                           RMSE = 0.251
+
+Prior only                                 AIC =922                        AIC = 922.169
+
+                                                                              MAE = 0.202
+
+                                                                           RMSE = 0.265
+
+Likelihood-only                            AIC = 1722                     AIC = 1766.298
+
+                                                                              MAE = 0.230
+
+                                                                           RMSE = 0.288
+
+
+                                                  8
+
+[[page 9]]
+3.1 Addressing the Limitations of the Original Analytic Approach
+
+The approach used by OLG has five main limitations, which can be summarized as
+
+follows:
+
+(1) For both mixed and fixed models, OLG compared models using AIC obtained from a
+
+linear transformation of the models on their original scale. Specifically, they computed
+
+the likelihood and subsequently the AIC index by performing a linear regression
+
+between the model predictions and the observed values. The issue with this approach is
+
+that, in general, a linear transformation of a Bayesian model is not necessarily a
+
+Bayesian model, and the same applies to other models. This could potentially distort the
+
+comparison, as a model might perform better than another on the original scale but
+
+worse after a linear transformation. To address this, all models will be compared in
+
+terms of AIC and RMSE using their original metric. Fixed models will be fitted using
+
+nonlinear least squares in R (via the nls function) to find the optimal free parameters for
+
+each model.
+
+       Additionally, nonlinear mixed models will be fitted using the package TMB
+
+(Template Model Builder, Kristensen et al .2016) through maximum likelihood
+
+estimation (MLE), with random effects for the weight at the subject level. This approach
+
+accounts for variability in how different subjects weight prior judgment and uses sample
+
+information to obtain more precise parameter estimates for each participant.
+
+(2) The UPCO model, unlike the other two, did not include a parameter for weighting the
+
+prior belief. This omission could have penalized the UPCO model compared to the
+
+others. To address this, the UPCO model will also include a free parameter, k, to weight
+
+the influence of prior judgment (Equation 7).
+
+
+
+                                             9
+
+[[page 10]]
+(3) In the implementation of the competence model with a weighted prior, the R formula
+
+implemented by OLG used the factorial function for integer numbers. Since the
+
+weighted prior belief introduces decimal values, this R function rounds them, making the
+
+function discontinuous with respect to the prior judgment—a property that would not be
+
+desirable for modeling real-world belief updates, at least when the prior belief is not
+
+tightly localized near 0 or 1. To address this, an extended version of the competence
+
+formula for real numbers using the gamma function will be used (Equation 8)2.
+
+(4) Only the Bayesian model incorporated belief rigidity, defined here as the human
+
+tendency not to update strongly held beliefs when new evidence is provided (Palminteri
+
+& Lebreton, 2022; Rollwage et al., 2020). Specifically, OLG implemented this by
+
+introducing a condition that prevents the model from predicting any belief update when
+
+prior judgments are 1 or 0. This could once again have given an unfair advantage to the
+
+Bayesian model. To address this, all models will implement three belief rigidity version:
+
+one without belief rigidity, one following OLG implementation (where belief rigidity
+
+occurs when prior judgment is 0 or 1), and a confidence-based belief rigidity, which
+
+occurs only if the prior judgment is 0 or 1 and prior confidence is 1. In this latter
+
+implementation a prior judgment remains unchanged only when the participant is 100%
+
+certain about the truth or falsity of a statement.3. The UPCO model defined in Equation
+
+
+2 This extension makes the update function continuous with respect to prior judgment within the open interval (0,1).
+
+However, for polarized priors (prior judgment equal to 0 or 1), continuity may not be desirable, as complete certainty
+about a belief can be treated differently from near certainty. A similar phenomenon occurs in the revised version of
+prospect theory, where objective probabilities are transformed into subjective probabilities using a function
+discontinuous at 0 and 1 (Tversky & Kahneman, 1992). Further discussion on how to model these cases will be
+provided later.
+3 The decision to use a confident-based belief rigidity implementation was based on the notion that confidence
+
+provides information about the sharpness of prior judgments from a Bayesian perspective (for example see Rollwage
+et al., 2020), even in extreme cases where prior judgment is 0 or 1. How the OLG and the new belief rigidity
+implementations work differently can be observed, for example, in cases where prior judgments is 0 or 1, but the
+confidence in that judgment is 0 (n datapoints). In OLG’s belief rigidity implementation, the Bayesian model interprets
+such cases as sharp priors fixed at 0 or 1 (zero-variance priors), without integrating information about confidence. In
+contrast, with confidence-based belief rigidity implementation, the Bayesian model treats these cases as non-
+
+                                                          10
+
+[[page 11]]
+7 does not change when a confidence-based belief rigidity is implemented. Indeed, if
+
+confidence is non-zero and the prior judgment is 0 or 1, it does not update prior
+
+judgment.
+
+(5) Only the Bayesian model accounted for the fact that the weight assigned to prior
+
+judgment during inference can be modulated by the confidence in that prior. This was
+
+implemented by multiplying the free parameter for the weight by prior confidence. This
+
+again gives the Bayesian model an advantage in terms of the initial information used for
+
+prediction, which is not penalized in terms of AIC afterwards. To address this, the
+
+UPCO and Competence models will also incorporate confidence as a factor in weighting
+
+prior belief.
+           𝑎+1
+𝐽post = 𝑎+𝑏+2                                                                                     Equation 6: Bayes
+
+                                                    𝑘 ⋅ J𝑐𝑜𝑛𝑓𝑖𝑑𝑒𝑛𝑐𝑒
+                                 𝑝𝑋1−𝑋0 ⋅ J𝑝𝑟𝑖𝑜𝑟
+𝐽post =                     𝑘 ⋅ J𝑐𝑜𝑛𝑓𝑖𝑑𝑒𝑛𝑐𝑒                                𝑘 ⋅ J𝑐𝑜𝑛𝑓𝑖𝑑𝑒𝑛𝑐𝑒        Equation 7: UPCO
+          𝑝𝑋1−𝑋0 ⋅ J𝑝𝑟𝑖𝑜𝑟                     + (1−𝑝 )𝑋1−𝑋0 ⋅(1−J𝑝𝑟𝑖𝑜𝑟 )
+
+            Γ(𝑎+𝑏+2)    0.5
+𝐽𝑝𝑜𝑠𝑡 =                ∫ 𝑟 𝑎 (1 − 𝑟)𝑏 𝑑𝑟
+          Γ(𝑎 +1)Γ(𝑏+1) 0
+                                                                                             Equation 8: Competence
+
+          Equations from 6 to 8 show the prediction of posterior judgment for the newly
+
+implemented models when there is no belief rigidity, for the Bayesian, UPCO, and
+
+competence models, respectively. The equation for the Bayesian model remains the
+
+same as in Equation 2 (the one also implemented by OLG), but, together with the
+
+equation of the Competence model, it is expressed in terms of pseudo-counts.4
+
+
+informative priors, and the likelihood to dominate the update process. When confidence is 1, the two implementations
+behave identically. However, when confidence is between 0 and 1, the confidence-based belief rigidity
+implementation allows each of the three computational models to integrate both prior judgment and the aggregated
+opinion, whereas the OLG implementation let the prior dominate. For the UPCO model, the confidence-based belief
+rigidity implementation is mathematically equivalent to not using belief rigidity at all, as long as confidence is non-zero
+and the prior judgment equals the new evidence, in which case the prior remains unchanged.
+4
+  Pseudo-counts intuitively represent a way to incorporate prior information into probabilistic models by treating prior
+beliefs as if they were additional observed data points. In this context, they adjust the weight assigned to prior
+judgments before updating beliefs based on new evidence. In this instance:
+     •     a = k × Jprior × Jconfidence + X1
+
+                                                                      11
+
+[[page 12]]
+        Models will be compared using three different performance indexes: RMSE (Root
+
+Mean Square Error) and AIC (common performance indexes used when fitting models
+
+by MLE or least squares), and MAE (the metric used by OLG to perform the grid
+
+search). The main difference between RMSE and MAE is that RMSE penalizes large
+
+errors more heavily, whereas MAE penalizes all errors equally.
+
+
+3.2 Results
+
+3.2.1 Fixed Effect-models
+
+AIC and RMSE
+For fixed-effect models, using AIC and RMSE as metrics, the best-performing model
+
+was the Bayesian model with a confidence-based belief rigidity (see Table 4), followed
+
+by the Bayesian model without belief rigidity and the UPCO model. Both with a
+
+confidence-based belief rigidity, and without belief rigidity, the Bayesian model
+
+performed better than the UPCO model, which, in turn, outperformed the Competence
+
+model. This ranking order was the same as that found by OLG. With OLG belief rigidity,
+
+however, UPCO performed better than the Bayesian model, which in turn performed
+
+
+
+
+    •     b = k × (1 - Jprior) × Jconfidence + X0
+where a represents the pseudo-counts in favor of the statement being true, and b represents the pseudo-counts in
+favor of the statement being false.
+
+                                                        12
+
+[[page 13]]
+Table 4
+
+Fixed effects models parameters and performance metrics. UPCO without or with a confidence-based belief
+rigidity are equivalent.
+
+
+ Model                                                  Belief rigidity
+
+                                    No                       OLG                Confidence-based
+
+ Bayes                        AIC = 353.209             AIC = 808.186             AIC = 249.890’
+
+                              RMSE =0.252                RMSE =0.266               RMSE =0.249
+
+                               MAE = 0.189               MAE = 0.157               MAE = 0.158
+
+                                k = 98.238                k = 48.392                 k = 42.799
+
+UPCO                          AIC = 766.852             AIC = 773.397
+
+                              RMSE =0.265                RMSE =0.265
+
+                               MAE = 0.154               MAE = 0.153
+
+                                 k = 0.648                 k = 0.647
+
+                                 p= 0.512                  p= 0.512
+
+Competence                   AIC = 2156.264             AIC = 2487.424            AIC = 2196.492
+
+                              RMSE = 0.312               RMSE =0.325               RMSE =0.314
+
+                               MAE = 0.216               MAE = 0.210               MAE = 0.208
+
+                                k =25.413                 k = 30.152                 k = 24.173
+
+
+
+better than the Competence model. Each of the three models performed worse under
+
+the OLG belief rigidity compared to both other implementations. Overall, the Bayesian
+
+model with the confidence-based rigidity implementation was by far the best model in
+
+terms of both AIC and RMSE. On the other hand, the Competence model was the worst
+
+across all belief rigidity implementations.
+
+
+
+
+                                                  13
+
+[[page 14]]
+MAE
+
+Using MAE as the performance metric, the UPCO model was the best across all belief
+
+rigidity implementations, followed by the Bayesian model and the Competence model.
+
+Both the Bayesian and UPCO models performed slightly better with OLG belief rigidity
+
+implementation compared to the confidence-based implementation, and worst when no
+
+belief rigidity was implemented.
+
+
+3.2.2 Mixed models
+
+AIC and RMSE
+In terms of AIC and RMSE, the Bayesian model without belief rigidity was the best-
+
+performing model5 (see Table 5), followed by the Bayesian model with confidence-
+
+based belief rigidity and the UPCO model without belief rigidity. As in the fixed-effects
+
+models, the Bayesian model performed better than UPCO, which, in turn, performed
+
+better than the Competence model, both with confidence-based belief rigidity and with
+
+no belief rigidity (the same ranking found by OLG). Similarly, as in the fixed-effects
+
+analysis, with OLG belief rigidity, UPCO performed better than the Bayesian model.
+
+Once again, the competence model, in all its implementations, performed the worst. The
+
+OLG belief rigidity models performed the worst among all implementations. The no
+
+belief rigidity implementation performed the best compared to the confidence-based
+
+belief rigidity implementation (except for UPCO, where the two implementations are
+
+equivalent).
+
+
+5 All models, except the competence models and the Bayesian model with OLG belief rigidity implementation (which
+
+were the four worst performing in terms of AIC and RMSE), reached convergence. In the models with convergence
+issues (due to an irregular likelihood surface), a multiple fitting procedure was employed, starting from multiple points
+in the parameter space to find the global minimum. Here, the model with the highest likelihood value is presented.
+The optimizer used for all models is from the nlminb package, which implements a quasi-Newton minimization
+algorithm from the PORT library.
+
+                                                           14
+
+[[page 15]]
+Table 4
+Mixed model parameters, performance metrics, and the percentage of subjects best described.
+
+
+ Model                                                  Belief rigidity
+
+                                   No                       OLG                Confidence-based
+
+ Bayes                       AIC = -212.206             AIC = 741.869             AIC = 55.928
+
+                              RMSE =0.222               RMSE =0.259               RMSE =0.234
+
+                              MAE = 0.164               MAE = 0.150               MAE = 0.146
+
+                               k = 154.913               k = 59.331                k = 67.180
+
+                               σk = 93.846               σk = 35.938               σk = 42.968
+
+% subjects RMSE                  35.32%                     6.81%                    18.30%
+
+% subjects MAE                   10.64%                    8.51%%                    20.43%
+
+UPCO                          AIC = 668.760             AIC = 679.920
+
+                              RMSE =0.249               RMSE =0.250
+
+                              MAE = 0.138               MAE = 0.137
+
+                                k = 0.718                 k = 0.718
+
+                                p= 0.513                  p= 0.513
+
+                                σk = 0.283                σk = 0.284
+
+                                σp = 0.008                σp = 0.008
+
+% subjects RMSE                  23.83%                     8.51%
+
+% subjects MAE                   34.89%                    15.32%
+
+Competence                   AIC = 1698.703            AIC = 2415.518            AIC = 1941.244
+
+                             RMSE = 0.281               RMSE =0.315               RMSE =0.291
+
+                              MAE = 0.189               MAE = 0.202               MAE = 0.189
+
+                                k =33.475                k = 32.315                k = 31.800
+
+                               σk = 14.198               σk = 11.198               σk = 16.467
+
+% subjects RMSE                  5.53%                      0.43%                    1.28%
+
+% subjects MAE                   6.38%                      0.85%                    2.98%
+
+
+
+
+                                                 15
+
+[[page 16]]
+Importantly, all models showed substantial variance among subjects in terms of how
+
+much weight they assigned to prior judgments. The introduction of random effects for
+
+the weights (and
+
+for the p parameter in the UPCO model) substantially improved all the performance
+
+metrics for all the models compared to the fixed models.
+
+It’s worth noting that the best implementation of each Bayesian, UPCO, and
+
+Competence model showed even greater differences in performance (in terms of AIC
+
+and RMSE) compared to the original mixed model analysis performed by OLG, which
+
+was conducted on a linear transformation of the models rather than on the original
+
+metrics themselves (see Table 3 and Table 5 for comparison).
+
+
+MAE
+
+Using MAE as the performance metric, as in the fixed effects model, the UPCO model
+
+with OLG belief rigidity implementation was the best-performing model, followed closely
+
+by the UPCO model without belief rigidity and the Bayesian model with a confidence-
+
+based belief rigidity. Again, the competence model was the worst-performing with all
+
+belief rigidity implementations. Overall, which belief rigidity implementation performed
+
+better depended on both the performance metric being considered and the model being
+
+evaluated.
+
+
+Analysis of the Proportion of Subjects Best Described by Each Model
+When looking at the percentage of subjects for which each model was the best
+
+descriptor, for RMSE the Bayesian model without belief rigidity performed best
+
+(35.32%), followed by UPCO with confidence-based belief rigidity (23.83%), and the
+
+Bayesian model with confidence-based belief rigidity (18.30%). For MAE, UPCO with
+
+                                            16
+
+[[page 17]]
+confidence-based belief rigidity emerged as the superior model (34.89%), followed by
+
+the Bayesian model with confidence-based belief rigidity (20.43%) and UPCO with OLG
+
+belief rigidity (15.32%). These results differ from those obtained by OLG, who found that
+
+the UPCO model performed worse than the Bayesian model in terms of the proportion
+
+of subjects best described based on MAE. However, it should be recalled that the
+
+UPCO model implemented here is a more versatile and plausible version in which prior
+
+information is also weighted during the updating process.
+
+
+3.2.3 Bayesian model with a nonlinear weighting function
+In the previously fitted models, belief rigidity has been implemented to capture the notion
+
+that, at the extremes of prior judgments (near 0 or 1), individuals often don’t update their
+
+opinion. The two different implementations of belief rigidity can be seen as special cases
+
+of a non-linear prior-weighting function, where the prior receives a constant weight k when
+
+belief rigidity is not met, or an infinite weight when the belief rigidity condition is met. Non-
+
+linear weighting has a long history in cognitive modelling. A seminal example is Prospect
+
+Theory (Kahneman & Tversky, 1979; Prelec, 1998), where the mapping between
+
+objective probability and perceived probability is non-linear. Moreover, there is substantial
+
+evidence, both behavioral and psychophysiological, indicating that people's learning rates
+
+decrease as confidence increases (e.g., Ben Yehuda et al., 2024; Meyniel, 2020;
+
+Rollwage et al., 2020).
+
+       Building on these ideas, it is possible to implement a Bayesian model that weights
+
+prior judgment and confidence in a non-linear, yet smooth, fashion. As prior judgments
+
+approach 1 (or 0) and confidence increases, their effective weight can build up
+
+exponentially. To formalize this notion, I define the extremity of a prior judgment—ranging
+
+                                               17
+
+[[page 18]]
+from 0 to 1—as the product of (1) the normalized distance of the prior judgment from the
+
+maximal uncertainty point and (2) the confidence in that judgment (Equation 9).
+
+
+𝐸𝑥𝑡 = 2 ⋅ |0.5 − 𝐽prior | ⋅ 𝐽confidence                                                        Equation 9
+
+        By fitting different Bayesian models to varying levels of extremity and identifying
+
+the optimal prior weight for each, the optimal weight increases steeply along this
+
+measure, as seen in Figure 2. An exponential weight appears to be a reasonable way to
+
+model this cognitive phenomenon (Equation 10). In this equation, β represents the
+
+weight assigned to the prior judgment when confidence is zero or the prior judgment is
+
+0.5, while γ is the steepness of the exponential curve.
+
+
+𝑘(𝐸𝑥𝑡) = 𝛽 ⋅ 𝑒 𝛾⋅𝐸𝑥𝑡                                                                         Equation 10
+
+
+        The parameter extracted from the mixed models implementing the exponential
+
+weight were β = 1.994 and γ = 6.145,6 with substantial variation in the weighting curve
+
+across subjects (σβ = 0.922 and σγ = 2.762, see Figure 3 for the distribution of parameter
+
+values across subjects). The mixed model implementing this exponential weighting
+
+function showed a substantially better fit compared to all other models in terms of AIC (-
+
+648.066)
+
+
+
+
+6 Since the likelihood surface showed irregularities, a multiple fitting procedure was used, as done with
+
+some of the previous models, by starting from multiple points in the parameter space to find the global
+minimum. Here, the model with the highest likelihood value is presented.
+
+                                                    18
+
+[[page 19]]
+Figure 2
+
+
+
+
+Note: here are depicted the optimal weight assigned to the prior judgment in a Bayesian model calculated with a fixed
+effect model. Each point represents the weight calculated for extremity levels of 0 and 1 (calculated separately), as
+well as for each bin (excluding 0 and 1) within intervals of 0.1 of extremity. The point for each interval is plotted at the
+median of the interval; for example, the point for the interval (0, 0.1] is plotted at 0.05. The number of data points
+within each extremity interval (or extremity points for 0 and 1) is displayed next to each point. The red line represents
+the exponential fit used to predict weights based on extremity.
+
+
+
+
+and RMSE (0.209), while slightly underperforming in terms of MAE (0.141) relative to the
+
+UPCO models.
+
+
+
+
+                                                            19
+
+[[page 20]]
+Figure 3
+
+
+
+
+Note: Figure 3 shows he distributions of the estimated weight parameters for each subject are presented as the sum
+
+of the fixed effect and the random effect. Panel (A) and (B) display the beta and gamma parameters for the Bayesian
+
+model with the exponential weighting function. Panels (C) and (D), on the other hand, show the distribution of k for the
+
+UPCO and Bayesian models without belief rigidity.
+
+
+
+
+4. Adherence to Pre-registration
+I found that the analyses reported by OLG mostly adhered to the preregistration.
+
+Exclusion criteria were applied exactly as specified, including the removal of participants
+
+who spent too little time completing the experiment (<120 seconds for Experiment 1, <180
+
+seconds for Experiment 2, and <420 seconds for Experiment 3). All analyses were pre-
+
+planned and described in considerable detail in the preregistration. For example, in
+
+Experiment 3, OLG’s implementation of belief rigidity was executed exactly as described
+
+                                                          20
+
+[[page 21]]
+in the preregistration. For each experiment, the authors pre-specified additional model
+
+comparison analyses, evaluating (a) the average correlation with individual participants,
+
+and (b) the average MAE (Mean Absolute Error) at the participant level. They also
+
+reported—either in the main text or the supplementary materials—the percentage of
+
+participants best described by each model.
+
+The only deviation I observed concerns Experiment 1. In particular, I could not find any
+
+checks in the code for the normality of the distribution of participant-level correlations or
+
+MAEs, as preregistered. Given so, I first checked the distribution of participant-level
+
+correlations and MAEs for Experiment 1. Unsurprisingly, the Shapiro-Wilk tests indicated
+
+that none of these variables were normally distributed. Specifically, for the correlations:
+
+Bayesian model (W = 0.846, p < .001), UPCO (W = 0.958, p < .001), and Competence
+
+model (W = 0.921, p < .001). For the absolute deviations: Bayesian model (W = 0.873, p
+
+< .001), UPCO (W = 0.948, p < .001), and Competence model (W = 0.968, p = .003).
+
+Given the non-normality, I conducted non-parametric Wilcoxon signed-rank paired tests
+
+to compare the Bayesian model with the other two. The results confirmed that the
+
+Bayesian model had higher correlations with participants’ judgments than both the UPCO
+
+model (V = 8301, p < .001; t(132) = 13.68, p < .001) and the Competence model (V =
+
+6430, p < .001; t(132) = 4.19, p < .001). Similarly, the Bayesian model also showed
+
+significantly lower absolute deviations from participant responses compared to both the
+
+Competence model (V = 120, p < .001; t(132) = 20.85, p < .001) and to the UPCO model
+
+(V = 342, p < .001; t(132) = 17.01, p < .001). These results are fully consistent with the t-
+
+tests reported by the original authors, so I believe this was likely a minor oversight.
+
+
+
+
+                                             21
+
+[[page 22]]
+5. Discussion
+
+5.1 Reproducibility and robustness of the original findings
+Oktar, Lombrozo, and Griffiths’ studies were found to be highly reproducible, with only
+
+minor issues during computational reproducibility and one small discrepancy that does
+
+not affect their conclusions. Additionally, a deviation from the preregistration was
+
+identified in Experiment 1, though this too did not alter the results or interpretations.
+
+In Study 3, where the three computational models competed in a more ecologically valid
+
+situation involving real statements, their original analysis had some limitations. I
+
+addressed some of these by extending their models and evaluating them on their original
+
+metric. Both fixed and mixed models showed that, according to RMSE (and AIC), some
+
+implementations of the Bayesian model performed best, followed by UPCO and the
+
+Competence model—the same ranking order based on AIC reported by OLG. Only when
+
+applying the belief rigidity originally proposed by OLG did the order change, with the
+
+Bayesian model performing worse than UPCO (both for mixed and fixed models), and
+
+significantly worse than the other two Bayesian models. This might indicate that the
+
+Bayesian model does not integrate well with this definition of belief rigidity when evaluated
+
+based on AIC and RMSE. When considering MAE as performance measure, UPCO
+
+models outperformed the Bayesian model, highlighting that the choice of performance
+
+measure significantly impacts model comparison. The percentage of subjects better
+
+described by each model in terms of RMSE and MAE mirrors these results and confirms
+
+the original conclusion that behavior is heterogeneous, and different subjects may employ
+
+different heuristics. The best-performing belief rigidity implementation varied depending
+
+
+
+
+                                             22
+
+[[page 23]]
+on the performance measure and the model considered, indicating that no
+
+implementation is intrinsically superior to the others.
+
+
+5.2 Between subject variability and Bayesian model with an exponential weight
+Non-linear mixed models proved to be a very powerful approach, with the best models
+
+substantially outperforming even the linear combination ensemble mixed models
+
+originally fitted by OLG in terms of RMSE and MAE (see Table 3 and 5). Regarding
+
+between-subject variability, there were substantial differences in the weight each subject
+
+assigned to their prior judgment, regardless of the model. However, this variability should
+
+not be interpreted purely as an individual tendency to weight prior judgement differently.
+
+In fact, this variability may reflect three factors: first, different subjects may have
+
+encountered varying amounts of evidence about a statement in the past, causing them to
+
+give more weight to their prior when they have encountered more evidence. Second, even
+
+with the same amount of prior evidence, subjects may differ in how they weight new
+
+evidence received from an aggregated opinion relative to their prior beliefs, for instance,
+
+depending on how much they perceive the aggregated opinion as reliable (De Martino et
+
+al., 2017). Third, subjects may assign different weights to their prior even when the first
+
+two factors are equal, reflecting an individual tendency to update their judgment more or
+
+less when receiving an aggregated opinion (Behrens, Woolrich, Walton, & Rushworth,
+
+2007). Future research should aim to decompose how much of this variability can be
+
+attributed to each of these three factors.
+
+       Finally, I discuss the possibility that individuals may assign different weights to their
+
+prior judgment depending on varying levels of extremity of prior judgments within the
+
+Bayesian model framework. Specifically, I evaluate a Bayesian model that weights the
+
+                                              23
+
+[[page 24]]
+prior based on an exponential function of extremity, a measure that combines information
+
+about a person's confidence in a statement and how close their prior judgment is to
+
+extreme values. Results are in line with evidence showing that people's learning rates
+
+decrease as confidence increases (Ben Yehuda et al., 2024; Meyniel, 2020; Rollwage et
+
+al., 2020). This model indeed shows a significantly better fit compared to all other models
+
+in terms of RMSE and AIC, although it still slightly underperforms relative to UPCO in
+
+terms of MAE. This further supports the idea that individuals may use different heuristics
+
+to update their opinions.
+
+
+5.3 Conclusions
+Even with its limitations, “Learning from Aggregated Opinions” is a solid study,
+
+grounded in preplanned analyses and focused on comparing models that make precise
+
+data predictions. This approach is particularly valuable given that psychology and
+
+cognitive sciences often still rely on null hypothesis testing, which has known limitations
+
+when it comes to describe complex data patterns (e.g. Gelman 2018). Although the
+
+original study offers important insights, exploring the data from different analytical
+
+perspectives can still reveal new information, even in robust studies. This is particularly
+
+true for complex phenomena like belief updating.
+
+
+References
+Brodeur, A., Dreber, A., Hoces de la Guardia, F., & Miguel, E. (2024). Reproduction and
+replication at scale. Nature Human Behaviour, 8(1), 2-3.
+
+
+Behrens, T. E., Woolrich, M. W., Walton, M. E., & Rushworth, M. F. (2007). Learning the value
+of information in an uncertain world. Nature neuroscience, 10(9), 1214-1221.
+
+
+
+                                              24
+
+[[page 25]]
+Ben Yehuda, M., Murphy, R. A., Le Pelley, M. E., Navarro, D. J., & Yeung, N. (2024). Confidence
+regulates feedback processing during human probabilistic learning. Journal of Experimental
+Psychology: General.
+
+
+De Martino, B., Bobadilla-Suarez, S., Nouguchi, T., Sharot, T., & Love, B. C. (2017). Social
+information is integrated into value and confidence judgments according to its reliability. Journal
+of Neuroscience, 37(25), 6066-6074.
+
+
+Gelman, A. (2018). The failure of null hypothesis significance testing when studying incremental
+changes, and what to do about it. Personality and Social Psychology Bulletin, 44(1), 16-23.
+
+
+Meyniel, F. (2020). Brain dynamics for confidence-weighted learning. PLOS Computational
+Biology, 16(6), e1007935.
+
+
+Palminteri, S., & Lebreton, M. (2022). The computational roots of positivity and confirmation
+biases in reinforcement learning. Trends in cognitive sciences, 26(7), 607-621.
+
+
+Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk.
+Econometrica, 47(2), 263. https://doi.org/10.2307/1914185
+
+
+Kristensen, K., Nielsen, A., Berg, C. W., Skaug, H., & Bell, B. M. (2016). TMB: automatic
+differentiation and Laplace approximation. Journal of statistical software, 70, 1-21.
+
+
+Oktar, K., Lombrozo, T., & Griffiths, T. L. (2024). Learning from aggregated opinion.
+Psychological Science, 35(9), 1010-1024.
+
+
+Prelec, D. (1998). The probability weighting function. Econometrica, 497-527.
+
+
+Rollwage, M., Loosen, A., Hauser, T. U., Moran, R., Dolan, R. J., & Fleming, S. M. (2020).
+Confidence drives a neural confirmation bias. Nature communications, 11(1), 2634.
+
+
+
+                                                25
+
