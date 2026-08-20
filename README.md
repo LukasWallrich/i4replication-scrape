@@ -254,6 +254,6 @@ at rows 295-480 (appended 2026-08-19). The other five are held back and listed
 with the evidence in `recode_outcomes/flora_sheet_duplicates.csv`: four cover
 the same report PDF as a row already in the tab, and one
 (10.1162/rest_a_01182) is coded from the original authors' response rather than
-from a reproduction report. None of the 50 new rows duplicates a paper already
-in the tab; they are in `recode_outcomes/flora_rows_to_append.csv` and have not
-been appended.
+from a reproduction report. None of the 50 new rows duplicated a paper already
+in the tab, and all 50 were appended on 2026-08-20 at rows 481-530, verified
+cell by cell against the export.
