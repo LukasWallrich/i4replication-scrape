@@ -71,14 +71,14 @@ already coded have not moved.
 | `doi_o`             | ✓       | DOI of the original paper.                                                                                 |
 | `url_o`             | —       | Empty placeholder.                                                                                         |
 | `study_o`           | —       | Empty placeholder.                                                                                         |
-| `ref_r`             | ✓       | APA citation of the replication report, built from authors / year / title read off the report's title page; falls back to OSF's `/citation/apa/` endpoint when no PDF is available. Where the title page carries no date, the year is the OSF record's, as in that fallback. |
+| `ref_r`             | ✓       | APA citation of the replication report, built from authors / year / title read off the report's title page; falls back to OSF's `/citation/apa/` endpoint where the report's authors cannot be confirmed. Most of these reports print no date, so the year often comes from the PDF's creation date or the OSF record rather than from the page. |
 | `doi_r`             | —       | Empty placeholder.                                                                                         |
 | `outcome_computational`          | ✓ | `computationally reproducible` / `computational issues` / `technical failure` / `not checked`. About re-running the original code on the original data. |
-| `outcome_computational_quote`    | 183/191 | Verbatim span from the report supporting the `outcome_computational` value. |
-| `out_quote_computational_source` | 190/191 | Where that quote sits: `report PDF, p. N`, `OSF project description`, `report, page not identified`, or `Brodeur results sheet` for rows carrying a sheet label and no quote. |
+| `outcome_computational_quote`    | 233/241 | Verbatim span from the report supporting the `outcome_computational` value. |
+| `out_quote_computational_source` | 240/241 | Where that quote sits: `report PDF, p. N`, `OSF project description`, `report, page not identified`, or `Brodeur results sheet` for rows carrying a sheet label and no quote. |
 | `outcome_robustness`             | ✓ | `robust` / `robustness challenges` / `not checked`. About whether main results survive the alternative specifications/samples/decisions the report tested. |
-| `outcome_robustness_quote`       | 171/191 | Verbatim span from the report supporting the `outcome_robustness` value. |
-| `out_quote_robust_source`        | 171/191 | Same location vocabulary as the computational source column. |
+| `outcome_robustness_quote`       | 219/241 | Verbatim span from the report supporting the `outcome_robustness` value. |
+| `out_quote_robust_source`        | 219/241 | Same location vocabulary as the computational source column. |
 | `url_r`             | ✓       | URL of the replication report (mostly OSF; some GitHub; AER rows replaced with paper-specific PDF guids).  |
 
 Level definitions are in `recode_outcomes/codebook.md`, and match the vocabulary
@@ -102,9 +102,10 @@ Any main result shown failing, including a hedge such as "robust in 74% of
 checks", is `robustness challenges`. `not checked` means the report has no
 robustness analysis.
 
-`p. N` is the page index in the PDF file, not the printed page number. The 8
-rows with no computational quote and the 20 with no robustness quote take their
-level from the prior label sets and the Brodeur results sheet.
+`p. N` is the page index in the PDF file, not the printed page number. Rows with
+no quote for a dimension take their level from the prior label sets and the
+Brodeur results sheet, or are `not checked` where the report says nothing about
+that dimension.
 
 ## Running the pipeline
 
@@ -193,51 +194,66 @@ original-paper Crossref metadata.
 
 ## Last run
 
-191 reports across 16 pages of the i4replication listing (scraped 2026-05-08,
-outcomes coded 2026-08-19). The live listing held 241 reports on 2026-08-20;
-the 50 not covered here are in `recode_outcomes/listing_delta.csv`.
+241 reports (listing read 2026-08-20). Rows 1-191 were scraped 2026-05-08 and
+coded 2026-08-19; rows 192-241 were added and coded 2026-08-20. Rows 1-191 of
+`i4replication_pairs.csv`, `recode_outcomes/prep.csv` and
+`recode_outcomes/flora_reproduction_list.csv` are unchanged by that addition.
 
 Computational reproducibility (`outcome_computational`):
-- computationally reproducible: 114
-- computational issues: 68
-- technical failure: 4
+- computationally reproducible: 126
+- computational issues: 104
+- technical failure: 6
 - not checked: 5
 
 Robustness (`outcome_robustness`):
-- robust: 71
-- robustness challenges: 101
-- not checked: 19
+- robust: 98
+- robustness challenges: 117
+- not checked: 26
 
-Quote locations: 173 computational and 157 robustness quotes carry a PDF page;
-9 and 7 come from an OSF project description; 1 and 7 could not be located in
-the cached text; 7 rows carry an I4R-results-sheet label with no quote.
+Quotes: 233 computational and 219 robustness. 223 and 205 carry a PDF page; 9
+and 7 come from an OSF project description; 1 and 7 could not be located in the
+cached text; 7 rows carry an I4R-results-sheet label with no quote.
 
-Coding reliability: a blind second pass, given the quotes alone with no prior
-labels, agreed on 172/191 computational and 181/191 robustness values. All 28
-disagreeing rows were adjudicated by hand; 7 values changed
-(`recode_outcomes/adjudication.csv`). Most of the remaining disagreements are
-rows with no quote, where the first pass could use the prior labels and the
-blind pass could not.
+Coding reliability. Each batch was coded twice: once from the evidence, once
+blind from the quotes alone with no prior labels and no other coding. The two
+passes agreed on 220/241 computational and 228/241 robustness values (172/191
+and 181/191 on the first batch, 48/50 and 47/50 on the second). Every
+disagreeing row was adjudicated by hand. Value changes are in
+`recode_outcomes/adjudication.csv`; the second batch's five decisions and their
+reasons, including the four that confirmed the first coder, are in
+`adjudication_notes.csv`.
 
-Report links: the listing gave one row a link to a report about a different
+Report links. The listing gave one row a link to a report about a different
 paper (`https://osf.io/twmh9/` appears against two papers, and its report only
-addresses Ciria et al. 2023). `recode_outcomes/report_link_overrides.csv`
-carries the corrected `url_r` and `ref_r` for that row.
+addresses Ciria et al. 2023); `recode_outcomes/report_link_overrides.csv`
+carries the corrected `url_r` and `ref_r`.
 
-Report selection: nine rows carried quotes read from the wrong document, seven
-of them an author response and one a report about another paper.
-`recode_outcomes/quote_overrides.csv` holds the
-quotes re-extracted from the correct report and `adjudication.csv` the levels
-coded from them. The five projects that hold only the authors' response link to
-the report on EconStor, fetched as `cache/pdfs/econstor_<row>.pdf`.
+Report selection. Nine of the first 191 rows carried quotes read from the wrong
+document, seven of them an author response and one a report about another
+paper. `recode_outcomes/quote_overrides.csv` holds the quotes re-extracted from
+the correct report and `adjudication.csv` the levels coded from them. Five
+projects hold only the authors' response and link the report on EconStor,
+fetched as `cache/pdfs/econstor_<row>.pdf`. Re-running `repick_reports.R` over
+all 241 rows reports no change of document for any coded row.
 
-186 of the 191 rows were appended to the FLoRA entry sheet's *reproduction list*
-tab on 2026-08-19 (rows 295-480). The other five are held back and listed with
-the evidence in `recode_outcomes/flora_sheet_duplicates.csv`: four cover the
-same report PDF as a row already in the tab, and one (10.1162/rest_a_01182) is
-coded from the original authors' response rather than from a reproduction
-report.
+Where a project holds two independent I4R reports on the same paper, the picker
+chooses between them on file size, which is arbitrary. Row 15 is the case in
+the current data.
 
-163 rows have a non-Brodeur `ref_r` extracted from the report PDF; the
-remaining 28 keep the OSF citation (mostly Replication-Games reports
-hosted under Brodeur's account with no authors named in the PDF itself).
+Report citations. 45 of the 50 new rows carry a `ref_r` built from their own
+report's title page; the other five keep the OSF project citation, because the
+extractor could not confirm the authors (three reports name none, and two give
+a single name only in the PDF's `/Author` field). Most of these reports print no
+date: the year is corroborated by the title page on 20 of the 45, and otherwise
+comes from the PDF's creation date or the OSF record, either of which can be
+later than the year the report was written. `recode_outcomes/new_row_refs.csv`
+records which is which in `year_on_page`.
+
+FLoRA entry sheet. 186 of the first 191 rows sit in the *reproduction list* tab
+at rows 295-480 (appended 2026-08-19). The other five are held back and listed
+with the evidence in `recode_outcomes/flora_sheet_duplicates.csv`: four cover
+the same report PDF as a row already in the tab, and one
+(10.1162/rest_a_01182) is coded from the original authors' response rather than
+from a reproduction report. None of the 50 new rows duplicates a paper already
+in the tab; they are in `recode_outcomes/flora_rows_to_append.csv` and have not
+been appended.

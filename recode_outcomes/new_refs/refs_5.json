@@ -1,0 +1,72 @@
+[
+  {
+    "row": 196,
+    "authors": ["Baktash, Mehrzad", "Hartmann, Sven A.", "Langer, Pascal", "Walz, Manuel", "Weymeirsch, Jan"],
+    "year": 2026,
+    "title": "A comment on “Crisis and the Trajectory of Science: Evidence from the 2014 Ebola Outbreak”",
+    "confidence": "high"
+  },
+  {
+    "row": 201,
+    "authors": ["Torka, Ann-Kathrin", "Wallrich, Lukas", "Wang, Jingze"],
+    "year": 2026,
+    "title": "Computational Reproducibility of Heiserman & Simpson (2023)",
+    "confidence": "high"
+  },
+  {
+    "row": 206,
+    "authors": ["Hentes, Emanuel"],
+    "year": 2025,
+    "title": "A comment on “Effects of Voice Pitch on Social Perceptions Vary With Relational Mobility and Homicide Rate”",
+    "confidence": "low"
+  },
+  {
+    "row": 211,
+    "authors": ["Huang, Jingzhou", "Kesavan, Ranjan", "O’Connell, Stephen", "Romero, Guido", "Shon, Isaac", "Zhang, Tianqi"],
+    "year": 2024,
+    "title": "A Reproduction and Replication of “Hidden Income and the Perceived Returns to Migration” (Baseler 2023, AEJ:App)",
+    "confidence": "high"
+  },
+  {
+    "row": 216,
+    "authors": ["D’Atri, Federico"],
+    "year": 2025,
+    "title": "A comment on “Learning from Aggregated Opinion”",
+    "confidence": "high"
+  },
+  {
+    "row": 221,
+    "authors": ["Bachler, Sebastian", "Holzknecht, Armando", "König-Kersting, Christian", "Schwaiger, Rene"],
+    "year": 2024,
+    "title": "Reproducibility Report on Rude and Shaddy (2024)",
+    "confidence": "high"
+  },
+  {
+    "row": 226,
+    "authors": ["Huang, Stephanie", "Menzies, Ignatius", "Siljee, Sam"],
+    "year": 2026,
+    "title": "A comment on “Racial/ethnic disparities in PM2.5-attributable cardiovascular mortality burden in the United States”",
+    "confidence": "high"
+  },
+  {
+    "row": 231,
+    "authors": ["Gemmecke, Corinna"],
+    "year": 2026,
+    "title": "A comment on “The Extended Mind in Young Children: Cost-Dependent Trade-Off Between External and Internal Memory”",
+    "confidence": "low"
+  },
+  {
+    "row": 236,
+    "authors": ["Jovanoski, Kristijan D.", "Ren, Tai"],
+    "year": 2026,
+    "title": "A comment on “Valence-dependent mutation in lexical evolution”",
+    "confidence": "high"
+  },
+  {
+    "row": 241,
+    "authors": ["Linden, Audrey", "Rasel, Annajiat Alim", "Brown, Richard", "Hönekopp, Johannes"],
+    "year": 2026,
+    "title": "A comment on “Why Twitter Sometimes Rewards What Most People Disapprove of: The Case of Cross-Party Political Relations”",
+    "confidence": "high"
+  }
+]

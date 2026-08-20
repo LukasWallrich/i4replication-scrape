@@ -19,6 +19,9 @@ format_apa_authors <- function(authors) {
     given <- str_squish(parts[2])
     # Split given into tokens; for each, take the first letter and add a dot.
     # Hyphenated tokens ("Louis-Philippe") become "L.-P.".
+    # A parenthesised familiar name ("Linxi (Cindy)") is not a given name and
+    # would otherwise initialise to "(.".
+    given <- str_squish(str_remove_all(given, "\\([^)]*\\)"))
     toks <- str_split(given, "\\s+")[[1]]
     inits <- vapply(toks, function(tok) {
       tok <- str_replace_all(tok, "\\.", "")
