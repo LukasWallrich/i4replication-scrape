@@ -30,6 +30,7 @@ i4replication report:
 | `locate_quotes.R`          | Builds `recode_outcomes/prep.csv`: joins both prior label sets, picks the quote set of record, and finds each quote in the cached per-page PDF text so it can carry a document and page. Offline. |
 | `apply_recode.R`           | Writes `i4replication_pairs.csv` from the coder output — computational values from `recode_outcomes/results/`, robustness from `recode_outcomes/results_rob/` — plus the hand-decided overrides in `recode_outcomes/adjudication.csv` and the quote locations. |
 | `repick_reports.R`         | Re-picks the report PDF for every row under the current selection rule and reports where the choice differs from the document a row's quotes came from. Writes `recode_outcomes/repick_report_choice.csv`. |
+| `check_listing_delta.R`    | Compares the live i4replication.org listing with the scrape on file and writes `recode_outcomes/listing_delta.csv`. The site now serves the listing as a Next.js payload rather than the WordPress AJAX endpoint `scrape_i4replication.R` uses. |
 | `check_recode.R`           | Checks the written table: schema, level vocabularies, quotes unchanged, carried-over columns unchanged, every cited page re-searched for its quote. Also reports agreement between the coding and verification passes. |
 | `export_flora_sheet.R`     | Writes `recode_outcomes/flora_reproduction_list.csv` in the 22-column layout of the *reproduction list* tab of the [FLoRA entry sheet](https://docs.google.com/spreadsheets/d/1yxdCTETI-xa1HwblWtmo9S8RszKe_9i14RBjXz0uTFE), with that tab's own quote-source wording. |
 
@@ -147,7 +148,8 @@ input holds the quotes only, no prior labels.
 ## Last run
 
 191 reports across 16 pages of the i4replication listing (scraped 2026-05-08,
-outcomes coded 2026-08-19).
+outcomes coded 2026-08-19). The live listing held 241 reports on 2026-08-20;
+the 50 not covered here are in `recode_outcomes/listing_delta.csv`.
 
 Computational reproducibility (`outcome_computational`):
 - computationally reproducible: 114
